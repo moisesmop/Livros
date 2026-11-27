@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblioteca — Arquivo de Leituras</title>
+<style>
+:root {
+  --paper: #f3efe6;
+  --ink: #292720;
+  --muted: #777164;
+  --line: #d8d0c2;
+  --accent: #783b35;
+  --card: #e8e1d5;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+header, main, footer {
+  max-width: 1200px;
+  margin: auto;
+  padding-left: 6%;
+  padding-right: 6%;
+}
+header { padding-top: 55px; }
+.eyebrow {
+  font: 11px Arial, sans-serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+h1 {
+  font-size: clamp(48px, 8vw, 88px);
+  font-weight: normal;
+  letter-spacing: -4px;
+  margin: 22px 0 8px;
+}
+.subtitle {
+  color: var(--muted);
+  font-size: 18px;
+  font-style: italic;
+}
+nav {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 19px 0;
+  margin-top: 35px;
+}
+nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+nav a:hover { color: var(--accent); }
+main { padding-top: 45px; padding-bottom: 80px; }
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+h2 { font-weight: normal; font-size: 32px; margin: 0; }
+.count {
+  color: var(--muted);
+  font: 12px Arial, sans-serif;
+}
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 35px;
+}
+input, select {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 13px;
+  color: var(--ink);
+  font: 13px Arial, sans-serif;
+}
+input { flex: 1; min-width: 210px; }
+select { min-width: 150px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 38px 24px;
+}
+.book { min-width: 0; }
+.cover {
+  aspect-ratio: 2 / 3;
+  background: var(--card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 2px 5px 12px #00000012;
+}
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.placeholder {
+  padding: 18px;
+  text-align: center;
+  color: #6c6256;
+  font-size: 21px;
+  line-height: 1.35;
+}
+.book h3 {
+  font-size: 19px;
+  line-height: 1.25;
+  font-weight: normal;
+  margin: 14px 0 5px;
+}
+.author {
+  color: var(--muted);
+  font-size: 14px;
+  font-style: italic;
+}
+.category {
+  color: var(--accent);
+  font: 10px Arial, sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: 11px;
+}
+.rating { color: var(--accent); margin-top: 8px; }
+.review {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 9px;
+}
+.pdf {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--accent);
+  font: 11px Arial, sans-serif;
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 3px;
+}
+.pdf:hover { opacity: .65; }
+.about {
+  border-top: 1px solid var(--line);
+  margin-top: 85px;
+  padding-top: 35px;
+  max-width: 700px;
+}
+.about p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 16px;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding-top: 25px;
+  padding-bottom: 35px;
+  color: var(--muted);
+  font: 11px Arial, sans-serif;
+  letter-spacing: 1px;
+}
+.empty {
+  color: var(--muted);
+  font-style: italic;
+  padding: 30px 0;
+}
+@media(max-width:600px) {
+  header { padding-top: 35px; }
+  h1 { letter-spacing: -2px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 15px; }
+  .section-heading { display: block; }
+  .count { display: block; margin-top: 10px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Biblioteca pessoal · Arquivo de leituras</div>
+  <h1>Biblioteca</h1>
+  <div class="subtitle">Um arquivo de leituras, ideias e caminhos.</div>
+  <nav>
+    <a href="#acervo">Acervo</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#resenhas">Notas e resenhas</a>
+  </nav>
+</header>
+
+<main>
+  <section id="acervo">
+    <div class="section-heading">
+      <h2>Acervo de livros</h2>
+      <div class="count" id="count"></div>
+    </div>
+
+    <div class="controls">
+      <input id="search" type="search"
+        placeholder="Pesquisar título, autor ou assunto...">
+      <select id="category">
+        <option value="">Todas as áreas</option>
+      </select>
+      <select id="sort">
+        <option value="title">Título (A–Z)</option>
+        <option value="author">Autor (A–Z)</option>
+        <option value="rating">Melhor avaliados</option>
+      </select>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="about" id="sobre">
+    <h2>Sobre o arquivo</h2>
+    <p>
+      Esta biblioteca é um arquivo pessoal de leituras.
+      Um espaço dedicado à organização de livros, documentos,
+      ideias e reflexões. Cada obra representa uma possibilidade
+      de investigação e conhecimento.
+    </p>
+  </section>
+
+  <section class="about" id="resenhas">
+    <h2>Notas e resenhas</h2>
+    <p>
+      Um espaço para registrar impressões, comentários,
+      citações e reflexões desenvolvidas durante as leituras.
+    </p>
+  </section>
+</main>
+
+<footer>
+  BIBLIOTECA PESSOAL · ARQUIVO DE LEITURAS
+</footer>
+
+<script>
+// ===========================================
+// CADASTRE SEUS LIVROS NESTA LISTA
+// ===========================================
+// title = título
+// author = autor
+// category = assunto
+// year = ano de publicação
+// rating = nota de 0 a 5
+// cover = endereço da imagem da capa
+// pdf = endereço do PDF
+// review = sua resenha ou comentário
+
+const books = [
+  {
+    title: "O Estado e a Revolução",
+    author: "Vladimir Lenin",
+    category: "Política",
+    year: "1917",
+    rating: 5,
+    cover: "",
+    pdf: "",
+    review: "Uma análise sobre o Estado e a revolução."
+  },
+  {
+    title: "O Capital",
+    author: "Karl Marx",
+    category: "Economia",
+    year: "1867",
+    rating: 5,
+    cover: "",
+    pdf: "",
+    review: "Crítica da economia política."
+  },
+  {
+    title: "Introdução a Jacques Lacan",
+    author: "Vladimir Safatle",
+    category: "Psicanálise",
+    year: "2017",
+    rating: 4,
+    cover: "",
+    pdf: "",
+    review: "Uma introdução ao pensamento lacaniano."
+  },
+  {
+    title: "A Sociedade do Espetáculo",
+    author: "Guy Debord",
+    category: "Filosofia",
+    year: "1967",
+    rating: 5,
+    cover: "",
+    pdf: "",
+    review: "Uma crítica da sociedade contemporânea."
+  }
+];
+
+// ===========================================
+// NÃO PRECISA ALTERAR O CÓDIGO ABAIXO
+// ===========================================
+
+const grid = document.getElementById("grid");
+const search = document.getElementById("search");
+const category = document.getElementById("category");
+const sort = document.getElementById("sort");
+const count = document.getElementById("count");
+
+const categories = [...new Set(
+  books.map(book => book.category).filter(Boolean)
+)].sort();
+
+categories.forEach(item => {
+  const option = document.createElement("option");
+  option.value = item;
+  option.textContent = item;
+  category.appendChild(option);
+});
+
+function renderBooks() {
+  const query = search.value.toLowerCase().trim();
+  const selectedCategory = category.value;
+
+  let filtered = books.filter(book => {
+    const content = (
+      book.title + " " + book.author + " " + book.category
+    ).toLowerCase();
+
+    return content.includes(query) &&
+      (!selectedCategory || book.category === selectedCategory);
+  });
+
+  filtered.sort((a, b) => {
+    if (sort.value === "author") {
+      return a.author.localeCompare(b.author);
+    }
+    if (sort.value === "rating") {
+      return b.rating - a.rating;
+    }
+    return a.title.localeCompare(b.title);
+  });
+
+  count.textContent = filtered.length + " título(s) no acervo";
+  grid.innerHTML = "";
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<p class="empty">Nenhum livro encontrado.</p>';
+    return;
+  }
+
+  filtered.forEach(book => {
+    const article = document.createElement("article");
+    article.className = "book";
+
+    const cover = document.createElement("div");
+    cover.className = "cover";
+
+    if (book.cover) {
+      const img = document.createElement("img");
+      img.src = book.cover;
+      img.alt = "Capa de " + book.title;
+      cover.appendChild(img);
+    } else {
+      const placeholder = document.createElement("div");
+      placeholder.className = "placeholder";
+      placeholder.textContent = book.title;
+      cover.appendChild(placeholder);
+    }
+
+    const title = document.createElement("h3");
+    title.textContent = book.title;
+
+    const author = document.createElement("div");
+    author.className = "author";
+    author.textContent = book.author;
+
+    const meta = document.createElement("div");
+    meta.className = "category";
+    meta.textContent = book.category +
+      (book.year ? " · " + book.year : "");
+
+    const rating = document.createElement("div");
+    rating.className = "rating";
+    const stars = Math.max(0, Math.min(5, Number(book.rating) || 0));
+    rating.textContent = "★".repeat(stars) + "☆".repeat(5 - stars);
+
+    article.append(cover, title, author, meta, rating);
+
+    if (book.review) {
+      const review = document.createElement("div");
+      review.className = "review";
+      review.textContent = book.review;
+      article.appendChild(review);
+    }
+
+    if (book.pdf) {
+      const link = document.createElement("a");
+      link.className = "pdf";
+      link.href = book.pdf;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "ABRIR PDF ↗";
+      article.appendChild(link);
+    }
+
+    grid.appendChild(article);
+  });
+}
+
+search.addEventListener("input", renderBooks);
+category.addEventListener("change", renderBooks);
+sort.addEventListener("change", renderBooks);
+
+renderBooks();
+</script>
+
+</body>
+</html>
