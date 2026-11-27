@@ -6,15 +6,17 @@
 <title>Biblioteca — Arquivo de Leituras</title>
 <style>
 :root {
-  --paper: #fbf9f5;
-  --paper-alt: #f2ede3;
-  --ink: #241f1d;
-  --muted: #6e655f;
-  --line: #e3d8cf;
+  --paper: #f7f2e7;
+  --paper-alt: #ebe2d3;
+  --shelf-bg: #e4d8c4;
+  --shelf-ledge: #d5c4aa;
+  --ink: #29221e;
+  --muted: #6b5f57;
+  --line: #dccdbb;
   --red: #8f2424;
   --red-dark: #6d1818;
-  --red-soft: #f7ecea;
-  --card: #efe9de;
+  --red-soft: #f5e6e3;
+  --card: #efe6d6;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -36,14 +38,14 @@ body {
   border: 1px solid var(--line);
   background: var(--paper);
   padding: 10px;
-  box-shadow: 0 8px 24px rgba(143, 36, 36, 0.06);
+  box-shadow: 0 8px 24px rgba(143, 36, 36, 0.05);
 }
 .photo-frame-inner {
   position: relative;
   width: 100%;
   height: 100%;
   background: var(--red-soft);
-  border: 1px solid #ead5d2;
+  border: 1px solid #e4cdc9;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -118,7 +120,7 @@ header { padding-top: 42px; }
 h1 {
   font-size: clamp(48px, 8vw, 86px);
   font-weight: normal;
-  letter-spacing: -4px;
+  letter-spacing: -2.5px;
   margin: 20px 0 8px;
   color: var(--ink);
 }
@@ -196,19 +198,36 @@ input:focus, select:focus {
 input { flex: 1; min-width: 210px; }
 select { min-width: 150px; }
 
-/* Grade do acervo */
+/* Grade de nichos/estantes do acervo */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-  gap: 40px 24px;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 32px 24px;
+  align-items: start;
 }
-.book {
+.shelf-unit {
   min-width: 0;
-  cursor: pointer;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--red);
+  border-bottom: 6px solid var(--shelf-ledge);
+  box-shadow: 0 6px 18px rgba(41, 34, 30, 0.06);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.book:hover .cover {
-  transform: translateY(-3px);
+.shelf-unit:hover {
+  transform: translateY(-2px);
+  border-color: #c8b398;
+  border-top-color: var(--red);
+}
+.shelf-unit.is-open {
   border-color: var(--red);
+  box-shadow: 0 12px 26px rgba(143, 36, 36, 0.12);
+}
+.book-trigger {
+  padding: 16px 16px 14px;
+  cursor: pointer;
+  background: linear-gradient(to bottom, var(--paper) 0%, var(--shelf-bg) 100%);
+  border-bottom: 2px solid var(--shelf-ledge);
 }
 .cover {
   aspect-ratio: 2 / 3;
@@ -219,8 +238,11 @@ select { min-width: 150px; }
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  box-shadow: 2px 6px 14px rgba(143, 36, 36, 0.08);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 8px 14px rgba(41, 34, 30, 0.14);
+  transition: transform 0.2s ease;
+}
+.book-trigger:hover .cover {
+  transform: translateY(-2px);
 }
 .cover img {
   width: 100%;
@@ -238,14 +260,14 @@ select { min-width: 150px; }
   justify-content: center;
   text-align: center;
   color: var(--red-dark);
-  font-size: 20px;
+  font-size: 19px;
   line-height: 1.35;
 }
-.book h3 {
-  font-size: 19px;
+.shelf-unit h3 {
+  font-size: 18px;
   line-height: 1.25;
   font-weight: normal;
-  margin: 14px 0 5px;
+  margin: 14px 0 4px;
 }
 .author {
   color: var(--muted);
@@ -257,29 +279,84 @@ select { min-width: 150px; }
   font: 10px Arial, sans-serif;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  margin-top: 11px;
+  margin-top: 10px;
 }
-.rating { color: var(--red); margin-top: 8px; }
-.review {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.65;
-  margin-top: 9px;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
+.rating { color: var(--red); margin-top: 6px; font-size: 14px; }
+.shelf-hint {
+  margin-top: 10px;
+  font: 10px Arial, sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+/* Painel animado de escolha ao clicar no livro */
+.book-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.24s ease, opacity 0.2s ease;
+  background: var(--paper);
+}
+.shelf-unit.is-open .book-drawer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.book-drawer-inner {
   overflow: hidden;
 }
-.pdf {
-  display: inline-block;
-  margin-top: 14px;
-  color: var(--red);
-  font: 11px Arial, sans-serif;
-  text-decoration: none;
-  border-bottom: 1px solid var(--red);
-  padding-bottom: 3px;
+.book-actions {
+  padding: 12px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transform: translateY(-4px);
+  transition: transform 0.22s ease;
 }
-.pdf:hover { color: var(--red-dark); border-color: var(--red-dark); }
+.shelf-unit.is-open .book-actions {
+  transform: translateY(0);
+}
+.action-btn,
+.action-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 9px 12px;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--red);
+  background: var(--paper);
+  color: var(--red);
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.action-btn:hover,
+.action-link:hover {
+  background: var(--red);
+  color: #fff;
+}
+.action-btn.primary {
+  background: var(--red-soft);
+  font-weight: bold;
+}
+.action-btn.primary:hover {
+  background: var(--red);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shelf-unit,
+  .cover,
+  .book-drawer,
+  .book-actions,
+  .action-btn,
+  .action-link {
+    transition: none;
+  }
+}
 
 /* Área dedicada de Notas e Resenhas */
 .reviews-intro {
@@ -300,7 +377,7 @@ select { min-width: 150px; }
   border: 1px solid var(--line);
   border-left: 4px solid var(--red);
   padding: 28px 32px;
-  box-shadow: 0 4px 16px rgba(143, 36, 36, 0.04);
+  box-shadow: 0 4px 16px rgba(41, 34, 30, 0.05);
 }
 .note-top {
   display: flex;
@@ -337,6 +414,16 @@ select { min-width: 150px; }
   font-size: 15px;
   line-height: 1.75;
 }
+.pdf {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--red);
+  font: 11px Arial, sans-serif;
+  text-decoration: none;
+  border-bottom: 1px solid var(--red);
+  padding-bottom: 3px;
+}
+.pdf:hover { color: var(--red-dark); border-color: var(--red-dark); }
 
 /* Sobre com moldura de foto */
 .about-grid {
@@ -375,7 +462,7 @@ footer {
   padding: 30px 0;
 }
 
-/* Modal de leitura ampliada */
+/* Modal de leitura ampliada ou visualização de capa */
 dialog {
   border: 1px solid var(--red);
   background: var(--paper);
@@ -383,10 +470,10 @@ dialog {
   max-width: 680px;
   width: calc(100% - 32px);
   padding: 34px;
-  box-shadow: 0 24px 60px rgba(36, 31, 29, 0.22);
+  box-shadow: 0 24px 60px rgba(41, 34, 30, 0.22);
 }
 dialog::backdrop {
-  background: rgba(36, 31, 29, 0.45);
+  background: rgba(41, 34, 30, 0.45);
 }
 .modal-top {
   display: flex;
@@ -414,6 +501,24 @@ dialog::backdrop {
   background: var(--red);
   color: #fff;
 }
+.modal-cover-box {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: center;
+}
+.modal-cover-box img {
+  max-width: 100%;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 8px;
+  box-shadow: 0 12px 24px rgba(41, 34, 30, 0.14);
+}
 .modal-review {
   margin-top: 20px;
   padding-top: 18px;
@@ -426,8 +531,10 @@ dialog::backdrop {
 
 @media(max-width:600px) {
   header { padding-top: 28px; }
-  h1 { letter-spacing: -2px; }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 15px; }
+  h1 { letter-spacing: -1.5px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+  .book-trigger { padding: 12px 12px 10px; }
+  .book-actions { padding: 10px 12px 12px; }
   .section-heading { display: block; }
   .count { display: block; margin-top: 10px; }
   .note-card { padding: 22px 20px; }
@@ -537,6 +644,8 @@ dialog::backdrop {
   </div>
   <div class="category" id="modal-meta"></div>
   <div class="rating" id="modal-rating"></div>
+
+  <div class="modal-cover-box" id="modal-cover-box" style="display:none;"></div>
   <blockquote class="note-quote" id="modal-quote" style="display:none;"></blockquote>
   <div class="modal-review" id="modal-review"></div>
   <div id="modal-pdf-wrap"></div>
@@ -642,7 +751,7 @@ const books = [
     review: "Biografia de uma das maiores vozes palestinas.",
     quote: "Historiadores e a mídia ocidental complacente tentam nos convencer de que o povo de Haifa abandonou a cidade enquanto o prefeito judeu clamava por coexistência e cooperação. Mesmo que presumamos que o apelo do prefeito tenha sido genuíno, isso teria impedido o derramamento de sangue e a expulsão sistemática do meu povo? Teria feito os sionistas mudarem repentinamente seu programa de conquista e subjugação dos árabes? Se o prefeito fosse sincero, por que não ordenou que suas hordas sionistas cessassem fogo? Por que não impediu o assassinato dos meus irmãos e o estupro das minhas irmãs? Se os sionistas desejavam a coexistência, por que eles e os inocentes britânicos prepararam centenas de barquinhos para transportar o povo de Haifa para Sour, Saida e Acre? Os atos sionistas foram mais eloquentes do que suas palavras. Os sionistas queriam que saíssemos de Haifa e da Palestina, e conseguiram nos forçar a partir, enquanto faziam o mundo acreditar que partimos voluntariamente. Não saímos por vontade própria, e se fizéssemos isso, que lei ou moral dava aos sionistas o direito de ocupar nossas casas e tomar nossos bens? Essa é a pergunta que o historiador realista deve responder e o fato com o qual todo judeu que se preze deve conviver",
     fullReview: "Toda a minha irá contra esse estado genocida de israel, cada página lida me fez conceber mais revolta contra esse, suposto, país que invade e causa a morte de centenas de inocentes. Esse livro me fez ter uma noção maior do quanto a política desse país é detestável, o quão nojenta é."
- }
+  }
 ];
 
 function renderPhotoFrame(containerId, config) {
@@ -759,11 +868,15 @@ function getReviewText(book) {
     "";
 }
 
-function openBookModal(book) {
+function openReviewModal(book) {
   document.getElementById("modal-title").textContent = book.title;
   document.getElementById("modal-author").textContent = book.author || "";
   document.getElementById("modal-meta").textContent = formatMeta(book);
   document.getElementById("modal-rating").textContent = formatStars(book.rating);
+
+  const coverBox = document.getElementById("modal-cover-box");
+  coverBox.innerHTML = "";
+  coverBox.style.display = "none";
 
   const quoteEl = document.getElementById("modal-quote");
   if (book.quote && book.quote.trim()) {
@@ -774,8 +887,53 @@ function openBookModal(book) {
     quoteEl.style.display = "none";
   }
 
-  document.getElementById("modal-review").textContent =
+  const reviewEl = document.getElementById("modal-review");
+  reviewEl.style.display = "block";
+  reviewEl.textContent =
     getReviewText(book) || "Nenhuma nota registrada para esta obra ainda.";
+
+  const pdfWrap = document.getElementById("modal-pdf-wrap");
+  pdfWrap.innerHTML = "";
+  if (book.pdf) {
+    const link = document.createElement("a");
+    link.className = "pdf";
+    link.href = book.pdf;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "ABRIR PDF ↗";
+    pdfWrap.appendChild(link);
+  }
+
+  if (typeof modal.showModal === "function") {
+    modal.showModal();
+  }
+}
+
+function openCoverModal(book) {
+  document.getElementById("modal-title").textContent = book.title;
+  document.getElementById("modal-author").textContent = book.author || "";
+  document.getElementById("modal-meta").textContent = formatMeta(book);
+  document.getElementById("modal-rating").textContent = formatStars(book.rating);
+
+  document.getElementById("modal-quote").style.display = "none";
+  document.getElementById("modal-review").style.display = "none";
+
+  const coverBox = document.getElementById("modal-cover-box");
+  coverBox.innerHTML = "";
+  coverBox.style.display = "flex";
+
+  if (book.cover) {
+    const img = document.createElement("img");
+    img.src = book.cover;
+    img.alt = "Capa ampliada de " + book.title;
+    img.addEventListener("error", () => {
+      coverBox.innerHTML = "";
+      coverBox.appendChild(createPlaceholder(book.title));
+    });
+    coverBox.appendChild(img);
+  } else {
+    coverBox.appendChild(createPlaceholder(book.title));
+  }
 
   const pdfWrap = document.getElementById("modal-pdf-wrap");
   pdfWrap.innerHTML = "";
@@ -869,6 +1027,21 @@ function renderNotesSection() {
   });
 }
 
+function toggleShelfDrawer(targetUnit) {
+  const alreadyOpen = targetUnit.classList.contains("is-open");
+  grid.querySelectorAll(".shelf-unit.is-open").forEach(unit => {
+    unit.classList.remove("is-open");
+    const trigger = unit.querySelector(".book-trigger");
+    if (trigger) trigger.setAttribute("aria-expanded", "false");
+  });
+
+  if (!alreadyOpen) {
+    targetUnit.classList.add("is-open");
+    const trigger = targetUnit.querySelector(".book-trigger");
+    if (trigger) trigger.setAttribute("aria-expanded", "true");
+  }
+}
+
 function renderBooks() {
   const query = search.value.toLowerCase().trim();
   const selectedCategory = category.value;
@@ -906,9 +1079,21 @@ function renderBooks() {
   }
 
   filtered.forEach(book => {
-    const article = document.createElement("article");
-    article.className = "book";
-    article.addEventListener("click", () => openBookModal(book));
+    const shelfUnit = document.createElement("article");
+    shelfUnit.className = "shelf-unit";
+
+    const trigger = document.createElement("div");
+    trigger.className = "book-trigger";
+    trigger.setAttribute("role", "button");
+    trigger.setAttribute("tabindex", "0");
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.addEventListener("click", () => toggleShelfDrawer(shelfUnit));
+    trigger.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleShelfDrawer(shelfUnit);
+      }
+    });
 
     const cover = document.createElement("div");
     cover.className = "cover";
@@ -942,27 +1127,57 @@ function renderBooks() {
     rating.className = "rating";
     rating.textContent = formatStars(book.rating);
 
-    article.append(cover, title, author, meta, rating);
+    const hint = document.createElement("div");
+    hint.className = "shelf-hint";
+    hint.textContent = "Opções do livro ▾";
 
-    if (book.review) {
-      const review = document.createElement("div");
-      review.className = "review";
-      review.textContent = book.review;
-      article.appendChild(review);
-    }
+    trigger.append(cover, title, author, meta, rating, hint);
+
+    const drawer = document.createElement("div");
+    drawer.className = "book-drawer";
+
+    const drawerInner = document.createElement("div");
+    drawerInner.className = "book-drawer-inner";
+
+    const actions = document.createElement("div");
+    actions.className = "book-actions";
+
+    const reviewBtn = document.createElement("button");
+    reviewBtn.type = "button";
+    reviewBtn.className = "action-btn primary";
+    reviewBtn.innerHTML = "<span>Ler review</span><span>↗</span>";
+    reviewBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      openReviewModal(book);
+    });
+
+    const coverBtn = document.createElement("button");
+    coverBtn.type = "button";
+    coverBtn.className = "action-btn";
+    coverBtn.innerHTML = "<span>Ver capa</span><span>⤢</span>";
+    coverBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      openCoverModal(book);
+    });
+
+    actions.append(reviewBtn, coverBtn);
 
     if (book.pdf) {
-      const link = document.createElement("a");
-      link.className = "pdf";
-      link.href = book.pdf;
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.textContent = "ABRIR PDF ↗";
-      link.addEventListener("click", (event) => event.stopPropagation());
-      article.appendChild(link);
+      const pdfLink = document.createElement("a");
+      pdfLink.className = "action-link";
+      pdfLink.href = book.pdf;
+      pdfLink.target = "_blank";
+      pdfLink.rel = "noopener";
+      pdfLink.innerHTML = "<span>Abrir PDF</span><span>↗</span>";
+      pdfLink.addEventListener("click", (event) => event.stopPropagation());
+      actions.appendChild(pdfLink);
     }
 
-    grid.appendChild(article);
+    drawerInner.appendChild(actions);
+    drawer.appendChild(drawerInner);
+
+    shelfUnit.append(trigger, drawer);
+    grid.appendChild(shelfUnit);
   });
 }
 
