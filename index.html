@@ -12,6 +12,7 @@
   --line: #d8d0c2;
   --accent: #783b35;
   --card: #e8e1d5;
+  --surface: #ece6da;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -75,7 +76,7 @@ nav a.active::after {
   height: 2px;
   background: var(--accent);
 }
-main { padding-top: 45px; padding-bottom: 80px; }
+main { padding-top: 48px; padding-bottom: 84px; }
 .page-section { display: none; }
 .page-section.active { display: block; }
 .section-heading {
@@ -106,10 +107,12 @@ input, select {
 }
 input { flex: 1; min-width: 210px; }
 select { min-width: 150px; }
+
+/* Grade do acervo */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  gap: 38px 24px;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 40px 24px;
 }
 .book {
   min-width: 0;
@@ -162,16 +165,16 @@ select { min-width: 150px; }
 .review {
   color: var(--muted);
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.65;
   margin-top: 9px;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 .pdf {
   display: inline-block;
-  margin-top: 12px;
+  margin-top: 14px;
   color: var(--accent);
   font: 11px Arial, sans-serif;
   text-decoration: none;
@@ -179,38 +182,70 @@ select { min-width: 150px; }
   padding-bottom: 3px;
 }
 .pdf:hover { opacity: .65; }
+
+/* Área dedicada de Notas e Resenhas (estilo editorial) */
+.reviews-intro {
+  max-width: 780px;
+  color: var(--muted);
+  line-height: 1.85;
+  font-size: 16px;
+  margin-top: 0;
+}
+.notes-list {
+  margin-top: 32px;
+  display: grid;
+  gap: 32px;
+  max-width: 820px;
+}
+.note-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  padding: 28px 32px;
+}
+.note-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.note-card h3 {
+  font-size: 24px;
+  font-weight: normal;
+  margin: 6px 0 4px;
+  line-height: 1.25;
+}
+.note-meta-right {
+  text-align: right;
+}
+.note-text {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+.note-quote {
+  margin: 20px 0 0;
+  padding: 12px 18px;
+  border-left: 2px solid var(--muted);
+  color: var(--muted);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* Sobre */
 .about {
-  max-width: 700px;
+  max-width: 720px;
 }
 .about p {
   color: var(--muted);
   line-height: 1.9;
   font-size: 16px;
-}
-.notes-list {
-  margin-top: 28px;
-  display: grid;
-  gap: 28px;
-  max-width: 760px;
-}
-.note-item {
-  border-left: 2px solid var(--line);
-  padding-left: 18px;
-}
-.note-item strong {
-  font-weight: normal;
-  font-size: 20px;
-}
-.note-item span {
-  color: var(--muted);
-  font-size: 13px;
-  font-style: italic;
-}
-.note-item p {
-  margin: 8px 0 0;
-  font-size: 15px;
-  line-height: 1.8;
-  white-space: pre-line;
 }
 footer {
   border-top: 1px solid var(--line);
@@ -226,15 +261,15 @@ footer {
   padding: 30px 0;
 }
 
-/* Modal de detalhes do livro */
+/* Modal de leitura ampliada */
 dialog {
   border: 1px solid var(--line);
   background: var(--paper);
   color: var(--ink);
-  max-width: 560px;
+  max-width: 680px;
   width: calc(100% - 32px);
-  padding: 28px;
-  box-shadow: 0 20px 50px #00000028;
+  padding: 34px;
+  box-shadow: 0 24px 60px #0000002e;
 }
 dialog::backdrop {
   background: #29272066;
@@ -247,8 +282,9 @@ dialog::backdrop {
 }
 .modal-title {
   margin: 0;
-  font-size: 26px;
+  font-size: 28px;
   font-weight: normal;
+  line-height: 1.25;
 }
 .close-btn {
   background: transparent;
@@ -265,10 +301,12 @@ dialog::backdrop {
   color: var(--accent);
 }
 .modal-review {
-  margin-top: 18px;
-  color: var(--muted);
-  line-height: 1.75;
-  font-size: 15px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  line-height: 1.9;
+  font-size: 16px;
   white-space: pre-line;
 }
 
@@ -278,6 +316,9 @@ dialog::backdrop {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 15px; }
   .section-heading { display: block; }
   .count { display: block; margin-top: 10px; }
+  .note-card { padding: 22px 20px; }
+  .note-meta-right { text-align: left; }
+  dialog { padding: 24px 20px; }
 }
 </style>
 </head>
@@ -317,10 +358,13 @@ dialog::backdrop {
     <div class="grid" id="grid"></div>
   </section>
 
-  <section class="page-section about" id="resenhas">
-    <h2>Notas e resenhas</h2>
-    <p>
-      Um espaço para registrar impressões, comentários,
+  <section class="page-section" id="resenhas">
+    <div class="section-heading">
+      <h2>Notas e resenhas</h2>
+      <div class="count" id="reviews-count"></div>
+    </div>
+    <p class="reviews-intro">
+      Um espaço para registrar impressões, análises,
       citações e reflexões desenvolvidas durante as leituras.
     </p>
     <div class="notes-list" id="notes-list"></div>
@@ -347,7 +391,8 @@ dialog::backdrop {
   </div>
   <div class="category" id="modal-meta"></div>
   <div class="rating" id="modal-rating"></div>
-  <p class="modal-review" id="modal-review"></p>
+  <blockquote class="note-quote" id="modal-quote" style="display:none;"></blockquote>
+  <div class="modal-review" id="modal-review"></div>
   <div id="modal-pdf-wrap"></div>
 </dialog>
 
@@ -356,6 +401,7 @@ dialog::backdrop {
 </footer>
 
 <script>
+// Dica: em "fullReview", use \n\n para criar parágrafos separados.
 const books = [
   {
     title: "O Estado e a revolução",
@@ -366,7 +412,8 @@ const books = [
     cover: "https://www.edipro.com.br/wp-content/uploads/2024/05/CAPA_O-Estado-e-a-revolucao-1.png",
     pdf: "https://www.marxists.org/portugues/lenin/1917/08/estado-revolucao.pdf",
     review: "Uma análise sobre o Estado e a revolução.",
-    fullReview: ""
+    quote: "",
+    fullReview: "Uma análise direta e sistemática sobre a natureza do Estado, a experiência da Comuna de Paris e a transição revolucionária.\n\nEscreva aqui o seu mini texto de review com mais detalhes, argumentos principais da obra e o que mais chamou a sua atenção."
   },
   {
     title: "O Capital",
@@ -377,7 +424,8 @@ const books = [
     cover: "https://blogdaboitempo.com.br/wp-content/uploads/2013/02/o-capital_capa-provisc3b3ria_envio.jpg",
     pdf: "https://www.gepec.ufscar.br/publicacoes/livros-e-colecoes/marx-e-engels/o-capital-livro-1.pdf",
     review: "Crítica da economia política.",
-    fullReview: ""
+    quote: "",
+    fullReview: "Crítica da economia política que parte da mercadoria para investigar o valor, o trabalho excedente e a dinâmica histórica da acumulação capitalista."
   },
   {
     title: "Introdução a Jacques Lacan",
@@ -388,7 +436,8 @@ const books = [
     cover: "https://m.media-amazon.com/images/I/81XFZNB76wL.jpg",
     pdf: "",
     review: "Uma introdução ao pensamento lacaniano.",
-    fullReview: ""
+    quote: "",
+    fullReview: "Uma introdução consistente ao percurso teórico de Jacques Lacan, organizando os conceitos fundamentais sem perder o rigor filosófico e clínico."
   },
   {
     title: "Critica ao programa de gotha",
@@ -399,7 +448,8 @@ const books = [
     cover: "https://m.media-amazon.com/images/I/91uaSd1jrXL._UF1000,1000_QL80_.jpg",
     pdf: "https://www.gepec.ufscar.br/publicacoes/livros-e-colecoes/marx-e-engels/critica-do-programa-de-gotha.pdf",
     review: "Uma crítica da sociedade contemporânea.",
-    fullReview: ""
+    quote: "",
+    fullReview: "Texto curto e afiado em que Marx discute distribuição, igualdade, fases da transição social e o papel do Estado."
   }
 ];
 
@@ -442,6 +492,7 @@ const category = document.getElementById("category");
 const sort = document.getElementById("sort");
 const count = document.getElementById("count");
 const notesList = document.getElementById("notes-list");
+const reviewsCount = document.getElementById("reviews-count");
 
 const modal = document.getElementById("book-modal");
 const closeModalBtn = document.getElementById("close-modal");
@@ -473,15 +524,29 @@ function formatStars(ratingValue) {
   return "★".repeat(stars) + "☆".repeat(5 - stars);
 }
 
+function getReviewText(book) {
+  return (book.fullReview && book.fullReview.trim()) ||
+    (book.review && book.review.trim()) ||
+    "";
+}
+
 function openBookModal(book) {
   document.getElementById("modal-title").textContent = book.title;
   document.getElementById("modal-author").textContent = book.author || "";
   document.getElementById("modal-meta").textContent = formatMeta(book);
   document.getElementById("modal-rating").textContent = formatStars(book.rating);
+
+  const quoteEl = document.getElementById("modal-quote");
+  if (book.quote && book.quote.trim()) {
+    quoteEl.textContent = "“" + book.quote.trim() + "”";
+    quoteEl.style.display = "block";
+  } else {
+    quoteEl.textContent = "";
+    quoteEl.style.display = "none";
+  }
+
   document.getElementById("modal-review").textContent =
-    (book.fullReview && book.fullReview.trim()) ||
-    book.review ||
-    "Nenhuma nota registrada para esta obra ainda.";
+    getReviewText(book) || "Nenhuma nota registrada para esta obra ainda.";
 
   const pdfWrap = document.getElementById("modal-pdf-wrap");
   pdfWrap.innerHTML = "";
@@ -507,27 +572,71 @@ modal.addEventListener("click", (event) => {
 
 function renderNotesSection() {
   notesList.innerHTML = "";
-  const reviewedBooks = books.filter(
-    book => (book.fullReview && book.fullReview.trim()) || (book.review && book.review.trim())
-  );
+  const reviewedBooks = books.filter(book => Boolean(getReviewText(book)));
 
-  if (reviewedBooks.length === 0) return;
+  reviewsCount.textContent = reviewedBooks.length + " resenha(s)";
+
+  if (reviewedBooks.length === 0) {
+    notesList.innerHTML = '<p class="empty">Nenhuma resenha cadastrada ainda.</p>';
+    return;
+  }
 
   reviewedBooks.forEach(book => {
-    const item = document.createElement("div");
-    item.className = "note-item";
+    const card = document.createElement("article");
+    card.className = "note-card";
 
-    const title = document.createElement("strong");
+    const top = document.createElement("div");
+    top.className = "note-top";
+
+    const left = document.createElement("div");
+    const meta = document.createElement("div");
+    meta.className = "category";
+    meta.style.marginTop = "0";
+    meta.textContent = formatMeta(book);
+
+    const title = document.createElement("h3");
     title.textContent = book.title;
 
-    const author = document.createElement("span");
-    author.textContent = book.author ? ` — ${book.author}` : "";
+    const author = document.createElement("div");
+    author.className = "author";
+    author.textContent = book.author || "";
 
-    const text = document.createElement("p");
-    text.textContent = (book.fullReview && book.fullReview.trim()) || book.review;
+    left.append(meta, title, author);
 
-    item.append(title, author, text);
-    notesList.appendChild(item);
+    const right = document.createElement("div");
+    right.className = "note-meta-right";
+    const rating = document.createElement("div");
+    rating.className = "rating";
+    rating.style.marginTop = "4px";
+    rating.textContent = formatStars(book.rating);
+    right.appendChild(rating);
+
+    top.append(left, right);
+    card.appendChild(top);
+
+    if (book.quote && book.quote.trim()) {
+      const quote = document.createElement("blockquote");
+      quote.className = "note-quote";
+      quote.textContent = "“" + book.quote.trim() + "”";
+      card.appendChild(quote);
+    }
+
+    const body = document.createElement("div");
+    body.className = "note-text";
+    body.textContent = getReviewText(book);
+    card.appendChild(body);
+
+    if (book.pdf) {
+      const link = document.createElement("a");
+      link.className = "pdf";
+      link.href = book.pdf;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "ABRIR PDF ↗";
+      card.appendChild(link);
+    }
+
+    notesList.appendChild(card);
   });
 }
 
