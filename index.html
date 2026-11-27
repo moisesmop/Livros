@@ -60,9 +60,24 @@ nav a {
   font: 11px Arial, sans-serif;
   letter-spacing: 1.5px;
   text-transform: uppercase;
+  position: relative;
 }
-nav a:hover { color: var(--accent); }
+nav a:hover,
+nav a.active {
+  color: var(--accent);
+}
+nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -20px;
+  height: 2px;
+  background: var(--accent);
+}
 main { padding-top: 45px; padding-bottom: 80px; }
+.page-section { display: none; }
+.page-section.active { display: block; }
 .section-heading {
   display: flex;
   justify-content: space-between;
@@ -165,9 +180,6 @@ select { min-width: 150px; }
 }
 .pdf:hover { opacity: .65; }
 .about {
-  border-top: 1px solid var(--line);
-  margin-top: 85px;
-  padding-top: 35px;
   max-width: 700px;
 }
 .about p {
@@ -176,17 +188,18 @@ select { min-width: 150px; }
   font-size: 16px;
 }
 .notes-list {
-  margin-top: 24px;
+  margin-top: 28px;
   display: grid;
-  gap: 20px;
+  gap: 28px;
+  max-width: 760px;
 }
 .note-item {
   border-left: 2px solid var(--line);
-  padding-left: 16px;
+  padding-left: 18px;
 }
 .note-item strong {
   font-weight: normal;
-  font-size: 18px;
+  font-size: 20px;
 }
 .note-item span {
   color: var(--muted);
@@ -194,9 +207,10 @@ select { min-width: 150px; }
   font-style: italic;
 }
 .note-item p {
-  margin: 6px 0 0;
-  font-size: 14px;
-  line-height: 1.7;
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.8;
+  white-space: pre-line;
 }
 footer {
   border-top: 1px solid var(--line);
@@ -255,6 +269,7 @@ dialog::backdrop {
   color: var(--muted);
   line-height: 1.75;
   font-size: 15px;
+  white-space: pre-line;
 }
 
 @media(max-width:600px) {
@@ -273,14 +288,14 @@ dialog::backdrop {
   <h1>Biblioteca</h1>
   <div class="subtitle">Um arquivo de leituras, ideias e caminhos.</div>
   <nav>
-    <a href="#acervo">Acervo</a>
-    <a href="#sobre">Sobre</a>
-    <a href="#resenhas">Notas e resenhas</a>
+    <a href="#acervo" class="nav-link active" data-section="acervo">Acervo</a>
+    <a href="#resenhas" class="nav-link" data-section="resenhas">Notas e resenhas</a>
+    <a href="#sobre" class="nav-link" data-section="sobre">Sobre</a>
   </nav>
 </header>
 
 <main>
-  <section id="acervo">
+  <section class="page-section active" id="acervo">
     <div class="section-heading">
       <h2>Acervo de livros</h2>
       <div class="count" id="count"></div>
@@ -302,7 +317,16 @@ dialog::backdrop {
     <div class="grid" id="grid"></div>
   </section>
 
-  <section class="about" id="sobre">
+  <section class="page-section about" id="resenhas">
+    <h2>Notas e resenhas</h2>
+    <p>
+      Um espaço para registrar impressões, comentários,
+      citações e reflexões desenvolvidas durante as leituras.
+    </p>
+    <div class="notes-list" id="notes-list"></div>
+  </section>
+
+  <section class="page-section about" id="sobre">
     <h2>Sobre o arquivo</h2>
     <p>
       Esta biblioteca é um arquivo pessoal de leituras.
@@ -310,15 +334,6 @@ dialog::backdrop {
       ideias e reflexões. Cada obra representa uma possibilidade
       de investigação e conhecimento.
     </p>
-  </section>
-
-  <section class="about" id="resenhas">
-    <h2>Notas e resenhas</h2>
-    <p>
-      Um espaço para registrar impressões, comentários,
-      citações e reflexões desenvolvidas durante as leituras.
-    </p>
-    <div class="notes-list" id="notes-list"></div>
   </section>
 </main>
 
@@ -350,7 +365,8 @@ const books = [
     rating: 5,
     cover: "https://www.edipro.com.br/wp-content/uploads/2024/05/CAPA_O-Estado-e-a-revolucao-1.png",
     pdf: "https://www.marxists.org/portugues/lenin/1917/08/estado-revolucao.pdf",
-    review: "Uma análise sobre o Estado e a revolução."
+    review: "Uma análise sobre o Estado e a revolução.",
+    fullReview: ""
   },
   {
     title: "O Capital",
@@ -360,7 +376,8 @@ const books = [
     rating: 5,
     cover: "https://blogdaboitempo.com.br/wp-content/uploads/2013/02/o-capital_capa-provisc3b3ria_envio.jpg",
     pdf: "https://www.gepec.ufscar.br/publicacoes/livros-e-colecoes/marx-e-engels/o-capital-livro-1.pdf",
-    review: "Crítica da economia política."
+    review: "Crítica da economia política.",
+    fullReview: ""
   },
   {
     title: "Introdução a Jacques Lacan",
@@ -370,7 +387,8 @@ const books = [
     rating: 4,
     cover: "https://m.media-amazon.com/images/I/81XFZNB76wL.jpg",
     pdf: "",
-    review: "Uma introdução ao pensamento lacaniano."
+    review: "Uma introdução ao pensamento lacaniano.",
+    fullReview: ""
   },
   {
     title: "Critica ao programa de gotha",
@@ -380,9 +398,43 @@ const books = [
     rating: 5,
     cover: "https://m.media-amazon.com/images/I/91uaSd1jrXL._UF1000,1000_QL80_.jpg",
     pdf: "https://www.gepec.ufscar.br/publicacoes/livros-e-colecoes/marx-e-engels/critica-do-programa-de-gotha.pdf",
-    review: "Uma crítica da sociedade contemporânea."
+    review: "Uma crítica da sociedade contemporânea.",
+    fullReview: ""
   }
 ];
+
+const navLinks = document.querySelectorAll(".nav-link");
+const pageSections = document.querySelectorAll(".page-section");
+
+function showSection(sectionId) {
+  navLinks.forEach(link => {
+    link.classList.toggle("active", link.dataset.section === sectionId);
+  });
+  pageSections.forEach(section => {
+    section.classList.toggle("active", section.id === sectionId);
+  });
+}
+
+navLinks.forEach(link => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    const targetId = link.dataset.section;
+    showSection(targetId);
+    history.replaceState(null, "", "#" + targetId);
+  });
+});
+
+window.addEventListener("hashchange", () => {
+  const hash = window.location.hash.replace("#", "");
+  if (["acervo", "resenhas", "sobre"].includes(hash)) {
+    showSection(hash);
+  }
+});
+
+const initialHash = window.location.hash.replace("#", "");
+if (["acervo", "resenhas", "sobre"].includes(initialHash)) {
+  showSection(initialHash);
+}
 
 const grid = document.getElementById("grid");
 const search = document.getElementById("search");
@@ -427,7 +479,9 @@ function openBookModal(book) {
   document.getElementById("modal-meta").textContent = formatMeta(book);
   document.getElementById("modal-rating").textContent = formatStars(book.rating);
   document.getElementById("modal-review").textContent =
-    book.review || "Nenhuma nota registrada para esta obra ainda.";
+    (book.fullReview && book.fullReview.trim()) ||
+    book.review ||
+    "Nenhuma nota registrada para esta obra ainda.";
 
   const pdfWrap = document.getElementById("modal-pdf-wrap");
   pdfWrap.innerHTML = "";
@@ -453,7 +507,9 @@ modal.addEventListener("click", (event) => {
 
 function renderNotesSection() {
   notesList.innerHTML = "";
-  const reviewedBooks = books.filter(book => book.review && book.review.trim());
+  const reviewedBooks = books.filter(
+    book => (book.fullReview && book.fullReview.trim()) || (book.review && book.review.trim())
+  );
 
   if (reviewedBooks.length === 0) return;
 
@@ -468,7 +524,7 @@ function renderNotesSection() {
     author.textContent = book.author ? ` — ${book.author}` : "";
 
     const text = document.createElement("p");
-    text.textContent = book.review;
+    text.textContent = (book.fullReview && book.fullReview.trim()) || book.review;
 
     item.append(title, author, text);
     notesList.appendChild(item);
@@ -484,7 +540,8 @@ function renderBooks() {
       (book.title || "") + " " +
       (book.author || "") + " " +
       (book.category || "") + " " +
-      (book.review || "")
+      (book.review || "") + " " +
+      (book.fullReview || "")
     ).toLowerCase();
 
     return content.includes(query) &&
