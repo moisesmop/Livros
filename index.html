@@ -36,6 +36,12 @@ body {
   background-attachment: fixed;
 }
 
+@media (max-width: 900px) {
+  body {
+    background-attachment: scroll;
+  }
+}
+
 /* Textura sutil de fibra de papel */
 body::before {
   content: "";
@@ -49,6 +55,13 @@ body::before {
     radial-gradient(rgba(143, 36, 36, 0.04) 0.7px, transparent 0.7px);
   background-size: 13px 13px, 19px 19px;
   background-position: 0 0, 7px 11px;
+}
+
+@media (max-width: 900px) {
+  body::before {
+    position: absolute;
+    opacity: 0.3;
+  }
 }
 
 .top-banner-wrap,
@@ -205,7 +218,15 @@ nav a.active {
 
 main { padding-top: 42px; padding-bottom: 72px; }
 .page-section { display: none; }
-.page-section.active { display: block; }
+.page-section.active {
+  display: block;
+  animation: sectionFade 0.24s ease;
+}
+@keyframes sectionFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .section-heading {
   display: flex;
   justify-content: space-between;
@@ -244,7 +265,7 @@ input:focus, select:focus {
   border-color: var(--red);
 }
 input { flex: 1; min-width: 210px; }
-select { min-width: 155px; }
+select { min-width: 150px; }
 
 /* Grade de nichos minimalistas */
 .grid {
@@ -283,6 +304,28 @@ select { min-width: 155px; }
   border-color: var(--red);
   border-bottom-color: var(--red);
   box-shadow: 0 8px 20px rgba(143, 36, 36, 0.12);
+}
+
+/* Marca-página / fita discreta de estado de leitura */
+.bookmark-ribbon {
+  position: absolute;
+  top: -1px;
+  right: 18px;
+  z-index: 2;
+  padding: 4px 8px 6px;
+  font: 9px Arial, sans-serif;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  background: var(--red);
+  color: #fdf8ec;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+  box-shadow: 0 2px 5px rgba(42, 29, 16, 0.18);
+}
+.bookmark-ribbon--reading {
+  background: var(--red-dark);
+}
+.bookmark-ribbon--paused {
+  background: #7c5c3b;
 }
 
 .cover {
@@ -420,8 +463,10 @@ select { min-width: 155px; }
   .paper-link,
   nav a,
   .note-collapse-body,
-  .note-collapse-inner {
+  .note-collapse-inner,
+  .page-section.active {
     transition: none;
+    animation: none;
   }
 }
 
@@ -537,7 +582,7 @@ select { min-width: 155px; }
   border-top: 1px solid var(--line);
   color: var(--ink);
   font-size: 16px;
-  line-height: 1.9;
+  line-height: 1.92;
   white-space: pre-line;
 }
 .note-quote {
@@ -548,18 +593,34 @@ select { min-width: 155px; }
   color: var(--red-dark);
   font-style: italic;
   font-size: 15px;
-  line-height: 1.75;
+  line-height: 1.78;
 }
-.pdf {
-  display: inline-block;
+.note-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
   margin-top: 14px;
+}
+.pdf,
+.jump-link {
+  display: inline-block;
+  background: none;
+  border: 0;
+  padding: 0 0 3px;
   color: var(--red);
   font: 11px Arial, sans-serif;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
   text-decoration: none;
   border-bottom: 1px solid var(--red);
-  padding-bottom: 3px;
+  cursor: pointer;
 }
-.pdf:hover { color: var(--red-dark); border-color: var(--red-dark); }
+.pdf:hover,
+.jump-link:hover {
+  color: var(--red-dark);
+  border-color: var(--red-dark);
+}
 
 /* Seção Sobre — ficha editorial em papel com molduras florais vermelhas */
 .about-grid {
@@ -688,26 +749,26 @@ select { min-width: 155px; }
   color: var(--red-dark);
   font-style: italic;
   font-size: 16px;
-  line-height: 1.75;
+  line-height: 1.78;
 }
 .about p {
   color: var(--ink);
-  line-height: 1.9;
+  line-height: 1.92;
   font-size: 16px;
   margin: 0 0 22px;
 }
 .about-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
 }
 .about-tag {
-  padding: 7px 12px;
+  padding: 6px 11px;
   background: rgba(255, 250, 238, 0.78);
   border: 1px solid #cbb493;
-  font: 11px Arial, sans-serif;
+  font: 10px Arial, sans-serif;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: var(--muted);
@@ -717,6 +778,7 @@ select { min-width: 155px; }
   font-weight: bold;
 }
 
+/* Carimbo Ex-Libris no rodapé */
 footer {
   border-top: 2px solid var(--red);
   padding-top: 24px;
@@ -725,6 +787,18 @@ footer {
   font: 11px Arial, sans-serif;
   letter-spacing: 1px;
   text-align: center;
+}
+.ex-libris-stamp {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 12px;
+  border: 1px solid rgba(143, 36, 36, 0.45);
+  border-radius: 999px;
+  color: var(--red);
+  font: 9px Arial, sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: rgba(245, 238, 220, 0.65);
 }
 .empty {
   color: var(--muted);
@@ -744,6 +818,13 @@ dialog {
   width: calc(100% - 32px);
   padding: 34px;
   box-shadow: 0 24px 60px rgba(34, 22, 10, 0.35);
+}
+dialog[open] {
+  animation: modalFade 0.18s ease;
+}
+@keyframes modalFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 dialog::backdrop {
   background: rgba(34, 22, 10, 0.52);
@@ -803,7 +884,7 @@ dialog .rating {
   padding-top: 18px;
   border-top: 1px solid var(--line);
   color: var(--ink);
-  line-height: 1.9;
+  line-height: 1.92;
   font-size: 16px;
   white-space: pre-line;
 }
@@ -816,6 +897,7 @@ dialog .rating {
   h1 { letter-spacing: -0.5px; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
   .wood-niche { padding: 11px 11px 10px; }
+  .bookmark-ribbon { right: 12px; padding: 3px 6px 5px; font-size: 8px; }
   .paper-btn, .paper-link { flex: 1 1 100%; font-size: 12px; padding: 8px 10px; }
   .section-heading { display: block; }
   .count { display: block; margin-top: 10px; }
@@ -866,6 +948,12 @@ dialog .rating {
               placeholder="Pesquisar título, autor ou assunto...">
             <select id="category">
               <option value="">Todas as áreas</option>
+            </select>
+            <select id="status">
+              <option value="">Todos os estados</option>
+              <option value="Lido">Lido</option>
+              <option value="A ler">A ler</option>
+              <option value="Em pausa">Em pausa</option>
             </select>
             <select id="sort">
               <option value="title">Título (A–Z)</option>
@@ -950,7 +1038,7 @@ dialog .rating {
               <div class="about-content-layer">
                 <div class="about-eyebrow">Ficha do arquivo</div>
                 <blockquote class="about-lead">
-                  “Cada obra representa uma possibilidade de investigação, memória e conhecimento.”
+                  “Condenem-me, não importa, a História me absolverá.”
                 </blockquote>
                 <p>
                   Esta biblioteca é um arquivo pessoal de leituras.
@@ -967,7 +1055,8 @@ dialog .rating {
       </main>
 
       <footer>
-        BIBLIOTECA PESSOAL · ARQUIVO DE LEITURAS
+        <div class="ex-libris-stamp">Ex-Libris · Coleção Pessoal</div>
+        <div>BIBLIOTECA PESSOAL · ARQUIVO DE LEITURAS</div>
       </footer>
     </div>
 
@@ -1034,6 +1123,7 @@ const siteImages = {
 
 // ===========================================
 // CADASTRE SEUS LIVROS E RESENHAS AQUI
+// status: "Lido" | "A ler" | "Em pausa"
 // ===========================================
 const books = [
   {
@@ -1041,6 +1131,7 @@ const books = [
     author: "Vladimir Lenin",
     category: "Política",
     year: "1917",
+    status: "Lido",
     rating: 5,
     cover: "https://www.edipro.com.br/wp-content/uploads/2024/05/CAPA_O-Estado-e-a-revolucao-1.png",
     pdf: "https://www.marxists.org/portugues/lenin/1917/08/estado-revolucao.pdf",
@@ -1053,6 +1144,7 @@ const books = [
     author: "Karl Marx",
     category: "Economia",
     year: "1867",
+    status: "Em pausa",
     rating: 5,
     cover: "https://blogdaboitempo.com.br/wp-content/uploads/2013/02/o-capital_capa-provisc3b3ria_envio.jpg",
     pdf: "https://www.marxists.org/archive/marx/works/download/pdf/Capital-Volume-I.pdf",
@@ -1065,6 +1157,7 @@ const books = [
     author: "Engels",
     category: "Política",
     year: "1880",
+    status: "Lido",
     rating: 5,
     cover: "https://blogdaboitempo.com.br/wp-content/uploads/2025/05/do-socialismo-utopico-ao-cientifico.jpg",
     pdf: "https://www.marxists.org/portugues/tematica/livros/por/pdf/50.pdf",
@@ -1077,6 +1170,7 @@ const books = [
     author: "Karl Marx",
     category: "Política",
     year: "1875",
+    status: "A ler",
     rating: 5,
     cover: "https://m.media-amazon.com/images/I/91uaSd1jrXL._UF1000,1000_QL80_.jpg",
     pdf: "https://www.marxists.org/portugues/marx/escolhidas/40.pdf",
@@ -1089,11 +1183,12 @@ const books = [
     author: "Leila khaled",
     category: "Política",
     year: "1971",
+    status: "Lido",
     rating: 5,
     cover: "https://m.media-amazon.com/images/I/6170pyu8h4L.jpg",
     pdf: "https://ia601800.us.archive.org/27/items/MyPeopleShallLive/My%20People%20Shall%20Live%20by%20Leila%20Khaled.pdf",
     review: "Biografia de uma das maiores vozes palestinas.",
-    quote: "Historiadores e a mídia ocidental complacente tentam nos convencer de que o povo de Haifa abandonou a cidade enquanto o prefeito judeu clamava por coexistência e cooperação. Mesmo que presumamos que o apelo do prefeito tenha sido genuíno, isso teria impedido o derramamento de sangue e a expulsão sistemática do meu povo? Teria feito os sionistas mudarem repentinamente seu programa de conquista e subjugação dos árabes? Se o prefeito fosse sincero, por que não ordenou que suas hordas sionistas cessassem fogo? Por que não impediu o assassinato dos meus irmãos e o estupro das minhas irmãs? Se os sionistas desejavam a coexistência, por que eles e os inocentes britânicos prepararam centenas de barquinhos para transportar o povo de Haifa para Sour, Saida e Acre? Os atos sionistas foram mais eloquentes do que suas palavras. Os sionistas queriam que saíssemos de Haifa e da Palestina, e conseguiram nos forçar a partir, enquanto faziam o mundo acreditar que partimos voluntariamente. Não saímos por vontade própria, e se fizéssemos isso, que lei ou moral dava aos sionistas o direito de ocupar nossas casas e tomar nossos bens? Essa é a pergunta que o historiador realista deve responder e o fato com o qual todo judeu que se preze deve conviver",
+    quote: "Historiadores e a mídia ocidental complacente tentam nos convencer de que o povo de Haifa abandonou a cidade enquanto o prefeito judeu clamava por coexistência e cooperação. Mesmo que presumamos que o apelo do prefeito tenha sido genuíno, isso teria impedido o derramamento de sangue e a expulsão sistemática do meu povo? Teria feito os sionistas mudarem repentinamente seu programa de conquista e subjugação dos árabes? Se o prefeito fosse sincero, por que não ordenou que suas hordas sionistas cessassem fogo? Por que não impediu o assassinato dos meus irmãos e o estupro das minhas irmãs? Se os sionistas desejavam a coexistência, por que eles e os inocentes britânicos prepararam centenas de barquinhos para transportar o povo de Haifa para Sour, Saida e Acre? Os atos sionistas foram mais eloquentes do que suas palavras. Os sionistas queriam que saíssemos de Haifa e da Palestina, e conseguiram nos forçar a partir, enquanto faziam o mundo acreditar que partimos voluntariamente. Não saímos por vontade própria, e se fizésmemos isso, que lei ou moral dava aos sionistas o direito de ocupar nossas casas e tomar nossos bens? Essa é a pergunta que o historiador realista deve responder e o fato com o qual todo judeu que se preze deve conviver",
     fullReview: "Toda a minha irá contra esse estado genocida de israel, cada página lida me fez conceber mais revolta contra esse, suposto, país que invade e causa a morte de centenas de inocentes. Esse livro me fez ter uma noção maior do quanto a política desse país é detestável, o quão nojenta é."
   }
 ];
@@ -1119,6 +1214,7 @@ function renderPhotoFrame(containerId, config) {
     img.src = config.src.trim();
     img.alt = config.alt || config.placeholder || "Imagem";
     img.loading = "lazy";
+    img.decoding = "async";
     img.addEventListener("error", showPlaceholder);
     inner.appendChild(img);
   } else {
@@ -1171,6 +1267,7 @@ if (["acervo", "resenhas", "sobre"].includes(initialHash)) {
 const grid = document.getElementById("grid");
 const search = document.getElementById("search");
 const category = document.getElementById("category");
+const statusFilter = document.getElementById("status");
 const sort = document.getElementById("sort");
 const count = document.getElementById("count");
 const notesList = document.getElementById("notes-list");
@@ -1213,17 +1310,27 @@ function getReviewText(book) {
     "";
 }
 
+function getRibbonClass(statusValue) {
+  if (statusValue === "A ler") return "bookmark-ribbon bookmark-ribbon--reading";
+  if (statusValue === "Em pausa") return "bookmark-ribbon bookmark-ribbon--paused";
+  return "bookmark-ribbon";
+}
+
 function renderAboutStats() {
   if (!aboutStats) return;
   const totalBooks = books.length;
+  const readCount = books.filter(book => book.status === "Lido").length;
+  const readingCount = books.filter(book => book.status === "A ler").length;
+  const pausedCount = books.filter(book => book.status === "Em pausa").length;
   const totalReviews = books.filter(book => Boolean(getReviewText(book))).length;
-  const totalPdfs = books.filter(book => Boolean(book.pdf && book.pdf.trim())).length;
 
   aboutStats.innerHTML = "";
   const items = [
     { label: "Obras", value: totalBooks },
-    { label: "Resenhas", value: totalReviews },
-    { label: "PDFs", value: totalPdfs }
+    { label: "Lidos", value: readCount },
+    { label: "A ler", value: readingCount },
+    { label: "Em pausa", value: pausedCount },
+    { label: "Resenhas", value: totalReviews }
   ];
 
   items.forEach(item => {
@@ -1237,7 +1344,8 @@ function renderAboutStats() {
 function openReviewModal(book) {
   document.getElementById("modal-title").textContent = book.title;
   document.getElementById("modal-author").textContent = book.author || "";
-  document.getElementById("modal-meta").textContent = formatMeta(book);
+  document.getElementById("modal-meta").textContent =
+    [formatMeta(book), book.status].filter(Boolean).join(" · ");
   document.getElementById("modal-rating").textContent = formatStars(book.rating);
 
   const coverBox = document.getElementById("modal-cover-box");
@@ -1278,7 +1386,8 @@ function openReviewModal(book) {
 function openCoverModal(book) {
   document.getElementById("modal-title").textContent = book.title;
   document.getElementById("modal-author").textContent = book.author || "";
-  document.getElementById("modal-meta").textContent = formatMeta(book);
+  document.getElementById("modal-meta").textContent =
+    [formatMeta(book), book.status].filter(Boolean).join(" · ");
   document.getElementById("modal-rating").textContent = formatStars(book.rating);
 
   document.getElementById("modal-quote").style.display = "none";
@@ -1323,6 +1432,28 @@ modal.addEventListener("click", (event) => {
   if (event.target === modal) modal.close();
 });
 
+function focusBookInArchive(bookTitle) {
+  search.value = "";
+  category.value = "";
+  statusFilter.value = "";
+  renderBooks();
+  showSection("acervo");
+  history.replaceState(null, "", "#acervo");
+
+  requestAnimationFrame(() => {
+    const targetUnit = [...grid.querySelectorAll(".shelf-unit")].find(unit => {
+      const heading = unit.querySelector("h3");
+      return heading && heading.textContent === bookTitle;
+    });
+    if (targetUnit) {
+      targetUnit.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (!targetUnit.classList.contains("is-open")) {
+        toggleShelfDrawer(targetUnit);
+      }
+    }
+  });
+}
+
 function toggleNoteCard(card) {
   const isOpen = card.classList.contains("is-open");
   notesList.querySelectorAll(".note-card.is-open").forEach(openCard => {
@@ -1353,6 +1484,8 @@ function renderNotesSection() {
     return;
   }
 
+  const fragment = document.createDocumentFragment();
+
   reviewedBooks.forEach(book => {
     const card = document.createElement("article");
     card.className = "note-card";
@@ -1368,7 +1501,7 @@ function renderNotesSection() {
 
     const meta = document.createElement("div");
     meta.className = "category";
-    meta.textContent = formatMeta(book);
+    meta.textContent = [formatMeta(book), book.status].filter(Boolean).join(" · ");
 
     const title = document.createElement("h3");
     title.textContent = book.title;
@@ -1414,6 +1547,9 @@ function renderNotesSection() {
       expandedContent.appendChild(quote);
     }
 
+    const linksRow = document.createElement("div");
+    linksRow.className = "note-footer-links";
+
     if (book.pdf) {
       const link = document.createElement("a");
       link.className = "pdf";
@@ -1421,15 +1557,25 @@ function renderNotesSection() {
       link.target = "_blank";
       link.rel = "noopener";
       link.textContent = "ABRIR PDF ↗";
-      expandedContent.appendChild(link);
+      linksRow.appendChild(link);
     }
 
+    const jumpBtn = document.createElement("button");
+    jumpBtn.type = "button";
+    jumpBtn.className = "jump-link";
+    jumpBtn.textContent = "VER NO ACERVO";
+    jumpBtn.addEventListener("click", () => focusBookInArchive(book.title));
+    linksRow.appendChild(jumpBtn);
+
+    expandedContent.appendChild(linksRow);
     collapseInner.appendChild(expandedContent);
     collapseBody.appendChild(collapseInner);
 
     card.append(summaryBtn, collapseBody);
-    notesList.appendChild(card);
+    fragment.appendChild(card);
   });
+
+  notesList.appendChild(fragment);
 }
 
 function toggleShelfDrawer(targetUnit) {
@@ -1450,18 +1596,21 @@ function toggleShelfDrawer(targetUnit) {
 function renderBooks() {
   const query = search.value.toLowerCase().trim();
   const selectedCategory = category.value;
+  const selectedStatus = statusFilter.value;
 
   const filtered = books.filter(book => {
     const content = (
       (book.title || "") + " " +
       (book.author || "") + " " +
       (book.category || "") + " " +
+      (book.status || "") + " " +
       (book.review || "") + " " +
       (book.fullReview || "")
     ).toLowerCase();
 
     return content.includes(query) &&
-      (!selectedCategory || book.category === selectedCategory);
+      (!selectedCategory || book.category === selectedCategory) &&
+      (!selectedStatus || book.status === selectedStatus);
   });
 
   filtered.sort((a, b) => {
@@ -1483,6 +1632,8 @@ function renderBooks() {
     return;
   }
 
+  const fragment = document.createDocumentFragment();
+
   filtered.forEach(book => {
     const shelfUnit = document.createElement("article");
     shelfUnit.className = "shelf-unit";
@@ -1500,6 +1651,13 @@ function renderBooks() {
       }
     });
 
+    if (book.status) {
+      const ribbon = document.createElement("span");
+      ribbon.className = getRibbonClass(book.status);
+      ribbon.textContent = book.status;
+      niche.appendChild(ribbon);
+    }
+
     const cover = document.createElement("div");
     cover.className = "cover";
 
@@ -1508,6 +1666,7 @@ function renderBooks() {
       img.src = book.cover;
       img.alt = "Capa de " + book.title;
       img.loading = "lazy";
+      img.decoding = "async";
       img.addEventListener("error", () => {
         cover.innerHTML = "";
         cover.appendChild(createPlaceholder(book.title));
@@ -1585,12 +1744,19 @@ function renderBooks() {
     drawer.appendChild(drawerInner);
 
     shelfUnit.append(niche, drawer);
-    grid.appendChild(shelfUnit);
+    fragment.appendChild(shelfUnit);
   });
+
+  grid.appendChild(fragment);
 }
 
-search.addEventListener("input", renderBooks);
+let searchDebounceTimer = null;
+search.addEventListener("input", () => {
+  clearTimeout(searchDebounceTimer);
+  searchDebounceTimer = setTimeout(renderBooks, 120);
+});
 category.addEventListener("change", renderBooks);
+statusFilter.addEventListener("change", renderBooks);
 sort.addEventListener("change", renderBooks);
 
 renderAboutStats();
