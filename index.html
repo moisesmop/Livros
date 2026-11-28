@@ -13,8 +13,8 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://moisesmop.github.io/Livros/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238f2424'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23f7f4ec' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
-<meta name="theme-color" content="#f7f4ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23a62f26'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23fff6ec' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#f6f2e9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,450;9..144,550;9..144,650&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -30,22 +30,28 @@
 }
 </script>
 <style>
-/* ============ Base ============ */
+/* ============ Paleta — ajuste as cores aqui ============ */
 :root {
   color-scheme: light;
-  --bg: #f7f4ec;
-  --surface: #fefcf6;
-  --ink: #23201a;
-  --muted: #71685a;
-  --line: #e7e0cf;
-  --line-strong: #d6cbb1;
-  --accent: #8f2424;
-  --accent-strong: #6d1818;
-  --accent-soft: rgba(143, 36, 36, 0.08);
-  --green: #3d7a54;
-  --amber: #96742d;
-  --shadow-sm: 0 1px 2px rgba(46, 34, 16, 0.06), 0 3px 10px rgba(46, 34, 16, 0.05);
-  --shadow-md: 0 2px 6px rgba(46, 34, 16, 0.08), 0 12px 28px rgba(46, 34, 16, 0.09);
+  --bg: #f6f2e9;
+  --surface: #fffdf7;
+  --ink: #241f16;
+  --muted: #6e6355;
+  --line: #e8e0cd;
+  --line-strong: #d5c9ad;
+  --accent: #a62f26;          /* oxblood / vermelhão */
+  --accent-strong: #7f2019;
+  --accent-2: #a5782c;        /* latão antiquado */
+  --accent-soft: rgba(166, 47, 38, 0.09);
+  --gold-soft: rgba(165, 120, 44, 0.12);
+  --accent-contrast: #fff6ec;
+  --grad-accent: linear-gradient(120deg, #a62f26 0%, #c14e2e 55%, #a5782c 100%);
+  --wash-a: rgba(166, 47, 38, 0.055);
+  --wash-b: rgba(165, 120, 44, 0.07);
+  --green: #2f7d50;
+  --amber: #9a6b25;
+  --shadow-sm: 0 1px 2px rgba(58, 42, 22, 0.06), 0 3px 10px rgba(58, 42, 22, 0.06);
+  --shadow-md: 0 2px 6px rgba(58, 42, 22, 0.08), 0 14px 30px rgba(58, 42, 22, 0.11);
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
@@ -53,19 +59,25 @@
 
 body.night {
   color-scheme: dark;
-  --bg: #151210;
-  --surface: #1d1915;
-  --ink: #eae3d3;
-  --muted: #a89d87;
-  --line: #2e2820;
-  --line-strong: #443b2d;
-  --accent: #d3a06a;
-  --accent-strong: #e7bd93;
-  --accent-soft: rgba(211, 160, 106, 0.12);
-  --green: #85b999;
-  --amber: #d1b06b;
+  --bg: #12100d;
+  --surface: #1b1814;
+  --ink: #ece4d2;
+  --muted: #a3977e;
+  --line: #2c261e;
+  --line-strong: #443b2c;
+  --accent: #e08c52;          /* cobre de luminária */
+  --accent-strong: #f0a874;
+  --accent-2: #d7b46a;        /* ouro velho */
+  --accent-soft: rgba(224, 140, 82, 0.14);
+  --gold-soft: rgba(215, 180, 106, 0.12);
+  --accent-contrast: #2a1c0e;
+  --grad-accent: linear-gradient(120deg, #e08c52, #d7b46a);
+  --wash-a: rgba(224, 140, 82, 0.07);
+  --wash-b: rgba(215, 180, 106, 0.06);
+  --green: #7fb896;
+  --amber: #d2a55f;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 3px 10px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.45), 0 12px 28px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.45), 0 14px 30px rgba(0, 0, 0, 0.5);
 }
 
 * { box-sizing: border-box; }
@@ -79,21 +91,80 @@ body {
   font-family: var(--font-serif);
   font-size: 16px;
   line-height: 1.65;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.35s ease, color 0.35s ease;
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: var(--accent); color: var(--bg); }
+/* Lavagem ambiente de cor — camada própria, não repinta no scroll */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transform: translateZ(0);
+  background:
+    radial-gradient(58vw 58vw at 88% -12%, var(--wash-a), transparent 62%),
+    radial-gradient(52vw 52vw at -12% 34%, var(--wash-b), transparent 62%);
+  opacity: 0.65;
+}
+
+::selection { background: var(--accent); color: var(--accent-contrast); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
 
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
+/* ============ Texto em gradiente ============ */
+.grad-text {
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--accent);
+}
+
+/* ============ Revelação ao rolar ============ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--d, 0ms);
+}
+[data-reveal="left"] { transform: translateX(-18px); }
+[data-reveal].in-view { opacity: 1; transform: none; }
+
 /* ============ Cabeçalho ============ */
 .masthead { padding: 56px 0 0; text-align: center; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+.masthead .kicker,
+.masthead h1,
+.masthead .tagline {
+  animation: rise 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.masthead h1 { animation-delay: 0.08s; }
+.masthead .tagline { animation-delay: 0.16s; }
 .kicker {
   font: 600 11px var(--font-ui);
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: var(--accent);
   margin: 0 0 14px;
 }
@@ -103,7 +174,16 @@ body {
   font-size: clamp(44px, 7vw, 68px);
   letter-spacing: -0.01em;
   line-height: 1.05;
-  margin: 0 0 12px;
+  margin: 0;
+}
+.masthead h1::after {
+  content: "";
+  display: block;
+  width: 78px;
+  height: 3px;
+  margin: 18px auto 14px;
+  border-radius: 999px;
+  background: var(--grad-accent);
 }
 .tagline { font-style: italic; color: var(--muted); font-size: 17px; margin: 0; }
 
@@ -112,15 +192,27 @@ body {
   aspect-ratio: 21 / 9;
   overflow: hidden;
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: 12px;
   background: var(--surface);
   box-shadow: var(--shadow-sm);
 }
 .about-photo { aspect-ratio: 4 / 5; }
+.hero-media { position: relative; }
+.hero-media::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--bg) 50%, transparent), transparent 42%);
+  pointer-events: none;
+}
+@keyframes kenburns {
+  from { transform: scale(1.07); }
+  to   { transform: scale(1); }
+}
 .hero-media img, .about-photo img {
   width: 100%; height: 100%;
   object-fit: cover; display: block;
 }
+.hero-media img { animation: kenburns 16s ease-out both; }
 .hero-caption {
   font: 500 10.5px var(--font-ui);
   letter-spacing: 0.18em;
@@ -140,21 +232,30 @@ body {
   text-transform: uppercase;
 }
 
-/* ============ Barra de navegação ============ */
+/* ============ Barra de progresso de leitura (transform, sem layout) ============ */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--grad-accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  z-index: 90;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ============ Barra de navegação (fundo sólido: sem blur caro) ============ */
 .navbar {
   position: sticky; top: 0; z-index: 50;
   margin-top: 34px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   background: var(--bg);
+  transition: box-shadow 0.25s ease, background-color 0.35s ease;
 }
-@supports (backdrop-filter: blur(6px)) or (-webkit-backdrop-filter: blur(6px)) {
-  .navbar {
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-  }
-}
+.navbar.is-scrolled { box-shadow: var(--shadow-sm); }
 .navbar-inner {
   display: flex; align-items: center;
   gap: 18px;
@@ -169,7 +270,7 @@ body {
   white-space: nowrap;
   visibility: hidden;
   opacity: 0;
-  transition: opacity 0.25s ease, visibility 0.25s;
+  transition: opacity 0.25s ease, visibility 0.25s, color 0.15s ease;
 }
 .navbar.is-scrolled .navbar-brand { visibility: visible; opacity: 1; }
 .navbar-brand:hover { color: var(--accent); }
@@ -184,18 +285,31 @@ body {
 }
 .nav-links::-webkit-scrollbar { display: none; }
 .nav-link {
+  position: relative;
   font: 500 12px var(--font-ui);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
   text-decoration: none;
   padding: 14px 0 12px;
-  border-bottom: 2px solid transparent;
   white-space: nowrap;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color 0.15s ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 6px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--grad-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 .nav-link:hover { color: var(--ink); }
-.nav-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+.nav-link:hover::after { transform: scaleX(0.4); }
+.nav-link.active { color: var(--accent); }
+.nav-link.active::after { transform: scaleX(1); }
 
 .theme-toggle {
   flex-shrink: 0;
@@ -206,20 +320,48 @@ body {
   color: var(--muted);
   display: grid; place-items: center;
   cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  overflow: hidden;
+  transition: color 0.15s ease, border-color 0.15s ease, transform 0.2s ease;
 }
-.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
-.theme-toggle svg { width: 17px; height: 17px; }
-.icon-sun { display: none; }
-body.night .icon-sun { display: block; }
-body.night .icon-moon { display: none; }
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); transform: rotate(12deg); }
+.theme-toggle svg {
+  grid-area: 1 / 1;
+  width: 17px; height: 17px;
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.icon-sun { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+body.night .icon-sun { opacity: 1; transform: none; }
+body.night .icon-moon { opacity: 0; transform: rotate(90deg) scale(0.5); }
+
+/* ============ Botão voltar ao topo ============ */
+.back-top {
+  position: fixed;
+  right: 22px; bottom: 22px;
+  z-index: 60;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--muted);
+  display: grid; place-items: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s, color 0.15s ease, border-color 0.15s ease;
+}
+.back-top.show { opacity: 1; visibility: visible; transform: none; }
+.back-top:hover { color: var(--accent); border-color: var(--accent); }
+.back-top svg { width: 18px; height: 18px; transition: transform 0.2s ease; }
+.back-top:hover svg { transform: translateY(-2px); }
 
 /* ============ Seções ============ */
 main { padding: 48px 0 72px; }
 .page-section { display: none; }
-.page-section.active { display: block; animation: fadeUp 0.28s ease; }
+.page-section.active { display: block; animation: fadeUp 0.32s cubic-bezier(0.22, 0.61, 0.36, 1); }
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: none; }
 }
 
@@ -237,11 +379,24 @@ h2 {
   letter-spacing: -0.01em;
   margin: 0;
 }
+.section-head h2 { position: relative; padding-left: 18px; }
+.section-head h2::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 5px; height: 22px;
+  border-radius: 999px;
+  background: var(--grad-accent);
+}
 .count {
   font: 500 11px var(--font-ui);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent);
+  background: var(--accent-soft);
+  padding: 5px 12px;
+  border-radius: 999px;
 }
 .section-intro {
   color: var(--muted);
@@ -257,7 +412,16 @@ h2 {
   color: var(--muted);
 }
 .meta-caps--accent { color: var(--accent); }
-.empty { color: var(--muted); font-style: italic; padding: 32px 0; margin: 0; }
+.empty {
+  color: var(--muted);
+  font-style: italic;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  padding: 34px 24px;
+  text-align: center;
+  margin: 0;
+  grid-column: 1 / -1;
+}
 
 /* ============ Acervo: resumo ============ */
 .acervo-summary {
@@ -269,13 +433,25 @@ h2 {
 
 /* ============ Frase do arquivo ============ */
 .pull-quote {
+  position: relative;
   border: 1px solid var(--line);
   background: var(--surface);
-  border-radius: 6px;
+  border-radius: 12px;
   box-shadow: var(--shadow-sm);
-  padding: 22px 26px 18px;
+  padding: 26px 26px 18px;
   margin: 0 0 30px;
   text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.pull-quote:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.pull-quote::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 64px; height: 3px;
+  border-radius: 999px;
+  background: var(--grad-accent);
 }
 .pull-quote-label {
   font: 600 10px var(--font-ui);
@@ -284,13 +460,25 @@ h2 {
   color: var(--accent);
   margin-bottom: 10px;
 }
-.pull-quote-text { margin: 0; font-size: 18px; font-style: italic; line-height: 1.7; }
+.pull-quote-text {
+  margin: 0;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.7;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
 .pull-quote-source {
   margin: 8px 0 0;
   font: 500 10.5px var(--font-ui);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.pull-quote.is-swapping .pull-quote-text,
+.pull-quote.is-swapping .pull-quote-source {
+  opacity: 0;
+  transform: translateY(6px);
 }
 .pull-quote-refresh {
   margin-top: 12px;
@@ -302,6 +490,7 @@ h2 {
   color: var(--accent);
   border-bottom: 1px solid transparent;
   cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
 .pull-quote-refresh:hover { border-bottom-color: var(--accent); }
 
@@ -334,14 +523,14 @@ h2 {
   display: flex; align-items: center; gap: 9px;
   width: 100%;
   padding: 6px 8px;
-  background: none; border: 0; border-radius: 4px;
+  background: none; border: 0; border-radius: 6px;
   font: 400 13.5px var(--font-ui);
   color: var(--ink);
   text-align: left;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
-.facet-option:hover:not(:disabled):not([aria-pressed="true"]) { background: var(--surface); }
+.facet-option:hover:not(:disabled):not([aria-pressed="true"]) { background: var(--gold-soft); }
 .facet-option[aria-pressed="true"] {
   background: var(--accent-soft);
   color: var(--accent);
@@ -352,7 +541,7 @@ h2 {
   width: 13px; height: 13px;
   flex-shrink: 0;
   border: 1.5px solid var(--line-strong);
-  border-radius: 3px;
+  border-radius: 4px;
   display: grid; place-items: center;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
@@ -360,7 +549,7 @@ h2 {
   background: var(--accent);
   border-color: var(--accent);
 }
-.facet-check svg { width: 9px; height: 9px; color: var(--bg); opacity: 0; }
+.facet-check svg { width: 9px; height: 9px; color: var(--accent-contrast); opacity: 0; }
 .facet-option[aria-pressed="true"] .facet-check svg { opacity: 1; }
 .facet-label { min-width: 0; }
 .facet-n { margin-left: auto; font: 500 11px var(--font-ui); color: var(--muted); }
@@ -377,7 +566,7 @@ h2 {
   color: var(--muted);
   background: var(--surface);
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 10px 12px;
   cursor: pointer;
   transition: color 0.15s ease, border-color 0.15s ease;
@@ -386,7 +575,7 @@ h2 {
 .filters-toggle svg { width: 14px; height: 14px; }
 .ft-badge {
   background: var(--accent);
-  color: var(--bg);
+  color: var(--accent-contrast);
   border-radius: 999px;
   padding: 1px 7px;
   font: 600 10px var(--font-ui);
@@ -396,7 +585,7 @@ h2 {
   .facet-panel {
     display: none;
     border: 1px solid var(--line);
-    border-radius: 6px;
+    border-radius: 10px;
     background: var(--surface);
     box-shadow: var(--shadow-sm);
     padding: 6px 16px 16px;
@@ -412,15 +601,15 @@ h2 {
   color: var(--ink);
   background: var(--surface);
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 10px 12px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.2s ease;
 }
 .input::placeholder { color: var(--muted); }
 .input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 input.input { flex: 1 1 240px; }
 select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
@@ -428,7 +617,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 .segmented {
   display: inline-flex;
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: 8px;
   overflow: hidden;
   background: var(--surface);
   margin-left: auto;
@@ -442,11 +631,14 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   border: 0;
   color: var(--muted);
   cursor: pointer;
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition: color 0.15s ease, background-color 0.25s ease;
 }
 .segmented button + button { border-left: 1px solid var(--line-strong); }
 .segmented button:hover:not(.active) { color: var(--accent); }
-.segmented button.active { background: var(--accent); color: var(--bg); }
+.segmented button.active {
+  background: var(--grad-accent);
+  color: var(--accent-contrast);
+}
 
 /* ============ Grade de livros ============ */
 .book-grid {
@@ -459,19 +651,39 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   background: none; border: 0; padding: 0;
   font: inherit; color: inherit; text-align: left;
   cursor: pointer;
+  perspective: 700px;
   -webkit-tap-highlight-color: transparent;
 }
 .book-card:focus-visible { outline-offset: 6px; border-radius: 4px; }
 .cover {
+  position: relative;
   aspect-ratio: 2 / 3;
   border: 1px solid var(--line-strong);
   border-radius: 6px;
   overflow: hidden;
   background: var(--surface);
   box-shadow: var(--shadow-sm);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.book-card:hover .cover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+@media (hover: hover) {
+  .book-card:hover .cover { transform: translateY(-6px) rotate(-1.2deg); box-shadow: var(--shadow-md); }
+  .cover img { transition: transform 0.5s ease; }
+  .book-card:hover .cover img { transform: scale(1.05); }
+}
+/* Brilho que atravessa a capa no hover */
+.cover::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.22) 50%, transparent 60%);
+  transform: translateX(-130%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+.book-card:hover .cover::after { transform: translateX(130%); }
 .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cover-fallback {
   width: 100%; height: 100%;
@@ -481,7 +693,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   font-style: italic;
   font-size: 14px;
   color: var(--muted);
-  background: var(--accent-soft);
+  background: linear-gradient(160deg, var(--accent-soft), var(--gold-soft));
 }
 .card-title {
   font-family: var(--font-serif);
@@ -489,7 +701,9 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   font-size: 16px;
   line-height: 1.35;
   margin: 0;
+  transition: color 0.15s ease;
 }
+.book-card:hover .card-title { color: var(--accent); }
 .card-author { font-style: italic; font-size: 13.5px; color: var(--muted); margin: 2px 0 0; }
 .card-meta {
   display: flex; align-items: center; justify-content: space-between;
@@ -497,6 +711,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   margin-top: 8px;
 }
 .status {
+  position: relative;
   display: inline-flex; align-items: center; gap: 6px;
   font: 500 10px var(--font-ui);
   letter-spacing: 0.12em;
@@ -507,6 +722,23 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 .status--lido { color: var(--green); }
 .status--lendo { color: var(--accent); }
 .status--aler { color: var(--amber); }
+/* Pulso via transform/opacity (compositado, sem repaint) */
+@keyframes ping {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  70%, 100% { transform: scale(2.4); opacity: 0; }
+}
+.status--lendo::after {
+  content: "";
+  position: absolute;
+  left: 0; top: 50%;
+  width: 7px; height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  opacity: 0;
+  pointer-events: none;
+  animation: ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
 
 /* ============ Visualização em lista ============ */
 .book-list { border-top: 1px solid var(--line-strong); }
@@ -523,9 +755,9 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   border-bottom: 1px solid var(--line);
   font: inherit; color: inherit;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.2s ease;
 }
-.list-row:hover { background: var(--surface); }
+.list-row:hover { background: var(--surface); transform: translateX(4px); }
 .list-year { font-family: var(--font-display); font-weight: 550; font-size: 15px; color: var(--accent); }
 .list-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .list-main strong {
@@ -548,9 +780,9 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   text-transform: uppercase;
   color: var(--muted);
   cursor: pointer;
-  transition: color 0.15s ease;
+  transition: color 0.15s ease, transform 0.2s ease;
 }
-.back-link:hover { color: var(--accent); }
+.back-link:hover { color: var(--accent); transform: translateX(-3px); }
 .back-link svg { width: 14px; height: 14px; }
 
 .detail-layout {
@@ -565,10 +797,10 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   aspect-ratio: 2 / 3;
   max-width: 260px;
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: 8px;
   overflow: hidden;
   background: var(--surface);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
   align-self: start;
 }
 .detail-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -621,9 +853,9 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   text-decoration: none;
   border-bottom: 1px solid var(--accent);
   cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
-.text-link:hover { color: var(--accent-strong); border-bottom-color: var(--accent-strong); }
+.text-link:hover { color: var(--accent-strong); border-bottom-color: var(--accent-strong); transform: translateY(-1px); }
 
 /* ============ Cronologia por década ============ */
 .era {
@@ -639,6 +871,10 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   font-weight: 550;
   font-size: 30px;
   line-height: 1;
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: var(--accent);
 }
 .era-caption {
@@ -663,6 +899,11 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   border-radius: 50%;
   background: var(--bg);
   border: 2px solid var(--accent);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.timeline-item:hover::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 .timeline-year {
   font-family: var(--font-display);
@@ -676,15 +917,15 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   text-align: left;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 10px;
   padding: 14px 18px;
   font: inherit; color: inherit;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 .timeline-card:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   border-color: var(--line-strong);
   box-shadow: var(--shadow-md);
 }
@@ -722,6 +963,10 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   font-family: var(--font-display);
   font-weight: 550;
   font-size: 22px;
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: var(--accent);
   margin: 26px 0 4px;
   padding-bottom: 8px;
@@ -731,8 +976,11 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 .index-group {
   padding: 4px 10px;
   margin: 0 -10px;
-  border-radius: 6px;
+  border-radius: 8px;
+  scroll-margin-top: 90px;
+  transition: background-color 0.2s ease;
 }
+.index-group:hover { background: var(--gold-soft); }
 .index-group.is-flash { animation: indexFlash 1.2s ease; }
 @keyframes indexFlash {
   0%, 100% { background: transparent; }
@@ -774,9 +1022,11 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   background: var(--surface);
   border: 1px solid var(--line);
   border-left: 3px solid var(--accent);
-  border-radius: 6px;
+  border-radius: 10px;
   box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+.note-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
 .note-summary {
   width: 100%;
   display: flex; align-items: center; justify-content: space-between;
@@ -787,6 +1037,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   text-align: left;
   cursor: pointer;
   transition: background-color 0.15s ease;
+  border-radius: 10px 7px 0 0;
 }
 .note-summary:hover { background: var(--accent-soft); }
 .note-title {
@@ -797,7 +1048,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   margin: 4px 0 0;
 }
 .note-author { font-style: italic; font-size: 13.5px; color: var(--muted); margin-top: 2px; }
-.note-chevron { width: 18px; height: 18px; flex-shrink: 0; color: var(--muted); transition: transform 0.2s ease; }
+.note-chevron { width: 18px; height: 18px; flex-shrink: 0; color: var(--muted); transition: transform 0.25s ease, color 0.2s ease; }
 .note-chevron svg { width: 100%; height: 100%; display: block; }
 .note-card.is-open .note-chevron { transform: rotate(180deg); color: var(--accent); }
 .note-body {
@@ -821,7 +1072,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   padding: 12px 16px;
   background: var(--accent-soft);
   border-left: 2px solid var(--accent);
-  border-radius: 0 4px 4px 0;
+  border-radius: 0 6px 6px 0;
   font-style: italic;
   font-size: 15px;
   line-height: 1.75;
@@ -845,9 +1096,9 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 .about-lead {
   margin: 0 0 22px;
   padding: 14px 18px;
-  background: var(--accent-soft);
+  background: linear-gradient(120deg, var(--accent-soft), var(--gold-soft));
   border-left: 3px solid var(--accent);
-  border-radius: 0 4px 4px 0;
+  border-radius: 0 8px 8px 0;
   font-style: italic;
   font-size: 16.5px;
   line-height: 1.75;
@@ -860,6 +1111,10 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   float: left;
   line-height: 0.82;
   padding: 4px 10px 0 0;
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: var(--accent);
 }
 .stats {
@@ -875,6 +1130,12 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   font: 500 11px var(--font-ui);
   letter-spacing: 0.06em;
   color: var(--muted);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.stat:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-sm);
 }
 .stat strong { color: var(--accent); font-weight: 600; margin-right: 4px; }
 
@@ -895,7 +1156,13 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   color: var(--muted);
 }
 .cat-chart-bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; }
-.cat-chart-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+.cat-chart-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--grad-accent);
+  border-radius: 999px;
+  transition: width 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
 .cat-chart-count { text-align: right; color: var(--ink); font-weight: 600; }
 
 /* ============ Rodapé ============ */
@@ -927,9 +1194,9 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   font: 400 13px var(--font-ui);
   color: var(--muted);
   text-decoration: none;
-  transition: color 0.15s ease;
+  transition: color 0.15s ease, padding-left 0.2s ease;
 }
-.footer-list a:hover { color: var(--accent); }
+.footer-list a:hover { color: var(--accent); padding-left: 4px; }
 .footer-fine { font: 400 13px var(--font-ui); color: var(--muted); line-height: 1.6; margin: 0 0 8px; }
 .footer-base {
   border-top: 1px solid var(--line);
@@ -947,6 +1214,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   .navbar-inner { gap: 14px; }
   .navbar-brand { font-size: 15px; }
   .nav-links { gap: 18px; }
+  .back-top { right: 14px; bottom: 14px; }
 }
 @media (max-width: 640px) {
   .list-row { grid-template-columns: 44px minmax(0, 1fr) auto; }
@@ -965,10 +1233,13 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
     animation: none !important;
     transition: none !important;
   }
+  [data-reveal] { opacity: 1; transform: none; }
 }
 </style>
 </head>
 <body>
+
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
 <div class="wrap">
   <header class="masthead">
@@ -978,8 +1249,8 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   </header>
 
   <div class="hero">
-    <div class="hero-media" id="hero-image"></div>
-    <p class="hero-caption" id="hero-stats"></p>
+    <div class="hero-media" id="hero-image" data-reveal></div>
+    <p class="hero-caption" id="hero-stats" data-reveal style="--d: 90ms;"></p>
   </div>
 </div>
 
@@ -1009,14 +1280,14 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   <main>
 
     <section class="page-section active" id="acervo">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>Acervo</h2>
         <span class="count" id="count"></span>
       </div>
 
       <p class="acervo-summary" id="acervo-summary" hidden></p>
 
-      <div class="pull-quote" id="daily-quote" hidden>
+      <div class="pull-quote" id="daily-quote" data-reveal hidden>
         <div class="pull-quote-label">Frase do arquivo</div>
         <p class="pull-quote-text" id="daily-quote-text"></p>
         <p class="pull-quote-source" id="daily-quote-source"></p>
@@ -1024,7 +1295,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
       </div>
 
       <div class="catalog-layout">
-        <aside class="facet-panel" id="facet-panel" aria-label="Filtros do acervo">
+        <aside class="facet-panel" id="facet-panel" aria-label="Filtros do acervo" data-reveal>
           <div class="facet-group">
             <div class="facet-title">Área</div>
             <div class="facet-options" id="facet-areas"></div>
@@ -1037,7 +1308,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
         </aside>
 
         <div class="catalog-results">
-          <div class="toolbar">
+          <div class="toolbar" data-reveal>
             <input id="search" class="input" type="search" placeholder="Buscar por título, autor ou assunto…" aria-label="Buscar livros">
             <select id="sort" class="input" aria-label="Ordenar por">
               <option value="title">Título (A–Z)</option>
@@ -1065,11 +1336,11 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
     </section>
 
     <section class="page-section" id="cronologia">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>Cronologia</h2>
         <span class="count" id="chrono-count"></span>
       </div>
-      <p class="section-intro">
+      <p class="section-intro" data-reveal>
         As obras do arquivo agrupadas por década de publicação — uma linha do tempo
         do pensamento colecionado. Clique em uma obra para abrir a ficha completa.
       </p>
@@ -1077,11 +1348,11 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
     </section>
 
     <section class="page-section" id="autores">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>Autores</h2>
         <span class="count" id="authors-count"></span>
       </div>
-      <p class="section-intro">
+      <p class="section-intro" data-reveal>
         Índice onomástico do arquivo, em ordem alfabética pelo sobrenome.
         Clique em um título para abrir a ficha da obra.
       </p>
@@ -1089,11 +1360,11 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
     </section>
 
     <section class="page-section" id="resenhas">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>Notas e resenhas</h2>
         <span class="count" id="reviews-count"></span>
       </div>
-      <p class="section-intro">
+      <p class="section-intro" data-reveal>
         Registros de leitura das obras do arquivo.
         Clique em uma entrada para expandir o texto completo.
       </p>
@@ -1125,15 +1396,15 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
     </section>
 
     <section class="page-section" id="sobre">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>Sobre o arquivo</h2>
       </div>
       <div class="about-grid">
-        <div class="about-side">
+        <div class="about-side" data-reveal>
           <div class="about-photo" id="about-photo"></div>
           <p class="about-caption">Registro de leitura · Acervo pessoal</p>
         </div>
-        <div class="about-body">
+        <div class="about-body" data-reveal style="--d: 100ms;">
           <blockquote class="about-lead">“Condenem-me, não importa, a História me absolverá.”</blockquote>
           <p class="has-dropcap">
             Esta biblioteca é um arquivo pessoal de leituras: um espaço dedicado à
@@ -1184,6 +1455,12 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   </footer>
 </div>
 
+<button type="button" class="back-top" id="back-top" aria-label="Voltar ao topo">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5m-7 7 7-7 7 7"/>
+  </svg>
+</button>
+
 <script>
 // ===========================================
 // IMAGENS FIXAS DO SITE (troque os links aqui)
@@ -1192,7 +1469,8 @@ const siteImages = {
   heroImage: {
     src: "https://centroparalashumanidades.udp.cl/cms/wp-content/uploads/2024/09/marx_conferencias_banner.jpg",
     alt: "Imagem de abertura do arquivo",
-    placeholder: "Imagem do acervo"
+    placeholder: "Imagem do acervo",
+    eager: true   // acima da dobra: carrega com prioridade
   },
   aboutPhoto: {
     src: "https://cdn.britannica.com/75/44175-050-3A072862/Fidel-Castro-1964.jpg",
@@ -1218,7 +1496,8 @@ function setMediaImage(containerId, config) {
   const img = new Image();
   img.src = src;
   img.alt = (config && config.alt) || "";
-  img.loading = "lazy";
+  img.loading = (config && config.eager) ? "eager" : "lazy";
+  if (config && config.eager) img.setAttribute("fetchpriority", "high");
   img.decoding = "async";
   img.addEventListener("error", () => showMediaFallback(box, config));
   box.appendChild(img);
@@ -1434,8 +1713,20 @@ function openBook(book) {
 // ===========================================
 // Utilidades
 // ===========================================
+const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
 function plural(n, singular, pluralForm) {
   return n === 1 ? singular : pluralForm;
+}
+
+function debounce(fn, ms) {
+  let t;
+  return function () {
+    const args = arguments;
+    clearTimeout(t);
+    t = setTimeout(() => fn.apply(null, args), ms);
+  };
 }
 
 // ---------- Truncagem de citações longas ----------
@@ -1475,6 +1766,105 @@ function makeCoverFallback(title) {
   el.className = "cover-fallback";
   el.textContent = title;
   return el;
+}
+
+// ===========================================
+// Revelação ao rolar (IntersectionObserver)
+// ===========================================
+const registeredReveals = new WeakSet();
+const revealIO = ("IntersectionObserver" in window) && !prefersReduced
+  ? new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        el.classList.add("in-view");
+        if (el.id === "about-stats") animateStatNumbers(el);
+        if (el.id === "cat-chart") animateChartBars(el);
+        revealIO.unobserve(el);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" })
+  : null;
+
+function registerReveal(el) {
+  if (!el || registeredReveals.has(el)) return;
+  registeredReveals.add(el);
+  if (!revealIO) {
+    el.classList.add("in-view");
+    if (el.id === "about-stats") animateStatNumbers(el);
+    if (el.id === "cat-chart") animateChartBars(el);
+    return;
+  }
+  revealIO.observe(el);
+}
+
+// Aplica data-reveal + stagger aos filhos de um container dinâmico.
+// animate=false → os filhos aparecem instantaneamente (usado em re-render
+// de busca/filtros, para não re-animar tudo a cada tecla).
+function prepareRevealChildren(container, type, animate = true) {
+  if (!container || !animate) return;
+  [...container.children].forEach((child, i) => {
+    child.setAttribute("data-reveal", type || "");
+    child.style.setProperty("--d", Math.min(i * 50, 420) + "ms");
+    registerReveal(child);
+  });
+}
+
+// ---------- Contadores animados (seção Sobre) ----------
+function animateStatNumbers(container) {
+  container.querySelectorAll(".stat-num[data-target]").forEach(el => {
+    const target = Number(el.dataset.target) || 0;
+    const dur = 900;
+    const t0 = performance.now();
+    function tick(now) {
+      const p = Math.min((now - t0) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+// ---------- Barras do gráfico animadas ----------
+function animateChartBars(chartEl) {
+  chartEl.querySelectorAll(".cat-chart-fill").forEach((fill, i) => {
+    setTimeout(() => { fill.style.width = fill.dataset.w || "0%"; }, i * 90);
+  });
+}
+
+// ---------- Tilt 3D nas capas (throttled, sem layout thrashing) ----------
+function attachTilt(card) {
+  if (!canHover || prefersReduced) return;
+  const cover = card.querySelector(".cover");
+  if (!cover) return;
+  let rect = null, rectScroll = 0, raf = 0, px = 0, py = 0;
+
+  card.addEventListener("pointerenter", () => {
+    rect = cover.getBoundingClientRect();
+    rectScroll = window.scrollY;
+  }, { passive: true });
+
+  card.addEventListener("pointermove", (e) => {
+    // Recalcula o rect só se a página rolou desde a última medição
+    if (!rect || window.scrollY !== rectScroll) {
+      rect = cover.getBoundingClientRect();
+      rectScroll = window.scrollY;
+    }
+    px = (e.clientX - rect.left) / rect.width - 0.5;
+    py = (e.clientY - rect.top) / rect.height - 0.5;
+    if (!raf) {
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        cover.style.transform =
+          "translateY(-6px) rotateX(" + (-py * 7).toFixed(2) + "deg) rotateY(" + (px * 7).toFixed(2) + "deg)";
+      });
+    }
+  }, { passive: true });
+
+  card.addEventListener("pointerleave", () => {
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    rect = null;
+    cover.style.transform = "";
+  }, { passive: true });
 }
 
 // ---------- Copiar para a área de transferência ----------
@@ -1621,17 +2011,57 @@ navLinks.forEach(link => {
 });
 
 // ===========================================
-// Marca na navbar ao rolar
+// Scroll: navbar, progresso e voltar ao topo
+// (métricas em cache — nada de leitura de layout por frame)
 // ===========================================
 const navbarEl = document.getElementById("navbar");
 const mastheadEl = document.querySelector(".masthead");
+const scrollProgress = document.getElementById("scroll-progress");
+const backTop = document.getElementById("back-top");
+
+let navThreshold = 0;
+let maxScroll = 1;
+
+function refreshScrollMetrics() {
+  navThreshold = mastheadEl.offsetTop + mastheadEl.offsetHeight;
+  maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+}
 
 function updateNavbar() {
-  const threshold = mastheadEl.offsetTop + mastheadEl.offsetHeight;
-  navbarEl.classList.toggle("is-scrolled", window.scrollY > threshold);
+  navbarEl.classList.toggle("is-scrolled", window.scrollY > navThreshold);
 }
-window.addEventListener("scroll", updateNavbar, { passive: true });
-window.addEventListener("resize", updateNavbar);
+
+let scrollTick = false;
+function onScrollFrame() {
+  scrollTick = false;
+  updateNavbar();
+  if (scrollProgress) {
+    const p = Math.min(window.scrollY / maxScroll, 1);
+    scrollProgress.style.transform = "scaleX(" + p.toFixed(4) + ")";
+  }
+  if (backTop) {
+    backTop.classList.toggle("show", window.scrollY > 560);
+  }
+}
+window.addEventListener("scroll", () => {
+  if (!scrollTick) {
+    scrollTick = true;
+    requestAnimationFrame(onScrollFrame);
+  }
+}, { passive: true });
+
+// Recalcula métricas só quando o conteúdo ou a viewport mudam
+if ("ResizeObserver" in window) {
+  new ResizeObserver(refreshScrollMetrics).observe(document.body);
+}
+window.addEventListener("resize", debounce(refreshScrollMetrics, 150));
+window.addEventListener("load", refreshScrollMetrics);
+
+if (backTop) {
+  backTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+  });
+}
 
 // ===========================================
 // Facetas do acervo
@@ -1771,6 +2201,10 @@ const count = document.getElementById("count");
 const acervoSummary = document.getElementById("acervo-summary");
 const sort = document.getElementById("sort");
 
+// O stagger animado acontece só na 1ª renderização;
+// buscas e filtros seguintes atualizam instantaneamente.
+let catalogAnimated = false;
+
 function sortFiltered(list) {
   const mode = sort.value;
   const byTitle = (a, b) => (a.title || "").localeCompare(b.title || "", "pt-BR");
@@ -1819,6 +2253,7 @@ function buildBookCard(book) {
       open();
     }
   });
+  attachTilt(card);
 
   const cover = document.createElement("div");
   cover.className = "cover";
@@ -1926,6 +2361,9 @@ function renderCatalog() {
     plural(filtered.length, "título", "títulos") + " no acervo";
   renderSummary(filtered);
   renderBooks(filtered);
+  prepareRevealChildren(grid, "", !catalogAnimated);
+  prepareRevealChildren(bookList, "", !catalogAnimated);
+  catalogAnimated = true;
 }
 
 // ---------- Alternador Grade / Lista ----------
@@ -2171,6 +2609,7 @@ function renderTimeline() {
     frag.appendChild(buildEra("—", "sem data", noYear));
   }
   timelineEl.appendChild(frag);
+  prepareRevealChildren(timelineEl, "left");
 }
 
 // ===========================================
@@ -2249,6 +2688,7 @@ function renderAuthorsIndex() {
   });
 
   authorsIndex.appendChild(frag);
+  prepareRevealChildren(authorsIndex);
 }
 
 // ===========================================
@@ -2347,6 +2787,7 @@ function renderNotesSection() {
     frag.appendChild(card);
   });
   notesList.appendChild(frag);
+  prepareRevealChildren(notesList);
 }
 
 // ===========================================
@@ -2379,9 +2820,19 @@ function renderAboutStats() {
   items.forEach(item => {
     const span = document.createElement("span");
     span.className = "stat";
-    span.innerHTML = "<strong>" + item.value + "</strong> " + item.label;
+    if (typeof item.value === "number") {
+      const strong = document.createElement("strong");
+      strong.className = "stat-num";
+      strong.dataset.target = item.value;
+      strong.textContent = "0";
+      span.appendChild(strong);
+      span.appendChild(document.createTextNode(" " + item.label));
+    } else {
+      span.innerHTML = "<strong>" + item.value + "</strong> " + item.label;
+    }
     aboutStats.appendChild(span);
   });
+  registerReveal(aboutStats);
 
   const chartEl = document.getElementById("cat-chart");
   const counts = {};
@@ -2411,7 +2862,8 @@ function renderAboutStats() {
       bar.className = "cat-chart-bar";
       const fill = document.createElement("div");
       fill.className = "cat-chart-fill";
-      fill.style.width = Math.round((counts[cat] / max) * 100) + "%";
+      fill.dataset.w = Math.round((counts[cat] / max) * 100) + "%";
+      fill.style.width = "0%";
       bar.appendChild(fill);
 
       const num = document.createElement("span");
@@ -2421,6 +2873,7 @@ function renderAboutStats() {
       row.append(name, bar, num);
       chartEl.appendChild(row);
     });
+    registerReveal(chartEl);
   }
 }
 
@@ -2453,7 +2906,7 @@ function applyNight(on) {
       on ? "Voltar ao tema claro" : "Alternar para tema escuro");
   }
   if (themeColorMeta) {
-    themeColorMeta.setAttribute("content", on ? "#151210" : "#f7f4ec");
+    themeColorMeta.setAttribute("content", on ? "#12100d" : "#f6f2e9");
   }
   try { localStorage.setItem("biblioteca-night", on ? "1" : "0"); } catch (e) {}
 }
@@ -2489,20 +2942,32 @@ if (dailyQuoteBox) {
     const quoteSource = document.getElementById("daily-quote-source");
     let lastIdx = -1;
 
-    function sortearFrase() {
+    function setQuote(pick) {
+      quoteText.textContent = pick.text;
+      quoteSource.textContent = "— " + [pick.author, pick.title].filter(Boolean).join(", ");
+    }
+
+    function sortearFrase(animated) {
       let idx = Math.floor(Math.random() * quotesPool.length);
       if (quotesPool.length > 1 && idx === lastIdx) {
         idx = (idx + 1) % quotesPool.length;
       }
       lastIdx = idx;
       const pick = quotesPool[idx];
-      quoteText.textContent = pick.text;
-      quoteSource.textContent = "— " + [pick.author, pick.title].filter(Boolean).join(", ");
+      if (animated && !prefersReduced) {
+        dailyQuoteBox.classList.add("is-swapping");
+        setTimeout(() => {
+          setQuote(pick);
+          dailyQuoteBox.classList.remove("is-swapping");
+        }, 180);
+      } else {
+        setQuote(pick);
+      }
     }
 
-    sortearFrase();
+    sortearFrase(false);
     document.getElementById("daily-quote-refresh")
-      .addEventListener("click", sortearFrase);
+      .addEventListener("click", () => sortearFrase(true));
   }
 }
 
@@ -2539,7 +3004,13 @@ document.getElementById("footer-year").textContent = new Date().getFullYear();
   }
 })();
 
-document.getElementById("search").addEventListener("input", () => {
+// Busca: debounce + ignora re-render se o texto não mudou
+const searchInput = document.getElementById("search");
+let lastQuery = null;
+searchInput.addEventListener("input", () => {
+  const value = searchInput.value;
+  if (value === lastQuery) return;
+  lastQuery = value;
   clearTimeout(window.__searchTimer);
   window.__searchTimer = setTimeout(renderCatalog, 120);
 });
@@ -2553,6 +3024,12 @@ renderAboutStats();
 renderHeroStats();
 applyView(savedView);
 applyRoute(false);
+
+// Registra os elementos estáticos marcados com data-reveal no HTML
+document.querySelectorAll("[data-reveal]").forEach(registerReveal);
+
+refreshScrollMetrics();
+onScrollFrame();
 updateNavbar();
 </script>
 
