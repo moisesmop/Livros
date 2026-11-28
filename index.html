@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Biblioteca — Arquivo de Leituras</title>
+<meta name="description" content="Biblioteca pessoal: acervo de livros com notas, resenhas e citações sobre política, economia e história.">
+<meta property="og:title" content="Biblioteca — Arquivo de Leituras">
+<meta property="og:description" content="Acervo pessoal de livros com notas, resenhas e citações.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://moisesmop.github.io/Livros/">
+<meta property="og:image" content="https://centroparalashumanidades.udp.cl/cms/wp-content/uploads/2024/09/marx_conferencias_banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root {
   --paper: #f5eedc;
@@ -248,6 +255,7 @@ h2 { font-weight: bold; font-size: 32px; margin: 0; color: var(--ink); }
   gap: 12px;
   flex-wrap: wrap;
   margin-bottom: 34px;
+  align-items: stretch;
 }
 input, select {
   background:
@@ -326,6 +334,9 @@ select { min-width: 150px; }
 }
 .bookmark-ribbon--paused {
   background: #7c5c3b;
+}
+.bookmark-ribbon--now {
+  background: #2f6b45;
 }
 
 .cover {
@@ -598,7 +609,8 @@ select { min-width: 150px; }
   margin-top: 14px;
 }
 .pdf,
-.jump-link {
+.jump-link,
+.copy-link {
   display: inline-block;
   background: none;
   border: 0;
@@ -612,7 +624,8 @@ select { min-width: 150px; }
   cursor: pointer;
 }
 .pdf:hover,
-.jump-link:hover {
+.jump-link:hover,
+.copy-link:hover {
   color: var(--red-dark);
   border-color: var(--red-dark);
 }
@@ -904,10 +917,8 @@ dialog .rating {
   dialog { padding: 24px 20px; }
   .banner-frame .photo-frame-inner { height: 130px; }
 }
-
-/* ==================================================
-   MELHORIAS: modo noturno · carimbo LIDO · frase
-   ================================================== */
+/* ============ FIM DA PARTE 1 DE 5 ============ */
+/* ============ PARTE 2 DE 5: CSS DAS MELHORIAS ============ */
 
 /* Botão lamparina */
 .night-toggle {
@@ -1037,15 +1048,12 @@ body.night .read-stamp { background: rgba(255, 225, 170, 0.12); }
   70%  { transform: translate(-50%, -50%) rotate(-14deg) scale(0.92); opacity: 0.95; }
   100% { transform: translate(-50%, -50%) rotate(-14deg) scale(1); opacity: 0.88; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .read-stamp { animation: none; opacity: 0.88; }
-}
 
 /* Frase do Arquivo */
 .daily-quote {
   position: relative;
   max-width: 720px;
-  margin: 8px auto 40px;
+  margin: 8px auto 34px;
   padding: 22px 30px 16px;
   text-align: center;
   background:
@@ -1101,6 +1109,362 @@ body.night .read-stamp { background: rgba(255, 225, 170, 0.12); }
   color: var(--red-dark);
   border-color: var(--red-dark);
 }
+
+/* Alternador Capas / Estante */
+.view-toggle {
+  display: inline-flex;
+}
+.view-btn {
+  padding: 12px 16px;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  background: var(--paper);
+  border: 1px solid #b69f7a;
+  border-right-width: 0;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: inset 0 1px 3px rgba(45, 31, 16, 0.08), 0 2px 5px rgba(45, 31, 16, 0.06);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.view-btn:last-child { border-right-width: 1px; }
+.view-btn:hover:not(.active) {
+  border-color: var(--red);
+  color: var(--red-dark);
+}
+.view-btn.active {
+  background: var(--red);
+  color: #fdf8ec;
+  border-color: var(--red);
+}
+body.night .view-btn.active { color: #1e1913; }
+
+/* Estante de lombadas */
+.spine-shelf {
+  display: none;
+}
+.spine-shelf.visible {
+  display: block;
+}
+.spine-shelf-inner {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  padding: 24px 18px 0;
+  min-height: 240px;
+  background:
+    linear-gradient(180deg, rgba(158, 122, 74, 0.10), transparent 32%),
+    var(--paper);
+  border: 1px solid #cbb694;
+  border-bottom: 14px solid var(--wood-shelf);
+  box-shadow: 0 5px 14px rgba(42, 29, 16, 0.08), inset 0 -4px 0 rgba(0, 0, 0, 0.08);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.spine {
+  position: relative;
+  flex: 0 0 38px;
+  height: 198px;
+  cursor: pointer;
+  border: 1px solid rgba(34, 22, 10, 0.28);
+  border-radius: 3px 3px 0 0;
+  color: #f7efdb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font: 11px Georgia, serif;
+  padding: 14px 0;
+  box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.14), inset -3px 0 0 rgba(0, 0, 0, 0.2);
+  transition: transform 0.16s ease;
+  overflow: hidden;
+}
+.spine:hover {
+  transform: translateY(-7px);
+}
+.spine .spine-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 100%;
+}
+
+/* Roleta do próximo livro */
+.next-pick {
+  text-align: center;
+  margin: 0 auto 46px;
+}
+.pick-btn {
+  padding: 13px 28px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  color: var(--ink);
+  cursor: pointer;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(152, 114, 66, 0.14), transparent 60%),
+    var(--paper);
+  border: 1px solid #baa27d;
+  box-shadow: 0 3px 8px rgba(42, 29, 16, 0.1);
+  transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.pick-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--red);
+  color: var(--red-dark);
+}
+.pick-result {
+  max-width: 600px;
+  margin: 18px auto 0;
+  padding: 20px 26px 16px;
+  text-align: center;
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  box-shadow: 0 4px 12px rgba(42, 29, 16, 0.08);
+}
+.pick-result .pr-label {
+  font: 10px Arial, sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+.pick-result .pr-title {
+  font: italic 22px Georgia, serif;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.pick-result .pr-author {
+  margin-top: 6px;
+  color: var(--muted);
+  font-style: italic;
+  font-size: 14px;
+}
+.pick-result .pr-empty {
+  color: var(--muted);
+  font-style: italic;
+  font-size: 14px;
+}
+.pick-result .pr-actions {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+/* Cronologia do acervo */
+.timeline {
+  position: relative;
+  max-width: 720px;
+  margin-top: 28px;
+  padding-left: 36px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--red);
+  opacity: 0.45;
+}
+.timeline-item {
+  position: relative;
+  padding-bottom: 28px;
+}
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--red);
+  box-shadow: 0 0 0 3px rgba(143, 36, 36, 0.12);
+}
+.timeline-year {
+  font: bold 24px Georgia, serif;
+  color: var(--red);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+.timeline-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid #bfa885;
+  border-left: 3px solid var(--red);
+  padding: 14px 18px;
+  box-shadow: 0 3px 10px rgba(42, 29, 16, 0.07);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.timeline-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--red);
+  box-shadow: 0 6px 14px rgba(42, 29, 16, 0.12);
+}
+.timeline-card h3 {
+  font-size: 17px;
+  font-weight: normal;
+  margin: 0;
+  line-height: 1.3;
+}
+.timeline-card .author {
+  margin-top: 2px;
+}
+.timeline-card .category {
+  margin-top: 6px;
+}
+.timeline-note {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Fichas de autores */
+.authors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+  align-items: start;
+}
+.author-card {
+  background: var(--paper);
+  border: 1px solid #bfa885;
+  border-left: 4px solid var(--red);
+  box-shadow: 0 4px 12px rgba(42, 29, 16, 0.08);
+  padding: 16px 18px 14px;
+}
+.author-card h3 {
+  font-size: 19px;
+  font-weight: normal;
+  margin: 0 0 2px;
+  line-height: 1.3;
+}
+.author-card .ac-count {
+  font: 10px Arial, sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.author-card ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 7px;
+}
+.author-card li button {
+  background: none;
+  border: 0;
+  padding: 0 0 2px;
+  font: 13.5px Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  border-bottom: 1px dashed var(--line);
+}
+.author-card li button:hover {
+  color: var(--red-dark);
+  border-bottom-color: var(--red);
+}
+.author-card.is-flash {
+  animation: authorFlash 1.4s ease;
+}
+@keyframes authorFlash {
+  0%, 100% { box-shadow: 0 4px 12px rgba(42, 29, 16, 0.08); border-color: #bfa885; }
+  35% { box-shadow: 0 0 0 3px rgba(143, 36, 36, 0.3); border-color: var(--red); }
+}
+
+/* Leitor de PDF embutido */
+#pdf-modal { max-width: 960px; }
+.pdf-embed-wrap {
+  margin-top: 18px;
+  height: 72vh;
+  border: 1px solid var(--line);
+  background: var(--paper-alt);
+  overflow: hidden;
+}
+#pdf-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.pdf-modal-foot {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pdf-note {
+  font: 10px Arial, sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Animação de virar página ao trocar de aba */
+@keyframes pageTurn {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) rotateY(-12deg) translateX(-14px);
+    transform-origin: left center;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg) translateX(0);
+  }
+}
+.page-section.active {
+  animation: pageTurn 0.36s ease;
+}
+
+/* Carimbo Ex-Libris estampando no rodapé */
+@keyframes stampFoot {
+  0%   { transform: scale(1.8) rotate(-8deg); opacity: 0; }
+  70%  { transform: scale(0.94) rotate(0deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.ex-libris-stamp {
+  animation: stampFoot 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) 0.45s backwards;
+}
+
+/* Ajustes de tema noturno para os blocos novos */
+body.night .author-card,
+body.night .timeline-card,
+body.night .pick-result { border-color: var(--line); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); }
+body.night .spine-shelf-inner { border-color: var(--line); }
+body.night .pdf-embed-wrap { border-color: var(--line); }
+body.night .author-card.is-flash { border-color: var(--red); }
+
+@media (prefers-reduced-motion: reduce) {
+  .read-stamp,
+  .ex-libris-stamp,
+  .page-section.active,
+  .author-card.is-flash {
+    animation: none;
+  }
+  .read-stamp { opacity: 0.88; }
+}
 </style>
 </head>
 <body>
@@ -1125,10 +1489,14 @@ body.night .read-stamp { background: rgba(255, 225, 170, 0.12); }
         <div class="subtitle">Um arquivo de leituras, ideias e caminhos.</div>
         <nav>
           <a href="#acervo" class="nav-link active" data-section="acervo">Acervo</a>
+          <a href="#cronologia" class="nav-link" data-section="cronologia">Cronologia</a>
+          <a href="#autores" class="nav-link" data-section="autores">Autores</a>
           <a href="#resenhas" class="nav-link" data-section="resenhas">Notas e resenhas</a>
           <a href="#sobre" class="nav-link" data-section="sobre">Sobre</a>
         </nav>
       </header>
+<!-- ============ FIM DA PARTE 2 DE 5 ============ -->
+<!-- ============ PARTE 3 DE 5: SEÇÕES DO SITE ============ -->
 
       <main>
         <section class="page-section active" id="acervo">
@@ -1144,6 +1512,11 @@ body.night .read-stamp { background: rgba(255, 225, 170, 0.12); }
             <button type="button" class="daily-quote-refresh" id="daily-quote-refresh">sortear outra ✦</button>
           </div>
 
+          <div class="next-pick">
+            <button type="button" id="pick-btn" class="pick-btn">🎲 Que livro ler agora?</button>
+            <div class="pick-result" id="pick-result" style="display:none"></div>
+          </div>
+
           <div class="controls">
             <input id="search" type="search"
               placeholder="Pesquisar título, autor ou assunto...">
@@ -1153,17 +1526,48 @@ body.night .read-stamp { background: rgba(255, 225, 170, 0.12); }
             <select id="status">
               <option value="">Todos os estados</option>
               <option value="Lido">Lido</option>
+              <option value="Lendo">Lendo</option>
               <option value="A ler">A ler</option>
               <option value="Em pausa">Em pausa</option>
             </select>
             <select id="sort">
               <option value="title">Título (A–Z)</option>
               <option value="author">Autor (A–Z)</option>
-              <option value="rating">Melhor avaliados</option>
             </select>
+            <div class="view-toggle" role="group" aria-label="Modo de visualização">
+              <button type="button" class="view-btn active" data-view="covers">Capas</button>
+              <button type="button" class="view-btn" data-view="shelves">Estante</button>
+            </div>
           </div>
 
           <div class="grid" id="grid"></div>
+
+          <div class="spine-shelf" id="spine-shelf">
+            <div class="spine-shelf-inner" id="spine-inner"></div>
+          </div>
+        </section>
+
+        <section class="page-section" id="cronologia">
+          <div class="section-heading">
+            <h2>Cronologia do acervo</h2>
+            <div class="count" id="chrono-count"></div>
+          </div>
+          <p class="reviews-intro">
+            As obras do arquivo organizadas pelo ano em que foram publicadas —
+            uma linha do tempo do pensamento colecionado. Clique em uma obra para abrir sua nota.
+          </p>
+          <div class="timeline" id="timeline"></div>
+        </section>
+
+        <section class="page-section" id="autores">
+          <div class="section-heading">
+            <h2>Autores do arquivo</h2>
+            <div class="count" id="authors-count"></div>
+          </div>
+          <p class="reviews-intro">
+            Os pensadores reunidos no arquivo e suas obras. Clique em um título para ir até ele no acervo.
+          </p>
+          <div class="authors-grid" id="authors-grid"></div>
         </section>
 
         <section class="page-section" id="resenhas">
@@ -1247,6 +1651,7 @@ body.night .read-stamp { background: rgba(255, 225, 170, 0.12); }
                   ideias e reflexões acumuladas ao longo do percurso.
                 </p>
                 <div class="about-stats" id="about-stats"></div>
+                <div class="cat-chart" id="cat-chart" style="display:none"></div>
               </div>
 
               <div class="lace-trim-bottom" aria-hidden="true"></div>
@@ -1281,9 +1686,26 @@ body.night .read-stamp { background: rgba(255, 225, 170, 0.12); }
   <div class="modal-cover-box" id="modal-cover-box" style="display:none;"></div>
   <blockquote class="note-quote" id="modal-quote" style="display:none;"></blockquote>
   <div class="modal-review" id="modal-review"></div>
-  <div id="modal-pdf-wrap"></div>
+  <div class="note-footer-links" id="modal-pdf-wrap"></div>
 </dialog>
 
+<dialog id="pdf-modal">
+  <div class="modal-top">
+    <div>
+      <h3 class="modal-title" id="pdf-modal-title"></h3>
+    </div>
+    <button type="button" class="close-btn" id="close-pdf-modal">Fechar</button>
+  </div>
+  <div class="pdf-embed-wrap">
+    <iframe id="pdf-frame" title="Leitor de PDF"></iframe>
+  </div>
+  <div class="pdf-modal-foot">
+    <span class="pdf-note">Se o documento não carregar, abra em nova aba ↓</span>
+    <a id="pdf-open-new" class="pdf" href="#" target="_blank" rel="noopener">ABRIR EM NOVA ABA ↗</a>
+  </div>
+</dialog>
+<!-- ============ FIM DA PARTE 3 DE 5 ============ -->
+<!-- ============ PARTE 4 DE 5: JAVASCRIPT (A) ============ -->
 <script>
 // ===========================================
 // MOLDURAS DE FOTOS DO SITE (COLE SEUS LINKS AQUI)
@@ -1323,7 +1745,7 @@ const siteImages = {
 
 // ===========================================
 // CADASTRE SEUS LIVROS E RESENHAS AQUI
-// status: "Lido" | "A ler" | "Em pausa"
+// status: "Lido" | "Lendo" | "A ler" | "Em pausa"
 // ===========================================
 const books = [
   {
@@ -1464,6 +1886,7 @@ renderPhotoFrame("rail-right-2", siteImages.rightBottom);
 
 const navLinks = document.querySelectorAll(".nav-link");
 const pageSections = document.querySelectorAll(".page-section");
+const validSections = ["acervo", "cronologia", "autores", "resenhas", "sobre"];
 
 function showSection(sectionId) {
   navLinks.forEach(link => {
@@ -1485,17 +1908,19 @@ navLinks.forEach(link => {
 
 window.addEventListener("hashchange", () => {
   const hash = window.location.hash.replace("#", "");
-  if (["acervo", "resenhas", "sobre"].includes(hash)) {
+  if (validSections.includes(hash)) {
     showSection(hash);
   }
 });
 
 const initialHash = window.location.hash.replace("#", "");
-if (["acervo", "resenhas", "sobre"].includes(initialHash)) {
+if (validSections.includes(initialHash)) {
   showSection(initialHash);
 }
 
 const grid = document.getElementById("grid");
+const spineShelf = document.getElementById("spine-shelf");
+const spineInner = document.getElementById("spine-inner");
 const search = document.getElementById("search");
 const category = document.getElementById("category");
 const statusFilter = document.getElementById("status");
@@ -1504,9 +1929,16 @@ const count = document.getElementById("count");
 const notesList = document.getElementById("notes-list");
 const reviewsCount = document.getElementById("reviews-count");
 const aboutStats = document.getElementById("about-stats");
+const timelineEl = document.getElementById("timeline");
+const chronoCount = document.getElementById("chrono-count");
+const authorsGrid = document.getElementById("authors-grid");
+const authorsCount = document.getElementById("authors-count");
 
 const modal = document.getElementById("book-modal");
 const closeModalBtn = document.getElementById("close-modal");
+
+const pdfModal = document.getElementById("pdf-modal");
+const closePdfBtn = document.getElementById("close-pdf-modal");
 
 const categories = [...new Set(
   books.map(book => book.category).filter(Boolean)
@@ -1537,35 +1969,158 @@ function getReviewText(book) {
 }
 
 function getRibbonClass(statusValue) {
+  if (statusValue === "Lendo") return "bookmark-ribbon bookmark-ribbon--now";
   if (statusValue === "A ler") return "bookmark-ribbon bookmark-ribbon--reading";
   if (statusValue === "Em pausa") return "bookmark-ribbon bookmark-ribbon--paused";
   return "bookmark-ribbon";
+}
+
+// ---------- Copiar para a área de transferência ----------
+function copyToClipboard(text, btn) {
+  function done() {
+    const old = btn.textContent;
+    btn.textContent = "COPIADO ✓";
+    setTimeout(() => { btn.textContent = old; }, 1500);
+  }
+  function fallback() {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    done();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+
+function buildCopyButton(book) {
+  const hasQuote = book.quote && book.quote.trim();
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "copy-link";
+  btn.textContent = hasQuote ? "COPIAR CITAÇÃO" : "COPIAR NOTA";
+  const text = hasQuote
+    ? "“" + book.quote.trim() + "” — " + (book.author || "") + (book.title ? ", " + book.title : "")
+    : getReviewText(book);
+  btn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    copyToClipboard(text, btn);
+  });
+  return btn;
+}
+
+function buildPdfButton(book, className) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = className;
+  btn.textContent = className === "pdf" ? "ABRIR PDF ↗" : "Abrir PDF";
+  btn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    openPdfModal(book);
+  });
+  return btn;
 }
 
 function renderAboutStats() {
   if (!aboutStats) return;
   const totalBooks = books.length;
   const readCount = books.filter(book => book.status === "Lido").length;
-  const readingCount = books.filter(book => book.status === "A ler").length;
+  const readingCount = books.filter(book => book.status === "Lendo").length;
+  const toReadCount = books.filter(book => book.status === "A ler").length;
   const pausedCount = books.filter(book => book.status === "Em pausa").length;
   const totalReviews = books.filter(book => Boolean(getReviewText(book))).length;
 
-  aboutStats.innerHTML = "";
   const items = [
     { label: "Obras", value: totalBooks },
     { label: "Lidos", value: readCount },
-    { label: "A ler", value: readingCount },
+    { label: "A ler", value: toReadCount },
     { label: "Em pausa", value: pausedCount },
     { label: "Resenhas", value: totalReviews }
   ];
 
+  const years = books.map(book => Number(book.year)).filter(Boolean);
+  if (years.length) {
+    items.push({
+      label: "Anos publicados",
+      value: Math.min(...years) + "–" + Math.max(...years)
+    });
+  }
+
+  aboutStats.innerHTML = "";
   items.forEach(item => {
     const span = document.createElement("span");
     span.className = "about-tag";
     span.innerHTML = `<strong>${item.value}</strong> ${item.label}`;
     aboutStats.appendChild(span);
   });
+
+  // ---------- Gráfico de distribuição por área ----------
+  const chartEl = document.getElementById("cat-chart");
+  const counts = {};
+  books.forEach(book => {
+    if (book.category) counts[book.category] = (counts[book.category] || 0) + 1;
+  });
+  const cats = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+
+  if (chartEl && cats.length) {
+    chartEl.style.display = "";
+    chartEl.innerHTML = "";
+
+    const title = document.createElement("div");
+    title.className = "cat-chart-title";
+    title.textContent = "Distribuição por área";
+    chartEl.appendChild(title);
+
+    const max = Math.max(...Object.values(counts));
+    cats.forEach(cat => {
+      const row = document.createElement("div");
+      row.className = "cat-chart-row";
+
+      const name = document.createElement("span");
+      name.textContent = cat;
+
+      const bar = document.createElement("div");
+      bar.className = "cat-chart-bar";
+      const fill = document.createElement("div");
+      fill.className = "cat-chart-fill";
+      fill.style.width = Math.round((counts[cat] / max) * 100) + "%";
+      bar.appendChild(fill);
+
+      const num = document.createElement("span");
+      num.className = "cat-chart-count";
+      num.textContent = counts[cat];
+
+      row.append(name, bar, num);
+      chartEl.appendChild(row);
+    });
+  }
 }
+
+// ---------- Leitor de PDF embutido ----------
+function openPdfModal(book) {
+  if (!pdfModal || !book.pdf) return;
+  document.getElementById("pdf-modal-title").textContent = book.title;
+  document.getElementById("pdf-frame").src = book.pdf;
+  document.getElementById("pdf-open-new").href = book.pdf;
+  if (typeof pdfModal.showModal === "function") {
+    pdfModal.showModal();
+  }
+}
+
+closePdfBtn.addEventListener("click", () => pdfModal.close());
+pdfModal.addEventListener("click", (event) => {
+  if (event.target === pdfModal) pdfModal.close();
+});
+pdfModal.addEventListener("close", () => {
+  document.getElementById("pdf-frame").src = "";
+});
 
 function openReviewModal(book) {
   document.getElementById("modal-title").textContent = book.title;
@@ -1594,14 +2149,9 @@ function openReviewModal(book) {
   const pdfWrap = document.getElementById("modal-pdf-wrap");
   pdfWrap.innerHTML = "";
   if (book.pdf) {
-    const link = document.createElement("a");
-    link.className = "pdf";
-    link.href = book.pdf;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.textContent = "ABRIR PDF ↗";
-    pdfWrap.appendChild(link);
+    pdfWrap.appendChild(buildPdfButton(book, "pdf"));
   }
+  pdfWrap.appendChild(buildCopyButton(book));
 
   if (typeof modal.showModal === "function") {
     modal.showModal();
@@ -1637,13 +2187,7 @@ function openCoverModal(book) {
   const pdfWrap = document.getElementById("modal-pdf-wrap");
   pdfWrap.innerHTML = "";
   if (book.pdf) {
-    const link = document.createElement("a");
-    link.className = "pdf";
-    link.href = book.pdf;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.textContent = "ABRIR PDF ↗";
-    pdfWrap.appendChild(link);
+    pdfWrap.appendChild(buildPdfButton(book, "pdf"));
   }
 
   if (typeof modal.showModal === "function") {
@@ -1771,14 +2315,9 @@ function renderNotesSection() {
     linksRow.className = "note-footer-links";
 
     if (book.pdf) {
-      const link = document.createElement("a");
-      link.className = "pdf";
-      link.href = book.pdf;
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.textContent = "ABRIR PDF ↗";
-      linksRow.appendChild(link);
+      linksRow.appendChild(buildPdfButton(book, "pdf"));
     }
+    linksRow.appendChild(buildCopyButton(book));
 
     const jumpBtn = document.createElement("button");
     jumpBtn.type = "button";
@@ -1813,6 +2352,172 @@ function toggleShelfDrawer(targetUnit) {
   }
 }
 
+// ---------- Ir para a ficha de um autor ----------
+function goToAuthor(author) {
+  showSection("autores");
+  history.replaceState(null, "", "#autores");
+
+  requestAnimationFrame(() => {
+    const cards = authorsGrid.querySelectorAll(".author-card");
+    const target = [...cards].find(card => {
+      const h = card.querySelector("h3");
+      return h && h.textContent === author;
+    });
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      target.classList.remove("is-flash");
+      void target.offsetWidth;
+      target.classList.add("is-flash");
+      setTimeout(() => target.classList.remove("is-flash"), 1500);
+    }
+  });
+}
+
+// Constrói um card de livro (acervo em capas)
+function buildShelfCard(book, index) {
+  const shelfUnit = document.createElement("article");
+  shelfUnit.className = "shelf-unit";
+
+  const niche = document.createElement("div");
+  niche.className = "wood-niche";
+  niche.setAttribute("role", "button");
+  niche.setAttribute("tabindex", "0");
+  niche.setAttribute("aria-expanded", "false");
+  niche.addEventListener("click", () => toggleShelfDrawer(shelfUnit));
+  niche.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      toggleShelfDrawer(shelfUnit);
+    }
+  });
+
+  if (book.status) {
+    const ribbon = document.createElement("span");
+    ribbon.className = getRibbonClass(book.status);
+    ribbon.textContent = book.status;
+    niche.appendChild(ribbon);
+  }
+
+  const cover = document.createElement("div");
+  cover.className = "cover";
+
+  if (book.cover) {
+    const img = document.createElement("img");
+    img.src = book.cover;
+    img.alt = "Capa de " + book.title;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.addEventListener("error", () => {
+      cover.innerHTML = "";
+      cover.appendChild(createPlaceholder(book.title));
+    });
+    cover.appendChild(img);
+  } else {
+    cover.appendChild(createPlaceholder(book.title));
+  }
+
+  const metaStrip = document.createElement("div");
+  metaStrip.className = "shelf-meta-strip";
+
+  const title = document.createElement("h3");
+  title.textContent = book.title;
+
+  const author = document.createElement("div");
+  author.className = "author";
+  author.textContent = book.author;
+  author.style.cursor = "pointer";
+  author.title = "Ver obras deste autor";
+  author.addEventListener("click", (event) => {
+    event.stopPropagation();
+    goToAuthor(book.author || "");
+  });
+
+  const subrow = document.createElement("div");
+  subrow.className = "shelf-subrow";
+
+  const catText = document.createElement("span");
+  catText.textContent = formatMeta(book);
+
+  subrow.append(catText);
+  metaStrip.append(title, author, subrow);
+  niche.append(cover, metaStrip);
+
+  if (book.status === "Lido") {
+    const stamp = document.createElement("span");
+    stamp.className = "read-stamp";
+    stamp.textContent = "LIDO";
+    stamp.style.animationDelay = (index % 9) * 0.12 + "s";
+    cover.appendChild(stamp);
+  }
+
+  const drawer = document.createElement("div");
+  drawer.className = "book-drawer";
+
+  const drawerInner = document.createElement("div");
+  drawerInner.className = "book-drawer-inner";
+
+  const actions = document.createElement("div");
+  actions.className = "book-actions";
+
+  const reviewBtn = document.createElement("button");
+  reviewBtn.type = "button";
+  reviewBtn.className = "paper-btn";
+  reviewBtn.textContent = "Ler review";
+  reviewBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    openReviewModal(book);
+  });
+
+  const coverBtn = document.createElement("button");
+  coverBtn.type = "button";
+  coverBtn.className = "paper-btn";
+  coverBtn.textContent = "Ver capa";
+  coverBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    openCoverModal(book);
+  });
+
+  actions.append(reviewBtn, coverBtn);
+
+  if (book.pdf) {
+    const pdfBtn = buildPdfButton(book, "paper-link wide-action");
+    pdfBtn.addEventListener("click", (event) => event.stopPropagation());
+    actions.appendChild(pdfBtn);
+  }
+
+  drawerInner.appendChild(actions);
+  drawer.appendChild(drawerInner);
+
+  shelfUnit.append(niche, drawer);
+  return shelfUnit;
+}
+// ============ FIM DA PARTE 4 DE 5 ============
+// ============ PARTE 5 DE 5: JAVASCRIPT FINAL ============
+
+// ---------- Estante de lombadas ----------
+const spinePalette = [
+  "#7a2e2e", "#2e5245", "#3a3a5c", "#8a6d2f",
+  "#5c3a3a", "#2e4a5c", "#51432e", "#463352"
+];
+
+function buildSpine(book) {
+  const spine = document.createElement("button");
+  spine.type = "button";
+  spine.className = "spine";
+
+  const idx = books.indexOf(book);
+  spine.style.background = spinePalette[(idx < 0 ? 0 : idx) % spinePalette.length];
+  spine.title = [book.title, book.author, book.status].filter(Boolean).join(" · ");
+
+  const label = document.createElement("span");
+  label.className = "spine-title";
+  label.textContent = book.title;
+  spine.appendChild(label);
+
+  spine.addEventListener("click", () => openReviewModal(book));
+  return spine;
+}
+
 function renderBooks() {
   const query = search.value.toLowerCase().trim();
   const selectedCategory = category.value;
@@ -1837,141 +2542,211 @@ function renderBooks() {
     if (sort.value === "author") {
       return (a.author || "").localeCompare(b.author || "", "pt-BR");
     }
-    if (sort.value === "rating") {
-      const diff = (Number(b.rating) || 0) - (Number(a.rating) || 0);
-      if (diff !== 0) return diff;
-    }
     return (a.title || "").localeCompare(b.title || "", "pt-BR");
   });
 
   count.textContent = filtered.length + " título(s) no acervo";
   grid.innerHTML = "";
+  if (spineInner) spineInner.innerHTML = "";
 
   if (filtered.length === 0) {
     grid.innerHTML = '<p class="empty">Nenhum livro encontrado.</p>';
+    if (spineInner) spineInner.innerHTML = '<p class="empty">Nenhum livro encontrado.</p>';
     return;
   }
 
+  // Capas
   const fragment = document.createDocumentFragment();
+  filtered.forEach((book, index) => {
+    fragment.appendChild(buildShelfCard(book, index));
+  });
+  grid.appendChild(fragment);
 
-  filtered.forEach(book => {
-    const shelfUnit = document.createElement("article");
-    shelfUnit.className = "shelf-unit";
-
-    const niche = document.createElement("div");
-    niche.className = "wood-niche";
-    niche.setAttribute("role", "button");
-    niche.setAttribute("tabindex", "0");
-    niche.setAttribute("aria-expanded", "false");
-    niche.addEventListener("click", () => toggleShelfDrawer(shelfUnit));
-    niche.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        toggleShelfDrawer(shelfUnit);
-      }
+  // Estante
+  if (spineInner) {
+    const spineFragment = document.createDocumentFragment();
+    filtered.forEach(book => {
+      spineFragment.appendChild(buildSpine(book));
     });
+    spineInner.appendChild(spineFragment);
+  }
+}
 
-    if (book.status) {
-      const ribbon = document.createElement("span");
-      ribbon.className = getRibbonClass(book.status);
-      ribbon.textContent = book.status;
-      niche.appendChild(ribbon);
-    }
+// ---------- Cronologia ----------
+function renderTimeline() {
+  if (!timelineEl) return;
+  const sorted = [...books].sort((a, b) =>
+    (Number(a.year) || 0) - (Number(b.year) || 0)
+  );
+  if (chronoCount) chronoCount.textContent = sorted.length + " obra(s)";
+  timelineEl.innerHTML = "";
 
-    const cover = document.createElement("div");
-    cover.className = "cover";
+  const fragment = document.createDocumentFragment();
+  sorted.forEach(book => {
+    const item = document.createElement("div");
+    item.className = "timeline-item";
 
-    if (book.cover) {
-      const img = document.createElement("img");
-      img.src = book.cover;
-      img.alt = "Capa de " + book.title;
-      img.loading = "lazy";
-      img.decoding = "async";
-      img.addEventListener("error", () => {
-        cover.innerHTML = "";
-        cover.appendChild(createPlaceholder(book.title));
-      });
-      cover.appendChild(img);
-    } else {
-      cover.appendChild(createPlaceholder(book.title));
-    }
+    const year = document.createElement("div");
+    year.className = "timeline-year";
+    year.textContent = book.year || "—";
 
-    const metaStrip = document.createElement("div");
-    metaStrip.className = "shelf-meta-strip";
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "timeline-card";
+    card.addEventListener("click", () => openReviewModal(book));
 
     const title = document.createElement("h3");
     title.textContent = book.title;
 
     const author = document.createElement("div");
     author.className = "author";
-    author.textContent = book.author;
+    author.textContent = book.author || "";
 
-    const subrow = document.createElement("div");
-    subrow.className = "shelf-subrow";
+    const meta = document.createElement("div");
+    meta.className = "category";
+    meta.textContent = [book.category, book.status].filter(Boolean).join(" · ");
 
-    const catText = document.createElement("span");
-    catText.textContent = formatMeta(book);
+    card.append(title, author, meta);
 
-    subrow.append(catText);
-    metaStrip.append(title, author, subrow);
-    niche.append(cover, metaStrip);
-
-    if (book.status === "Lido") {
-      const stamp = document.createElement("span");
-      stamp.className = "read-stamp";
-      stamp.textContent = "LIDO";
-      stamp.style.animationDelay = (filtered.indexOf(book) % 9) * 0.12 + "s";
-      cover.appendChild(stamp);
+    const note = getReviewText(book);
+    if (note) {
+      const noteEl = document.createElement("div");
+      noteEl.className = "timeline-note";
+      noteEl.textContent = note.length > 160 ? note.slice(0, 157) + "…" : note;
+      card.appendChild(noteEl);
     }
 
-    const drawer = document.createElement("div");
-    drawer.className = "book-drawer";
+    item.append(year, card);
+    fragment.appendChild(item);
+  });
+  timelineEl.appendChild(fragment);
+}
 
-    const drawerInner = document.createElement("div");
-    drawerInner.className = "book-drawer-inner";
-
-    const actions = document.createElement("div");
-    actions.className = "book-actions";
-
-    const reviewBtn = document.createElement("button");
-    reviewBtn.type = "button";
-    reviewBtn.className = "paper-btn";
-    reviewBtn.textContent = "Ler review";
-    reviewBtn.addEventListener("click", (event) => {
-      event.stopPropagation();
-      openReviewModal(book);
-    });
-
-    const coverBtn = document.createElement("button");
-    coverBtn.type = "button";
-    coverBtn.className = "paper-btn";
-    coverBtn.textContent = "Ver capa";
-    coverBtn.addEventListener("click", (event) => {
-      event.stopPropagation();
-      openCoverModal(book);
-    });
-
-    actions.append(reviewBtn, coverBtn);
-
-    if (book.pdf) {
-      const pdfLink = document.createElement("a");
-      pdfLink.className = "paper-link wide-action";
-      pdfLink.href = book.pdf;
-      pdfLink.target = "_blank";
-      pdfLink.rel = "noopener";
-      pdfLink.textContent = "Abrir PDF";
-      pdfLink.addEventListener("click", (event) => event.stopPropagation());
-      actions.appendChild(pdfLink);
-    }
-
-    drawerInner.appendChild(actions);
-    drawer.appendChild(drawerInner);
-
-    shelfUnit.append(niche, drawer);
-    fragment.appendChild(shelfUnit);
+// ---------- Fichas de autores ----------
+function renderAuthors() {
+  if (!authorsGrid) return;
+  const groups = {};
+  books.forEach(book => {
+    const key = (book.author || "").trim() || "Autor não identificado";
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(book);
   });
 
-  grid.appendChild(fragment);
+  const entries = Object.entries(groups).sort((a, b) =>
+    b[1].length - a[1].length || a[0].localeCompare(b[0], "pt-BR")
+  );
+  if (authorsCount) authorsCount.textContent = entries.length + " autor(es)";
+  authorsGrid.innerHTML = "";
+
+  const fragment = document.createDocumentFragment();
+  entries.forEach(([author, works]) => {
+    const card = document.createElement("article");
+    card.className = "author-card";
+
+    const h = document.createElement("h3");
+    h.textContent = author;
+
+    const c = document.createElement("div");
+    c.className = "ac-count";
+    c.textContent = works.length + (works.length === 1 ? " obra" : " obras");
+
+    card.append(h, c);
+
+    const ul = document.createElement("ul");
+    works.forEach(book => {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = book.title;
+      btn.addEventListener("click", () => focusBookInArchive(book.title));
+      li.appendChild(btn);
+      ul.appendChild(li);
+    });
+    card.appendChild(ul);
+
+    fragment.appendChild(card);
+  });
+  authorsGrid.appendChild(fragment);
+}
+
+// ---------- Roleta do próximo livro ----------
+const pickBtn = document.getElementById("pick-btn");
+const pickResult = document.getElementById("pick-result");
+
+if (pickBtn && pickResult) {
+  let rolling = false;
+
+  pickBtn.addEventListener("click", () => {
+    if (rolling) return;
+    const pool = books.filter(book => book.status === "A ler");
+
+    pickResult.style.display = "block";
+    pickResult.innerHTML = "";
+
+    if (pool.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "pr-empty";
+      empty.textContent = "A fila de leituras está vazia — cadastre um livro com status “A ler”.";
+      pickResult.appendChild(empty);
+      return;
+    }
+
+    rolling = true;
+
+    const label = document.createElement("div");
+    label.className = "pr-label";
+    label.textContent = "O arquivo recomenda…";
+
+    const rollingTitle = document.createElement("div");
+    rollingTitle.className = "pr-title";
+
+    pickResult.append(label, rollingTitle);
+
+    let i = 0;
+    const roll = setInterval(() => {
+      rollingTitle.textContent = pool[i % pool.length].title;
+      i++;
+    }, 110);
+
+    setTimeout(() => {
+      clearInterval(roll);
+
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      pickResult.innerHTML = "";
+
+      const lab = document.createElement("div");
+      lab.className = "pr-label";
+      lab.textContent = "🎲 O arquivo recomenda";
+
+      const t = document.createElement("div");
+      t.className = "pr-title";
+      t.textContent = pick.title;
+
+      const a = document.createElement("div");
+      a.className = "pr-author";
+      a.textContent = pick.author || "";
+
+      const actions = document.createElement("div");
+      actions.className = "pr-actions";
+
+      const rv = document.createElement("button");
+      rv.type = "button";
+      rv.className = "jump-link";
+      rv.textContent = "ABRIR RESSENHA";
+      rv.addEventListener("click", () => openReviewModal(pick));
+
+      const va = document.createElement("button");
+      va.type = "button";
+      va.className = "jump-link";
+      va.textContent = "VER NO ACERVO";
+      va.addEventListener("click", () => focusBookInArchive(pick.title));
+
+      actions.append(rv, va);
+      pickResult.append(lab, t, a, actions);
+
+      rolling = false;
+    }, 1400);
+  });
 }
 
 let searchDebounceTimer = null;
@@ -1982,6 +2757,30 @@ search.addEventListener("input", () => {
 category.addEventListener("change", renderBooks);
 statusFilter.addEventListener("change", renderBooks);
 sort.addEventListener("change", renderBooks);
+
+// ---------- Alternador Capas / Estante ----------
+const viewBtns = document.querySelectorAll(".view-btn");
+let shelfView = "covers";
+try {
+  shelfView = localStorage.getItem("biblioteca-view") || "covers";
+} catch (e) {}
+
+function applyView(mode) {
+  shelfView = mode === "shelves" ? "shelves" : "covers";
+  viewBtns.forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.view === shelfView);
+  });
+  grid.style.display = shelfView === "covers" ? "" : "none";
+  if (spineShelf) spineShelf.classList.toggle("visible", shelfView === "shelves");
+  try {
+    localStorage.setItem("biblioteca-view", shelfView);
+  } catch (e) {}
+  renderBooks();
+}
+
+viewBtns.forEach(btn => {
+  btn.addEventListener("click", () => applyView(btn.dataset.view));
+});
 
 // ===========================================
 // MODO LEITURA NOTURNA
@@ -2052,9 +2851,11 @@ if (dailyQuoteBox) {
 }
 
 renderAboutStats();
+renderTimeline();
+renderAuthors();
 renderNotesSection();
-renderBooks();
+applyView(shelfView);
 </script>
-
+<!-- ============ FIM DA PARTE 5 DE 5 ============ -->
 </body>
 </html>
