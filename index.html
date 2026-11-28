@@ -1,4 +1,4 @@
-DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -930,66 +930,6 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   color: var(--muted);
 }
 
-/* ============ Leitor de PDF ============ */
-dialog {
-  border: 1px solid var(--line-strong);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--ink);
-  padding: 0;
-  width: min(920px, calc(100% - 32px));
-  max-height: min(86vh, 900px);
-  overflow: auto;
-  box-shadow: 0 24px 64px rgba(20, 14, 6, 0.35);
-}
-dialog::backdrop { background: rgba(24, 18, 10, 0.55); }
-dialog[open] { animation: modalIn 0.2s ease; }
-@keyframes modalIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: none; }
-}
-.modal-body { padding: 26px 28px 28px; }
-.modal-head {
-  display: flex; align-items: flex-start; justify-content: space-between;
-  gap: 16px;
-}
-.modal-title {
-  font-family: var(--font-display);
-  font-weight: 550;
-  font-size: 24px;
-  line-height: 1.25;
-  margin: 0;
-}
-.close-btn {
-  flex-shrink: 0;
-  font: 600 11px var(--font-ui);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  background: none;
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  padding: 8px 12px;
-  cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-.close-btn:hover { color: var(--accent); border-color: var(--accent); }
-.pdf-frame-wrap {
-  margin-top: 18px;
-  height: 70vh;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  overflow: hidden;
-  background: var(--bg);
-}
-#pdf-frame { width: 100%; height: 100%; border: 0; display: block; }
-.pdf-foot {
-  margin-top: 12px;
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 12px; flex-wrap: wrap;
-}
-.pdf-note { font: 400 12px var(--font-ui); color: var(--muted); }
-
 /* ============ Responsivo ============ */
 @media (max-width: 700px) {
   .navbar-inner { gap: 14px; }
@@ -1005,8 +945,6 @@ dialog[open] { animation: modalIn 0.2s ease; }
   .masthead { padding-top: 40px; }
   .hero-media { aspect-ratio: 16 / 9; }
   h2 { font-size: 22px; }
-  .modal-body { padding: 20px 18px 22px; }
-  .modal-title { font-size: 21px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1226,22 +1164,6 @@ dialog[open] { animation: modalIn 0.2s ease; }
     <div class="footer-base">Ex-Libris · Coleção pessoal · <span id="footer-year"></span></div>
   </footer>
 </div>
-
-<dialog id="pdf-modal">
-  <div class="modal-body">
-    <div class="modal-head">
-      <h3 class="modal-title" id="pdf-modal-title"></h3>
-      <button type="button" class="close-btn" id="close-pdf-modal">Fechar</button>
-    </div>
-    <div class="pdf-frame-wrap">
-      <iframe id="pdf-frame" title="Leitor de PDF"></iframe>
-    </div>
-    <div class="pdf-foot">
-      <span class="pdf-note">Se o documento não carregar, abra em nova aba.</span>
-      <a id="pdf-open-new" class="text-link" href="#" target="_blank" rel="noopener">Abrir em nova aba</a>
-    </div>
-  </div>
-</dialog>
 
 <script>
 // ===========================================
@@ -1498,16 +1420,17 @@ function buildCopyButton(book) {
   return btn;
 }
 
-function buildPdfButton(book) {
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "text-link";
-  btn.textContent = "Ler PDF";
-  btn.addEventListener("click", (event) => {
-    event.stopPropagation();
-    openPdfModal(book);
-  });
-  return btn;
+// ---------- Link do PDF (abre em nova aba) ----------
+function buildPdfLink(book) {
+  const link = document.createElement("a");
+  link.className = "text-link";
+  link.href = book.pdf;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = "Abrir PDF";
+  link.title = "Abrir PDF em nova aba";
+  link.addEventListener("click", (event) => event.stopPropagation());
+  return link;
 }
 
 // ===========================================
@@ -1964,7 +1887,7 @@ function renderBookDetail(book) {
   detailReview.textContent =
     getReviewText(book) || "Nenhuma nota registrada para esta obra ainda.";
 
-  if (book.pdf) detailLinks.appendChild(buildPdfButton(book));
+  if (book.pdf) detailLinks.appendChild(buildPdfLink(book));
   const copyBtn = buildCopyButton(book);
   if (copyBtn) detailLinks.appendChild(copyBtn);
   if (book.author) {
@@ -2011,27 +1934,6 @@ function renderBookDetail(book) {
 
 document.getElementById("back-link").addEventListener("click", () => {
   window.location.hash = lastSection || "acervo";
-});
-
-// ===========================================
-// Leitor de PDF embutido
-// ===========================================
-const pdfModal = document.getElementById("pdf-modal");
-
-function openPdfModal(book) {
-  if (!book.pdf) return;
-  document.getElementById("pdf-modal-title").textContent = book.title;
-  document.getElementById("pdf-frame").src = book.pdf;
-  document.getElementById("pdf-open-new").href = book.pdf;
-  if (typeof pdfModal.showModal === "function") pdfModal.showModal();
-}
-
-document.getElementById("close-pdf-modal").addEventListener("click", () => pdfModal.close());
-pdfModal.addEventListener("click", (event) => {
-  if (event.target === pdfModal) pdfModal.close();
-});
-pdfModal.addEventListener("close", () => {
-  document.getElementById("pdf-frame").src = "";
 });
 
 // ===========================================
@@ -2278,7 +2180,7 @@ function renderNotesSection() {
 
     const links = document.createElement("div");
     links.className = "note-links";
-    if (book.pdf) links.appendChild(buildPdfButton(book));
+    if (book.pdf) links.appendChild(buildPdfLink(book));
     const copyBtn = buildCopyButton(book);
     if (copyBtn) links.appendChild(copyBtn);
 
