@@ -391,11 +391,6 @@ select { min-width: 150px; }
   text-transform: uppercase;
   color: var(--red);
 }
-.rating {
-  color: var(--red);
-  font-size: 13px;
-  letter-spacing: 1px;
-}
 
 /* Gaveta animada de opções em papel logo abaixo do nicho */
 .book-drawer {
@@ -909,9 +904,208 @@ dialog .rating {
   dialog { padding: 24px 20px; }
   .banner-frame .photo-frame-inner { height: 130px; }
 }
+
+/* ==================================================
+   MELHORIAS: modo noturno · carimbo LIDO · frase
+   ================================================== */
+
+/* Botão lamparina */
+.night-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 60;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(34, 22, 10, 0.28);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.night-toggle:hover {
+  transform: translateY(-2px) rotate(-10deg);
+  border-color: var(--red);
+}
+
+/* Transição suave ao alternar tema */
+body {
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Tema Leitura Noturna */
+body.night {
+  --paper: #2a231b;
+  --paper-alt: #1e1913;
+  --paper-aged: #151009;
+  --ink: #ecd9b4;
+  --muted: #a4927a;
+  --line: #4c3f2f;
+  --red: #e39a72;
+  --red-dark: #f3b58f;
+  --red-soft: #35271e;
+  --wood-trim: #6e5638;
+  --wood-shelf: #7d6240;
+  background-color: var(--paper-alt);
+  color: var(--ink);
+  background-image:
+    radial-gradient(ellipse at 18% 12%, rgba(226, 168, 90, 0.10), transparent 48%),
+    radial-gradient(ellipse at 82% 24%, rgba(227, 120, 80, 0.05), transparent 52%),
+    radial-gradient(ellipse at 50% 85%, rgba(190, 140, 70, 0.10), transparent 55%),
+    repeating-radial-gradient(circle at 15% 30%, rgba(255, 225, 170, 0.02) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(90deg, rgba(255, 225, 170, 0.015) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, #221b13 0%, #1a150e 45%, #130e08 100%);
+}
+body.night::before { opacity: 0.22; }
+body.night h1 { text-shadow: none; }
+body.night .photo-frame { border-color: var(--line); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5); }
+body.night .photo-frame-inner { border-color: #453829; }
+body.night nav a {
+  border-color: var(--line);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+body.night nav a:hover,
+body.night nav a.active {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(227, 154, 114, 0.08), transparent 65%),
+    var(--paper);
+}
+body.night input,
+body.night select {
+  border-color: var(--line);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4), 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+body.night .wood-niche {
+  border-color: var(--line);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.45);
+}
+body.night .wood-niche:hover { box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55); }
+body.night .cover { border-color: var(--line); box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5); }
+body.night .paper-btn,
+body.night .paper-link { border-color: var(--line); box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35); }
+body.night .note-card,
+body.night .about-sheet { border-color: var(--line); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); }
+body.night .note-summary:hover { background: rgba(227, 154, 114, 0.06); }
+body.night .note-toggle-label {
+  background: rgba(255, 240, 210, 0.06);
+  border-color: var(--line);
+}
+body.night .note-card.is-open .note-toggle-label { color: #1e1913; }
+body.night .bookmark-ribbon { color: #1e1913; }
+body.night .about-tag {
+  background: rgba(255, 240, 210, 0.06);
+  border-color: var(--line);
+}
+body.night .about-lead { background: rgba(53, 39, 30, 0.9); }
+body.night .ex-libris-stamp {
+  background: rgba(255, 240, 210, 0.05);
+  border-color: rgba(227, 154, 114, 0.45);
+}
+body.night .close-btn:hover { color: #1e1913; }
+body.night .lace-corner { opacity: 0.3; }
+body.night .lace-trim-bottom { opacity: 0.16; }
+body.night .about-photo-lace { opacity: 0.3; }
+body.night dialog { box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7); }
+
+/* Carimbo LIDO nas capas */
+.cover { position: relative; }
+.read-stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  padding: 5px 16px;
+  border: 2px solid var(--red);
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1.5px currentColor, 0 2px 8px rgba(34, 22, 10, 0.28);
+  color: var(--red);
+  background: rgba(245, 238, 220, 0.16);
+  font: bold 15px/1 Arial, sans-serif;
+  letter-spacing: 4px;
+  text-indent: 4px;
+  opacity: 0.88;
+  pointer-events: none;
+  animation: stampIn 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+}
+body.night .read-stamp { background: rgba(255, 225, 170, 0.12); }
+@keyframes stampIn {
+  0%   { transform: translate(-50%, -50%) rotate(-14deg) scale(2.4); opacity: 0; }
+  70%  { transform: translate(-50%, -50%) rotate(-14deg) scale(0.92); opacity: 0.95; }
+  100% { transform: translate(-50%, -50%) rotate(-14deg) scale(1); opacity: 0.88; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .read-stamp { animation: none; opacity: 0.88; }
+}
+
+/* Frase do Arquivo */
+.daily-quote {
+  position: relative;
+  max-width: 720px;
+  margin: 8px auto 40px;
+  padding: 22px 30px 16px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(158, 122, 74, 0.12), transparent 50%),
+    var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 12px rgba(42, 29, 16, 0.09);
+}
+.daily-quote::before {
+  content: "\201C";
+  position: absolute;
+  top: -16px;
+  left: 16px;
+  font: bold 64px Georgia, serif;
+  color: var(--red);
+  opacity: 0.35;
+  line-height: 1;
+}
+.daily-quote-label {
+  font: 10px Arial, sans-serif;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 10px;
+}
+.daily-quote-text {
+  margin: 0;
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.8;
+  color: var(--ink);
+}
+.daily-quote-source {
+  margin-top: 10px;
+  font: 10px Arial, sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.daily-quote-refresh {
+  margin-top: 10px;
+  background: none;
+  border: 0;
+  padding: 0 0 2px;
+  color: var(--red);
+  font: 10px Arial, sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--red);
+  cursor: pointer;
+}
+.daily-quote-refresh:hover {
+  color: var(--red-dark);
+  border-color: var(--red-dark);
+}
 </style>
 </head>
 <body>
+
+<button type="button" class="night-toggle" id="night-toggle" aria-label="Modo leitura noturna">🌙</button>
 
 <div class="top-banner-wrap">
   <div class="photo-frame banner-frame" id="top-banner-frame"></div>
@@ -941,6 +1135,13 @@ dialog .rating {
           <div class="section-heading">
             <h2>Acervo de livros</h2>
             <div class="count" id="count"></div>
+          </div>
+
+          <div class="daily-quote" id="daily-quote" style="display:none">
+            <div class="daily-quote-label">✒️ Frase do arquivo</div>
+            <p class="daily-quote-text" id="daily-quote-text"></p>
+            <div class="daily-quote-source" id="daily-quote-source"></div>
+            <button type="button" class="daily-quote-refresh" id="daily-quote-refresh">sortear outra ✦</button>
           </div>
 
           <div class="controls">
@@ -1076,7 +1277,6 @@ dialog .rating {
     <button type="button" class="close-btn" id="close-modal">Fechar</button>
   </div>
   <div class="category" id="modal-meta"></div>
-  <div class="rating" id="modal-rating"></div>
 
   <div class="modal-cover-box" id="modal-cover-box" style="display:none;"></div>
   <blockquote class="note-quote" id="modal-quote" style="display:none;"></blockquote>
@@ -1132,7 +1332,6 @@ const books = [
     category: "Política",
     year: "1917",
     status: "Lido",
-    rating: 5,
     cover: "https://www.edipro.com.br/wp-content/uploads/2024/05/CAPA_O-Estado-e-a-revolucao-1.png",
     pdf: "https://www.marxists.org/portugues/lenin/1917/08/estado-revolucao.pdf",
     review: "Uma maneira abrangente sobre o Estado. ",
@@ -1145,7 +1344,6 @@ const books = [
     category: "Economia",
     year: "1867",
     status: "Em pausa",
-    rating: 5,
     cover: "https://blogdaboitempo.com.br/wp-content/uploads/2013/02/o-capital_capa-provisc3b3ria_envio.jpg",
     pdf: "https://www.marxists.org/archive/marx/works/download/pdf/Capital-Volume-I.pdf",
     review: "Crítica da economia política.",
@@ -1158,7 +1356,6 @@ const books = [
     category: "Política",
     year: "1880",
     status: "Lido",
-    rating: 5,
     cover: "https://blogdaboitempo.com.br/wp-content/uploads/2025/05/do-socialismo-utopico-ao-cientifico.jpg",
     pdf: "https://www.marxists.org/portugues/tematica/livros/por/pdf/50.pdf",
     review: "Introdução ao pensamento científico socialista.",
@@ -1171,7 +1368,6 @@ const books = [
     category: "Política",
     year: "1875",
     status: "A ler",
-    rating: 5,
     cover: "https://m.media-amazon.com/images/I/91uaSd1jrXL._UF1000,1000_QL80_.jpg",
     pdf: "https://www.marxists.org/portugues/marx/escolhidas/40.pdf",
     review: "Uma crítica da sociedade contemporânea.",
@@ -1180,56 +1376,52 @@ const books = [
   },
   {
     title: "My People Shall Live",
-    author: "Leila khaled",
+    author: "Leila Khaled",
     category: "Política",
     year: "1971",
     status: "Lido",
-    rating: 5,
     cover: "https://m.media-amazon.com/images/I/6170pyu8h4L.jpg",
     pdf: "https://ia601800.us.archive.org/27/items/MyPeopleShallLive/My%20People%20Shall%20Live%20by%20Leila%20Khaled.pdf",
     review: "Biografia de uma das maiores vozes palestinas.",
     quote: "Historiadores e a mídia ocidental complacente tentam nos convencer de que o povo de Haifa abandonou a cidade enquanto o prefeito judeu clamava por coexistência e cooperação. Mesmo que presumamos que o apelo do prefeito tenha sido genuíno, isso teria impedido o derramamento de sangue e a expulsão sistemática do meu povo? Teria feito os sionistas mudarem repentinamente seu programa de conquista e subjugação dos árabes? Se o prefeito fosse sincero, por que não ordenou que suas hordas sionistas cessassem fogo? Por que não impediu o assassinato dos meus irmãos e o estupro das minhas irmãs? Se os sionistas desejavam a coexistência, por que eles e os inocentes britânicos prepararam centenas de barquinhos para transportar o povo de Haifa para Sour, Saida e Acre? Os atos sionistas foram mais eloquentes do que suas palavras. Os sionistas queriam que saíssemos de Haifa e da Palestina, e conseguiram nos forçar a partir, enquanto faziam o mundo acreditar que partimos voluntariamente. Não saímos por vontade própria, e se fizésmemos isso, que lei ou moral dava aos sionistas o direito de ocupar nossas casas e tomar nossos bens? Essa é a pergunta que o historiador realista deve responder e o fato com o qual todo judeu que se preze deve conviver",
     fullReview: "Toda a minha irá contra esse estado genocida de israel, cada página lida me fez conceber mais revolta contra esse, suposto, país que invade e causa a morte de centenas de inocentes. Esse livro me fez ter uma noção maior do quanto a política desse país é detestável, o quão nojenta é."
- },
-{
-    title: "Fidel castro, Biografia a duas vozes",
-    author: "Ignacio ramonet",
+  },
+  {
+    title: "Fidel Castro, biografia a duas vozes",
+    author: "Ignacio Ramonet",
     category: "Política",
     year: "2006",
     status: "Lido",
-    rating: 5,
     cover: "https://m.media-amazon.com/images/I/81BPb2B7MAL.jpg",
     pdf: "https://osirredentosblog.wordpress.com/wp-content/uploads/2015/12/fidel-castro-biografia-a-dos-voces-ignacio-ramonet.pdf",
     review: "A Vida do maior comandante da história do socialismo",
     quote: "Há pessoas que, para alguns, não morrem.",
     fullReview: "Entro nessa leitura com a certeza que acabaria com uma visão diferente sobre fidel, e aconteceu. Vejo um humano incrível, é como ver um herói sem super poderes que existe"
   },
- {
+  {
     title: "Anticolonialismo e alternativa socialista na Palestina",
     author: "Ghassan Kanafani",
     category: "Política",
     year: "2022",
     status: "A ler",
-    rating: 5,
     cover: "https://cdn.sanity.io/images/xrrf0crg/production/931cf60234e28e893848626d896e54e6c72c2cf6-406x582.jpg",
     pdf: "https://anovademocracia.com.br/wp-content/uploads/2025/02/Ghassan-Kanafani-Anticolonialismo-e-alternativa-socialista-na-Palestina-Yasser-Jamil-Fayad-1.pdf",
     review: "",
     quote: "",
     fullReview: ""
   },
- {
+  {
     title: "Sobre o suicídio",
     author: "Karl Marx",
     category: "Política",
     year: "1838",
     status: "A ler",
-    rating: 5,
     cover: "https://m.media-amazon.com/images/I/71SRuafOwPL.jpg",
     pdf: "https://fredericolambertucci.wordpress.com/wp-content/uploads/2017/05/marx-karl-sobre-o-suicc3addio-boitempo.pdf",
     review: "Sobre o suicídio",
     quote: "",
     fullReview: ""
- }
+  }
 ];
 
 function renderPhotoFrame(containerId, config) {
@@ -1338,11 +1530,6 @@ function formatMeta(book) {
   return [book.category, book.year].filter(Boolean).join(" · ");
 }
 
-function formatStars(ratingValue) {
-  const stars = Math.max(0, Math.min(5, Number(ratingValue) || 0));
-  return "★".repeat(stars) + "☆".repeat(5 - stars);
-}
-
 function getReviewText(book) {
   return (book.fullReview && book.fullReview.trim()) ||
     (book.review && book.review.trim()) ||
@@ -1385,7 +1572,6 @@ function openReviewModal(book) {
   document.getElementById("modal-author").textContent = book.author || "";
   document.getElementById("modal-meta").textContent =
     [formatMeta(book), book.status].filter(Boolean).join(" · ");
-  document.getElementById("modal-rating").textContent = formatStars(book.rating);
 
   const coverBox  = document.getElementById("modal-cover-box");
   coverBox.innerHTML = "";
@@ -1427,7 +1613,6 @@ function openCoverModal(book) {
   document.getElementById("modal-author").textContent = book.author || "";
   document.getElementById("modal-meta").textContent =
     [formatMeta(book), book.status].filter(Boolean).join(" · ");
-  document.getElementById("modal-rating").textContent = formatStars(book.rating);
 
   document.getElementById("modal-quote").style.display = "none";
   document.getElementById("modal-review").style.display = "none";
@@ -1554,15 +1739,11 @@ function renderNotesSection() {
     const right = document.createElement("div");
     right.className = "note-meta-right";
 
-    const rating = document.createElement("div");
-    rating.className = "rating";
-    rating.textContent = formatStars(book.rating);
-
     const toggleLabel = document.createElement("span");
     toggleLabel.className = "note-toggle-label";
     toggleLabel.textContent = "Ler resenha ▾";
 
-    right.append(rating, toggleLabel);
+    right.append(toggleLabel);
     summaryBtn.append(left, right);
 
     const collapseBody = document.createElement("div");
@@ -1731,13 +1912,17 @@ function renderBooks() {
     const catText = document.createElement("span");
     catText.textContent = formatMeta(book);
 
-    const rating = document.createElement("span");
-    rating.className = "rating";
-    rating.textContent = formatStars(book.rating);
-
-    subrow.append(catText, rating);
+    subrow.append(catText);
     metaStrip.append(title, author, subrow);
     niche.append(cover, metaStrip);
+
+    if (book.status === "Lido") {
+      const stamp = document.createElement("span");
+      stamp.className = "read-stamp";
+      stamp.textContent = "LIDO";
+      stamp.style.animationDelay = (filtered.indexOf(book) % 9) * 0.12 + "s";
+      cover.appendChild(stamp);
+    }
 
     const drawer = document.createElement("div");
     drawer.className = "book-drawer";
@@ -1797,6 +1982,74 @@ search.addEventListener("input", () => {
 category.addEventListener("change", renderBooks);
 statusFilter.addEventListener("change", renderBooks);
 sort.addEventListener("change", renderBooks);
+
+// ===========================================
+// MODO LEITURA NOTURNA
+// ===========================================
+const nightBtn = document.getElementById("night-toggle");
+
+function applyNight(on) {
+  document.body.classList.toggle("night", on);
+  if (nightBtn) {
+    nightBtn.textContent = on ? "☀️" : "🌙";
+    nightBtn.title = on ? "Voltar ao modo papel" : "Modo leitura noturna";
+    nightBtn.setAttribute("aria-label", nightBtn.title);
+  }
+  try {
+    localStorage.setItem("biblioteca-night", on ? "1" : "0");
+  } catch (e) {}
+}
+
+if (nightBtn) {
+  nightBtn.addEventListener("click", () =>
+    applyNight(!document.body.classList.contains("night"))
+  );
+
+  let savedNight = false;
+  try {
+    savedNight = localStorage.getItem("biblioteca-night") === "1";
+  } catch (e) {}
+  if (savedNight) applyNight(true);
+}
+
+// ===========================================
+// FRASE DO ARQUIVO (sorteia uma citação)
+// ===========================================
+const dailyQuoteBox = document.getElementById("daily-quote");
+
+if (dailyQuoteBox) {
+  const quotesPool = books
+    .filter(book => book.quote && book.quote.trim())
+    .map(book => ({
+      text: book.quote.trim(),
+      author: book.author || "",
+      title: book.title || ""
+    }));
+
+  if (quotesPool.length) {
+    dailyQuoteBox.style.display = "";
+
+    const quoteText = document.getElementById("daily-quote-text");
+    const quoteSource = document.getElementById("daily-quote-source");
+    let lastIdx = -1;
+
+    function sortearFrase() {
+      let idx = Math.floor(Math.random() * quotesPool.length);
+      if (quotesPool.length > 1 && idx === lastIdx) {
+        idx = (idx + 1) % quotesPool.length;
+      }
+      lastIdx = idx;
+      const pick = quotesPool[idx];
+      quoteText.textContent = pick.text;
+      quoteSource.textContent = "— " + [pick.author, pick.title]
+        .filter(Boolean).join(", ");
+    }
+
+    sortearFrase();
+    document.getElementById("daily-quote-refresh")
+      .addEventListener("click", sortearFrase);
+  }
+}
 
 renderAboutStats();
 renderNotesSection();
