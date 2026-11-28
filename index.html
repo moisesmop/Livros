@@ -917,8 +917,10 @@ dialog .rating {
   dialog { padding: 24px 20px; }
   .banner-frame .photo-frame-inner { height: 130px; }
 }
-/* ============ FIM DA PARTE 1 DE 5 ============ */
-/* ============ PARTE 2 DE 5: CSS DAS MELHORIAS ============ */
+
+/* ==================================================
+   MELHORIAS 1: modo noturno · carimbo LIDO · frase
+   ================================================== */
 
 /* Botão lamparina */
 .night-toggle {
@@ -1110,6 +1112,11 @@ body.night .read-stamp { background: rgba(255, 225, 170, 0.12); }
   border-color: var(--red-dark);
 }
 
+/* ==================================================
+   MELHORIAS 2: estante · cronologia · autores
+   · PDF embutido · copiar
+   ================================================== */
+
 /* Alternador Capas / Estante */
 .view-toggle {
   display: inline-flex;
@@ -1188,69 +1195,6 @@ body.night .view-btn.active { color: #1e1913; }
   overflow: hidden;
   text-overflow: ellipsis;
   max-height: 100%;
-}
-
-/* Roleta do próximo livro */
-.next-pick {
-  text-align: center;
-  margin: 0 auto 46px;
-}
-.pick-btn {
-  padding: 13px 28px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 15px;
-  color: var(--ink);
-  cursor: pointer;
-  background:
-    radial-gradient(circle at 15% 20%, rgba(152, 114, 66, 0.14), transparent 60%),
-    var(--paper);
-  border: 1px solid #baa27d;
-  box-shadow: 0 3px 8px rgba(42, 29, 16, 0.1);
-  transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-.pick-btn:hover {
-  transform: translateY(-2px);
-  border-color: var(--red);
-  color: var(--red-dark);
-}
-.pick-result {
-  max-width: 600px;
-  margin: 18px auto 0;
-  padding: 20px 26px 16px;
-  text-align: center;
-  background: var(--paper);
-  border: 1px dashed var(--line);
-  box-shadow: 0 4px 12px rgba(42, 29, 16, 0.08);
-}
-.pick-result .pr-label {
-  font: 10px Arial, sans-serif;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--red);
-  margin-bottom: 8px;
-}
-.pick-result .pr-title {
-  font: italic 22px Georgia, serif;
-  color: var(--ink);
-  line-height: 1.4;
-}
-.pick-result .pr-author {
-  margin-top: 6px;
-  color: var(--muted);
-  font-style: italic;
-  font-size: 14px;
-}
-.pick-result .pr-empty {
-  color: var(--muted);
-  font-style: italic;
-  font-size: 14px;
-}
-.pick-result .pr-actions {
-  margin-top: 12px;
-  display: flex;
-  justify-content: center;
-  gap: 18px;
-  flex-wrap: wrap;
 }
 
 /* Cronologia do acervo */
@@ -1450,8 +1394,7 @@ body.night .view-btn.active { color: #1e1913; }
 
 /* Ajustes de tema noturno para os blocos novos */
 body.night .author-card,
-body.night .timeline-card,
-body.night .pick-result { border-color: var(--line); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); }
+body.night .timeline-card { border-color: var(--line); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); }
 body.night .spine-shelf-inner { border-color: var(--line); }
 body.night .pdf-embed-wrap { border-color: var(--line); }
 body.night .author-card.is-flash { border-color: var(--red); }
@@ -1495,8 +1438,6 @@ body.night .author-card.is-flash { border-color: var(--red); }
           <a href="#sobre" class="nav-link" data-section="sobre">Sobre</a>
         </nav>
       </header>
-<!-- ============ FIM DA PARTE 2 DE 5 ============ -->
-<!-- ============ PARTE 3 DE 5: SEÇÕES DO SITE ============ -->
 
       <main>
         <section class="page-section active" id="acervo">
@@ -1510,11 +1451,6 @@ body.night .author-card.is-flash { border-color: var(--red); }
             <p class="daily-quote-text" id="daily-quote-text"></p>
             <div class="daily-quote-source" id="daily-quote-source"></div>
             <button type="button" class="daily-quote-refresh" id="daily-quote-refresh">sortear outra ✦</button>
-          </div>
-
-          <div class="next-pick">
-            <button type="button" id="pick-btn" class="pick-btn">🎲 Que livro ler agora?</button>
-            <div class="pick-result" id="pick-result" style="display:none"></div>
           </div>
 
           <div class="controls">
@@ -1704,8 +1640,7 @@ body.night .author-card.is-flash { border-color: var(--red); }
     <a id="pdf-open-new" class="pdf" href="#" target="_blank" rel="noopener">ABRIR EM NOVA ABA ↗</a>
   </div>
 </dialog>
-<!-- ============ FIM DA PARTE 3 DE 5 ============ -->
-<!-- ============ PARTE 4 DE 5: JAVASCRIPT (A) ============ -->
+
 <script>
 // ===========================================
 // MOLDURAS DE FOTOS DO SITE (COLE SEUS LINKS AQUI)
@@ -2491,8 +2426,6 @@ function buildShelfCard(book, index) {
   shelfUnit.append(niche, drawer);
   return shelfUnit;
 }
-// ============ FIM DA PARTE 4 DE 5 ============
-// ============ PARTE 5 DE 5: JAVASCRIPT FINAL ============
 
 // ---------- Estante de lombadas ----------
 const spinePalette = [
@@ -2669,86 +2602,6 @@ function renderAuthors() {
   authorsGrid.appendChild(fragment);
 }
 
-// ---------- Roleta do próximo livro ----------
-const pickBtn = document.getElementById("pick-btn");
-const pickResult = document.getElementById("pick-result");
-
-if (pickBtn && pickResult) {
-  let rolling = false;
-
-  pickBtn.addEventListener("click", () => {
-    if (rolling) return;
-    const pool = books.filter(book => book.status === "A ler");
-
-    pickResult.style.display = "block";
-    pickResult.innerHTML = "";
-
-    if (pool.length === 0) {
-      const empty = document.createElement("div");
-      empty.className = "pr-empty";
-      empty.textContent = "A fila de leituras está vazia — cadastre um livro com status “A ler”.";
-      pickResult.appendChild(empty);
-      return;
-    }
-
-    rolling = true;
-
-    const label = document.createElement("div");
-    label.className = "pr-label";
-    label.textContent = "O arquivo recomenda…";
-
-    const rollingTitle = document.createElement("div");
-    rollingTitle.className = "pr-title";
-
-    pickResult.append(label, rollingTitle);
-
-    let i = 0;
-    const roll = setInterval(() => {
-      rollingTitle.textContent = pool[i % pool.length].title;
-      i++;
-    }, 110);
-
-    setTimeout(() => {
-      clearInterval(roll);
-
-      const pick = pool[Math.floor(Math.random() * pool.length)];
-      pickResult.innerHTML = "";
-
-      const lab = document.createElement("div");
-      lab.className = "pr-label";
-      lab.textContent = "🎲 O arquivo recomenda";
-
-      const t = document.createElement("div");
-      t.className = "pr-title";
-      t.textContent = pick.title;
-
-      const a = document.createElement("div");
-      a.className = "pr-author";
-      a.textContent = pick.author || "";
-
-      const actions = document.createElement("div");
-      actions.className = "pr-actions";
-
-      const rv = document.createElement("button");
-      rv.type = "button";
-      rv.className = "jump-link";
-      rv.textContent = "ABRIR RESSENHA";
-      rv.addEventListener("click", () => openReviewModal(pick));
-
-      const va = document.createElement("button");
-      va.type = "button";
-      va.className = "jump-link";
-      va.textContent = "VER NO ACERVO";
-      va.addEventListener("click", () => focusBookInArchive(pick.title));
-
-      actions.append(rv, va);
-      pickResult.append(lab, t, a, actions);
-
-      rolling = false;
-    }, 1400);
-  });
-}
-
 let searchDebounceTimer = null;
 search.addEventListener("input", () => {
   clearTimeout(searchDebounceTimer);
@@ -2856,6 +2709,6 @@ renderAuthors();
 renderNotesSection();
 applyView(shelfView);
 </script>
-<!-- ============ FIM DA PARTE 5 DE 5 ============ -->
+
 </body>
 </html>
