@@ -10,6 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://moisesmop.github.io/Livros/">
 <meta property="og:image" content="https://centroparalashumanidades.udp.cl/cms/wp-content/uploads/2024/09/marx_conferencias_banner.jpg">
+<meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://moisesmop.github.io/Livros/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238f2424'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23f7f4ec' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
@@ -17,6 +18,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,450;9..144,550;9..144,650&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Biblioteca — Arquivo de Leituras",
+  "url": "https://moisesmop.github.io/Livros/",
+  "inLanguage": "pt-BR",
+  "author": { "@type": "Person", "name": "Moisés" },
+  "description": "Acervo pessoal de leituras sobre política, economia e história, com notas, resenhas e citações."
+}
+</script>
 <style>
 /* ============ Base ============ */
 :root {
@@ -967,7 +979,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 
   <div class="hero">
     <div class="hero-media" id="hero-image"></div>
-    <p class="hero-caption">Acervo do arquivo — leituras reunidas</p>
+    <p class="hero-caption" id="hero-stats"></p>
   </div>
 </div>
 
@@ -1128,6 +1140,12 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
             organização de livros, documentos, ideias e reflexões acumuladas ao longo
             do percurso.
           </p>
+          <p>
+            Cada ficha registra a edição original e a edição consultada da obra, o
+            status da leitura e, quando existem, notas críticas e citações que marcaram
+            a passagem do texto. As resenhas refletem a leitura pessoal de cada obra no
+            momento do registro.
+          </p>
           <div class="stats" id="about-stats"></div>
           <div class="cat-chart" id="cat-chart" hidden></div>
         </div>
@@ -1157,6 +1175,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
       </nav>
       <div class="footer-col">
         <p class="footer-title">Colofão</p>
+        <p class="footer-fine">Curadoria: Moisés.</p> <!-- ajuste para o nome que preferir -->
         <p class="footer-fine">Composto em Fraunces e Newsreader. Página estática, sem rastreadores.</p>
         <p class="footer-fine">Última atualização: <span id="last-updated">—</span></p>
       </div>
@@ -1211,25 +1230,45 @@ setMediaImage("about-photo", siteImages.aboutPhoto);
 // ===========================================
 // CADASTRE SEUS LIVROS E RESENHAS AQUI
 // status: "Lido" | "Lendo" | "A ler" | "Em pausa"
+// Campos vazios simplesmente não aparecem na ficha.
+// year = ano da obra original · editionYear = ano da edição consultada
 // ===========================================
 const books = [
   {
     title: "O Estado e a revolução",
+    originalTitle: "Государство и революция",
     author: "Vladimir Lenin",
     category: "Política",
-    year: "1917",
+    year: 1917,
+    editionYear: "",
+    edition: "",
+    publisher: "Edipro",
+    city: "",
+    translator: "",
+    isbn: "",
+    pages: "",
+    readDate: "",
     status: "Lido",
     cover: "https://www.edipro.com.br/wp-content/uploads/2024/05/CAPA_O-Estado-e-a-revolucao-1.png",
     pdf: "https://www.marxists.org/portugues/lenin/1917/08/estado-revolucao.pdf",
-    review: "Uma maneira abrangente sobre o Estado. ",
+    review: "Uma maneira abrangente sobre o Estado.",
     quote: "",
-    fullReview: "Um livro que mudou completamente a minha visão sobre a vida, sobre o Estado. ."
+    fullReview: "Um livro que mudou completamente a minha visão sobre a vida e sobre o Estado."
   },
   {
     title: "O Capital",
+    originalTitle: "Das Kapital",
     author: "Karl Marx",
     category: "Economia",
-    year: "1867",
+    year: 1867,
+    editionYear: "",
+    edition: "",
+    publisher: "Boitempo",
+    city: "São Paulo",
+    translator: "",
+    isbn: "",
+    pages: "",
+    readDate: "",
     status: "Em pausa",
     cover: "https://blogdaboitempo.com.br/wp-content/uploads/2013/02/o-capital_capa-provisc3b3ria_envio.jpg",
     pdf: "https://www.marxists.org/archive/marx/works/download/pdf/Capital-Volume-I.pdf",
@@ -1239,9 +1278,18 @@ const books = [
   },
   {
     title: "Do socialismo utópico ao socialismo científico",
-    author: "Engels",
+    originalTitle: "Die Entwicklung des Sozialismus von der Utopie zur Wissenschaft",
+    author: "Friedrich Engels",
     category: "Política",
-    year: "1880",
+    year: 1880,
+    editionYear: "",
+    edition: "",
+    publisher: "Boitempo",
+    city: "São Paulo",
+    translator: "",
+    isbn: "",
+    pages: "",
+    readDate: "",
     status: "Lido",
     cover: "https://blogdaboitempo.com.br/wp-content/uploads/2025/05/do-socialismo-utopico-ao-cientifico.jpg",
     pdf: "https://www.marxists.org/portugues/tematica/livros/por/pdf/50.pdf",
@@ -1250,46 +1298,82 @@ const books = [
     fullReview: "Pensamento científico que nada contra o pensamento utópico, passando por vertentes de todos os pensadores socialistas que acreditavam em uma utopia."
   },
   {
-    title: "Critica ao programa de gotha",
+    title: "Crítica ao Programa de Gotha",
+    originalTitle: "Randglossen zum Programm der deutschen Arbeiterpartei",
     author: "Karl Marx",
     category: "Política",
-    year: "1875",
+    year: 1875,
+    editionYear: "",
+    edition: "",
+    publisher: "",
+    city: "",
+    translator: "",
+    isbn: "",
+    pages: "",
+    readDate: "",
     status: "A ler",
     cover: "https://m.media-amazon.com/images/I/91uaSd1jrXL._UF1000,1000_QL80_.jpg",
     pdf: "https://www.marxists.org/portugues/marx/escolhidas/40.pdf",
     review: "Uma crítica da sociedade contemporânea.",
     quote: "",
-    fullReview: "Necessita o término da leitura."
+    fullReview: ""
   },
   {
     title: "My People Shall Live",
+    originalTitle: "",
     author: "Leila Khaled",
     category: "Política",
-    year: "1971",
+    year: 1973,
+    editionYear: "",
+    edition: "",
+    publisher: "",
+    city: "",
+    translator: "",
+    isbn: "",
+    pages: "",
+    readDate: "",
     status: "Lido",
     cover: "https://m.media-amazon.com/images/I/6170pyu8h4L.jpg",
     pdf: "https://ia601800.us.archive.org/27/items/MyPeopleShallLive/My%20People%20Shall%20Live%20by%20Leila%20Khaled.pdf",
     review: "Biografia de uma das maiores vozes palestinas.",
-    quote: "Historiadores e a mídia ocidental complacente tentam nos convencer de que o povo de Haifa abandonou a cidade enquanto o prefeito judeu clamava por coexistência e cooperação. Mesmo que presumamos que o apelo do prefeito tenha sido genuíno, isso teria impedido o derramamento de sangue e a expulsão sistemática do meu povo? Teria feito os sionistas mudarem repentinamente seu programa de conquista e subjugação dos árabes? Se o prefeito fosse sincero, por que não ordenou que suas hordas sionistas cessassem fogo? Por que não impediu o assassinato dos meus irmãos e o estupro das minhas irmãs? Se os sionistas desejavam a coexistência, por que eles e os inocentes britânicos prepararam centenas de barquinhos para transportar o povo de Haifa para Sour, Saida e Acre? Os atos sionistas foram mais eloquentes do que suas palavras. Os sionistas queriam que saíssemos de Haifa e da Palestina, e conseguiram nos forçar a partir, enquanto faziam o mundo acreditar que partimos voluntariamente. Não saímos por vontade própria, e se fizésmemos isso, que lei ou moral dava aos sionistas o direito de ocupar nossas casas e tomar nossos bens? Essa é a pergunta que o historiador realista deve responder e o fato com o qual todo judeu que se preze deve conviver",
-    fullReview: "Toda a minha irá contra esse estado genocida de israel, cada página lida me fez conceber mais revolta contra esse, suposto, país que invade e causa a morte de centenas de inocentes. Esse livro me fez ter uma noção maior do quanto a política desse país é detestável, o quão nojenta é."
+    quote: "Historiadores e a mídia ocidental complacente tentam nos convencer de que o povo de Haifa abandonou a cidade enquanto o prefeito judeu clamava por coexistência e cooperação. Mesmo que presumamos que o apelo do prefeito tenha sido genuíno, isso teria impedido o derramamento de sangue e a expulsão sistemática do meu povo? Teria feito os sionistas mudarem repentinamente seu programa de conquista e subjugação dos árabes? Se o prefeito fosse sincero, por que não ordenou que suas hordas sionistas cessassem fogo? Por que não impediu o assassinato dos meus irmãos e o estupro das minhas irmãs? Se os sionistas desejavam a coexistência, por que eles e os inocentes britânicos prepararam centenas de barquinhos para transportar o povo de Haifa para Sour, Saida e Acre? Os atos sionistas foram mais eloquentes do que suas palavras. Os sionistas queriam que saíssemos de Haifa e da Palestina, e conseguiram nos forçar a partir, enquanto faziam o mundo acreditar que partimos voluntariamente. Não saímos por vontade própria, e se fizéssemos isso, que lei ou moral dava aos sionistas o direito de ocupar nossas casas e tomar nossos bens? Essa é a pergunta que o historiador realista deve responder e o fato com o qual todo judeu que se preze deve conviver",
+    fullReview: "Toda a minha ira contra esse estado genocida de Israel, cada página lida me fez conceber mais revolta contra esse, suposto, país que invade e causa a morte de centenas de inocentes. Esse livro me fez ter uma noção maior do quanto a política desse país é detestável, o quão nojenta é."
   },
   {
     title: "Fidel Castro, biografia a duas vozes",
+    originalTitle: "Fidel Castro: biografía a dos voces",
     author: "Ignacio Ramonet",
     category: "Política",
-    year: "2006",
+    year: 2006,
+    editionYear: "",
+    edition: "",
+    publisher: "",
+    city: "",
+    translator: "",
+    isbn: "",
+    pages: "",
+    readDate: "",
     status: "Lido",
     cover: "https://m.media-amazon.com/images/I/81BPb2B7MAL.jpg",
     pdf: "https://osirredentosblog.wordpress.com/wp-content/uploads/2015/12/fidel-castro-biografia-a-dos-voces-ignacio-ramonet.pdf",
-    review: "A Vida do maior comandante da história do socialismo",
+    review: "A vida do maior comandante da história do socialismo.",
     quote: "Há pessoas que, para alguns, não morrem.",
-    fullReview: "Entro nessa leitura com a certeza que acabaria com uma visão diferente sobre fidel, e aconteceu. Vejo um humano incrível, é como ver um herói sem super poderes que existe"
+    fullReview: "Entro nessa leitura com a certeza que acabaria com uma visão diferente sobre Fidel, e aconteceu. Vejo um humano incrível, é como ver um herói sem superpoderes que existe."
   },
   {
     title: "Anticolonialismo e alternativa socialista na Palestina",
+    originalTitle: "",
     author: "Ghassan Kanafani",
     category: "Política",
-    year: "2022",
+    year: 2024,
+    editionYear: "",
+    edition: "",
+    publisher: "Expressão Popular",
+    city: "São Paulo",
+    translator: "",
+    isbn: "",
+    pages: "",
+    readDate: "",
     status: "A ler",
     cover: "https://cdn.sanity.io/images/xrrf0crg/production/931cf60234e28e893848626d896e54e6c72c2cf6-406x582.jpg",
     pdf: "https://anovademocracia.com.br/wp-content/uploads/2025/02/Ghassan-Kanafani-Anticolonialismo-e-alternativa-socialista-na-Palestina-Yasser-Jamil-Fayad-1.pdf",
@@ -1299,13 +1383,22 @@ const books = [
   },
   {
     title: "Sobre o suicídio",
+    originalTitle: "Über den Selbstmord",
     author: "Karl Marx",
     category: "Política",
-    year: "1838",
+    year: 1842,
+    editionYear: "",
+    edition: "",
+    publisher: "Boitempo",
+    city: "São Paulo",
+    translator: "",
+    isbn: "",
+    pages: "",
+    readDate: "",
     status: "A ler",
     cover: "https://m.media-amazon.com/images/I/71SRuafOwPL.jpg",
     pdf: "https://fredericolambertucci.wordpress.com/wp-content/uploads/2017/05/marx-karl-sobre-o-suicc3addio-boitempo.pdf",
-    review: "Sobre o suicídio",
+    review: "",
     quote: "",
     fullReview: ""
   }
@@ -1343,6 +1436,14 @@ function openBook(book) {
 // ===========================================
 function plural(n, singular, pluralForm) {
   return n === 1 ? singular : pluralForm;
+}
+
+// ---------- Truncagem de citações longas ----------
+const MAX_QUOTE_LEN = 320;
+
+function truncate(text, max = MAX_QUOTE_LEN) {
+  const t = (text || "").trim();
+  return t.length > max ? t.slice(0, max).trimEnd() + " […]" : t;
 }
 
 function formatMeta(book) {
@@ -1431,6 +1532,34 @@ function buildPdfLink(book) {
   link.title = "Abrir PDF em nova aba";
   link.addEventListener("click", (event) => event.stopPropagation());
   return link;
+}
+
+// ---------- Citação ABNT (copiável) ----------
+function abntCitation(book) {
+  if (!book.author && !book.title) return "";
+  let cite = book.author ? invertName(book.author).toUpperCase() + ". " : "";
+  cite += book.title + ".";
+  if (book.originalTitle) cite += " Título original: " + book.originalTitle + ".";
+  if (book.translator) cite += " Tradução: " + book.translator + ".";
+  if (book.edition) cite += " " + book.edition + " ed.";
+  const place = [book.city, book.publisher].filter(Boolean).join(": ");
+  if (place) cite += " " + place + ",";
+  if (book.year) cite += " " + book.year + ".";
+  return cite;
+}
+
+function buildAbntButton(book) {
+  const cite = abntCitation(book);
+  if (!cite) return null;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "text-link";
+  btn.textContent = "Citação ABNT";
+  btn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    copyToClipboard(cite, btn);
+  });
+  return btn;
 }
 
 // ===========================================
@@ -1869,6 +1998,22 @@ function renderBookDetail(book) {
   cat.className = "meta-caps";
   cat.textContent = formatMeta(book) || "—";
   detailMeta.appendChild(cat);
+
+  // Ficha bibliográfica: edição, editora, páginas, ISBN, data de leitura
+  [
+    book.edition && book.edition + " ed.",
+    book.editionYear && "ed. " + book.editionYear,
+    book.publisher && ((book.city ? book.city + ": " : "") + book.publisher),
+    book.pages && book.pages + " p.",
+    book.isbn && "ISBN " + book.isbn,
+    book.readDate && "Leitura: " + book.readDate
+  ].filter(Boolean).forEach(txt => {
+    const s = document.createElement("span");
+    s.className = "meta-caps";
+    s.textContent = txt;
+    detailMeta.appendChild(s);
+  });
+
   if (book.status) {
     const st = document.createElement("span");
     st.className = statusClass(book.status);
@@ -1890,6 +2035,8 @@ function renderBookDetail(book) {
   if (book.pdf) detailLinks.appendChild(buildPdfLink(book));
   const copyBtn = buildCopyButton(book);
   if (copyBtn) detailLinks.appendChild(copyBtn);
+  const abntBtn = buildAbntButton(book);
+  if (abntBtn) detailLinks.appendChild(abntBtn);
   if (book.author) {
     const authorLink = document.createElement("button");
     authorLink.type = "button";
@@ -2174,7 +2321,7 @@ function renderNotesSection() {
     if (quote) {
       const q = document.createElement("blockquote");
       q.className = "note-quote";
-      q.textContent = "\u201C" + quote + "\u201D";
+      q.textContent = "\u201C" + truncate(quote) + "\u201D";
       content.appendChild(q);
     }
 
@@ -2183,6 +2330,8 @@ function renderNotesSection() {
     if (book.pdf) links.appendChild(buildPdfLink(book));
     const copyBtn = buildCopyButton(book);
     if (copyBtn) links.appendChild(copyBtn);
+    const abntBtn = buildAbntButton(book);
+    if (abntBtn) links.appendChild(abntBtn);
 
     const openBtn = document.createElement("button");
     openBtn.type = "button";
@@ -2276,6 +2425,22 @@ function renderAboutStats() {
 }
 
 // ===========================================
+// Estatísticas do hero
+// ===========================================
+function renderHeroStats() {
+  const el = document.getElementById("hero-stats");
+  if (!el) return;
+  const areas = new Set(books.map(b => b.category).filter(Boolean));
+  const years = books.map(b => Number(b.year)).filter(Boolean);
+  const lidos = books.filter(b => b.status === "Lido").length;
+  const parts = [books.length + " " + plural(books.length, "obra", "obras")];
+  if (lidos) parts.push(lidos + " " + plural(lidos, "lido", "lidos"));
+  if (areas.size) parts.push(areas.size + " " + plural(areas.size, "área", "áreas"));
+  if (years.length) parts.push(Math.min(...years) + "–" + Math.max(...years));
+  el.textContent = parts.join(" · ");
+}
+
+// ===========================================
 // Tema claro / escuro
 // ===========================================
 const themeBtn = document.getElementById("theme-toggle");
@@ -2314,7 +2479,8 @@ if (dailyQuoteBox) {
       text: book.quote.trim(),
       author: book.author || "",
       title: book.title || ""
-    }));
+    }))
+    .map(q => ({ ...q, text: truncate(q.text) }));
 
   if (quotesPool.length) {
     dailyQuoteBox.hidden = false;
@@ -2339,6 +2505,18 @@ if (dailyQuoteBox) {
       .addEventListener("click", sortearFrase);
   }
 }
+
+// ===========================================
+// Atalho "/" foca a busca
+// ===========================================
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "/") return;
+  const tag = (document.activeElement && document.activeElement.tagName) || "";
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+  e.preventDefault();
+  showSection("acervo");
+  document.getElementById("search").focus();
+});
 
 // ===========================================
 // Inicialização
@@ -2372,6 +2550,7 @@ renderTimeline();
 renderAuthorsIndex();
 renderNotesSection();
 renderAboutStats();
+renderHeroStats();
 applyView(savedView);
 applyRoute(false);
 updateNavbar();
