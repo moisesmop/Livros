@@ -231,7 +231,7 @@ const books = [
     "fullReview": ""
   },
   {
-    "title": "O capital 2",
+    "title": "O Capital 2",
     "originalTitle": "",
     "author": "Karl Marx",
     "category": "Economia",
