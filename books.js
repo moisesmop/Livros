@@ -166,26 +166,5 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
-  },
-  {
-    "title": "Critica ao programa de Gotha",
-    "originalTitle": "",
-    "author": "Karl Marx",
-    "category": "Política",
-    "year": 1891,
-    "editionYear": "",
-    "edition": "",
-    "publisher": "",
-    "city": "",
-    "translator": "",
-    "isbn": "",
-    "pages": "",
-    "readDate": "",
-    "status": "A ler",
-    "cover": "https://blogdaboitempo.com.br/wp-content/uploads/2012/03/crc3adtica-do-programa-de-gotha.jpg",
-    "pdf": "https://www.marxists.org/portugues/marx/escolhidas/40.pdf",
-    "review": "",
-    "quote": "",
-    "fullReview": ""
   }
 ];
