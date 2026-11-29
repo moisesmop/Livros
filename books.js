@@ -229,5 +229,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O capital 2",
+    "originalTitle": "",
+    "author": "Karl Marx",
+    "category": "Economia",
+    "year": 1885,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "Em pausa",
+    "cover": "https://m.media-amazon.com/images/I/71vmUqLnfsL._AC_UF1000,1000_QL80_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/rdpayqbcuxd8hbkqpi5t9/O-capital-Livro-2-Karl-Marx-Bookwire-Brasil-S-o-Paulo-2015-Boitempo-Editorial-isbn13-9788575593622-0b44cc3be9528ad2d8e60c2a03c24e96-Anna-s-Archive.pdf?rlkey=exi5c46gcxe15pwf2v9g1hqti&st=pxidudl3&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
