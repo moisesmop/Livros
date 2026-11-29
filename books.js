@@ -34,7 +34,7 @@ const books = [
     "isbn": "",
     "pages": "",
     "readDate": "",
-    "status": "Em pausa",
+    "status": "A ler",
     "cover": "https://blogdaboitempo.com.br/wp-content/uploads/2013/02/o-capital_capa-provisc3b3ria_envio.jpg",
     "pdf": "https://www.marxists.org/archive/marx/works/download/pdf/Capital-Volume-I.pdf",
     "review": "Crítica da economia política.",
