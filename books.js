@@ -208,5 +208,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "A ordem do capital: Como economistas inventaram a austeridade e abriram caminho para o fascismo",
+    "originalTitle": "",
+    "author": "Clara Mattei",
+    "category": "Economia",
+    "year": 2022,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/8159wLWPEoL._UF1000,1000_QL80_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/9j69w7ggqyq6a6ss28kiv/A-ordem-do-capital.pdf?rlkey=5450dxdkbdqfq1djeey01srqv&st=k8imb0uq&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
