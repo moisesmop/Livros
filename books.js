@@ -292,5 +292,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "Guerrilheiras do Araguaia: os caminhos de quatro jovens militantes",
+    "originalTitle": "",
+    "author": "Iano Flávio de Souza Maia, Renata Coimbra Siqueira e Dantas e Verónica María Savignano",
+    "category": "História",
+    "year": 2004,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://www.marxists.org/portugues/tematica/livros/img/capa_guerrilheiras.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/b31msbhnobzb74ndefetn/document.pdf?rlkey=n4evmis6h75rj45tysmkp54ys&st=vaak79ag&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
