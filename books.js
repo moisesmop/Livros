@@ -334,5 +334,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "ABC do comunismo",
+    "originalTitle": "",
+    "author": "Nikolai Bukharin",
+    "category": "Política",
+    "year": 1920,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/816XJlPJe0L.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/frlyuwj1g55onhz9qfhrf/abc-do-comunismo.pdf?rlkey=0jppvlcl3kymvchvia69dyteu&st=8hhube12&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
