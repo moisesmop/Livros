@@ -166,5 +166,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "A origem do capitalismo",
+    "originalTitle": "",
+    "author": "Ellen Meiksins Wood",
+    "category": "Política",
+    "year": 1999,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://images.tcdn.com.br/img/img_prod/796789/a_origem_do_capitalismo_38535_1_48f848703a4175e674753b2aac1d8acf.png",
+    "pdf": "https://www.dropbox.com/scl/fi/uyf66m5j49r99t07hluds/09_Wood-El-M-A-origem-do-capitalismo.pdf?rlkey=ja3p6co8s8xfgar5euy62dhxi&st=8mqkh7fs&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
