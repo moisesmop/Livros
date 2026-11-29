@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -1221,6 +1220,67 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 .admin-msg.err { color: var(--accent); }
 .admin-hint { font: 400 12px var(--font-ui); color: var(--muted); margin: 0; line-height: 1.6; }
 
+/* ============ Admin: editor de obras ============ */
+.admin-picker {
+  max-width: 640px;
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 22px;
+}
+.admin-picker-label {
+  font: 600 10.5px var(--font-ui);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.admin-picker-row { display: flex; gap: 10px; }
+.admin-picker-row select.input { flex: 1; min-width: 0; }
+.admin-editing {
+  max-width: 640px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  background: var(--gold-soft);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  font-size: 14px;
+}
+.admin-editing[hidden] { display: none; }
+.admin-editing-label {
+  font: 600 10px var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.admin-editing strong { font-family: var(--font-serif); font-weight: 500; }
+.admin-editing .text-link { margin-left: auto; }
+.admin-extra { max-width: 640px; }
+.admin-extra summary {
+  cursor: pointer;
+  font: 500 13px var(--font-ui);
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+.admin-extra summary:hover { color: var(--accent); }
+.admin-extra-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  padding-top: 12px;
+}
+.admin-actions { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.admin-delete { color: var(--amber); border-bottom-color: var(--amber); }
+.admin-delete:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
 /* ============ Responsivo ============ */
 @media (max-width: 700px) {
   .navbar-inner { gap: 14px; }
@@ -1438,9 +1498,29 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 
     <section class="page-section" id="admin">
       <div class="section-head" data-reveal>
-        <h2>Adicionar obra</h2>
+        <h2>Publicar e editar</h2>
         <span class="count">área do curador</span>
       </div>
+
+      <div class="admin-picker" data-reveal>
+        <label class="admin-picker-label" for="f-edit">Editar obra existente</label>
+        <div class="admin-picker-row">
+          <select class="input" id="f-edit" aria-label="Escolher obra para editar">
+            <option value="">— Escolher obra do acervo —</option>
+          </select>
+        </div>
+        <p class="admin-hint">
+          Ao escolher uma obra, o formulário abaixo é preenchido com os dados atuais
+          para você alterar o que quiser e salvar. Também é possível excluí-la.
+        </p>
+      </div>
+
+      <div class="admin-editing" id="admin-editing" hidden>
+        <span class="admin-editing-label">Editando</span>
+        <strong id="admin-editing-title"></strong>
+        <button type="button" class="text-link" id="admin-cancel">Sair da edição</button>
+      </div>
+
       <form id="admin-form">
         <input class="input" id="f-title" placeholder="Título do livro *" required>
         <input class="input" id="f-author" placeholder="Autor">
@@ -1459,12 +1539,31 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
         <input class="input" id="f-review" placeholder="Resenha curta (opcional)">
         <textarea class="input" id="f-full" rows="4" placeholder="Resenha completa / nota de leitura (opcional)"></textarea>
         <textarea class="input" id="f-quote" rows="3" placeholder="Citação favorita (opcional)"></textarea>
+
+        <details class="admin-extra">
+          <summary>Ficha bibliográfica — edição, editora, ISBN… (opcional)</summary>
+          <div class="admin-extra-grid">
+            <input class="input" id="f-originalTitle" placeholder="Título original">
+            <input class="input" id="f-translator" placeholder="Tradutor(es)">
+            <input class="input" id="f-edition" placeholder="Nº da edição">
+            <input class="input" id="f-editionYear" placeholder="Ano desta edição">
+            <input class="input" id="f-publisher" placeholder="Editora">
+            <input class="input" id="f-city" placeholder="Cidade de publicação">
+            <input class="input" id="f-pages" placeholder="Nº de páginas">
+            <input class="input" id="f-isbn" placeholder="ISBN">
+            <input class="input" id="f-readDate" placeholder="Data da leitura (ex.: mar/2024)">
+          </div>
+        </details>
+
         <hr style="border:0; border-top:1px solid var(--line); margin:6px 0;">
         <input class="input" id="f-token" type="password" autocomplete="off" placeholder="Token do GitHub (para publicar)">
         <label class="admin-hint" style="display:flex; gap:8px; align-items:center; cursor:pointer;">
           <input type="checkbox" id="f-remember"> Lembrar o token neste navegador
         </label>
-        <button type="submit" class="text-link">Publicar no site</button>
+        <div class="admin-actions">
+          <button type="submit" class="text-link" id="f-submit">Publicar no site</button>
+          <button type="button" class="text-link admin-delete" id="f-delete" hidden>Excluir obra</button>
+        </div>
         <p class="admin-msg" id="admin-msg"></p>
         <p class="admin-hint">
           O token fica só no seu navegador e vale apenas para este repositório.
@@ -2910,7 +3009,7 @@ applyRoute(false);
 document.querySelectorAll("[data-reveal]").forEach(registerReveal);
 
 // ===========================================
-// Admin — publica obras gravando o books.js no repositório
+// Admin — publica, edita e exclui obras gravando o books.js no repositório
 // ===========================================
 const REPO_OWNER = "moisesmop";
 const REPO_NAME  = "Livros";
@@ -2921,6 +3020,13 @@ const adminForm  = document.getElementById("admin-form");
 const adminMsg   = document.getElementById("admin-msg");
 const tokenInput = document.getElementById("f-token");
 const rememberEl = document.getElementById("f-remember");
+
+const fEditSelect     = document.getElementById("f-edit");
+const adminEditingBox = document.getElementById("admin-editing");
+const adminEditingTxt = document.getElementById("admin-editing-title");
+const adminCancelBtn  = document.getElementById("admin-cancel");
+const submitBtn       = document.getElementById("f-submit");
+const deleteBtn       = document.getElementById("f-delete");
 
 try {
   const savedToken = localStorage.getItem("biblioteca-token");
@@ -2949,9 +3055,52 @@ function rerenderAll() {
   renderNotesSection();
   renderAboutStats();
   renderHeroStats();
+  populateEditSelect();
 }
 
-async function commitBooks(token, message, newBook) {
+// ---------- Leitura dos campos do formulário ----------
+function fieldVal(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : "";
+}
+function fieldNum(id) {
+  const raw = fieldVal(id);
+  if (!raw) return "";
+  const n = Number(raw);
+  return isNaN(n) ? raw : n; // mantém texto se não for número (ex.: "xii, 340")
+}
+
+function collectForm() {
+  const book = {
+    title:         fieldVal("f-title"),
+    originalTitle: fieldVal("f-originalTitle"),
+    author:        fieldVal("f-author"),
+    category:      fieldVal("f-category"),
+    year:          fieldNum("f-year"),
+    edition:       fieldNum("f-edition"),
+    editionYear:   fieldNum("f-editionYear"),
+    publisher:     fieldVal("f-publisher"),
+    city:          fieldVal("f-city"),
+    translator:    fieldVal("f-translator"),
+    isbn:          fieldVal("f-isbn"),
+    pages:         fieldNum("f-pages"),
+    readDate:      fieldVal("f-readDate"),
+    status:        document.getElementById("f-status").value,
+    cover:         fieldVal("f-cover"),
+    pdf:           fieldVal("f-pdf"),
+    review:        fieldVal("f-review"),
+    quote:         fieldVal("f-quote"),
+    fullReview:    fieldVal("f-full")
+  };
+  ["cover", "pdf"].forEach(k => {
+    if (book[k] && !/^https?:\/\//i.test(book[k])) book[k] = "https://" + book[k];
+  });
+  return book;
+}
+
+// Grava o books.js no repositório.
+// newBook → obra a adicionar/salvar; oldBook → versão anterior (edição ou exclusão)
+async function commitBooks(token, message, newBook, oldBook) {
   const api = "https://api.github.com/repos/" + REPO_OWNER + "/" + REPO_NAME + "/contents/" + DATA_PATH;
   const headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" };
 
@@ -2964,11 +3113,16 @@ async function commitBooks(token, message, newBook) {
     try { remote = parseBooksJs(base64ToUtf8(data.content)); } catch (e) {}
   }
 
-  // Mescla remoto + esta sessão + o novo livro (sem duplicar título+autor)
+  // Mescla remoto + esta sessão (sem duplicar título+autor)
   const keyOf = b => ((b.title || "") + "|" + (b.author || "")).toLowerCase();
   const map = new Map();
   remote.forEach(b => map.set(keyOf(b), b));
-  books.forEach(b => { const copy = Object.assign({}, b); delete copy.slug; map.set(keyOf(copy), copy); });
+  if (oldBook) map.delete(keyOf(oldBook)); // edição/exclusão: tira a versão antiga
+  books.forEach(b => {
+    const copy = Object.assign({}, b);
+    delete copy.slug;
+    map.set(keyOf(copy), copy);
+  });
   if (newBook) map.set(keyOf(newBook), newBook);
 
   const payload = {
@@ -2985,6 +3139,96 @@ async function commitBooks(token, message, newBook) {
   }
 }
 
+// ---------- Modo de edição ----------
+let editingBook = null; // referência ao objeto dentro de `books`
+let editList = [];      // ordem usada no <select>
+
+function populateEditSelect() {
+  editList = [...books].sort((a, b) =>
+    (a.title || "").localeCompare(b.title || "", "pt-BR")
+  );
+  const current = editingBook;
+  fEditSelect.innerHTML = "";
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "— Escolher obra do acervo —";
+  fEditSelect.appendChild(placeholder);
+  editList.forEach((b, i) => {
+    const o = document.createElement("option");
+    o.value = String(i);
+    o.textContent = b.title + (b.author ? " — " + b.author : "");
+    fEditSelect.appendChild(o);
+  });
+  if (current) {
+    const idx = editList.indexOf(current);
+    fEditSelect.value = idx === -1 ? "" : String(idx);
+  }
+}
+
+function fillForm(book) {
+  [
+    ["f-title", "title"], ["f-originalTitle", "originalTitle"],
+    ["f-author", "author"], ["f-category", "category"],
+    ["f-year", "year"], ["f-edition", "edition"], ["f-editionYear", "editionYear"],
+    ["f-publisher", "publisher"], ["f-city", "city"],
+    ["f-translator", "translator"], ["f-isbn", "isbn"], ["f-pages", "pages"],
+    ["f-readDate", "readDate"], ["f-cover", "cover"], ["f-pdf", "pdf"],
+    ["f-review", "review"], ["f-full", "fullReview"], ["f-quote", "quote"]
+  ].forEach(([id, prop]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const v = book[prop];
+    el.value = (v === undefined || v === null) ? "" : String(v);
+  });
+  document.getElementById("f-status").value = book.status || "Lido";
+}
+
+function startEdit(book) {
+  editingBook = book;
+  fillForm(book);
+  adminEditingBox.hidden = false;
+  adminEditingTxt.textContent = book.title + (book.author ? " — " + book.author : "");
+  submitBtn.textContent = "Salvar alterações";
+  deleteBtn.hidden = false;
+  adminMsg.textContent = "";
+  adminForm.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+}
+
+function exitEdit() {
+  editingBook = null;
+  adminEditingBox.hidden = true;
+  submitBtn.textContent = "Publicar no site";
+  deleteBtn.hidden = true;
+  fEditSelect.value = "";
+  const tok = tokenInput.value;
+  const rem = rememberEl.checked;
+  adminForm.reset();
+  tokenInput.value = tok;
+  rememberEl.checked = rem;
+}
+
+fEditSelect.addEventListener("change", () => {
+  const idx = Number(fEditSelect.value);
+  if (fEditSelect.value === "" || isNaN(idx) || !editList[idx]) {
+    exitEdit();
+    return;
+  }
+  startEdit(editList[idx]);
+});
+
+adminCancelBtn.addEventListener("click", () => {
+  exitEdit();
+  adminMsg.textContent = "";
+});
+
+function saveTokenPreference(token) {
+  try {
+    if (rememberEl.checked) localStorage.setItem("biblioteca-token", token);
+    else localStorage.removeItem("biblioteca-token");
+  } catch (e) {}
+}
+
+// ---------- Enviar: adicionar OU salvar alterações ----------
 adminForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const token = tokenInput.value.trim();
@@ -2993,54 +3237,104 @@ adminForm.addEventListener("submit", async (event) => {
     adminMsg.className = "admin-msg err";
     return;
   }
-  try {
-    if (rememberEl.checked) {
-      localStorage.setItem("biblioteca-token", token);
-    } else {
-      localStorage.removeItem("biblioteca-token");
-    }
-  } catch (e) {}
+  saveTokenPreference(token);
 
   const rememberWas = rememberEl.checked;
-
-  const newBook = {
-    title: document.getElementById("f-title").value.trim(),
-    originalTitle: "",
-    author: document.getElementById("f-author").value.trim(),
-    category: document.getElementById("f-category").value.trim(),
-    year: Number(document.getElementById("f-year").value) || "",
-    editionYear: "", edition: "", publisher: "", city: "", translator: "",
-    isbn: "", pages: "", readDate: "",
-    status: document.getElementById("f-status").value,
-    cover: document.getElementById("f-cover").value.trim(),
-    pdf: document.getElementById("f-pdf").value.trim(),
-    review: document.getElementById("f-review").value.trim(),
-    quote: document.getElementById("f-quote").value.trim(),
-    fullReview: document.getElementById("f-full").value.trim()
-  };
-  ["cover", "pdf"].forEach(k => {
-    if (newBook[k] && !/^https?:\/\//i.test(newBook[k])) newBook[k] = "https://" + newBook[k];
-  });
+  const data = collectForm();
+  let before = null;
 
   adminMsg.textContent = "Publicando no GitHub…";
   adminMsg.className = "admin-msg";
 
   try {
-    await commitBooks(token, "Adiciona obra: " + newBook.title, newBook);
-    books.push(newBook);
-    registerBookSlug(newBook);
-    rerenderAll();
-    adminMsg.textContent = "✅ Publicado! O site atualiza sozinho em 1–2 minutos.";
-    adminMsg.className = "admin-msg ok";
-    adminForm.reset();
-    tokenInput.value = token;
-    rememberEl.checked = rememberWas;
+    if (editingBook) {
+      // ---- SALVAR ALTERAÇÕES ----
+      before = Object.assign({}, editingBook);
+      Object.assign(editingBook, data);
+
+      const forCommit = Object.assign({}, editingBook);
+      delete forCommit.slug;
+      const beforeCopy = Object.assign({}, before);
+      delete beforeCopy.slug;
+
+      await commitBooks(token, "Edita obra: " + (data.title || before.title), forCommit, beforeCopy);
+
+      // Recalcula o slug local (o título pode ter mudado)
+      const oldSlug = editingBook.slug;
+      if (oldSlug && bookBySlug.get(oldSlug) === editingBook) bookBySlug.delete(oldSlug);
+      delete editingBook.slug;
+      registerBookSlug(editingBook);
+
+      rerenderAll();
+      exitEdit();
+      adminMsg.textContent = "✅ Alterações salvas! O site atualiza sozinho em 1–2 minutos.";
+      adminMsg.className = "admin-msg ok";
+    } else {
+      // ---- ADICIONAR NOVA OBRA ----
+      if (!data.title) {
+        adminMsg.textContent = "O título do livro é obrigatório.";
+        adminMsg.className = "admin-msg err";
+        return;
+      }
+      await commitBooks(token, "Adiciona obra: " + data.title, data);
+      books.push(data);
+      registerBookSlug(data);
+      rerenderAll();
+      adminForm.reset();
+      tokenInput.value = token;
+      rememberEl.checked = rememberWas;
+      adminMsg.textContent = "✅ Publicado! O site atualiza sozinho em 1–2 minutos.";
+      adminMsg.className = "admin-msg ok";
+    }
   } catch (err) {
+    // Edição falhou → desfaz as mudanças locais para manter o site coerente
+    if (editingBook && before) {
+      Object.assign(editingBook, before);
+      if (before.slug) bookBySlug.set(before.slug, editingBook);
+      rerenderAll();
+    }
     adminMsg.textContent = "❌ Não foi possível publicar: " + err.message;
     adminMsg.className = "admin-msg err";
   }
 });
 
+// ---------- Excluir obra ----------
+deleteBtn.addEventListener("click", async () => {
+  const book = editingBook;
+  if (!book) return;
+  const token = tokenInput.value.trim();
+  if (!token) {
+    adminMsg.textContent = "Cole o seu token do GitHub para excluir.";
+    adminMsg.className = "admin-msg err";
+    return;
+  }
+  if (!confirm("Excluir “" + book.title + "” do acervo?\nA exclusão será publicada no GitHub.")) return;
+
+  saveTokenPreference(token);
+  const idx = books.indexOf(book);
+  const snapshot = Object.assign({}, book);
+  delete snapshot.slug;
+
+  adminMsg.textContent = "Excluindo do GitHub…";
+  adminMsg.className = "admin-msg";
+
+  if (idx !== -1) books.splice(idx, 1);
+  try {
+    await commitBooks(token, "Remove obra: " + book.title, null, snapshot);
+    if (book.slug && bookBySlug.get(book.slug) === book) bookBySlug.delete(book.slug);
+    exitEdit();
+    rerenderAll();
+    adminMsg.textContent = "✅ Obra excluída! O site atualiza sozinho em 1–2 minutos.";
+    adminMsg.className = "admin-msg ok";
+  } catch (err) {
+    if (idx !== -1) books.splice(idx, 0, book); // desfaz a exclusão local
+    rerenderAll();
+    adminMsg.textContent = "❌ Não foi possível excluir: " + err.message;
+    adminMsg.className = "admin-msg err";
+  }
+});
+
+populateEditSelect();
 refreshScrollMetrics();
 onScrollFrame();
 updateNavbar();
