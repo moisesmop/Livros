@@ -857,6 +857,51 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 }
 .text-link:hover { color: var(--accent-strong); border-bottom-color: var(--accent-strong); transform: translateY(-1px); }
 
+/* ============ Leitor de PDF integrado (Dropbox) ============ */
+.pdf-reader {
+  margin-top: 28px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+.pdf-reader-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.pdf-reader-title {
+  margin: 0;
+  font: 600 11px var(--font-ui);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pdf-reader-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.pdf-reader-frame {
+  display: block;
+  width: 100%;
+  height: min(78vh, 900px);
+  min-height: 480px;
+  border: 0;
+  background: #eee;
+}
+.pdf-reader-hint {
+  margin: 0;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 400 11px/1.6 var(--font-ui);
+}
+@media (max-width: 600px) {
+  .pdf-reader-frame { height: 72vh; min-height: 420px; }
+}
+
 /* ============ Cronologia por década ============ */
 .era {
   display: grid;
@@ -1460,6 +1505,17 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
           <blockquote class="note-quote" id="detail-quote" hidden></blockquote>
           <div class="detail-review" id="detail-review"></div>
           <div class="detail-links" id="detail-links"></div>
+          <section class="pdf-reader" id="pdf-reader" hidden aria-label="Leitor de PDF">
+            <div class="pdf-reader-head">
+              <p class="pdf-reader-title" id="pdf-reader-title">Leitura do livro</p>
+              <div class="pdf-reader-actions">
+                <a class="text-link" id="pdf-reader-external" href="#" target="_blank" rel="noopener">Abrir no Dropbox</a>
+                <button type="button" class="text-link" id="pdf-reader-close">Fechar leitor</button>
+              </div>
+            </div>
+            <iframe class="pdf-reader-frame" id="pdf-reader-frame" title="Visualizador de PDF" loading="lazy" allow="fullscreen"></iframe>
+            <p class="pdf-reader-hint">O arquivo é exibido pelo Dropbox. Se a visualização incorporada não carregar, use “Abrir no Dropbox”.</p>
+          </section>
           <div class="detail-more" id="detail-more" hidden>
             <p class="meta-caps meta-caps--accent">Outras obras do autor</p>
             <ul class="index-works" id="detail-works"></ul>
@@ -1535,7 +1591,8 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
           </select>
         </div>
         <input class="input" id="f-cover" placeholder="Link da capa (https://…)">
-        <input class="input" id="f-pdf" placeholder="Link do PDF (https://…)">
+        <input class="input" id="f-pdf" type="url" placeholder="Link compartilhado do PDF no Dropbox (https://…)">
+        <p class="admin-hint">Cole o link compartilhado do Dropbox. O leitor integrado tentará exibir o PDF dentro da ficha do livro.</p>
         <input class="input" id="f-review" placeholder="Resenha curta (opcional)">
         <textarea class="input" id="f-full" rows="4" placeholder="Resenha completa / nota de leitura (opcional)"></textarea>
         <textarea class="input" id="f-quote" rows="3" placeholder="Citação favorita (opcional)"></textarea>
@@ -1891,17 +1948,55 @@ function buildCopyButton(book) {
   return btn;
 }
 
-// ---------- Link do PDF (abre em nova aba) ----------
+// ---------- Leitor de PDF integrado (Dropbox) ----------
+const pdfReader = document.getElementById("pdf-reader");
+const pdfReaderFrame = document.getElementById("pdf-reader-frame");
+const pdfReaderTitle = document.getElementById("pdf-reader-title");
+const pdfReaderExternal = document.getElementById("pdf-reader-external");
+const pdfReaderClose = document.getElementById("pdf-reader-close");
+
+function dropboxPreviewUrl(url) {
+  const value = (url || "").trim();
+  if (!value) return "";
+  try {
+    const parsed = new URL(value);
+    if (!/(^|\.)dropbox\.com$/i.test(parsed.hostname)) return value;
+    parsed.searchParams.delete("dl");
+    parsed.searchParams.set("raw", "1");
+    return parsed.toString();
+  } catch (e) {
+    return value;
+  }
+}
+
+function openPdfReader(book) {
+  if (!book || !book.pdf) return;
+  const url = dropboxPreviewUrl(book.pdf);
+  pdfReaderTitle.textContent = "Leitura — " + (book.title || "PDF");
+  pdfReaderExternal.href = book.pdf;
+  pdfReaderFrame.src = url;
+  pdfReader.hidden = false;
+  pdfReader.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+}
+
+function closePdfReader() {
+  pdfReaderFrame.src = "about:blank";
+  pdfReader.hidden = true;
+}
+
+pdfReaderClose.addEventListener("click", closePdfReader);
+
 function buildPdfLink(book) {
-  const link = document.createElement("a");
-  link.className = "text-link";
-  link.href = book.pdf;
-  link.target = "_blank";
-  link.rel = "noopener";
-  link.textContent = "Abrir PDF";
-  link.title = "Abrir PDF em nova aba";
-  link.addEventListener("click", (event) => event.stopPropagation());
-  return link;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "text-link";
+  button.textContent = "Ler livro no site";
+  button.title = "Abrir o PDF no leitor integrado";
+  button.addEventListener("click", (event) => {
+    event.stopPropagation();
+    openPdfReader(book);
+  });
+  return button;
 }
 
 // ---------- Citação ABNT (copiável) ----------
@@ -2393,6 +2488,7 @@ function goToAuthorEntry(author) {
 }
 
 function renderBookDetail(book) {
+  closePdfReader();
   detailCover.innerHTML = "";
   detailLinks.innerHTML = "";
   detailMore.hidden = true;
