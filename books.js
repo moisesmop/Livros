@@ -313,5 +313,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "A transição do feudalismo para o capitalismo",
+    "originalTitle": "",
+    "author": "Maurice Dobb, Paul Sweezy, Kohachiro Takahashi, Rodney Hilton, Christopher Hill, Georges Lefebvre, Giuliano Procacci, Eric Hobsbawm e John Merrington.",
+    "category": "Política",
+    "year": 2004,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/61YnTynuxgL._AC_UF1000,1000_QL80_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/dn8r1khvf2kwbauy16xf1/A-transi-o-do-feudalismo-para-o-capitalismo.pdf?rlkey=13b06vfbqhz00vn8xqo4t6zd7&st=lszur4a4&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
