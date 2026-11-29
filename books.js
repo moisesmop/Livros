@@ -187,5 +187,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "Bolchevismo e Estalinismo Sobre a questão das raízes teóricas e históricas da IV Internacional",
+    "originalTitle": "",
+    "author": "Leon Trotsky",
+    "category": "História",
+    "year": 1937,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Leon_Trotsky_1918_%283x4_rotated_cropped_b%29.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/ntv9i6tyyil0bfpwortni/100-anos-da-revolu-o-russa.pdf?rlkey=zqt4dcgrvn16cu7phhgvsngrt&st=b3c2dbss&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
