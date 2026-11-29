@@ -355,5 +355,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "As lutas de classes na França",
+    "originalTitle": "Die Klassenkämpfe in Frankreich 1848 bis 1850",
+    "author": "Karl Marx",
+    "category": "Política",
+    "year": 1895,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": 157,
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://blogdaboitempo.com.br/wp-content/uploads/2012/09/lutas-de-classes-na-franc3a7a_capa-alta1.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/o8hmef5z4hfwsu072rvio/As-lutas-de-classes-na-Fran-a.pdf?rlkey=joyei6y3lzxa2arshyzbjxkpl&st=usxw9pna&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
