@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -1209,6 +1210,17 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   color: var(--muted);
 }
 
+/* ============ Admin ============ */
+#admin-form { display: grid; gap: 14px; max-width: 640px; }
+#admin-form textarea.input { resize: vertical; font-family: var(--font-ui); }
+.admin-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.admin-row .input { flex: 1; min-width: 120px; }
+.admin-row select.input { flex: 0 0 auto; }
+.admin-msg { font: 500 13px var(--font-ui); margin: 0; }
+.admin-msg.ok { color: var(--green); }
+.admin-msg.err { color: var(--accent); }
+.admin-hint { font: 400 12px var(--font-ui); color: var(--muted); margin: 0; line-height: 1.6; }
+
 /* ============ Responsivo ============ */
 @media (max-width: 700px) {
   .navbar-inner { gap: 14px; }
@@ -1263,6 +1275,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
       <a href="#autores" class="nav-link" data-section="autores">Autores</a>
       <a href="#resenhas" class="nav-link" data-section="resenhas">Notas e resenhas</a>
       <a href="#sobre" class="nav-link" data-section="sobre">Sobre</a>
+      <a href="#admin" class="nav-link" data-section="admin">Admin</a>
     </nav>
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1423,6 +1436,43 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
       </div>
     </section>
 
+    <section class="page-section" id="admin">
+      <div class="section-head" data-reveal>
+        <h2>Adicionar obra</h2>
+        <span class="count">área do curador</span>
+      </div>
+      <form id="admin-form">
+        <input class="input" id="f-title" placeholder="Título do livro *" required>
+        <input class="input" id="f-author" placeholder="Autor">
+        <div class="admin-row">
+          <input class="input" id="f-category" placeholder="Área (Política, Economia, História…)">
+          <input class="input" id="f-year" type="number" placeholder="Ano" min="0">
+          <select class="input" id="f-status" aria-label="Situação">
+            <option>Lido</option>
+            <option>Lendo</option>
+            <option>A ler</option>
+            <option>Em pausa</option>
+          </select>
+        </div>
+        <input class="input" id="f-cover" placeholder="Link da capa (https://…)">
+        <input class="input" id="f-pdf" placeholder="Link do PDF (https://…)">
+        <input class="input" id="f-review" placeholder="Resenha curta (opcional)">
+        <textarea class="input" id="f-full" rows="4" placeholder="Resenha completa / nota de leitura (opcional)"></textarea>
+        <textarea class="input" id="f-quote" rows="3" placeholder="Citação favorita (opcional)"></textarea>
+        <hr style="border:0; border-top:1px solid var(--line); margin:6px 0;">
+        <input class="input" id="f-token" type="password" autocomplete="off" placeholder="Token do GitHub (para publicar)">
+        <label class="admin-hint" style="display:flex; gap:8px; align-items:center; cursor:pointer;">
+          <input type="checkbox" id="f-remember"> Lembrar o token neste navegador
+        </label>
+        <button type="submit" class="text-link">Publicar no site</button>
+        <p class="admin-msg" id="admin-msg"></p>
+        <p class="admin-hint">
+          O token fica só no seu navegador e vale apenas para este repositório.
+          Após publicar, o site leva de 1 a 2 minutos para atualizar (GitHub Pages recompilando).
+        </p>
+      </form>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -1461,6 +1511,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   </svg>
 </button>
 
+<script src="books.js"></script>
 <script>
 // ===========================================
 // IMAGENS FIXAS DO SITE (troque os links aqui)
@@ -1507,181 +1558,10 @@ setMediaImage("hero-image", siteImages.heroImage);
 setMediaImage("about-photo", siteImages.aboutPhoto);
 
 // ===========================================
-// CADASTRE SEUS LIVROS E RESENHAS AQUI
-// status: "Lido" | "Lendo" | "A ler" | "Em pausa"
-// Campos vazios simplesmente não aparecem na ficha.
-// year = ano da obra original · editionYear = ano da edição consultada
+// O acervo de livros agora vive no arquivo books.js
+// (carregado logo acima deste script) e é atualizado
+// pelo formulário Admin (#admin) do site.
 // ===========================================
-const books = [
-  {
-    title: "O Estado e a revolução",
-    originalTitle: "Государство и революция",
-    author: "Vladimir Lenin",
-    category: "Política",
-    year: 1917,
-    editionYear: "",
-    edition: "",
-    publisher: "Edipro",
-    city: "",
-    translator: "",
-    isbn: "",
-    pages: "",
-    readDate: "",
-    status: "Lido",
-    cover: "https://www.edipro.com.br/wp-content/uploads/2024/05/CAPA_O-Estado-e-a-revolucao-1.png",
-    pdf: "https://www.marxists.org/portugues/lenin/1917/08/estado-revolucao.pdf",
-    review: "Uma maneira abrangente sobre o Estado.",
-    quote: "",
-    fullReview: "Um livro que mudou completamente a minha visão sobre a vida e sobre o Estado."
-  },
-  {
-    title: "O Capital",
-    originalTitle: "Das Kapital",
-    author: "Karl Marx",
-    category: "Economia",
-    year: 1867,
-    editionYear: "",
-    edition: "",
-    publisher: "Boitempo",
-    city: "São Paulo",
-    translator: "",
-    isbn: "",
-    pages: "",
-    readDate: "",
-    status: "Em pausa",
-    cover: "https://blogdaboitempo.com.br/wp-content/uploads/2013/02/o-capital_capa-provisc3b3ria_envio.jpg",
-    pdf: "https://www.marxists.org/archive/marx/works/download/pdf/Capital-Volume-I.pdf",
-    review: "Crítica da economia política.",
-    quote: "",
-    fullReview: "Crítica da economia política que parte da mercadoria para investigar o valor, o trabalho excedente e a dinâmica histórica da acumulação capitalista."
-  },
-  {
-    title: "Do socialismo utópico ao socialismo científico",
-    originalTitle: "Die Entwicklung des Sozialismus von der Utopie zur Wissenschaft",
-    author: "Friedrich Engels",
-    category: "Política",
-    year: 1880,
-    editionYear: "",
-    edition: "",
-    publisher: "Boitempo",
-    city: "São Paulo",
-    translator: "",
-    isbn: "",
-    pages: "",
-    readDate: "",
-    status: "Lido",
-    cover: "https://blogdaboitempo.com.br/wp-content/uploads/2025/05/do-socialismo-utopico-ao-cientifico.jpg",
-    pdf: "https://www.marxists.org/portugues/tematica/livros/por/pdf/50.pdf",
-    review: "Introdução ao pensamento científico socialista.",
-    quote: "O modo capitalista de produção, ao converter mais e mais em proletários a imensa maioria dos indivíduos de cada país, cria a força que, se não quiser perecer, está obrigada a fazer essa revolução.",
-    fullReview: "Pensamento científico que nada contra o pensamento utópico, passando por vertentes de todos os pensadores socialistas que acreditavam em uma utopia."
-  },
-  {
-    title: "Crítica ao Programa de Gotha",
-    originalTitle: "Randglossen zum Programm der deutschen Arbeiterpartei",
-    author: "Karl Marx",
-    category: "Política",
-    year: 1875,
-    editionYear: "",
-    edition: "",
-    publisher: "",
-    city: "",
-    translator: "",
-    isbn: "",
-    pages: "",
-    readDate: "",
-    status: "A ler",
-    cover: "https://m.media-amazon.com/images/I/91uaSd1jrXL._UF1000,1000_QL80_.jpg",
-    pdf: "https://www.marxists.org/portugues/marx/escolhidas/40.pdf",
-    review: "Uma crítica da sociedade contemporânea.",
-    quote: "",
-    fullReview: ""
-  },
-  {
-    title: "My People Shall Live",
-    originalTitle: "",
-    author: "Leila Khaled",
-    category: "Política",
-    year: 1973,
-    editionYear: "",
-    edition: "",
-    publisher: "",
-    city: "",
-    translator: "",
-    isbn: "",
-    pages: "",
-    readDate: "",
-    status: "Lido",
-    cover: "https://m.media-amazon.com/images/I/6170pyu8h4L.jpg",
-    pdf: "https://ia601800.us.archive.org/27/items/MyPeopleShallLive/My%20People%20Shall%20Live%20by%20Leila%20Khaled.pdf",
-    review: "Biografia de uma das maiores vozes palestinas.",
-    quote: "Historiadores e a mídia ocidental complacente tentam nos convencer de que o povo de Haifa abandonou a cidade enquanto o prefeito judeu clamava por coexistência e cooperação. Mesmo que presumamos que o apelo do prefeito tenha sido genuíno, isso teria impedido o derramamento de sangue e a expulsão sistemática do meu povo? Teria feito os sionistas mudarem repentinamente seu programa de conquista e subjugação dos árabes? Se o prefeito fosse sincero, por que não ordenou que suas hordas sionistas cessassem fogo? Por que não impediu o assassinato dos meus irmãos e o estupro das minhas irmãs? Se os sionistas desejavam a coexistência, por que eles e os inocentes britânicos prepararam centenas de barquinhos para transportar o povo de Haifa para Sour, Saida e Acre? Os atos sionistas foram mais eloquentes do que suas palavras. Os sionistas queriam que saíssemos de Haifa e da Palestina, e conseguiram nos forçar a partir, enquanto faziam o mundo acreditar que partimos voluntariamente. Não saímos por vontade própria, e se fizéssemos isso, que lei ou moral dava aos sionistas o direito de ocupar nossas casas e tomar nossos bens? Essa é a pergunta que o historiador realista deve responder e o fato com o qual todo judeu que se preze deve conviver",
-    fullReview: "Toda a minha ira contra esse estado genocida de Israel, cada página lida me fez conceber mais revolta contra esse, suposto, país que invade e causa a morte de centenas de inocentes. Esse livro me fez ter uma noção maior do quanto a política desse país é detestável, o quão nojenta é."
-  },
-  {
-    title: "Fidel Castro, biografia a duas vozes",
-    originalTitle: "Fidel Castro: biografía a dos voces",
-    author: "Ignacio Ramonet",
-    category: "Política",
-    year: 2006,
-    editionYear: "",
-    edition: "",
-    publisher: "",
-    city: "",
-    translator: "",
-    isbn: "",
-    pages: "",
-    readDate: "",
-    status: "Lido",
-    cover: "https://m.media-amazon.com/images/I/81BPb2B7MAL.jpg",
-    pdf: "https://osirredentosblog.wordpress.com/wp-content/uploads/2015/12/fidel-castro-biografia-a-dos-voces-ignacio-ramonet.pdf",
-    review: "A vida do maior comandante da história do socialismo.",
-    quote: "Há pessoas que, para alguns, não morrem.",
-    fullReview: "Entro nessa leitura com a certeza que acabaria com uma visão diferente sobre Fidel, e aconteceu. Vejo um humano incrível, é como ver um herói sem superpoderes que existe."
-  },
-  {
-    title: "Anticolonialismo e alternativa socialista na Palestina",
-    originalTitle: "",
-    author: "Ghassan Kanafani",
-    category: "Política",
-    year: 2024,
-    editionYear: "",
-    edition: "",
-    publisher: "Expressão Popular",
-    city: "São Paulo",
-    translator: "",
-    isbn: "",
-    pages: "",
-    readDate: "",
-    status: "A ler",
-    cover: "https://cdn.sanity.io/images/xrrf0crg/production/931cf60234e28e893848626d896e54e6c72c2cf6-406x582.jpg",
-    pdf: "https://anovademocracia.com.br/wp-content/uploads/2025/02/Ghassan-Kanafani-Anticolonialismo-e-alternativa-socialista-na-Palestina-Yasser-Jamil-Fayad-1.pdf",
-    review: "",
-    quote: "",
-    fullReview: ""
-  },
-  {
-    title: "Sobre o suicídio",
-    originalTitle: "Über den Selbstmord",
-    author: "Karl Marx",
-    category: "Política",
-    year: 1842,
-    editionYear: "",
-    edition: "",
-    publisher: "Boitempo",
-    city: "São Paulo",
-    translator: "",
-    isbn: "",
-    pages: "",
-    readDate: "",
-    status: "A ler",
-    cover: "https://m.media-amazon.com/images/I/71SRuafOwPL.jpg",
-    pdf: "https://fredericolambertucci.wordpress.com/wp-content/uploads/2017/05/marx-karl-sobre-o-suicc3addio-boitempo.pdf",
-    review: "",
-    quote: "",
-    fullReview: ""
-  }
-];
 
 // ===========================================
 // Slugs e índice de obras (deep links)
@@ -1698,13 +1578,14 @@ function slugify(text) {
 }
 
 const bookBySlug = new Map();
-books.forEach(book => {
+function registerBookSlug(book) {
   const base = slugify(book.title);
   let slug = base, i = 2;
   while (bookBySlug.has(slug)) slug = base + "-" + i++;
   book.slug = slug;
   bookBySlug.set(slug, book);
-});
+}
+books.forEach(registerBookSlug);
 
 function openBook(book) {
   window.location.hash = "livro=" + book.slug;
@@ -1957,7 +1838,7 @@ function buildAbntButton(book) {
 // ===========================================
 const navLinks = document.querySelectorAll(".nav-link");
 const pageSections = document.querySelectorAll(".page-section");
-const validSections = ["acervo", "cronologia", "autores", "resenhas", "sobre"];
+const validSections = ["acervo", "cronologia", "autores", "resenhas", "sobre", "admin"];
 const mainEl = document.querySelector("main");
 
 let currentSection = "acervo";
@@ -3027,6 +2908,138 @@ applyRoute(false);
 
 // Registra os elementos estáticos marcados com data-reveal no HTML
 document.querySelectorAll("[data-reveal]").forEach(registerReveal);
+
+// ===========================================
+// Admin — publica obras gravando o books.js no repositório
+// ===========================================
+const REPO_OWNER = "moisesmop";
+const REPO_NAME  = "Livros";
+const BRANCH     = "main";   // troque para "master" se for o seu branch
+const DATA_PATH  = "books.js";
+
+const adminForm  = document.getElementById("admin-form");
+const adminMsg   = document.getElementById("admin-msg");
+const tokenInput = document.getElementById("f-token");
+const rememberEl = document.getElementById("f-remember");
+
+try {
+  const savedToken = localStorage.getItem("biblioteca-token");
+  if (savedToken) {
+    tokenInput.value = savedToken;
+    rememberEl.checked = true;
+  }
+} catch (e) {}
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin);
+}
+function base64ToUtf8(b64) {
+  return new TextDecoder().decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+}
+function parseBooksJs(text) {
+  return JSON.parse(text.slice(text.indexOf("["), text.lastIndexOf("]") + 1));
+}
+function rerenderAll() {
+  renderCatalog();
+  renderTimeline();
+  renderAuthorsIndex();
+  renderNotesSection();
+  renderAboutStats();
+  renderHeroStats();
+}
+
+async function commitBooks(token, message, newBook) {
+  const api = "https://api.github.com/repos/" + REPO_OWNER + "/" + REPO_NAME + "/contents/" + DATA_PATH;
+  const headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" };
+
+  // Lê o books.js mais recente do repositório (SHA + conteúdo)
+  let sha, remote = [];
+  const res = await fetch(api + "?ref=" + BRANCH, { headers });
+  if (res.ok) {
+    const data = await res.json();
+    sha = data.sha;
+    try { remote = parseBooksJs(base64ToUtf8(data.content)); } catch (e) {}
+  }
+
+  // Mescla remoto + esta sessão + o novo livro (sem duplicar título+autor)
+  const keyOf = b => ((b.title || "") + "|" + (b.author || "")).toLowerCase();
+  const map = new Map();
+  remote.forEach(b => map.set(keyOf(b), b));
+  books.forEach(b => { const copy = Object.assign({}, b); delete copy.slug; map.set(keyOf(copy), copy); });
+  if (newBook) map.set(keyOf(newBook), newBook);
+
+  const payload = {
+    message: message,
+    branch: BRANCH,
+    content: utf8ToBase64("const books = " + JSON.stringify([...map.values()], null, 2) + ";")
+  };
+  if (sha) payload.sha = sha; // obrigatório para sobrescrever
+
+  const put = await fetch(api, { method: "PUT", headers, body: JSON.stringify(payload) });
+  if (!put.ok) {
+    const err = await put.json().catch(() => ({}));
+    throw new Error(err.message || ("HTTP " + put.status));
+  }
+}
+
+adminForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const token = tokenInput.value.trim();
+  if (!token) {
+    adminMsg.textContent = "Cole o seu token do GitHub para publicar.";
+    adminMsg.className = "admin-msg err";
+    return;
+  }
+  try {
+    if (rememberEl.checked) {
+      localStorage.setItem("biblioteca-token", token);
+    } else {
+      localStorage.removeItem("biblioteca-token");
+    }
+  } catch (e) {}
+
+  const rememberWas = rememberEl.checked;
+
+  const newBook = {
+    title: document.getElementById("f-title").value.trim(),
+    originalTitle: "",
+    author: document.getElementById("f-author").value.trim(),
+    category: document.getElementById("f-category").value.trim(),
+    year: Number(document.getElementById("f-year").value) || "",
+    editionYear: "", edition: "", publisher: "", city: "", translator: "",
+    isbn: "", pages: "", readDate: "",
+    status: document.getElementById("f-status").value,
+    cover: document.getElementById("f-cover").value.trim(),
+    pdf: document.getElementById("f-pdf").value.trim(),
+    review: document.getElementById("f-review").value.trim(),
+    quote: document.getElementById("f-quote").value.trim(),
+    fullReview: document.getElementById("f-full").value.trim()
+  };
+  ["cover", "pdf"].forEach(k => {
+    if (newBook[k] && !/^https?:\/\//i.test(newBook[k])) newBook[k] = "https://" + newBook[k];
+  });
+
+  adminMsg.textContent = "Publicando no GitHub…";
+  adminMsg.className = "admin-msg";
+
+  try {
+    await commitBooks(token, "Adiciona obra: " + newBook.title, newBook);
+    books.push(newBook);
+    registerBookSlug(newBook);
+    rerenderAll();
+    adminMsg.textContent = "✅ Publicado! O site atualiza sozinho em 1–2 minutos.";
+    adminMsg.className = "admin-msg ok";
+    adminForm.reset();
+    tokenInput.value = token;
+    rememberEl.checked = rememberWas;
+  } catch (err) {
+    adminMsg.textContent = "❌ Não foi possível publicar: " + err.message;
+    adminMsg.className = "admin-msg err";
+  }
+});
 
 refreshScrollMetrics();
 onScrollFrame();
