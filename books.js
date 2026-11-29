@@ -271,5 +271,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "Citações do presidente Mao Zedong",
+    "originalTitle": "",
+    "author": "Mao Zedong",
+    "category": "Política",
+    "year": 1964,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://www.marxists.org/portugues/mao/img/capa-citas.png",
+    "pdf": "https://www.dropbox.com/scl/fi/nfzc7b7yk92r64n7ujp2t/citas.pdf?rlkey=3ep9u1jubko1u4kj2opdt3sqm&st=eu3vcng9&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
