@@ -250,5 +250,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O Capital 3",
+    "originalTitle": "",
+    "author": "Karl Marx",
+    "category": "Economia",
+    "year": 1894,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "Em pausa",
+    "cover": "https://m.media-amazon.com/images/I/71DDgUvM6QL._AC_UF1000,1000_QL80_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/camzca8tu7jytoufmw7u1/Marx-O-capital-Boitempo-Livro-3.pdf?rlkey=8qi9khl999jpipy615859i87v&st=o9c4jdhr&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
