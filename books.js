@@ -376,5 +376,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "Da Monarquia a República, momentos decisivos",
+    "originalTitle": "",
+    "author": "Emília Viotti da Costa",
+    "category": "História",
+    "year": 1968,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/51I2b6BUssL._AC_UF1000,1000_QL80_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/5y06e3abnifqe2kjczw7x/Da-Monarquia-a-Republica-Mome-Emilia-Viotti-da-Costa.pdf?rlkey=8tpljctrleyaztjxyyc2c563f&st=v51o0jh9&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
