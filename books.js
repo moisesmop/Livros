@@ -412,7 +412,7 @@ const books = [
     "isbn": "",
     "pages": "",
     "readDate": "",
-    "status": "Lido",
+    "status": "A ler",
     "cover": "https://cdn.30porcento.com.br/capas/8571395497.jpg",
     "pdf": "https://www.dropbox.com/scl/fi/qnjnlmfrf1ygj7iymr0m6/A-Revolu-o-Cubana.pdf?rlkey=ggs7rogwopfpsyf17uvphfzm3&st=dyp7h1dp&dl=0",
     "review": "",
