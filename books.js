@@ -397,5 +397,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "A revolução cubana",
+    "originalTitle": "",
+    "author": "Luis Fernando Ayerbe",
+    "category": "História",
+    "year": 2004,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "Lido",
+    "cover": "https://cdn.30porcento.com.br/capas/8571395497.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/qnjnlmfrf1ygj7iymr0m6/A-Revolu-o-Cubana.pdf?rlkey=ggs7rogwopfpsyf17uvphfzm3&st=dyp7h1dp&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
