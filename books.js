@@ -481,5 +481,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "Alienação e liberdade: escritos psiquiátricos",
+    "originalTitle": "",
+    "author": "Frantz Fanon",
+    "category": "Política",
+    "year": 2015,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/71H2K72wcZL.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/y0bzigtcivq50yq9995og/FANON-Frantz-Aliena-o-e-liberdade.pdf?rlkey=rrxgmmcs0i12j8jqr9m5375sf&st=n4b4oufv&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
