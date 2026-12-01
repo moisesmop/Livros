@@ -439,5 +439,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "Como se coloca a direita no poder",
+    "originalTitle": "",
+    "author": "Paulo Schilling",
+    "category": "Política",
+    "year": 1971,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://www.marxists.org/portugues/tematica/livros/img/capa_direita01.jpg",
+    "pdf": "",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
