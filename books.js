@@ -460,5 +460,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O 18 de Brumário de Luís Bonaparte",
+    "originalTitle": "",
+    "author": "Karl Marx",
+    "category": "Política",
+    "year": 1852,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/71Jw5R6r4oL.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/hdujgjw9dxweabjmddjcz/brumario.pdf?rlkey=80mvzccndf2ww080i8aafww9m&st=31y88ijk&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
