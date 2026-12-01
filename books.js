@@ -502,5 +502,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "Ho Chi Minh: Vida e Obra do Líder da Libertação Nacional do Vietnã",
+    "originalTitle": "",
+    "author": "Pedro de Oliveira",
+    "category": "Política",
+    "year": 2020,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://images.tcdn.com.br/img/img_prod/796789/ho_chi_minh_vida_e_obra_do_lider_da_libertacao_nacional_do_vietna_45387_1_2ad80e9d37dd4420737cd2948eb03936.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/y5v20ayf6rn6f7y78tdq9/Ho-Chi-Minh-Vida-e-Obra-do-L-der-da-Liberta-o-Nacional-do-Vietn-Ho-Chi-Minh-Pedro-de-Oliveira-organizador.pdf?rlkey=l23vb38uxo3fqnoro0i1mvigd&st=hapcq1c2&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
