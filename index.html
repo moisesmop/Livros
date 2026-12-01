@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Biblioteca — Arquivo de Leituras</title>
+<title>Biblioteca — Cadernos de leitura</title>
 <meta name="description" content="Biblioteca pessoal: acervo de livros com notas, resenhas e citações sobre política, economia e história.">
-<meta property="og:title" content="Biblioteca — Arquivo de Leituras">
+<meta property="og:title" content="Biblioteca — Cadernos de leitura">
 <meta property="og:description" content="Acervo pessoal de livros com notas, resenhas e citações.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://moisesmop.github.io/Livros/">
@@ -13,16 +13,16 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://moisesmop.github.io/Livros/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23a62f26'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23fff6ec' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
-<meta name="theme-color" content="#f6f2e9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231a1712'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' font-style='italic' fill='%23f7f4ec' text-anchor='middle'%3EB.%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#f7f4ec">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,450;9..144,550;9..144,650&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "Biblioteca — Arquivo de Leituras",
+  "name": "Biblioteca — Cadernos de leitura",
   "url": "https://moisesmop.github.io/Livros/",
   "inLanguage": "pt-BR",
   "author": { "@type": "Person", "name": "Moisés" },
@@ -30,54 +30,41 @@
 }
 </script>
 <style>
-/* ============ Paleta — ajuste as cores aqui ============ */
+/* ============================================================
+   BIBLIOTECA — edição de revista literária pessoal
+   Sistema: papel marfim · tinta · UM accent azul-telegrama
+   Instrument Serif (display) · Spectral (texto) · Archivo (rótulos)
+   Nenhuma sombra. Nenhum gradiente. Só fios de 1px e tipografia.
+   ============================================================ */
 :root {
   color-scheme: light;
-  --bg: #f6f2e9;
-  --surface: #fffdf7;
-  --ink: #241f16;
-  --muted: #6e6355;
-  --line: #e8e0cd;
-  --line-strong: #d5c9ad;
-  --accent: #a62f26;          /* oxblood / vermelhão */
-  --accent-strong: #7f2019;
-  --accent-2: #a5782c;        /* latão antiquado */
-  --accent-soft: rgba(166, 47, 38, 0.09);
-  --gold-soft: rgba(165, 120, 44, 0.12);
-  --accent-contrast: #fff6ec;
-  --grad-accent: linear-gradient(120deg, #a62f26 0%, #c14e2e 55%, #a5782c 100%);
-  --wash-a: rgba(166, 47, 38, 0.055);
-  --wash-b: rgba(165, 120, 44, 0.07);
-  --green: #2f7d50;
-  --amber: #9a6b25;
-  --shadow-sm: 0 1px 2px rgba(58, 42, 22, 0.06), 0 3px 10px rgba(58, 42, 22, 0.06);
-  --shadow-md: 0 2px 6px rgba(58, 42, 22, 0.08), 0 14px 30px rgba(58, 42, 22, 0.11);
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --paper: #f7f4ec;
+  --paper-2: #eeeadd;
+  --ink: #1a1712;
+  --muted: #6e6757;
+  --faint: #948b78;
+  --hair: rgba(26, 23, 18, 0.16);
+  --hair-strong: rgba(26, 23, 18, 0.42);
+  --accent: #21409a;          /* azul-telegrama, à la Fitzcarraldo */
+  --accent-ink: #182f75;
+  --serif: "Spectral", Georgia, "Times New Roman", serif;
+  --display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --wrap: 1120px;
+  --mast-h: 58px;
 }
 
 body.night {
   color-scheme: dark;
-  --bg: #12100d;
-  --surface: #1b1814;
-  --ink: #ece4d2;
-  --muted: #a3977e;
-  --line: #2c261e;
-  --line-strong: #443b2c;
-  --accent: #e08c52;          /* cobre de luminária */
-  --accent-strong: #f0a874;
-  --accent-2: #d7b46a;        /* ouro velho */
-  --accent-soft: rgba(224, 140, 82, 0.14);
-  --gold-soft: rgba(215, 180, 106, 0.12);
-  --accent-contrast: #2a1c0e;
-  --grad-accent: linear-gradient(120deg, #e08c52, #d7b46a);
-  --wash-a: rgba(224, 140, 82, 0.07);
-  --wash-b: rgba(215, 180, 106, 0.06);
-  --green: #7fb896;
-  --amber: #d2a55f;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 3px 10px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.45), 0 14px 30px rgba(0, 0, 0, 0.5);
+  --paper: #131110;
+  --paper-2: #1c1916;
+  --ink: #e9e4d6;
+  --muted: #9c937e;
+  --faint: #6f685b;
+  --hair: rgba(233, 228, 214, 0.15);
+  --hair-strong: rgba(233, 228, 214, 0.4);
+  --accent: #8aa2ee;
+  --accent-ink: #aabcf3;
 }
 
 * { box-sizing: border-box; }
@@ -86,1254 +73,1041 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-serif);
-  font-size: 16px;
-  line-height: 1.65;
-  transition: background-color 0.35s ease, color 0.35s ease;
+  font: 400 16px/1.7 var(--serif);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Lavagem ambiente de cor — camada própria, não repinta no scroll */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  transform: translateZ(0);
-  background:
-    radial-gradient(58vw 58vw at 88% -12%, var(--wash-a), transparent 62%),
-    radial-gradient(52vw 52vw at -12% 34%, var(--wash-b), transparent 62%);
-  opacity: 0.65;
-}
-
-::selection { background: var(--accent); color: var(--accent-contrast); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: var(--accent); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb {
-  background: var(--line-strong);
-  border-radius: 999px;
-  border: 2px solid var(--bg);
-}
+::-webkit-scrollbar-thumb { background: var(--hair-strong); border: 3px solid var(--paper); border-radius: 99px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
 
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-
-/* ============ Texto em gradiente ============ */
-.grad-text {
-  background: var(--grad-accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: var(--accent);
+.skip-link {
+  position: fixed; top: -60px; left: 14px; z-index: 300;
+  background: var(--ink); color: var(--paper);
+  font: 600 12px var(--sans); padding: 10px 16px; text-decoration: none;
+  transition: top 0.2s ease;
 }
+.skip-link:focus { top: 10px; }
 
-/* ============ Revelação ao rolar ============ */
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: clamp(18px, 4vw, 44px); }
+
+/* ---------- utilitários ---------- */
+.sc {
+  font: 600 10px/1.4 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sc-accent { color: var(--accent); }
+.num { font-variant-numeric: tabular-nums; }
+
+.text-link {
+  display: inline-block;
+  background: none; border: 0; padding: 0 0 2px;
+  font: 600 10.5px var(--sans);
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink); text-decoration: none;
+  border-bottom: 1px solid var(--ink);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.text-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ---------- revelação ao rolar ---------- */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.55s ease,
-    transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
   transition-delay: var(--d, 0ms);
 }
-[data-reveal="left"] { transform: translateX(-18px); }
+[data-reveal="left"] { transform: translateX(-12px); }
 [data-reveal].in-view { opacity: 1; transform: none; }
 
-/* ============ Cabeçalho ============ */
-.masthead { padding: 56px 0 0; text-align: center; }
-@keyframes rise {
-  from { opacity: 0; transform: translateY(18px); }
-  to   { opacity: 1; transform: none; }
+/* ============ Masthead — cabeçalho de periódico ============ */
+.masthead {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
-.masthead .kicker,
-.masthead h1,
-.masthead .tagline {
-  animation: rise 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+.mast-row {
+  display: flex; align-items: baseline;
+  gap: clamp(16px, 3vw, 36px);
+  height: var(--mast-h);
 }
-.masthead h1 { animation-delay: 0.08s; }
-.masthead .tagline { animation-delay: 0.16s; }
-.kicker {
-  font: 600 11px var(--font-ui);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  background: var(--grad-accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: var(--accent);
-  margin: 0 0 14px;
+.wordmark {
+  font: 400 21px var(--display);
+  color: var(--ink); text-decoration: none;
+  letter-spacing: -0.01em; white-space: nowrap;
+  flex-shrink: 0;
 }
-.masthead h1 {
-  font-family: var(--font-display);
-  font-weight: 550;
-  font-size: clamp(44px, 7vw, 68px);
-  letter-spacing: -0.01em;
-  line-height: 1.05;
-  margin: 0;
+.wordmark .dot { color: var(--accent); }
+.mast-nav {
+  display: flex; align-items: baseline;
+  gap: clamp(14px, 2.4vw, 26px);
+  overflow-x: auto; scrollbar-width: none;
+  flex: 1; min-width: 0;
 }
-.masthead h1::after {
-  content: "";
-  display: block;
-  width: 78px;
-  height: 3px;
-  margin: 18px auto 14px;
-  border-radius: 999px;
-  background: var(--grad-accent);
-}
-.tagline { font-style: italic; color: var(--muted); font-size: 17px; margin: 0; }
-
-.hero { margin-top: 36px; }
-.hero-media, .about-photo {
-  aspect-ratio: 21 / 9;
-  overflow: hidden;
-  border: 1px solid var(--line-strong);
-  border-radius: 12px;
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-}
-.about-photo { aspect-ratio: 4 / 5; }
-.hero-media { position: relative; }
-.hero-media::after {
-  content: "";
-  position: absolute; inset: 0;
-  background: linear-gradient(to top, color-mix(in srgb, var(--bg) 50%, transparent), transparent 42%);
-  pointer-events: none;
-}
-@keyframes kenburns {
-  from { transform: scale(1.07); }
-  to   { transform: scale(1); }
-}
-.hero-media img, .about-photo img {
-  width: 100%; height: 100%;
-  object-fit: cover; display: block;
-}
-.hero-media img { animation: kenburns 16s ease-out both; }
-.hero-caption {
-  font: 500 10.5px var(--font-ui);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-align: center;
-  margin: 10px 0 0;
-}
-.media-fallback {
-  width: 100%; height: 100%;
-  display: flex; align-items: center; justify-content: center;
-  padding: 20px;
-  border: 1px dashed var(--line-strong);
-  color: var(--muted);
-  font: 500 11px var(--font-ui);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-/* ============ Barra de progresso de leitura (transform, sem layout) ============ */
-.scroll-progress {
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%;
-  height: 3px;
-  background: var(--grad-accent);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  z-index: 90;
-  pointer-events: none;
-  will-change: transform;
-}
-
-/* ============ Barra de navegação (fundo sólido: sem blur caro) ============ */
-.navbar {
-  position: sticky; top: 0; z-index: 50;
-  margin-top: 34px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: var(--bg);
-  transition: box-shadow 0.25s ease, background-color 0.35s ease;
-}
-.navbar.is-scrolled { box-shadow: var(--shadow-sm); }
-.navbar-inner {
-  display: flex; align-items: center;
-  gap: 18px;
-  min-height: 52px; padding: 4px 0;
-}
-.navbar-brand {
-  font-family: var(--font-display);
-  font-weight: 550;
-  font-size: 17px;
-  color: var(--ink);
-  text-decoration: none;
-  white-space: nowrap;
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 0.25s ease, visibility 0.25s, color 0.15s ease;
-}
-.navbar.is-scrolled .navbar-brand { visibility: visible; opacity: 1; }
-.navbar-brand:hover { color: var(--accent); }
-
-.nav-links {
-  flex: 1;
-  display: flex; flex-wrap: nowrap;
-  gap: 22px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-.nav-links::-webkit-scrollbar { display: none; }
-.nav-link {
+.mast-nav::-webkit-scrollbar { display: none; }
+.mast-nav .nav-link {
   position: relative;
-  font: 500 12px var(--font-ui);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-decoration: none;
-  padding: 14px 0 12px;
-  white-space: nowrap;
+  font: 500 10.5px var(--sans);
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  white-space: nowrap; padding: 4px 0;
   transition: color 0.15s ease;
 }
-.nav-link::after {
+.mast-nav .nav-link::after {
   content: "";
-  position: absolute;
-  left: 0; right: 0; bottom: 6px;
-  height: 2px;
-  border-radius: 999px;
-  background: var(--grad-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+  position: absolute; left: 0; right: 0; bottom: -2px;
+  height: 1px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
-.nav-link:hover { color: var(--ink); }
-.nav-link:hover::after { transform: scaleX(0.4); }
-.nav-link.active { color: var(--accent); }
-.nav-link.active::after { transform: scaleX(1); }
+.mast-nav .nav-link:hover { color: var(--ink); }
+.mast-nav .nav-link:hover::after { transform: scaleX(0.45); }
+.mast-nav .nav-link.active { color: var(--ink); }
+.mast-nav .nav-link.active::after { transform: scaleX(1); }
 
 .theme-toggle {
   flex-shrink: 0;
-  width: 36px; height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--muted);
+  width: 34px; height: 34px;
+  align-self: center;
   display: grid; place-items: center;
-  cursor: pointer;
-  overflow: hidden;
-  transition: color 0.15s ease, border-color 0.15s ease, transform 0.2s ease;
+  background: none; border: 1px solid var(--hair-strong);
+  color: var(--muted); cursor: pointer; overflow: hidden;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
-.theme-toggle:hover { color: var(--accent); border-color: var(--accent); transform: rotate(12deg); }
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
 .theme-toggle svg {
-  grid-area: 1 / 1;
-  width: 17px; height: 17px;
+  grid-area: 1 / 1; width: 15px; height: 15px;
   transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 .icon-sun { opacity: 0; transform: rotate(-90deg) scale(0.5); }
 body.night .icon-sun { opacity: 1; transform: none; }
 body.night .icon-moon { opacity: 0; transform: rotate(90deg) scale(0.5); }
 
-/* ============ Botão voltar ao topo ============ */
-.back-top {
-  position: fixed;
-  right: 22px; bottom: 22px;
-  z-index: 60;
-  width: 42px; height: 42px;
-  border-radius: 50%;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--muted);
-  display: grid; place-items: center;
-  cursor: pointer;
-  box-shadow: var(--shadow-md);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(10px);
-  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s, color 0.15s ease, border-color 0.15s ease;
+/* ============ Abertura — página editorial ============ */
+.front { padding: clamp(44px, 8vh, 88px) 0 64px; }
+.front-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(270px, 1fr);
+  gap: clamp(36px, 5vw, 72px);
 }
-.back-top.show { opacity: 1; visibility: visible; transform: none; }
-.back-top:hover { color: var(--accent); border-color: var(--accent); }
-.back-top svg { width: 18px; height: 18px; transition: transform 0.2s ease; }
-.back-top:hover svg { transform: translateY(-2px); }
-
-/* ============ Seções ============ */
-main { padding: 48px 0 72px; }
-.page-section { display: none; }
-.page-section.active { display: block; animation: fadeUp 0.32s cubic-bezier(0.22, 0.61, 0.36, 1); }
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(8px); }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
   to   { opacity: 1; transform: none; }
 }
+.front-main > * { animation: rise 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+.front-main > *:nth-child(2) { animation-delay: 0.07s; }
+.front-main > *:nth-child(3) { animation-delay: 0.14s; }
+.front-main > *:nth-child(4) { animation-delay: 0.21s; }
 
-.section-head {
-  display: flex; align-items: baseline; justify-content: space-between;
-  gap: 16px; flex-wrap: wrap;
-  border-bottom: 1px solid var(--line-strong);
-  padding-bottom: 12px;
-  margin-bottom: 24px;
+.front-over {
+  display: flex; align-items: center; gap: 16px;
+  margin: 0 0 20px;
 }
-h2 {
-  font-family: var(--font-display);
-  font-weight: 550;
-  font-size: 26px;
-  letter-spacing: -0.01em;
-  margin: 0;
+.front-over::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
+.front h1 {
+  font: 400 clamp(64px, 10.5vw, 136px)/0.94 var(--display);
+  letter-spacing: -0.02em;
+  margin: 0 0 22px;
 }
-.section-head h2 { position: relative; padding-left: 18px; }
-.section-head h2::before {
-  content: "";
-  position: absolute;
-  left: 0; top: 50%;
-  transform: translateY(-50%);
-  width: 5px; height: 22px;
-  border-radius: 999px;
-  background: var(--grad-accent);
-}
-.count {
-  font: 500 11px var(--font-ui);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 5px 12px;
-  border-radius: 999px;
-}
-.section-intro {
-  color: var(--muted);
-  font-size: 15.5px;
-  line-height: 1.7;
-  max-width: 640px;
-  margin: -8px 0 28px;
-}
-.meta-caps {
-  font: 500 10px var(--font-ui);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.meta-caps--accent { color: var(--accent); }
-.empty {
-  color: var(--muted);
+.front h1 em { font-style: italic; }
+.front h1 .dot { color: var(--accent); }
+.deck {
+  font: 400 clamp(18px, 2.1vw, 21px)/1.6 var(--serif);
   font-style: italic;
-  border: 1px dashed var(--line-strong);
-  border-radius: 10px;
-  padding: 34px 24px;
-  text-align: center;
-  margin: 0;
-  grid-column: 1 / -1;
-}
-
-/* ============ Acervo: resumo ============ */
-.acervo-summary {
-  font: 500 12px var(--font-ui);
-  letter-spacing: 0.02em;
   color: var(--muted);
-  margin: -12px 0 26px;
+  max-width: 34ch;
+  margin: 0 0 30px;
 }
+.dateline {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 8px 28px;
+  border-top: 1px solid var(--hair-strong);
+  border-bottom: 1px solid var(--hair);
+  padding: 12px 0;
+}
+.dateline .sc b { color: var(--ink); font-weight: 600; }
 
-/* ============ Frase do arquivo ============ */
+/* Citação em destaque — pull quote com aspas penduradas */
 .pull-quote {
   position: relative;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  border-radius: 12px;
-  box-shadow: var(--shadow-sm);
-  padding: 26px 26px 18px;
-  margin: 0 0 30px;
-  text-align: center;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  margin: 34px 0 0;
+  padding-left: 38px;
 }
-.pull-quote:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
 .pull-quote::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 50%;
-  transform: translateX(-50%);
-  width: 64px; height: 3px;
-  border-radius: 999px;
-  background: var(--grad-accent);
-}
-.pull-quote-label {
-  font: 600 10px var(--font-ui);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  content: "\201C";
+  position: absolute; left: 0; top: -8px;
+  font: 400 64px/1 var(--display);
   color: var(--accent);
-  margin-bottom: 10px;
 }
+.pull-quote-label { display: block; margin-bottom: 10px; }
 .pull-quote-text {
-  margin: 0;
-  font-size: 18px;
-  font-style: italic;
-  line-height: 1.7;
+  margin: 0 0 8px;
+  font: 400 italic clamp(18px, 2vw, 20px)/1.6 var(--serif);
   transition: opacity 0.18s ease, transform 0.18s ease;
 }
 .pull-quote-source {
-  margin: 8px 0 0;
-  font: 500 10.5px var(--font-ui);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
+  margin: 0 0 10px;
   transition: opacity 0.18s ease, transform 0.18s ease;
 }
 .pull-quote.is-swapping .pull-quote-text,
 .pull-quote.is-swapping .pull-quote-source {
-  opacity: 0;
-  transform: translateY(6px);
+  opacity: 0; transform: translateY(6px);
 }
 .pull-quote-refresh {
-  margin-top: 12px;
-  background: none; border: 0;
-  padding: 2px 0;
-  font: 600 11px var(--font-ui);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
+  background: none; border: 0; padding: 0;
+  font: 500 11px var(--sans); letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); cursor: pointer;
   border-bottom: 1px solid transparent;
-  cursor: pointer;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
-.pull-quote-refresh:hover { border-bottom-color: var(--accent); }
+.pull-quote-refresh:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
-/* ============ Catálogo: facetas + resultados ============ */
-.catalog-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
+/* Coluna lateral da abertura */
+.front-side {
+  display: flex; flex-direction: column;
+  animation: rise 0.7s 0.28s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
-@media (min-width: 980px) {
-  .catalog-layout {
-    grid-template-columns: 216px minmax(0, 1fr);
-    gap: 36px;
-    align-items: start;
-  }
-  .facet-panel { position: sticky; top: 78px; }
+.plate {
+  border: 1px solid var(--hair-strong);
+  background: var(--paper-2);
+  overflow: hidden;
 }
-
-.facet-group { padding: 14px 0; border-top: 1px solid var(--line); }
-.facet-group:first-of-type { border-top: 0; padding-top: 0; }
-.facet-title {
-  font: 600 10.5px var(--font-ui);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin: 0 0 10px;
+.plate img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.front-plate { aspect-ratio: 4 / 3; margin: 0; }
+.plate-caption {
+  text-align: center; margin: 10px 0 0;
+  font: 500 9px var(--sans);
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--faint);
 }
-.facet-options { display: grid; gap: 2px; }
-.facet-option {
-  display: flex; align-items: center; gap: 9px;
-  width: 100%;
-  padding: 6px 8px;
-  background: none; border: 0; border-radius: 6px;
-  font: 400 13.5px var(--font-ui);
+.toc { margin-top: 34px; }
+.toc-title { display: block; margin-bottom: 4px; }
+.toc a {
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hair);
+  text-decoration: none; color: var(--ink);
+}
+.toc .t-num {
+  font: 400 italic 15px var(--display);
+  color: var(--accent); min-width: 26px; flex-shrink: 0;
+}
+.toc .t-name { font: 500 15px var(--serif); }
+.toc .t-leader {
+  flex: 1; min-width: 20px;
+  border-bottom: 1px dotted var(--hair-strong);
+  transform: translateY(-4px);
+}
+.toc .t-n { font: 500 11px var(--sans); color: var(--muted); }
+.toc a:hover .t-name { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.toc-hint {
+  margin: 14px 0 0;
+  font: italic 400 13px/1.6 var(--serif);
+  color: var(--faint);
+}
+.toc-hint kbd {
+  font: 600 10px var(--sans);
+  border: 1px solid var(--hair-strong);
+  border-bottom-width: 2px;
+  padding: 1px 6px; border-radius: 2px;
   color: var(--ink);
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
 }
-.facet-option:hover:not(:disabled):not([aria-pressed="true"]) { background: var(--gold-soft); }
-.facet-option[aria-pressed="true"] {
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 500;
-}
-.facet-option:disabled { opacity: 0.45; cursor: default; }
-.facet-check {
-  width: 13px; height: 13px;
-  flex-shrink: 0;
-  border: 1.5px solid var(--line-strong);
-  border-radius: 4px;
-  display: grid; place-items: center;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-.facet-option[aria-pressed="true"] .facet-check {
-  background: var(--accent);
-  border-color: var(--accent);
-}
-.facet-check svg { width: 9px; height: 9px; color: var(--accent-contrast); opacity: 0; }
-.facet-option[aria-pressed="true"] .facet-check svg { opacity: 1; }
-.facet-label { min-width: 0; }
-.facet-n { margin-left: auto; font: 500 11px var(--font-ui); color: var(--muted); }
-.facet-option[aria-pressed="true"] .facet-n { color: var(--accent); }
 
-.facet-clear { margin-top: 16px; }
+/* ============ Seções — numerais romanos ============ */
+main { padding-bottom: 40px; }
+.page-section { display: none; }
+.page-section.active { display: block; animation: fadeUp 0.3s cubic-bezier(0.22, 0.61, 0.36, 1); }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+.sec-head {
+  display: flex; align-items: baseline; gap: 16px;
+  border-top: 2px solid var(--ink);
+  padding-top: 16px;
+  margin-top: clamp(44px, 7vh, 72px);
+  flex-wrap: wrap;
+}
+.page-section:first-child .sec-head { margin-top: 0; }
+.sec-roman {
+  font: 400 italic 22px var(--display);
+  color: var(--accent); min-width: 36px;
+}
+.sec-head h2 {
+  font: 400 clamp(30px, 4vw, 42px)/1.05 var(--display);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.count {
+  margin-left: auto;
+  font: italic 400 14.5px var(--serif);
+  color: var(--muted);
+}
+.sec-intro {
+  font: italic 400 15.5px/1.7 var(--serif);
+  color: var(--muted);
+  max-width: 58ch;
+  margin: 16px 0 0;
+}
+.empty {
+  font: italic 400 15px/1.7 var(--serif);
+  color: var(--muted);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  padding: 36px 20px;
+  text-align: center;
+  margin: 26px 0 0;
+}
+
+/* ============ I. Acervo — ferramentas ============ */
+.searchline {
+  display: flex; align-items: flex-end; gap: clamp(14px, 2.5vw, 30px);
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+.search-field {
+  flex: 1 1 260px;
+  display: flex; align-items: baseline; gap: 12px;
+  border-bottom: 1px solid var(--hair-strong);
+  padding-bottom: 7px;
+  transition: border-color 0.2s ease;
+}
+.search-field:focus-within { border-color: var(--accent); }
+.search-field .sc { flex-shrink: 0; }
+#search {
+  flex: 1; min-width: 0;
+  border: 0; background: none; outline: none;
+  font: 400 17px var(--serif);
+  color: var(--ink);
+  padding: 0;
+}
+#search::placeholder { color: var(--faint); font-style: italic; }
+kbd.hint {
+  font: 600 10px var(--sans);
+  color: var(--faint);
+  border: 1px solid var(--hair-strong);
+  border-bottom-width: 2px; border-radius: 2px;
+  padding: 1px 6px;
+  flex-shrink: 0;
+}
+#sort {
+  appearance: none; -webkit-appearance: none;
+  background: none; border: 0; border-bottom: 1px solid transparent;
+  font: 500 11px var(--sans);
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted);
+  padding: 6px 18px 6px 2px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6'%3E%3Cpath d='M0 0l4 6 4-6' fill='%236e6757'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 2px center;
+}
+#sort:hover, #sort:focus { color: var(--accent); outline: none; }
+#sort option { font: 400 13px var(--sans); text-transform: none; letter-spacing: 0; color: initial; }
+.viewtoggle { display: flex; align-items: baseline; gap: 10px; }
+.viewtoggle .sep { color: var(--faint); }
+.view-btn {
+  background: none; border: 0; padding: 6px 0;
+  font: 500 11px var(--sans);
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--muted); cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.view-btn:hover { color: var(--ink); }
+.view-btn.active { color: var(--ink); border-bottom-color: var(--ink); }
 
 .filters-toggle {
   display: none;
-  align-items: center; gap: 8px;
-  font: 500 11px var(--font-ui);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
-  padding: 10px 12px;
-  cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  background: none; border: 0; padding: 6px 0;
+  font: 500 11px var(--sans);
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--muted); cursor: pointer;
+  border-bottom: 1px solid var(--hair-strong);
 }
-.filters-toggle:hover { color: var(--accent); border-color: var(--accent); }
-.filters-toggle svg { width: 14px; height: 14px; }
+.filters-toggle:hover { color: var(--accent); }
 .ft-badge {
-  background: var(--accent);
-  color: var(--accent-contrast);
-  border-radius: 999px;
-  padding: 1px 7px;
-  font: 600 10px var(--font-ui);
-}
-@media (max-width: 979px) {
-  .filters-toggle { display: inline-flex; }
-  .facet-panel {
-    display: none;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--surface);
-    box-shadow: var(--shadow-sm);
-    padding: 6px 16px 16px;
-  }
-  .facet-panel.open { display: block; }
-  .facet-group:first-of-type { padding-top: 10px; }
+  font: 600 9.5px var(--sans);
+  background: var(--accent); color: var(--paper);
+  border-radius: 99px; padding: 1px 7px;
+  margin-left: 5px;
 }
 
-/* ============ Barra de ferramentas ============ */
-.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; margin-bottom: 26px; }
-.input {
-  font: 400 13.5px var(--font-ui);
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
-  padding: 10px 12px;
-  transition: border-color 0.15s ease, box-shadow 0.2s ease;
+/* Linha de filtros — texto corrido, como sumário de revista */
+.filterbar {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 6px 34px;
+  padding: 16px 0 18px;
+  border-bottom: 1px solid var(--hair);
 }
-.input::placeholder { color: var(--muted); }
-.input:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-soft);
-}
-input.input { flex: 1 1 240px; }
-select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
-
-.segmented {
-  display: inline-flex;
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
-  overflow: hidden;
-  background: var(--surface);
-  margin-left: auto;
-}
-.segmented button {
-  font: 500 11px var(--font-ui);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 10px 14px;
-  background: transparent;
-  border: 0;
-  color: var(--muted);
-  cursor: pointer;
-  transition: color 0.15s ease, background-color 0.25s ease;
-}
-.segmented button + button { border-left: 1px solid var(--line-strong); }
-.segmented button:hover:not(.active) { color: var(--accent); }
-.segmented button.active {
-  background: var(--grad-accent);
-  color: var(--accent-contrast);
-}
-
-/* ============ Grade de livros ============ */
-.book-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  gap: 30px 20px;
-}
-.book-card {
-  display: flex; flex-direction: column; gap: 12px;
-  background: none; border: 0; padding: 0;
-  font: inherit; color: inherit; text-align: left;
-  cursor: pointer;
-  perspective: 700px;
-  -webkit-tap-highlight-color: transparent;
-}
-.book-card:focus-visible { outline-offset: 6px; border-radius: 4px; }
-.cover {
-  position: relative;
-  aspect-ratio: 2 / 3;
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  overflow: hidden;
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-  transform-style: preserve-3d;
-  will-change: transform;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-@media (hover: hover) {
-  .book-card:hover .cover { transform: translateY(-6px) rotate(-1.2deg); box-shadow: var(--shadow-md); }
-  .cover img { transition: transform 0.5s ease; }
-  .book-card:hover .cover img { transform: scale(1.05); }
-}
-/* Brilho que atravessa a capa no hover */
-.cover::after {
-  content: "";
-  position: absolute; inset: 0;
-  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.22) 50%, transparent 60%);
-  transform: translateX(-130%);
-  transition: transform 0.7s ease;
-  pointer-events: none;
-}
-.book-card:hover .cover::after { transform: translateX(130%); }
-.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.cover-fallback {
-  width: 100%; height: 100%;
-  display: flex; align-items: center; justify-content: center;
-  padding: 16px;
-  text-align: center;
-  font-style: italic;
-  font-size: 14px;
-  color: var(--muted);
-  background: linear-gradient(160deg, var(--accent-soft), var(--gold-soft));
-}
-.card-title {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: 16px;
-  line-height: 1.35;
-  margin: 0;
-  transition: color 0.15s ease;
-}
-.book-card:hover .card-title { color: var(--accent); }
-.card-author { font-style: italic; font-size: 13.5px; color: var(--muted); margin: 2px 0 0; }
-.card-meta {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 8px; flex-wrap: wrap;
-  margin-top: 8px;
-}
-.status {
-  position: relative;
-  display: inline-flex; align-items: center; gap: 6px;
-  font: 500 10px var(--font-ui);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.status--lido { color: var(--green); }
-.status--lendo { color: var(--accent); }
-.status--aler { color: var(--amber); }
-/* Pulso via transform/opacity (compositado, sem repaint) */
-@keyframes ping {
-  0% { transform: scale(0.9); opacity: 0.7; }
-  70%, 100% { transform: scale(2.4); opacity: 0; }
-}
-.status--lendo::after {
-  content: "";
-  position: absolute;
-  left: 0; top: 50%;
-  width: 7px; height: 7px;
-  margin-top: -3.5px;
-  border-radius: 50%;
-  border: 1.5px solid currentColor;
-  opacity: 0;
-  pointer-events: none;
-  animation: ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-/* ============ Visualização em lista ============ */
-.book-list { border-top: 1px solid var(--line-strong); }
-.list-row {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) auto auto;
-  gap: 16px;
-  align-items: center;
-  width: 100%;
-  text-align: left;
-  padding: 14px 10px;
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  font: inherit; color: inherit;
-  cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.2s ease;
-}
-.list-row:hover { background: var(--surface); transform: translateX(4px); }
-.list-year { font-family: var(--font-display); font-weight: 550; font-size: 15px; color: var(--accent); }
-.list-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.list-main strong {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: 15.5px;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-.list-main em { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.list-status { justify-self: end; }
-
-/* ============ Ficha do livro ============ */
-.back-link {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: none; border: 0;
-  padding: 6px 0;
-  margin-bottom: 22px;
-  font: 600 11px var(--font-ui);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  cursor: pointer;
-  transition: color 0.15s ease, transform 0.2s ease;
-}
-.back-link:hover { color: var(--accent); transform: translateX(-3px); }
-.back-link svg { width: 14px; height: 14px; }
-
-.detail-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 32px;
-}
-@media (min-width: 720px) {
-  .detail-layout { grid-template-columns: 220px minmax(0, 1fr); }
-}
-.detail-cover {
-  aspect-ratio: 2 / 3;
-  max-width: 260px;
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
-  overflow: hidden;
-  background: var(--surface);
-  box-shadow: var(--shadow-md);
-  align-self: start;
-}
-.detail-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.detail-title {
-  font-family: var(--font-display);
-  font-weight: 550;
-  font-size: clamp(26px, 4vw, 34px);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  margin: 0 0 8px;
-}
-.detail-author {
-  background: none; border: 0; padding: 0 0 1px;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 17px;
-  color: var(--muted);
-  text-align: left;
-  cursor: pointer;
+.facet-group { display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; min-width: 0; }
+.facet-group .facet-label { margin-right: 10px; flex-shrink: 0; }
+.facet-options { display: flex; flex-wrap: wrap; align-items: baseline; }
+.facet-option {
+  background: none; border: 0; padding: 2px 0;
+  font: italic 500 14.5px var(--serif);
+  color: var(--muted); cursor: pointer;
   border-bottom: 1px solid transparent;
   transition: color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
 }
-.detail-author:hover { color: var(--accent); border-bottom-color: var(--accent); }
-.detail-meta {
-  display: flex; align-items: center; flex-wrap: wrap;
-  gap: 16px;
-  margin: 16px 0 20px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--line);
-}
-.detail-review {
-  margin-top: 18px;
-  font-size: 16.5px;
-  line-height: 1.85;
-  white-space: pre-line;
-}
-.detail-links { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
-.detail-more { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); }
-.detail-more .meta-caps { display: block; margin-bottom: 12px; }
+.facet-option:not(:first-child)::before { content: "·\00a0\00a0"; font-style: normal; color: var(--faint); }
+.facet-option:hover:not(:disabled) { color: var(--ink); }
+.facet-option[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.facet-option:disabled { opacity: 0.35; cursor: default; text-decoration: line-through; }
+.facet-n { font: 400 11px var(--sans); color: var(--faint); margin-left: 3px; }
+.filter-clear { margin-left: auto; }
 
-/* ============ Texto de link ============ */
-.text-link {
-  display: inline-block;
-  background: none; border: 0;
-  padding: 0 0 2px;
-  font: 600 11px var(--font-ui);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-  text-decoration: none;
-  border-bottom: 1px solid var(--accent);
-  cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+.acervo-summary {
+  margin: 18px 0 0;
+  font: italic 400 13.5px var(--serif);
+  color: var(--faint);
 }
-.text-link:hover { color: var(--accent-strong); border-bottom-color: var(--accent-strong); transform: translateY(-1px); }
 
-/* ============ Cronologia por década ============ */
-.era {
+/* ---------- Catálogo: índice + pré-visualização ---------- */
+.catalog { padding-top: 10px; }
+.catalog.is-list { display: block; }
+#book-list { border-top: 1px solid var(--hair-strong); }
+
+/* Linha do índice — registro de leitura */
+.log-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-  margin-bottom: 36px;
-}
-.era:last-child { margin-bottom: 0; }
-.era-label { display: flex; align-items: baseline; gap: 10px; }
-.era-year {
-  font-family: var(--font-display);
-  font-weight: 550;
-  font-size: 30px;
-  line-height: 1;
-  background: var(--grad-accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: var(--accent);
-}
-.era-caption {
-  font: 500 10px var(--font-ui);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.era-items { position: relative; padding-left: 30px; }
-.era-items::before {
-  content: "";
-  position: absolute; left: 7px; top: 10px; bottom: 10px;
-  width: 2px;
-  background: var(--line-strong);
-}
-.timeline-item { position: relative; padding-bottom: 18px; }
-.timeline-item:last-child { padding-bottom: 0; }
-.timeline-item::before {
-  content: "";
-  position: absolute; left: -28px; top: 8px;
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 2px solid var(--accent);
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
-}
-.timeline-item:hover::before {
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-soft);
-}
-.timeline-year {
-  font-family: var(--font-display);
-  font-weight: 550;
-  font-size: 15px;
-  color: var(--accent);
-  margin-bottom: 6px;
-}
-.timeline-card {
-  display: block; width: 100%;
-  text-align: left;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 14px 18px;
+  grid-template-columns: 42px minmax(0, 1fr) minmax(24px, 72px) 54px minmax(84px, auto);
+  gap: 14px;
+  align-items: baseline;
+  width: 100%; text-align: left;
+  background: none; border: 0;
+  border-bottom: 1px solid var(--hair);
+  padding: 14px 4px;
   font: inherit; color: inherit;
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.15s ease;
 }
-.timeline-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow-md);
+.log-row:hover { background: var(--paper-2); }
+.log-num {
+  font: 400 12px var(--serif);
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.15s ease;
 }
-.timeline-card h3 {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: 16.5px;
-  margin: 0;
-  line-height: 1.3;
+.log-row:hover .log-num { color: var(--accent); }
+.log-main { min-width: 0; }
+.log-main strong {
+  display: block;
+  font: 500 17px/1.35 var(--serif);
 }
-.timeline-card .card-author { margin-top: 2px; }
-.timeline-card .meta-caps { display: block; margin-top: 8px; }
-.timeline-note {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px dashed var(--line);
-  font-size: 13.5px;
-  line-height: 1.65;
+.log-row:hover .log-main strong {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.log-main em {
+  display: block;
+  font: italic 400 13.5px var(--serif);
   color: var(--muted);
+  margin-top: 2px;
 }
-@media (min-width: 900px) {
-  .era { grid-template-columns: 120px minmax(0, 1fr); gap: 28px; }
-  .era-label {
-    position: sticky;
-    top: 84px;
-    align-self: start;
-    flex-direction: column;
-    gap: 4px;
+.log-leader {
+  align-self: center;
+  border-bottom: 1px dotted var(--hair-strong);
+  height: 1px;
+}
+.log-year {
+  font: 400 13px var(--serif);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.log-status {
+  justify-self: end;
+  display: inline-flex; align-items: baseline; gap: 7px;
+  font: 600 9.5px var(--sans);
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.sq {
+  width: 8px; height: 8px; flex: none;
+  border: 1px solid currentColor;
+  display: inline-block;
+  transform: translateY(-1px);
+}
+.sq.is-lido { background: currentColor; }
+.sq.is-lendo { background: currentColor; }
+.sq.is-pausa { background: linear-gradient(to right, currentColor 50%, transparent 50%); }
+.status.is-lendo { color: var(--accent); }
+
+/* Pré-visualização — a placa que segue o índice */
+.preview { display: none; }
+@media (min-width: 1080px) {
+  .catalog.is-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(225px, 1fr);
+    gap: 56px;
+    align-items: start;
   }
+  .catalog.is-list .preview { display: block; }
+}
+.preview-sticky { position: sticky; top: calc(var(--mast-h) + 28px); }
+.preview-label { display: block; margin-bottom: 14px; }
+.preview-plate {
+  aspect-ratio: 2 / 3;
+  border: 1px solid var(--hair-strong);
+  background: var(--paper-2);
+  overflow: hidden;
+  max-width: 230px;
+}
+.preview-plate img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.preview-plate .no-cover {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font: 400 italic 56px var(--display);
+  color: var(--faint);
+}
+.preview-cap { max-width: 230px; }
+.preview-cap strong {
+  display: block;
+  font: 500 15.5px/1.35 var(--serif);
+  margin-top: 12px;
+}
+.preview-cap em {
+  display: block;
+  font: italic 400 13px var(--serif);
+  color: var(--muted);
+  margin-top: 2px;
+}
+.preview-meta { display: block; margin-top: 8px; }
+.preview-hint {
+  font: italic 400 13.5px/1.65 var(--serif);
+  color: var(--faint);
+  border: 1px dashed var(--hair-strong);
+  padding: 22px 18px;
+  max-width: 230px;
 }
 
-/* ============ Índice de autores ============ */
-.authors-index { max-width: 780px; display: grid; gap: 4px; }
-.index-letter {
-  font-family: var(--font-display);
-  font-weight: 550;
-  font-size: 22px;
-  background: var(--grad-accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: var(--accent);
-  margin: 26px 0 4px;
+/* ---------- Prateleira (grade de talas) ---------- */
+.plates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 38px 24px;
+  padding-top: 28px;
+}
+.catalog.view-grid #grid { grid-column: 1 / -1; }
+.plate-card {
+  background: none; border: 0; padding: 0;
+  text-align: left; cursor: pointer;
+  font: inherit; color: inherit;
+}
+.plate-card .plate { aspect-ratio: 2 / 3; }
+.plate-card .plate img {
+  filter: grayscale(30%);
+  transition: filter 0.35s ease, transform 0.35s ease;
+}
+.plate-card:hover .plate { border-color: var(--ink); }
+.plate-card:hover .plate img { filter: none; transform: scale(1.03); }
+.plate-card .fallback {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  padding: 14px; text-align: center;
+  font: italic 400 14px/1.5 var(--serif);
+  color: var(--muted);
+}
+.pc-title {
+  display: block;
+  font: 500 15px/1.35 var(--serif);
+  margin-top: 12px;
+}
+.plate-card:hover .pc-title { color: var(--accent); }
+.pc-author {
+  display: block;
+  font: italic 400 12.5px var(--serif);
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ============ II. Cronologia ============ */
+.chron { max-width: 880px; }
+.era { margin-top: 44px; }
+.era:first-child { margin-top: 34px; }
+.era-head {
+  display: flex; align-items: baseline; gap: 14px;
+  border-bottom: 1px solid var(--hair-strong);
   padding-bottom: 8px;
-  border-bottom: 1px solid var(--line-strong);
 }
-.index-letter:first-child { margin-top: 0; }
-.index-group {
-  padding: 4px 10px;
-  margin: 0 -10px;
-  border-radius: 8px;
-  scroll-margin-top: 90px;
-  transition: background-color 0.2s ease;
+.era-year { font: 400 italic 24px var(--display); color: var(--ink); }
+.era-caption { letter-spacing: 0.24em; }
+.era-item {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: baseline;
+  width: 100%; text-align: left;
+  background: none; border: 0;
+  border-bottom: 1px solid var(--hair);
+  padding: 14px 4px;
+  font: inherit; color: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
 }
-.index-group:hover { background: var(--gold-soft); }
+.era-item:hover { background: var(--paper-2); }
+.ei-year {
+  font: 400 13px var(--serif);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.ei-main { min-width: 0; }
+.ei-main strong { display: block; font: 500 16.5px/1.35 var(--serif); }
+.era-item:hover .ei-main strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.ei-main em { display: block; font: italic 400 13px var(--serif); color: var(--muted); margin-top: 2px; }
+.ei-note {
+  display: block;
+  font: italic 400 13.5px/1.6 var(--serif);
+  color: var(--faint);
+  margin-top: 6px;
+  max-width: 54ch;
+}
+.ei-meta { white-space: nowrap; }
+
+/* ============ III. Autores — índice do livro ============ */
+.authors-index { columns: 2; column-gap: 64px; max-width: 940px; }
+.index-letter {
+  break-inside: avoid;
+  display: flex; align-items: center; gap: 14px;
+  margin: 30px 0 4px;
+  font: 400 italic 26px var(--display);
+  color: var(--accent);
+}
+.index-letter:first-child { margin-top: 28px; }
+.index-letter::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
+.index-group { break-inside: avoid; padding: 14px 0 18px; }
+.index-entry { display: flex; align-items: baseline; gap: 10px; }
+.index-name { font: 500 17px var(--serif); }
+.index-leader {
+  flex: 1; min-width: 24px;
+  border-bottom: 1px dotted var(--hair-strong);
+  transform: translateY(-4px);
+}
+.index-count { font: 500 11px var(--sans); letter-spacing: 0.08em; color: var(--muted); white-space: nowrap; }
+.index-works { list-style: none; margin: 10px 0 0; padding: 0 0 0 20px; display: grid; gap: 7px; }
+.index-works li { display: flex; align-items: baseline; gap: 10px; }
+.index-works button {
+  background: none; border: 0; padding: 0;
+  font: 400 15px var(--serif);
+  color: var(--ink); text-align: left; cursor: pointer;
+  transition: color 0.15s ease;
+}
+.index-works button:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.iw-year { font: 400 12px var(--serif); color: var(--faint); font-variant-numeric: tabular-nums; }
 .index-group.is-flash { animation: indexFlash 1.2s ease; }
 @keyframes indexFlash {
   0%, 100% { background: transparent; }
-  40% { background: var(--accent-soft); }
+  40% { background: rgba(33, 64, 154, 0.08); }
 }
-.index-entry { display: flex; align-items: baseline; gap: 10px; }
-.index-name { font-family: var(--font-serif); font-weight: 500; font-size: 17px; }
-.index-leader {
-  flex: 1;
-  min-width: 24px;
-  border-bottom: 1px dotted var(--line-strong);
-  transform: translateY(-3px);
-}
-.index-count { font: 500 11px var(--font-ui); letter-spacing: 0.08em; color: var(--muted); }
-.index-works {
-  list-style: none;
-  margin: 8px 0 6px;
-  padding: 0 0 0 18px;
-  display: grid;
-  gap: 6px;
-}
-.index-works li { display: flex; align-items: baseline; gap: 10px; }
-.index-works button {
-  background: none; border: 0;
-  padding: 0;
-  font: 400 14.5px var(--font-serif);
-  color: var(--ink);
-  text-align: left;
-  cursor: pointer;
-  border-bottom: 1px solid transparent;
-  transition: color 0.15s ease;
-}
-.index-works button:hover { color: var(--accent); }
-.iw-year { font: 500 11px var(--font-ui); color: var(--muted); letter-spacing: 0.04em; }
 
-/* ============ Notas e resenhas ============ */
-.notes-list { display: grid; gap: 12px; max-width: 780px; }
-.note-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
-  border-radius: 10px;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.note-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-.note-summary {
-  width: 100%;
-  display: flex; align-items: center; justify-content: space-between;
+/* ============ IV. Cadernos — notas numeradas ============ */
+.notes-list { max-width: 820px; display: flex; flex-direction: column; border-top: 1px solid var(--hair-strong); }
+.note { border-bottom: 1px solid var(--hair); }
+.note-head {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 24px;
   gap: 16px;
-  padding: 16px 20px;
-  background: none; border: 0;
+  align-items: baseline;
+  width: 100%; text-align: left;
+  background: none; border: 0; padding: 18px 4px 16px;
   font: inherit; color: inherit;
-  text-align: left;
   cursor: pointer;
-  transition: background-color 0.15s ease;
-  border-radius: 10px 7px 0 0;
 }
-.note-summary:hover { background: var(--accent-soft); }
-.note-title {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: 19px;
-  line-height: 1.3;
-  margin: 4px 0 0;
-}
-.note-author { font-style: italic; font-size: 13.5px; color: var(--muted); margin-top: 2px; }
-.note-chevron { width: 18px; height: 18px; flex-shrink: 0; color: var(--muted); transition: transform 0.25s ease, color 0.2s ease; }
-.note-chevron svg { width: 100%; height: 100%; display: block; }
-.note-card.is-open .note-chevron { transform: rotate(180deg); color: var(--accent); }
+.note-no { font: 400 italic 16px var(--display); color: var(--accent); white-space: nowrap; }
+.note-title { display: block; font: 500 18.5px/1.3 var(--serif); }
+.note-sub { display: block; font: italic 400 13.5px var(--serif); color: var(--muted); margin-top: 3px; }
+.note-head:hover .note-title { color: var(--accent); }
+.note-plus { color: var(--muted); justify-self: end; transition: transform 0.25s ease, color 0.2s ease; }
+.note-plus svg { width: 14px; height: 14px; display: block; transition: transform 0.25s ease; }
+.note.is-open .note-plus { color: var(--accent); }
+.note.is-open .note-plus svg { transform: rotate(45deg); }
 .note-body {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
   transition: grid-template-rows 0.25s ease, opacity 0.2s ease;
 }
-.note-card.is-open .note-body { grid-template-rows: 1fr; opacity: 1; }
+.note.is-open .note-body { grid-template-rows: 1fr; opacity: 1; }
 .note-body-inner { overflow: hidden; }
-.note-content { padding: 0 20px 20px; }
+.note-content { padding: 0 40px 22px 84px; }
 .note-text {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--hair);
   padding-top: 14px;
-  font-size: 15.5px;
-  line-height: 1.85;
+  font: 400 15.5px/1.85 var(--serif);
   white-space: pre-line;
 }
 .note-quote {
-  margin: 14px 0 0;
-  padding: 12px 16px;
-  background: var(--accent-soft);
+  margin: 16px 0 0;
+  padding-left: 18px;
   border-left: 2px solid var(--accent);
-  border-radius: 0 6px 6px 0;
-  font-style: italic;
-  font-size: 15px;
-  line-height: 1.75;
+  font: italic 400 16px/1.7 var(--serif);
 }
-.note-links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 16px; }
+.note-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 16px; }
 
-/* ============ Sobre ============ */
-.about-grid { display: grid; gap: 32px; max-width: 880px; }
-@media (min-width: 760px) {
-  .about-grid { grid-template-columns: 240px minmax(0, 1fr); align-items: start; }
+/* ============ Ficha — página de resenha ============ */
+.back-link {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: none; border: 0; padding: 4px 0;
+  margin: 22px 0 0;
+  font: 600 10.5px var(--sans);
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted); cursor: pointer;
+  transition: color 0.15s ease, transform 0.2s ease;
 }
-.about-side { display: flex; flex-direction: column; }
-.about-caption {
-  font: 500 10px var(--font-ui);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-align: center;
-  margin: 10px 0 0;
-}
-.about-lead {
-  margin: 0 0 22px;
-  padding: 14px 18px;
-  background: linear-gradient(120deg, var(--accent-soft), var(--gold-soft));
-  border-left: 3px solid var(--accent);
-  border-radius: 0 8px 8px 0;
-  font-style: italic;
-  font-size: 16.5px;
-  line-height: 1.75;
-}
-.about-body p { margin: 0 0 20px; font-size: 16.5px; line-height: 1.85; }
-.has-dropcap::first-letter {
-  font-family: var(--font-display);
-  font-weight: 550;
-  font-size: 3.4em;
-  float: left;
-  line-height: 0.82;
-  padding: 4px 10px 0 0;
-  background: var(--grad-accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: var(--accent);
-}
-.stats {
-  display: flex; flex-wrap: wrap; gap: 8px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-}
-.stat {
-  padding: 7px 12px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font: 500 11px var(--font-ui);
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.stat:hover {
-  transform: translateY(-2px);
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow-sm);
-}
-.stat strong { color: var(--accent); font-weight: 600; margin-right: 4px; }
-
-.cat-chart { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
-.cat-chart-title {
-  font: 600 10.5px var(--font-ui);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 4px;
-}
-.cat-chart-row {
+.back-link:hover { color: var(--accent); transform: translateX(-3px); }
+.back-link svg { width: 14px; height: 14px; }
+.sheet {
   display: grid;
-  grid-template-columns: 120px 1fr 28px;
-  align-items: center;
-  gap: 12px;
-  font: 500 11.5px var(--font-ui);
-  color: var(--muted);
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 56px;
+  margin-top: 26px;
 }
-.cat-chart-bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; }
-.cat-chart-fill {
-  height: 100%;
-  width: 0%;
-  background: var(--grad-accent);
-  border-radius: 999px;
-  transition: width 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+.sheet-kicker {
+  margin: 0 0 14px;
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 6px 4px;
 }
-.cat-chart-count { text-align: right; color: var(--ink); font-weight: 600; }
-
-/* ============ Rodapé ============ */
-.site-footer { border-top: 1px solid var(--line-strong); padding: 44px 0 30px; }
-.footer-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 28px;
-}
-@media (min-width: 720px) {
-  .footer-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
-}
-.footer-mark {
-  font-family: var(--font-display);
-  font-weight: 550;
-  font-size: 20px;
-  margin: 0 0 10px;
-}
-.footer-blurb { color: var(--muted); font-size: 14px; line-height: 1.7; max-width: 36ch; margin: 0; }
-.footer-title {
-  font: 600 10.5px var(--font-ui);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
+.sheet-kicker .k-sep { color: var(--faint); margin: 0 8px; }
+.sheet-kicker .k-item { font: 600 10px var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.sheet-kicker .k-item.is-accent { color: var(--accent); }
+.sheet-title {
+  font: 400 clamp(40px, 6vw, 72px)/1.02 var(--display);
+  letter-spacing: -0.015em;
   margin: 0 0 12px;
 }
-.footer-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.footer-list a {
-  font: 400 13px var(--font-ui);
-  color: var(--muted);
-  text-decoration: none;
-  transition: color 0.15s ease, padding-left 0.2s ease;
-}
-.footer-list a:hover { color: var(--accent); padding-left: 4px; }
-.footer-fine { font: 400 13px var(--font-ui); color: var(--muted); line-height: 1.6; margin: 0 0 8px; }
-.footer-base {
-  border-top: 1px solid var(--line);
-  margin-top: 36px;
-  padding-top: 18px;
-  text-align: center;
-  font: 500 10.5px var(--font-ui);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+.sheet-author {
+  margin: 0;
+  font: italic 400 19px var(--serif);
   color: var(--muted);
 }
-
-/* ============ Admin ============ */
-#admin-form { display: grid; gap: 14px; max-width: 640px; }
-#admin-form textarea.input { resize: vertical; font-family: var(--font-ui); }
-.admin-row { display: flex; gap: 10px; flex-wrap: wrap; }
-.admin-row .input { flex: 1; min-width: 120px; }
-.admin-row select.input { flex: 0 0 auto; }
-.admin-msg { font: 500 13px var(--font-ui); margin: 0; }
-.admin-msg.ok { color: var(--green); }
-.admin-msg.err { color: var(--accent); }
-.admin-hint { font: 400 12px var(--font-ui); color: var(--muted); margin: 0; line-height: 1.6; }
-
-/* ============ Admin: editor de obras ============ */
-.admin-picker {
-  max-width: 640px;
+.sheet-author button {
+  background: none; border: 0; padding: 0;
+  font: inherit; color: inherit; cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.sheet-author button:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.sheet-text { min-width: 0; }
+.sheet-plate { aspect-ratio: 2 / 3; align-self: start; }
+.sheet-plate .no-cover {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font: 400 italic 56px var(--display);
+  color: var(--faint);
+}
+.sheet-plate-caption {
+  text-align: center; margin: 10px 0 0;
+  font: 500 9px var(--sans);
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--faint);
+}
+.detail-quote {
+  position: relative;
+  margin: 30px 0;
+  padding-left: 36px;
+  font: italic 400 20px/1.6 var(--serif);
+}
+.detail-quote::before {
+  content: "\201C";
+  position: absolute; left: 0; top: -6px;
+  font: 400 56px/1 var(--display);
+  color: var(--accent);
+}
+.detail-review {
+  font: 400 17.5px/1.85 var(--serif);
+  max-width: 62ch;
+  white-space: pre-line;
+}
+.has-dropcap::first-letter {
+  font: 400 74px/0.78 var(--display);
+  float: left;
+  padding: 8px 12px 0 0;
+  color: var(--accent);
+}
+.specs { margin: 36px 0 0; border-top: 1px solid var(--hair-strong); }
+.specs-row {
   display: grid;
-  gap: 10px;
-  padding: 16px 18px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  box-shadow: var(--shadow-sm);
-  margin-bottom: 22px;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 16px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--hair);
 }
-.admin-picker-label {
-  font: 600 10.5px var(--font-ui);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+.specs-row dt {
+  font: 600 9.5px var(--sans);
+  letter-spacing: 0.18em; text-transform: uppercase;
   color: var(--muted);
+  padding-top: 3px;
 }
-.admin-picker-row { display: flex; gap: 10px; }
-.admin-picker-row select.input { flex: 1; min-width: 0; }
-.admin-editing {
-  max-width: 640px;
-  display: flex;
+.specs-row dd { margin: 0; font: 400 15px var(--serif); font-variant-numeric: tabular-nums; }
+.sheet-links {
+  display: flex; flex-wrap: wrap; gap: 12px 26px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+}
+.detail-more { margin-top: 40px; }
+.detail-more .sc { display: block; margin-bottom: 12px; }
+.detail-more ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.detail-more li { display: flex; align-items: baseline; gap: 12px; }
+.detail-more button {
+  background: none; border: 0; padding: 0;
+  font: 400 15.5px var(--serif); color: var(--ink);
+  cursor: pointer; text-align: left;
+}
+.detail-more button:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ============ V. Sobre — ensaio ============ */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 64px;
+  max-width: 960px;
+  margin-top: 30px;
+}
+.about-lead {
+  position: relative;
+  margin: 0 0 26px;
+  padding-left: 34px;
+  font: italic 400 21px/1.6 var(--serif);
+}
+.about-lead::before {
+  content: "\201C";
+  position: absolute; left: 0; top: -4px;
+  font: 400 52px/1 var(--display);
+  color: var(--accent);
+}
+.about-essay p {
+  font: 400 17px/1.85 var(--serif);
+  max-width: 62ch;
+  margin: 0 0 20px;
+}
+.about-side { display: flex; flex-direction: column; }
+.about-photo { aspect-ratio: 4 / 5; }
+.about-stats {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 6px 8px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hair);
+  font: 500 14px var(--serif);
+}
+.about-stats .stat b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.about-stats .stat::after { content: "·"; color: var(--faint); margin-left: 8px; font-style: normal; }
+.about-stats .stat:last-child::after { content: ""; margin: 0; }
+.cat-chart { margin-top: 30px; padding-top: 6px; display: grid; gap: 9px; max-width: 420px; }
+.cat-chart-title { margin-bottom: 6px; }
+.cat-chart-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 30px;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  padding: 10px 14px;
-  margin-bottom: 18px;
-  background: var(--gold-soft);
-  border: 1px solid var(--line-strong);
-  border-left: 3px solid var(--accent);
-  border-radius: 8px;
-  font-size: 14px;
+  gap: 14px;
 }
-.admin-editing[hidden] { display: none; }
-.admin-editing-label {
-  font: 600 10px var(--font-ui);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.cat-chart-row > span:first-child {
+  font: 500 10px var(--sans);
+  letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.admin-editing strong { font-family: var(--font-serif); font-weight: 500; }
+.cat-chart-bar { height: 3px; background: var(--hair); position: relative; }
+.cat-chart-fill {
+  position: absolute; inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.cat-chart-count { font: 500 13px var(--serif); text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ============ VI. Admin — mesa do editor ============ */
+.admin-form-wrap { max-width: 680px; }
+#admin-form { display: grid; gap: 16px; margin-top: 8px; }
+.input {
+  font: 400 14px var(--sans);
+  color: var(--ink);
+  background: none;
+  border: 0; border-bottom: 1px solid var(--hair-strong);
+  border-radius: 0;
+  padding: 10px 2px;
+  width: 100%;
+  transition: border-color 0.2s ease;
+}
+.input::placeholder { color: var(--faint); }
+.input:focus { outline: none; border-bottom-color: var(--accent); }
+textarea.input { resize: vertical; line-height: 1.7; }
+.admin-row { display: flex; gap: 22px; flex-wrap: wrap; }
+.admin-row .input { flex: 1; min-width: 130px; }
+.admin-row select.input { flex: 0 0 auto; width: auto; padding-right: 20px; }
+.admin-msg { font: 500 13px var(--sans); margin: 0; }
+.admin-msg.ok { color: var(--accent); }
+.admin-msg.err { color: #a8402d; }
+body.night .admin-msg.err { color: #d98a76; }
+.admin-hint { font: 400 12px/1.7 var(--sans); color: var(--faint); margin: 0; }
+.admin-picker {
+  display: grid; gap: 10px;
+  padding: 18px 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  margin-top: 26px;
+}
+.admin-picker-row select.input { width: 100%; }
+.admin-editing {
+  display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--hair-strong);
+  font-size: 15px;
+}
+.admin-editing strong { font: 500 16px var(--serif); }
 .admin-editing .text-link { margin-left: auto; }
-.admin-extra { max-width: 640px; }
 .admin-extra summary {
   cursor: pointer;
-  font: 500 13px var(--font-ui);
+  font: 500 11px var(--sans);
+  letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--muted);
-  transition: color 0.15s ease;
 }
 .admin-extra summary:hover { color: var(--accent); }
-.admin-extra-grid {
-  display: grid;
-  gap: 10px;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  padding-top: 12px;
+.admin-extra-grid { display: grid; gap: 14px 22px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); padding-top: 14px; }
+.admin-actions { display: flex; align-items: baseline; gap: 26px; flex-wrap: wrap; }
+.admin-delete { color: #a8402d; border-bottom-color: #a8402d; }
+body.night .admin-delete { color: #d98a76; border-bottom-color: #d98a76; }
+.admin-delete:hover { color: var(--ink); border-bottom-color: var(--ink); }
+hr.admin-rule { border: 0; border-top: 1px solid var(--hair); margin: 8px 0; }
+
+/* ============ Rodapé — colofão ============ */
+.site-footer {
+  border-top: 2px solid var(--ink);
+  margin-top: clamp(64px, 10vh, 110px);
+  padding: 44px 0 0;
 }
-.admin-actions { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
-.admin-delete { color: var(--amber); border-bottom-color: var(--amber); }
-.admin-delete:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.foot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  padding-bottom: 40px;
+}
+.foot-mark {
+  font: 400 32px var(--display);
+  margin: 0 0 12px;
+}
+.foot-mark .dot { color: var(--accent); }
+.footer-blurb {
+  font: italic 400 14.5px/1.75 var(--serif);
+  color: var(--muted);
+  max-width: 38ch;
+  margin: 0;
+}
+.foot-title { display: block; margin-bottom: 14px; }
+.footer-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.footer-list a {
+  font: 400 14px var(--serif);
+  color: var(--muted); text-decoration: none;
+  transition: color 0.15s ease;
+}
+.footer-list a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.footer-fine { font: 400 11.5px/1.8 var(--sans); color: var(--faint); margin: 0 0 8px; }
+.foot-base {
+  border-top: 1px solid var(--hair);
+  padding: 16px 0 20px;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px;
+}
+
+/* ============ Progresso + voltar ao topo ============ */
+.progress {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: var(--accent);
+  transform: scaleX(0); transform-origin: 0 50%;
+  z-index: 200; pointer-events: none;
+  will-change: transform;
+}
+.back-top {
+  position: fixed; right: 22px; bottom: 22px; z-index: 90;
+  width: 42px; height: 42px;
+  background: var(--paper);
+  border: 1px solid var(--hair-strong);
+  color: var(--muted);
+  display: grid; place-items: center;
+  cursor: pointer;
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s,
+              background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.back-top.show { opacity: 1; visibility: visible; transform: none; }
+.back-top:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.back-top svg { width: 16px; height: 16px; }
 
 /* ============ Responsivo ============ */
+@media (max-width: 980px) {
+  .front-grid { grid-template-columns: 1fr; }
+  .front-side { margin-top: 48px; }
+  .front-plate { aspect-ratio: 16 / 9; }
+  .front h1 { font-size: clamp(58px, 14vw, 96px); }
+}
+@media (max-width: 900px) {
+  .sheet { grid-template-columns: 1fr; gap: 0; }
+  .sheet-plate { order: -1; max-width: 220px; margin-bottom: 30px; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-side { max-width: 340px; }
+  .foot-grid { grid-template-columns: 1fr; gap: 32px; }
+  .note-content { padding-left: 4px; }
+}
+@media (max-width: 760px) {
+  .authors-index { columns: 1; }
+  .log-row { grid-template-columns: 34px minmax(0, 1fr) 48px minmax(84px, auto); }
+  .log-leader { display: none; }
+}
 @media (max-width: 700px) {
-  .navbar-inner { gap: 14px; }
-  .navbar-brand { font-size: 15px; }
-  .nav-links { gap: 18px; }
-  .back-top { right: 14px; bottom: 14px; }
+  .filters-toggle { display: inline-flex; align-items: baseline; }
+  .filterbar { display: none; }
+  .filterbar.open { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .filter-clear { margin-left: 0; }
 }
 @media (max-width: 640px) {
-  .list-row { grid-template-columns: 44px minmax(0, 1fr) auto; }
-  .list-cat { display: none; }
-}
-@media (max-width: 600px) {
-  .wrap { padding: 0 18px; }
-  .masthead { padding-top: 40px; }
-  .hero-media { aspect-ratio: 16 / 9; }
-  h2 { font-size: 22px; }
+  .log-row { grid-template-columns: 30px minmax(0, 1fr) minmax(84px, auto); gap: 10px; }
+  .log-year { display: none; }
+  .era-item { grid-template-columns: 44px minmax(0, 1fr); }
+  .ei-meta { display: none; }
+  .note-head { grid-template-columns: 48px minmax(0, 1fr) 20px; gap: 10px; }
+  .specs-row { grid-template-columns: 110px minmax(0, 1fr); }
+  .searchline { align-items: baseline; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-  }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
   [data-reveal] { opacity: 1; transform: none; }
 }
 </style>
 </head>
 <body>
 
-<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<a class="skip-link" href="#conteudo">Ir ao conteúdo</a>
+<div class="progress" id="scroll-progress" aria-hidden="true"></div>
 
-<div class="wrap">
-  <header class="masthead">
-    <p class="kicker">Arquivo pessoal de leituras</p>
-    <h1>Biblioteca</h1>
-    <p class="tagline">Notas, resenhas e citações sobre política, economia e história.</p>
-  </header>
-
-  <div class="hero">
-    <div class="hero-media" id="hero-image" data-reveal></div>
-    <p class="hero-caption" id="hero-stats" data-reveal style="--d: 90ms;"></p>
-  </div>
-</div>
-
-<div class="navbar" id="navbar">
-  <div class="wrap navbar-inner">
-    <a href="#acervo" class="navbar-brand" tabindex="-1" aria-hidden="true">Biblioteca</a>
-    <nav class="nav-links" aria-label="Seções do arquivo">
+<!-- ============ Cabeçalho de periódico ============ -->
+<header class="masthead" id="masthead">
+  <div class="wrap mast-row">
+    <a href="#acervo" class="wordmark">Biblioteca<span class="dot">.</span></a>
+    <nav class="mast-nav" aria-label="Seções do arquivo">
       <a href="#acervo" class="nav-link active" data-section="acervo">Acervo</a>
       <a href="#cronologia" class="nav-link" data-section="cronologia">Cronologia</a>
       <a href="#autores" class="nav-link" data-section="autores">Autores</a>
-      <a href="#resenhas" class="nav-link" data-section="resenhas">Notas e resenhas</a>
+      <a href="#resenhas" class="nav-link" data-section="resenhas">Cadernos</a>
       <a href="#sobre" class="nav-link" data-section="sobre">Sobre</a>
       <a href="#admin" class="nav-link" data-section="admin">Admin</a>
     </nav>
@@ -1347,138 +1121,214 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
       </svg>
     </button>
   </div>
-</div>
+</header>
 
-<div class="wrap">
-  <main>
-
-    <section class="page-section active" id="acervo">
-      <div class="section-head" data-reveal>
-        <h2>Acervo</h2>
-        <span class="count" id="count"></span>
+<!-- ============ Abertura editorial ============ -->
+<section class="front wrap" aria-label="Apresentação">
+  <div class="front-grid">
+    <div class="front-main">
+      <p class="front-over sc">Arquivo pessoal de leituras</p>
+      <h1>Biblio<em>theca</em><span class="dot">.</span></h1>
+      <p class="deck">
+        Política, economia e história, anotados ficha a ficha —
+        resenhas, citações e um índice completo de tudo o que passou por esta estante.
+      </p>
+      <div class="dateline">
+        <span class="sc">Curadoria — <b>Moisés</b></span>
+        <span class="sc">Vol. I · Nº <b class="num" id="issue-no">—</b></span>
+        <span class="sc">Atualizado em <b id="issue-date">—</b></span>
       </div>
 
-      <p class="acervo-summary" id="acervo-summary" hidden></p>
-
-      <div class="pull-quote" id="daily-quote" data-reveal hidden>
-        <div class="pull-quote-label">Frase do arquivo</div>
+      <blockquote class="pull-quote" id="daily-quote" hidden>
+        <span class="pull-quote-label sc sc-accent">Citação em destaque</span>
         <p class="pull-quote-text" id="daily-quote-text"></p>
-        <p class="pull-quote-source" id="daily-quote-source"></p>
-        <button type="button" class="pull-quote-refresh" id="daily-quote-refresh">Sortear outra</button>
+        <p class="pull-quote-source sc" id="daily-quote-source"></p>
+        <button type="button" class="pull-quote-refresh" id="daily-quote-refresh">Outra citação ↻</button>
+      </blockquote>
+    </div>
+
+    <aside class="front-side">
+      <figure class="front-plate-wrap" style="margin:0;">
+        <div class="plate front-plate" id="hero-image"></div>
+        <figcaption class="plate-caption" id="hero-plate-caption">Estante de trabalho — arquivo pessoal</figcaption>
+      </figure>
+
+      <nav class="toc" aria-label="Nesta edição">
+        <span class="toc-title sc sc-accent">Nesta edição</span>
+        <a href="#acervo" class="nav-link" data-section="acervo">
+          <span class="t-num">I.</span><span class="t-name">Acervo</span>
+          <span class="t-leader"></span><span class="t-n num" id="toc-acervo-n"></span>
+        </a>
+        <a href="#cronologia" class="nav-link" data-section="cronologia">
+          <span class="t-num">II.</span><span class="t-name">Cronologia</span>
+          <span class="t-leader"></span><span class="t-n num"></span>
+        </a>
+        <a href="#autores" class="nav-link" data-section="autores">
+          <span class="t-num">III.</span><span class="t-name">Autores</span>
+          <span class="t-leader"></span><span class="t-n num" id="toc-autores-n"></span>
+        </a>
+        <a href="#resenhas" class="nav-link" data-section="resenhas">
+          <span class="t-num">IV.</span><span class="t-name">Cadernos</span>
+          <span class="t-leader"></span><span class="t-n num" id="toc-cadernos-n"></span>
+        </a>
+        <a href="#sobre" class="nav-link" data-section="sobre">
+          <span class="t-num">V.</span><span class="t-name">Sobre</span>
+          <span class="t-leader"></span>
+        </a>
+        <a href="#admin" class="nav-link" data-section="admin">
+          <span class="t-num">VI.</span><span class="t-name">Admin</span>
+          <span class="t-leader"></span>
+        </a>
+        <p class="toc-hint">Pressione <kbd>/</kbd> em qualquer página para buscar o acervo.</p>
+      </nav>
+    </aside>
+  </div>
+</section>
+
+<main class="wrap" id="conteudo">
+
+  <!-- ============ I. Acervo ============ -->
+  <section class="page-section active" id="acervo">
+    <header class="sec-head" data-reveal>
+      <span class="sec-roman">I.</span>
+      <h2>Acervo</h2>
+      <span class="count" id="count"></span>
+    </header>
+
+    <div class="searchline" data-reveal>
+      <div class="search-field">
+        <label class="sc" for="search">Buscar</label>
+        <input id="search" type="search" placeholder="título, autor, assunto…" aria-label="Buscar livros" autocomplete="off">
+        <kbd class="hint">/</kbd>
       </div>
-
-      <div class="catalog-layout">
-        <aside class="facet-panel" id="facet-panel" aria-label="Filtros do acervo" data-reveal>
-          <div class="facet-group">
-            <div class="facet-title">Área</div>
-            <div class="facet-options" id="facet-areas"></div>
-          </div>
-          <div class="facet-group">
-            <div class="facet-title">Situação</div>
-            <div class="facet-options" id="facet-statuses"></div>
-          </div>
-          <button type="button" class="text-link facet-clear" id="facet-clear" hidden>Limpar filtros</button>
-        </aside>
-
-        <div class="catalog-results">
-          <div class="toolbar" data-reveal>
-            <input id="search" class="input" type="search" placeholder="Buscar por título, autor ou assunto…" aria-label="Buscar livros">
-            <select id="sort" class="input" aria-label="Ordenar por">
-              <option value="title">Título (A–Z)</option>
-              <option value="author">Autor (A–Z)</option>
-              <option value="year-asc">Ano (mais antigo)</option>
-              <option value="year-desc">Ano (mais recente)</option>
-            </select>
-            <button type="button" class="filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="facet-panel">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z"/>
-              </svg>
-              <span>Filtros</span>
-              <span class="ft-badge" id="ft-badge" hidden></span>
-            </button>
-            <div class="segmented" role="group" aria-label="Modo de visualização">
-              <button type="button" class="view-btn active" data-view="grid">Grade</button>
-              <button type="button" class="view-btn" data-view="list">Lista</button>
-            </div>
-          </div>
-
-          <div class="book-grid" id="grid"></div>
-          <div class="book-list" id="book-list" hidden></div>
-        </div>
+      <select id="sort" aria-label="Ordenar por">
+        <option value="title">Título A–Z</option>
+        <option value="author">Autor A–Z</option>
+        <option value="year-asc">Ano — mais antigo</option>
+        <option value="year-desc">Ano — mais recente</option>
+      </select>
+      <div class="viewtoggle" role="group" aria-label="Modo de visualização">
+        <button type="button" class="view-btn active" data-view="list">Índice</button>
+        <span class="sep">/</span>
+        <button type="button" class="view-btn" data-view="grid">Prateleira</button>
       </div>
-    </section>
-
-    <section class="page-section" id="cronologia">
-      <div class="section-head" data-reveal>
-        <h2>Cronologia</h2>
-        <span class="count" id="chrono-count"></span>
-      </div>
-      <p class="section-intro" data-reveal>
-        As obras do arquivo agrupadas por década de publicação — uma linha do tempo
-        do pensamento colecionado. Clique em uma obra para abrir a ficha completa.
-      </p>
-      <div id="timeline" style="max-width: 760px;"></div>
-    </section>
-
-    <section class="page-section" id="autores">
-      <div class="section-head" data-reveal>
-        <h2>Autores</h2>
-        <span class="count" id="authors-count"></span>
-      </div>
-      <p class="section-intro" data-reveal>
-        Índice onomástico do arquivo, em ordem alfabética pelo sobrenome.
-        Clique em um título para abrir a ficha da obra.
-      </p>
-      <div class="authors-index" id="authors-index"></div>
-    </section>
-
-    <section class="page-section" id="resenhas">
-      <div class="section-head" data-reveal>
-        <h2>Notas e resenhas</h2>
-        <span class="count" id="reviews-count"></span>
-      </div>
-      <p class="section-intro" data-reveal>
-        Registros de leitura das obras do arquivo.
-        Clique em uma entrada para expandir o texto completo.
-      </p>
-      <div class="notes-list" id="notes-list"></div>
-    </section>
-
-    <section class="page-section" id="livro" aria-labelledby="detail-title">
-      <button type="button" class="back-link" id="back-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M19 12H5m7-7-7 7 7 7"/>
-        </svg>
-        Acervo
+      <button type="button" class="filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="facet-panel">
+        Filtros<span class="ft-badge" id="ft-badge" hidden></span>
       </button>
-      <div class="detail-layout">
-        <div class="detail-cover" id="detail-cover"></div>
-        <div class="detail-info">
-          <h2 class="detail-title" id="detail-title"></h2>
-          <button type="button" class="detail-author" id="detail-author"></button>
-          <div class="detail-meta" id="detail-meta"></div>
-          <blockquote class="note-quote" id="detail-quote" hidden></blockquote>
-          <div class="detail-review" id="detail-review"></div>
-          <div class="detail-links" id="detail-links"></div>
-          <div class="detail-more" id="detail-more" hidden>
-            <p class="meta-caps meta-caps--accent">Outras obras do autor</p>
-            <ul class="index-works" id="detail-works"></ul>
-          </div>
-        </div>
-      </div>
-    </section>
+    </div>
 
-    <section class="page-section" id="sobre">
-      <div class="section-head" data-reveal>
-        <h2>Sobre o arquivo</h2>
+    <div class="filterbar" id="facet-panel" data-reveal>
+      <div class="facet-group">
+        <span class="facet-label sc">Área</span>
+        <div class="facet-options" id="facet-areas" style="display:contents;"></div>
       </div>
-      <div class="about-grid">
-        <div class="about-side" data-reveal>
-          <div class="about-photo" id="about-photo"></div>
-          <p class="about-caption">Registro de leitura · Acervo pessoal</p>
+      <div class="facet-group">
+        <span class="facet-label sc">Situação</span>
+        <div class="facet-options" id="facet-statuses" style="display:contents;"></div>
+      </div>
+      <button type="button" class="text-link filter-clear" id="facet-clear" hidden>limpar ×</button>
+    </div>
+
+    <p class="acervo-summary" id="acervo-summary" hidden></p>
+
+    <div class="catalog is-list" id="catalog">
+      <div id="book-list" class="log-list"></div>
+      <aside class="preview" id="preview" aria-hidden="true">
+        <div class="preview-sticky">
+          <span class="preview-label sc">Pré-visualização</span>
+          <div class="preview-plate" id="preview-plate"></div>
+          <div class="preview-cap" id="preview-cap"></div>
         </div>
-        <div class="about-body" data-reveal style="--d: 100ms;">
-          <blockquote class="about-lead">“Condenem-me, não importa, a História me absolverá.”</blockquote>
+      </aside>
+      <div id="grid" class="plates" hidden></div>
+    </div>
+  </section>
+
+  <!-- ============ II. Cronologia ============ -->
+  <section class="page-section" id="cronologia">
+    <header class="sec-head" data-reveal>
+      <span class="sec-roman">II.</span>
+      <h2>Cronologia</h2>
+      <span class="count" id="chrono-count"></span>
+    </header>
+    <p class="sec-intro" data-reveal>
+      As obras do arquivo agrupadas por década de publicação — uma linha do tempo
+      do pensamento colecionado. Clique em uma linha para abrir a ficha completa.
+    </p>
+    <div class="chron" id="timeline"></div>
+  </section>
+
+  <!-- ============ III. Autores ============ -->
+  <section class="page-section" id="autores">
+    <header class="sec-head" data-reveal>
+      <span class="sec-roman">III.</span>
+      <h2>Autores</h2>
+      <span class="count" id="authors-count"></span>
+    </header>
+    <p class="sec-intro" data-reveal>
+      Índice onomástico do arquivo, em ordem alfabética pelo sobrenome.
+      Clique em um título para abrir a ficha da obra.
+    </p>
+    <div class="authors-index" id="authors-index"></div>
+  </section>
+
+  <!-- ============ IV. Cadernos ============ -->
+  <section class="page-section" id="resenhas">
+    <header class="sec-head" data-reveal>
+      <span class="sec-roman">IV.</span>
+      <h2>Cadernos de leitura</h2>
+      <span class="count" id="reviews-count"></span>
+    </header>
+    <p class="sec-intro" data-reveal>
+      Registros de leitura das obras do arquivo, numerados como cadernos.
+      Clique em uma entrada para expandir o texto completo.
+    </p>
+    <div class="notes-list" id="notes-list"></div>
+  </section>
+
+  <!-- ============ Ficha da obra ============ -->
+  <section class="page-section" id="livro" aria-labelledby="detail-title">
+    <button type="button" class="back-link" id="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5m7-7-7 7 7 7"/>
+      </svg>
+      Voltar
+    </button>
+    <article class="sheet">
+      <div class="sheet-text">
+        <p class="sheet-kicker" id="detail-meta"></p>
+        <h2 class="sheet-title" id="detail-title"></h2>
+        <p class="sheet-author">por <button type="button" id="detail-author"></button></p>
+
+        <blockquote class="detail-quote" id="detail-quote" hidden></blockquote>
+        <div class="detail-review" id="detail-review"></div>
+
+        <dl class="specs" id="detail-specs"></dl>
+
+        <div class="sheet-links" id="detail-links"></div>
+
+        <div class="detail-more" id="detail-more" hidden>
+          <span class="sc sc-accent">Outras obras do autor</span>
+          <ul id="detail-works"></ul>
+        </div>
+      </div>
+      <figure class="sheet-plate-wrap" style="margin:0;">
+        <div class="plate sheet-plate" id="detail-cover"></div>
+        <figcaption class="sheet-plate-caption">Capa · edição consultada</figcaption>
+      </figure>
+    </article>
+  </section>
+
+  <!-- ============ V. Sobre ============ -->
+  <section class="page-section" id="sobre">
+    <header class="sec-head" data-reveal>
+      <span class="sec-roman">V.</span>
+      <h2>Sobre o arquivo</h2>
+    </header>
+    <div class="about-grid">
+      <div class="about-main" data-reveal>
+        <blockquote class="about-lead">Condenem-me, não importa, a História me absolverá.</blockquote>
+        <div class="about-essay">
           <p class="has-dropcap">
             Esta biblioteca é um arquivo pessoal de leituras: um espaço dedicado à
             organização de livros, documentos, ideias e reflexões acumuladas ao longo
@@ -1490,20 +1340,28 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
             a passagem do texto. As resenhas refletem a leitura pessoal de cada obra no
             momento do registro.
           </p>
-          <div class="stats" id="about-stats"></div>
-          <div class="cat-chart" id="cat-chart" hidden></div>
         </div>
+        <div class="about-stats" id="about-stats"></div>
+        <div class="cat-chart" id="cat-chart" hidden></div>
       </div>
-    </section>
+      <aside class="about-side" data-reveal style="--d:100ms;">
+        <div class="plate about-photo" id="about-photo"></div>
+        <p class="plate-caption">Registro de leitura · acervo pessoal</p>
+      </aside>
+    </div>
+  </section>
 
-    <section class="page-section" id="admin">
-      <div class="section-head" data-reveal>
-        <h2>Publicar e editar</h2>
-        <span class="count">área do curador</span>
-      </div>
+  <!-- ============ VI. Admin ============ -->
+  <section class="page-section" id="admin">
+    <header class="sec-head" data-reveal>
+      <span class="sec-roman">VI.</span>
+      <h2>Publicar e editar</h2>
+      <span class="count">área do curador</span>
+    </header>
 
+    <div class="admin-form-wrap">
       <div class="admin-picker" data-reveal>
-        <label class="admin-picker-label" for="f-edit">Editar obra existente</label>
+        <label class="sc" for="f-edit">Editar obra existente</label>
         <div class="admin-picker-row">
           <select class="input" id="f-edit" aria-label="Escolher obra para editar">
             <option value="">— Escolher obra do acervo —</option>
@@ -1516,9 +1374,9 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
       </div>
 
       <div class="admin-editing" id="admin-editing" hidden>
-        <span class="admin-editing-label">Editando</span>
+        <span class="sc">Editando</span>
         <strong id="admin-editing-title"></strong>
-        <button type="button" class="text-link" id="admin-cancel">Sair da edição</button>
+        <button type="button" class="text-link" id="admin-cancel">sair da edição</button>
       </div>
 
       <form id="admin-form">
@@ -1556,7 +1414,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
           </div>
         </details>
 
-        <hr style="border:0; border-top:1px solid var(--line); margin:6px 0;">
+        <hr class="admin-rule">
         <input class="input" id="f-token" type="password" autocomplete="off" placeholder="Token do GitHub (para publicar)">
         <label class="admin-hint" style="display:flex; gap:8px; align-items:center; cursor:pointer;">
           <input type="checkbox" id="f-remember"> Lembrar o token neste navegador
@@ -1571,39 +1429,45 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
           Após publicar, o site leva de 1 a 2 minutos para atualizar (GitHub Pages recompilando).
         </p>
       </form>
-    </section>
+    </div>
+  </section>
 
-  </main>
+</main>
 
-  <footer class="site-footer">
-    <div class="footer-grid">
-      <div class="footer-col">
-        <p class="footer-mark">Biblioteca</p>
+<!-- ============ Colofão ============ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-mark">Biblioteca<span class="dot">.</span></p>
         <p class="footer-blurb">
-          Arquivo pessoal de leituras sobre política, economia e história —
-          organizado com notas, resenhas e citações.
+          Um arquivo pessoal, mantido à mão: cada ficha registra a edição consultada,
+          o percurso da leitura e o que o texto deixou para trás.
         </p>
       </div>
-      <nav class="footer-col" aria-label="Índice do rodapé">
-        <p class="footer-title">Índice</p>
+      <nav aria-label="Índice do rodapé">
+        <span class="foot-title sc sc-accent">Índice</span>
         <ul class="footer-list">
-          <li><a href="#acervo">Acervo</a></li>
-          <li><a href="#cronologia">Cronologia</a></li>
-          <li><a href="#autores">Autores</a></li>
-          <li><a href="#resenhas">Notas e resenhas</a></li>
-          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#acervo" class="nav-link" data-section="acervo">I. Acervo</a></li>
+          <li><a href="#cronologia" class="nav-link" data-section="cronologia">II. Cronologia</a></li>
+          <li><a href="#autores" class="nav-link" data-section="autores">III. Autores</a></li>
+          <li><a href="#resenhas" class="nav-link" data-section="resenhas">IV. Cadernos</a></li>
+          <li><a href="#sobre" class="nav-link" data-section="sobre">V. Sobre</a></li>
         </ul>
       </nav>
-      <div class="footer-col">
-        <p class="footer-title">Colofão</p>
-        <p class="footer-fine">Curadoria: Moisés.</p> <!-- ajuste para o nome que preferir -->
-        <p class="footer-fine">Composto em Fraunces e Newsreader. Página estática, sem rastreadores.</p>
+      <div>
+        <span class="foot-title sc sc-accent">Colofão</span>
+        <p class="footer-fine">Curadoria: Moisés.</p>
+        <p class="footer-fine">Composto em Instrument Serif, Spectral e Archivo. Página estática — sem rastreadores, sem cookies.</p>
         <p class="footer-fine">Última atualização: <span id="last-updated">—</span></p>
       </div>
     </div>
-    <div class="footer-base">Ex-Libris · Coleção pessoal · <span id="footer-year"></span></div>
-  </footer>
-</div>
+    <div class="foot-base">
+      <span class="sc">Ex Libris — coleção pessoal de Moisés</span>
+      <span class="sc">© <span class="num" id="footer-year"></span> · feito com paciência</span>
+    </div>
+  </div>
+</footer>
 
 <button type="button" class="back-top" id="back-top" aria-label="Voltar ao topo">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1621,7 +1485,8 @@ const siteImages = {
     src: "https://centroparalashumanidades.udp.cl/cms/wp-content/uploads/2024/09/marx_conferencias_banner.jpg",
     alt: "Imagem de abertura do arquivo",
     placeholder: "Imagem do acervo",
-    eager: true   // acima da dobra: carrega com prioridade
+    caption: "Estante de trabalho — arquivo pessoal",
+    eager: true
   },
   aboutPhoto: {
     src: "https://cdn.britannica.com/75/44175-050-3A072862/Fidel-Castro-1964.jpg",
@@ -1633,8 +1498,8 @@ const siteImages = {
 function showMediaFallback(box, config) {
   box.innerHTML = "";
   const fb = document.createElement("div");
-  fb.className = "media-fallback";
-  fb.textContent = (config && config.placeholder) || "Imagem indisponível";
+  fb.className = "no-cover";
+  fb.textContent = "—";
   box.appendChild(fb);
 }
 
@@ -1643,7 +1508,6 @@ function setMediaImage(containerId, config) {
   if (!box) return;
   const src = config && config.src ? config.src.trim() : "";
   if (!src) { showMediaFallback(box, config); return; }
-  box.innerHTML = "";
   const img = new Image();
   img.src = src;
   img.alt = (config && config.alt) || "";
@@ -1658,15 +1522,9 @@ setMediaImage("hero-image", siteImages.heroImage);
 setMediaImage("about-photo", siteImages.aboutPhoto);
 
 // ===========================================
-// O acervo de livros agora vive no arquivo books.js
-// (carregado logo acima deste script) e é atualizado
-// pelo formulário Admin (#admin) do site.
-// ===========================================
-
-// ===========================================
 // Slugs e índice de obras (deep links)
 // ===========================================
-const BASE_TITLE = "Biblioteca — Arquivo de Leituras";
+const BASE_TITLE = "Biblioteca — Cadernos de leitura";
 
 function slugify(text) {
   return (text || "obra")
@@ -1687,6 +1545,11 @@ function registerBookSlug(book) {
 }
 books.forEach(registerBookSlug);
 
+// Número de acesso — posição estável da obra no arquivo
+function accession(book) {
+  return String(books.indexOf(book) + 1).padStart(3, "0");
+}
+
 function openBook(book) {
   window.location.hash = "livro=" + book.slug;
 }
@@ -1695,7 +1558,6 @@ function openBook(book) {
 // Utilidades
 // ===========================================
 const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 function plural(n, singular, pluralForm) {
   return n === 1 ? singular : pluralForm;
@@ -1710,16 +1572,10 @@ function debounce(fn, ms) {
   };
 }
 
-// ---------- Truncagem de citações longas ----------
 const MAX_QUOTE_LEN = 320;
-
 function truncate(text, max = MAX_QUOTE_LEN) {
   const t = (text || "").trim();
   return t.length > max ? t.slice(0, max).trimEnd() + " […]" : t;
-}
-
-function formatMeta(book) {
-  return [book.category, book.year].filter(Boolean).join(" · ");
 }
 
 function getReviewText(book) {
@@ -1729,11 +1585,21 @@ function getReviewText(book) {
 
 function statusClass(status) {
   switch (status) {
-    case "Lido": return "status status--lido";
-    case "Lendo": return "status status--lendo";
-    case "A ler": return "status status--aler";
-    default: return "status";
+    case "Lido": return "is-lido";
+    case "Lendo": return "is-lendo";
+    case "A ler": return "is-aler";
+    default: return "is-pausa";
   }
+}
+
+function buildStatus(book) {
+  const span = document.createElement("span");
+  span.className = "status " + statusClass(book.status);
+  const sq = document.createElement("i");
+  sq.className = "sq " + statusClass(book.status);
+  span.appendChild(sq);
+  span.appendChild(document.createTextNode(book.status));
+  return span;
 }
 
 function invertName(name) {
@@ -1742,15 +1608,8 @@ function invertName(name) {
   return parts[parts.length - 1] + ", " + parts.slice(0, -1).join(" ");
 }
 
-function makeCoverFallback(title) {
-  const el = document.createElement("div");
-  el.className = "cover-fallback";
-  el.textContent = title;
-  return el;
-}
-
 // ===========================================
-// Revelação ao rolar (IntersectionObserver)
+// Revelação ao rolar
 // ===========================================
 const registeredReveals = new WeakSet();
 const revealIO = ("IntersectionObserver" in window) && !prefersReduced
@@ -1778,21 +1637,22 @@ function registerReveal(el) {
   revealIO.observe(el);
 }
 
-// Aplica data-reveal + stagger aos filhos de um container dinâmico.
-// animate=false → os filhos aparecem instantaneamente (usado em re-render
-// de busca/filtros, para não re-animar tudo a cada tecla).
 function prepareRevealChildren(container, type, animate = true) {
   if (!container || !animate) return;
   [...container.children].forEach((child, i) => {
     child.setAttribute("data-reveal", type || "");
-    child.style.setProperty("--d", Math.min(i * 50, 420) + "ms");
+    child.style.setProperty("--d", Math.min(i * 40, 320) + "ms");
     registerReveal(child);
   });
 }
 
-// ---------- Contadores animados (seção Sobre) ----------
 function animateStatNumbers(container) {
-  container.querySelectorAll(".stat-num[data-target]").forEach(el => {
+  const nums = container.querySelectorAll("b[data-target]");
+  if (prefersReduced) {
+    nums.forEach(el => { el.textContent = el.dataset.target; });
+    return;
+  }
+  nums.forEach(el => {
     const target = Number(el.dataset.target) || 0;
     const dur = 900;
     const t0 = performance.now();
@@ -1805,54 +1665,19 @@ function animateStatNumbers(container) {
   });
 }
 
-// ---------- Barras do gráfico animadas ----------
 function animateChartBars(chartEl) {
   chartEl.querySelectorAll(".cat-chart-fill").forEach((fill, i) => {
     setTimeout(() => { fill.style.width = fill.dataset.w || "0%"; }, i * 90);
   });
 }
 
-// ---------- Tilt 3D nas capas (throttled, sem layout thrashing) ----------
-function attachTilt(card) {
-  if (!canHover || prefersReduced) return;
-  const cover = card.querySelector(".cover");
-  if (!cover) return;
-  let rect = null, rectScroll = 0, raf = 0, px = 0, py = 0;
-
-  card.addEventListener("pointerenter", () => {
-    rect = cover.getBoundingClientRect();
-    rectScroll = window.scrollY;
-  }, { passive: true });
-
-  card.addEventListener("pointermove", (e) => {
-    // Recalcula o rect só se a página rolou desde a última medição
-    if (!rect || window.scrollY !== rectScroll) {
-      rect = cover.getBoundingClientRect();
-      rectScroll = window.scrollY;
-    }
-    px = (e.clientX - rect.left) / rect.width - 0.5;
-    py = (e.clientY - rect.top) / rect.height - 0.5;
-    if (!raf) {
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        cover.style.transform =
-          "translateY(-6px) rotateX(" + (-py * 7).toFixed(2) + "deg) rotateY(" + (px * 7).toFixed(2) + "deg)";
-      });
-    }
-  }, { passive: true });
-
-  card.addEventListener("pointerleave", () => {
-    if (raf) { cancelAnimationFrame(raf); raf = 0; }
-    rect = null;
-    cover.style.transform = "";
-  }, { passive: true });
-}
-
-// ---------- Copiar para a área de transferência ----------
+// ===========================================
+// Copiar / PDF / ABNT
+// ===========================================
 function copyToClipboard(text, btn) {
   const original = btn.textContent;
   function done() {
-    btn.textContent = "Copiado";
+    btn.textContent = "Copiado ✓";
     setTimeout(() => { btn.textContent = original; }, 1600);
   }
   function fallback() {
@@ -1877,7 +1702,6 @@ function buildCopyButton(book) {
   const quote = (book.quote || "").trim();
   const note = getReviewText(book);
   if (!quote && !note) return null;
-
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "text-link";
@@ -1892,12 +1716,11 @@ function buildCopyButton(book) {
   return btn;
 }
 
-// ---------- Link externo do PDF (Dropbox) ----------
 function buildPdfLink(book) {
   if (!book || !book.pdf) return null;
   const link = document.createElement("a");
   link.className = "text-link";
-  link.textContent = "Abrir PDF";
+  link.textContent = "Abrir PDF ↗";
   link.title = "Abrir o PDF hospedado no Dropbox em uma nova aba";
   link.href = book.pdf;
   link.target = "_blank";
@@ -1906,7 +1729,6 @@ function buildPdfLink(book) {
   return link;
 }
 
-// ---------- Citação ABNT (copiável) ----------
 function abntCitation(book) {
   if (!book.author && !book.title) return "";
   let cite = book.author ? invertName(book.author).toUpperCase() + ". " : "";
@@ -1935,12 +1757,13 @@ function buildAbntButton(book) {
 }
 
 // ===========================================
-// Roteamento: seções e fichas (#livro=slug)
+// Roteamento
 // ===========================================
 const navLinks = document.querySelectorAll(".nav-link");
 const pageSections = document.querySelectorAll(".page-section");
 const validSections = ["acervo", "cronologia", "autores", "resenhas", "sobre", "admin"];
-const mainEl = document.querySelector("main");
+const mainEl = document.getElementById("conteudo");
+const mastheadEl = document.getElementById("masthead");
 
 let currentSection = "acervo";
 let lastSection = "acervo";
@@ -1957,15 +1780,15 @@ function showSection(sectionId) {
 }
 
 function scrollToContent() {
-  const top = mainEl.offsetTop - 8;
-  if (window.scrollY > top) {
-    window.scrollTo({ top: top, behavior: "smooth" });
-  }
+  const off = (mastheadEl ? mastheadEl.offsetHeight : 0) + 10;
+  window.scrollTo({
+    top: Math.max(mainEl.offsetTop - off, 0),
+    behavior: prefersReduced ? "auto" : "smooth"
+  });
 }
 
 function applyRoute(scroll) {
   const raw = decodeURIComponent(window.location.hash.replace(/^#/, ""));
-
   if (raw.startsWith("livro=")) {
     const book = bookBySlug.get(raw.slice(6));
     renderBookDetail(book);
@@ -1975,7 +1798,6 @@ function applyRoute(scroll) {
     if (scroll) scrollToContent();
     return;
   }
-
   const id = validSections.includes(raw) ? raw : "acervo";
   showSection(id);
   if (scroll) scrollToContent();
@@ -1993,60 +1815,41 @@ navLinks.forEach(link => {
 });
 
 // ===========================================
-// Scroll: navbar, progresso e voltar ao topo
-// (métricas em cache — nada de leitura de layout por frame)
+// Scroll: progresso + voltar ao topo
 // ===========================================
-const navbarEl = document.getElementById("navbar");
-const mastheadEl = document.querySelector(".masthead");
 const scrollProgress = document.getElementById("scroll-progress");
 const backTop = document.getElementById("back-top");
 
-let navThreshold = 0;
 let maxScroll = 1;
-
 function refreshScrollMetrics() {
-  navThreshold = mastheadEl.offsetTop + mastheadEl.offsetHeight;
   maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-}
-
-function updateNavbar() {
-  navbarEl.classList.toggle("is-scrolled", window.scrollY > navThreshold);
 }
 
 let scrollTick = false;
 function onScrollFrame() {
   scrollTick = false;
-  updateNavbar();
   if (scrollProgress) {
     const p = Math.min(window.scrollY / maxScroll, 1);
     scrollProgress.style.transform = "scaleX(" + p.toFixed(4) + ")";
   }
-  if (backTop) {
-    backTop.classList.toggle("show", window.scrollY > 560);
-  }
+  if (backTop) backTop.classList.toggle("show", window.scrollY > 560);
 }
 window.addEventListener("scroll", () => {
-  if (!scrollTick) {
-    scrollTick = true;
-    requestAnimationFrame(onScrollFrame);
-  }
+  if (!scrollTick) { scrollTick = true; requestAnimationFrame(onScrollFrame); }
 }, { passive: true });
 
-// Recalcula métricas só quando o conteúdo ou a viewport mudam
 if ("ResizeObserver" in window) {
   new ResizeObserver(refreshScrollMetrics).observe(document.body);
 }
 window.addEventListener("resize", debounce(refreshScrollMetrics, 150));
 window.addEventListener("load", refreshScrollMetrics);
 
-if (backTop) {
-  backTop.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
-  });
-}
+backTop.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+});
 
 // ===========================================
-// Facetas do acervo
+// Facetas — texto corrido
 // ===========================================
 const facetPanel = document.getElementById("facet-panel");
 const facetAreasEl = document.getElementById("facet-areas");
@@ -2111,23 +1914,13 @@ function renderFacetGroup(container, values, selectedSet, counts) {
     btn.className = "facet-option";
     btn.setAttribute("aria-pressed", String(isSel));
     btn.disabled = n === 0 && !isSel;
-
-    const check = document.createElement("span");
-    check.className = "facet-check";
-    check.innerHTML =
-      '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true">' +
-      '<path d="M2.5 6.5 5 9l4.5-6" stroke="currentColor" stroke-width="2" ' +
-      'stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-    const label = document.createElement("span");
-    label.className = "facet-label";
-    label.textContent = facetLabel(value, container);
+    btn.appendChild(document.createTextNode(facetLabel(value, container)));
 
     const nEl = document.createElement("span");
     nEl.className = "facet-n";
     nEl.textContent = n;
+    btn.appendChild(nEl);
 
-    btn.append(check, label, nEl);
     btn.addEventListener("click", () => {
       if (isSel) selectedSet.delete(value);
       else selectedSet.add(value);
@@ -2175,16 +1968,17 @@ filtersToggle.addEventListener("click", () => {
 });
 
 // ===========================================
-// Acervo: renderização (grade e lista)
+// Acervo — índice e prateleira
 // ===========================================
+const catalogEl = document.getElementById("catalog");
 const grid = document.getElementById("grid");
 const bookList = document.getElementById("book-list");
 const count = document.getElementById("count");
 const acervoSummary = document.getElementById("acervo-summary");
 const sort = document.getElementById("sort");
+const previewPlate = document.getElementById("preview-plate");
+const previewCap = document.getElementById("preview-cap");
 
-// O stagger animado acontece só na 1ª renderização;
-// buscas e filtros seguintes atualizam instantaneamente.
 let catalogAnimated = false;
 
 function sortFiltered(list) {
@@ -2215,30 +2009,62 @@ function renderSummary(filtered) {
   if (by["Em pausa"]) parts.push(by["Em pausa"] + " em pausa");
 
   if (parts.length && filtered.length) {
-    acervoSummary.textContent = parts.join(" · ");
+    acervoSummary.textContent = "Nesta seleção: " + parts.join(" · ") + ".";
     acervoSummary.hidden = false;
   } else {
     acervoSummary.hidden = true;
   }
 }
 
-function buildBookCard(book) {
+// ---------- linha do índice ----------
+function buildLogRow(book) {
+  const row = document.createElement("button");
+  row.type = "button";
+  row.className = "log-row";
+  row.dataset.slug = book.slug;
+
+  const num = document.createElement("span");
+  num.className = "log-num";
+  num.textContent = accession(book);
+
+  const main = document.createElement("span");
+  main.className = "log-main";
+  const t = document.createElement("strong");
+  t.textContent = book.title;
+  const a = document.createElement("em");
+  a.textContent = book.author || "";
+  main.append(t, a);
+
+  const leader = document.createElement("span");
+  leader.className = "log-leader";
+  leader.setAttribute("aria-hidden", "true");
+
+  const year = document.createElement("span");
+  year.className = "log-year";
+  year.textContent = book.year || "—";
+
+  row.append(num, main, leader, year);
+  if (book.status) row.appendChild(buildStatus(book));
+
+  row.addEventListener("click", () => openBook(book));
+  return row;
+}
+
+// ---------- tala da prateleira ----------
+function buildPlateCard(book) {
   const card = document.createElement("article");
-  card.className = "book-card";
+  card.className = "plate-card";
   card.setAttribute("role", "button");
   card.tabIndex = 0;
+
   const open = () => openBook(book);
   card.addEventListener("click", open);
   card.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      open();
-    }
+    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
   });
-  attachTilt(card);
 
-  const cover = document.createElement("div");
-  cover.className = "cover";
+  const plate = document.createElement("div");
+  plate.className = "plate";
   if (book.cover) {
     const img = new Image();
     img.src = book.cover;
@@ -2246,70 +2072,32 @@ function buildBookCard(book) {
     img.loading = "lazy";
     img.decoding = "async";
     img.addEventListener("error", () => {
-      cover.innerHTML = "";
-      cover.appendChild(makeCoverFallback(book.title));
+      plate.innerHTML = "";
+      plate.appendChild(makeNoCover(book.title));
     });
-    cover.appendChild(img);
+    plate.appendChild(img);
   } else {
-    cover.appendChild(makeCoverFallback(book.title));
+    plate.appendChild(makeNoCover(book.title));
   }
 
-  const title = document.createElement("h3");
-  title.className = "card-title";
-  title.textContent = book.title;
+  const cap = document.createElement("span");
+  const t = document.createElement("strong");
+  t.className = "pc-title";
+  t.textContent = book.title;
+  const a = document.createElement("em");
+  a.className = "pc-author";
+  a.textContent = book.author || "";
+  cap.append(t, a);
 
-  const author = document.createElement("p");
-  author.className = "card-author";
-  author.textContent = book.author || "";
-
-  const meta = document.createElement("div");
-  meta.className = "card-meta";
-  const cat = document.createElement("span");
-  cat.className = "meta-caps";
-  cat.textContent = formatMeta(book);
-  meta.appendChild(cat);
-  if (book.status) {
-    const st = document.createElement("span");
-    st.className = statusClass(book.status);
-    st.textContent = book.status;
-    meta.appendChild(st);
-  }
-
-  card.append(cover, title, author, meta);
+  card.append(plate, cap);
   return card;
 }
 
-function buildListRow(book) {
-  const row = document.createElement("button");
-  row.type = "button";
-  row.className = "list-row";
-
-  const year = document.createElement("span");
-  year.className = "list-year";
-  year.textContent = book.year || "—";
-
-  const main = document.createElement("span");
-  main.className = "list-main";
-  const t = document.createElement("strong");
-  t.textContent = book.title;
-  const a = document.createElement("em");
-  a.textContent = book.author || "";
-  main.append(t, a);
-
-  const cat = document.createElement("span");
-  cat.className = "meta-caps list-cat";
-  cat.textContent = book.category || "";
-
-  row.append(year, main, cat);
-  if (book.status) {
-    const st = document.createElement("span");
-    st.className = statusClass(book.status) + " list-status";
-    st.textContent = book.status;
-    row.appendChild(st);
-  }
-
-  row.addEventListener("click", () => openBook(book));
-  return row;
+function makeNoCover(title) {
+  const div = document.createElement("div");
+  div.className = "no-cover";
+  div.textContent = (title || "—").charAt(0);
+  return div;
 }
 
 function renderBooks(filtered) {
@@ -2317,43 +2105,133 @@ function renderBooks(filtered) {
   bookList.innerHTML = "";
 
   if (filtered.length === 0) {
-    grid.innerHTML = '<p class="empty">Nenhum livro corresponde aos filtros selecionados.</p>';
-    bookList.innerHTML = '<p class="empty">Nenhum livro corresponde aos filtros selecionados.</p>';
+    grid.innerHTML = '<p class="empty">Nenhum título corresponde aos filtros selecionados.</p>';
+    bookList.innerHTML = '<p class="empty">Nenhum título corresponde aos filtros selecionados.</p>';
     return;
   }
 
-  const gridFrag = document.createDocumentFragment();
   const listFrag = document.createDocumentFragment();
+  const gridFrag = document.createDocumentFragment();
   filtered.forEach(book => {
-    gridFrag.appendChild(buildBookCard(book));
-    listFrag.appendChild(buildListRow(book));
+    listFrag.appendChild(buildLogRow(book));
+    gridFrag.appendChild(buildPlateCard(book));
   });
-  grid.appendChild(gridFrag);
   bookList.appendChild(listFrag);
+  grid.appendChild(gridFrag);
+}
+
+// ---------- pré-visualização ----------
+let previewSlug = null;
+
+function renderPreview(book) {
+  if (!book) {
+    previewPlate.innerHTML = "";
+    previewCap.innerHTML = "";
+    const hint = document.createElement("p");
+    hint.className = "preview-hint";
+    hint.textContent = "Passe o cursor pelos títulos do índice para pré-visualizar a capa aqui.";
+    previewPlate.replaceWith(hint);
+    hint.id = "preview-plate";
+    hint.removeAttribute("class");
+    hint.className = "preview-hint";
+    // restaura referência
+    previewPlateOuter = hint;
+    return;
+  }
+  if (book.slug === previewSlug) return;
+  previewSlug = book.slug;
+
+  // garante que o container é a placa (após estado vazio)
+  ensurePreviewPlate();
+
+  previewPlate.innerHTML = "";
+  if (book.cover) {
+    const img = new Image();
+    img.src = book.cover;
+    img.alt = "Capa de " + book.title;
+    img.decoding = "async";
+    img.addEventListener("error", () => {
+      previewPlate.innerHTML = "";
+      previewPlate.appendChild(makeNoCover(book.title));
+    });
+    previewPlate.appendChild(img);
+  } else {
+    previewPlate.appendChild(makeNoCover(book.title));
+  }
+
+  previewCap.innerHTML = "";
+  const t = document.createElement("strong");
+  t.textContent = book.title;
+  const a = document.createElement("em");
+  a.textContent = book.author || "";
+  const meta = document.createElement("span");
+  meta.className = "preview-meta sc";
+  meta.textContent = [
+    book.category,
+    book.year,
+    book.status,
+    "Nº " + accession(book)
+  ].filter(Boolean).join(" · ");
+  previewCap.append(t, a, meta);
+}
+
+let previewPlateOuter = null;
+function ensurePreviewPlate() {
+  // recria a div .preview-plate caso o estado vazio a tenha substituído
+  const parent = previewCap.parentElement || document.getElementById("preview");
+  let plate = document.getElementById("preview-plate");
+  if (!plate || !plate.classList.contains("preview-plate")) {
+    plate = document.createElement("div");
+    plate.className = "preview-plate";
+    plate.id = "preview-plate";
+    parent.insertBefore(plate, previewCap);
+  }
+  previewPlateOuter = plate;
+  window.__pp = plate;
+}
+
+// delegação: hover e foco atualizam a pré-visualização
+bookList.addEventListener("pointerover", (e) => {
+  const row = e.target.closest(".log-row");
+  if (row) renderPreview(bookBySlug.get(row.dataset.slug));
+});
+bookList.addEventListener("focusin", (e) => {
+  const row = e.target.closest(".log-row");
+  if (row) renderPreview(bookBySlug.get(row.dataset.slug));
+});
+
+function updatePreviewDefault(filtered) {
+  if (!filtered.length) { previewSlug = null; return; }
+  const current = previewSlug ? bookBySlug.get(previewSlug) : null;
+  if (!current || !filtered.includes(current)) {
+    previewSlug = null;
+    renderPreview(filtered[0]);
+  }
 }
 
 function renderCatalog() {
   renderFacets();
-  const filtered = books.filter(b =>
-    matchesSearch(b, getQuery()) && passesFacets(b)
-  );
+  const filtered = books.filter(b => matchesSearch(b, getQuery()) && passesFacets(b));
   sortFiltered(filtered);
 
   count.textContent = filtered.length + " " +
-    plural(filtered.length, "título", "títulos") + " no acervo";
+    plural(filtered.length, "título", "títulos") + " no índice";
   renderSummary(filtered);
   renderBooks(filtered);
-  prepareRevealChildren(grid, "", !catalogAnimated);
+  updatePreviewDefault(filtered);
   prepareRevealChildren(bookList, "", !catalogAnimated);
+  prepareRevealChildren(grid, "", !catalogAnimated);
   catalogAnimated = true;
 }
 
-// ---------- Alternador Grade / Lista ----------
+// ---------- alternador Índice / Prateleira ----------
 const viewBtns = document.querySelectorAll(".view-btn");
 
 function applyView(mode) {
-  const view = mode === "list" ? "list" : "grid";
+  const view = mode === "grid" ? "grid" : "list";
   viewBtns.forEach(btn => btn.classList.toggle("active", btn.dataset.view === view));
+  catalogEl.classList.toggle("view-grid", view === "grid");
+  catalogEl.classList.toggle("is-list", view === "list");
   grid.hidden = view !== "grid";
   bookList.hidden = view !== "list";
   try { localStorage.setItem("biblioteca-view", view); } catch (e) {}
@@ -2364,7 +2242,7 @@ viewBtns.forEach(btn => {
 });
 
 // ===========================================
-// Ficha do livro (#livro=slug)
+// Ficha da obra
 // ===========================================
 const detailCover = document.getElementById("detail-cover");
 const detailTitle = document.getElementById("detail-title");
@@ -2372,6 +2250,7 @@ const detailAuthor = document.getElementById("detail-author");
 const detailMeta = document.getElementById("detail-meta");
 const detailQuote = document.getElementById("detail-quote");
 const detailReview = document.getElementById("detail-review");
+const detailSpecs = document.getElementById("detail-specs");
 const detailLinks = document.getElementById("detail-links");
 const detailMore = document.getElementById("detail-more");
 const detailWorks = document.getElementById("detail-works");
@@ -2394,63 +2273,89 @@ function goToAuthorEntry(author) {
   });
 }
 
+function kickerPart(text, accent) {
+  const s = document.createElement("span");
+  s.className = "k-item" + (accent ? " is-accent" : "");
+  s.textContent = text;
+  return s;
+}
+function kickerSep() {
+  const s = document.createElement("span");
+  s.className = "k-sep";
+  s.textContent = "·";
+  return s;
+}
+
 function renderBookDetail(book) {
   detailCover.innerHTML = "";
   detailLinks.innerHTML = "";
+  detailSpecs.innerHTML = "";
+  detailSpecs.hidden = true;
   detailMore.hidden = true;
   detailWorks.innerHTML = "";
+  detailMeta.innerHTML = "";
 
   if (!book) {
     detailTitle.textContent = "Obra não encontrada";
     detailAuthor.hidden = true;
-    detailMeta.innerHTML = "";
     detailQuote.hidden = true;
     detailReview.textContent = "Este link aponta para uma obra que não consta no arquivo atual.";
+    detailReview.classList.remove("has-dropcap");
+    detailCover.appendChild(makeNoCover("—"));
     return;
   }
+
+  // linha pequena: ÁREA · ANO · SITUAÇÃO · FICHA Nº
+  const bits = [];
+  if (book.category) bits.push(kickerPart(book.category));
+  if (book.year) bits.push(kickerPart(String(book.year)));
+  if (book.status) bits.push(kickerPart(book.status, book.status === "Lendo"));
+  bits.push(kickerPart("Ficha Nº " + accession(book)));
+  bits.forEach((el, i) => {
+    if (i > 0) detailMeta.appendChild(kickerSep());
+    detailMeta.appendChild(el);
+  });
 
   detailAuthor.hidden = !book.author;
   detailAuthor.textContent = book.author || "";
   detailAuthor.onclick = () => goToAuthorEntry(book.author);
 
-  detailMeta.innerHTML = "";
-  const cat = document.createElement("span");
-  cat.className = "meta-caps";
-  cat.textContent = formatMeta(book) || "—";
-  detailMeta.appendChild(cat);
-
-  // Ficha bibliográfica: edição, editora, páginas, ISBN, data de leitura
-  [
-    book.edition && book.edition + " ed.",
-    book.editionYear && "ed. " + book.editionYear,
-    book.publisher && ((book.city ? book.city + ": " : "") + book.publisher),
-    book.pages && book.pages + " p.",
-    book.isbn && "ISBN " + book.isbn,
-    book.readDate && "Leitura: " + book.readDate
-  ].filter(Boolean).forEach(txt => {
-    const s = document.createElement("span");
-    s.className = "meta-caps";
-    s.textContent = txt;
-    detailMeta.appendChild(s);
-  });
-
-  if (book.status) {
-    const st = document.createElement("span");
-    st.className = statusClass(book.status);
-    st.textContent = book.status;
-    detailMeta.appendChild(st);
-  }
-
   const quote = (book.quote || "").trim();
   if (quote) {
-    detailQuote.textContent = "\u201C" + quote + "\u201D";
+    detailQuote.textContent = quote;
     detailQuote.hidden = false;
   } else {
     detailQuote.hidden = true;
   }
 
-  detailReview.textContent =
-    getReviewText(book) || "Nenhuma nota registrada para esta obra ainda.";
+  const reviewText = getReviewText(book);
+  detailReview.textContent = reviewText || "Nenhuma nota registrada para esta obra ainda.";
+  detailReview.classList.toggle("has-dropcap", Boolean(reviewText));
+
+  // ficha bibliográfica
+  const specs = [
+    ["Edição", [book.edition && book.edition + "ª ed.", book.editionYear && "de " + book.editionYear].filter(Boolean).join(", ")],
+    ["Editora", [book.city, book.publisher].filter(Boolean).join(": ")],
+    ["Páginas", book.pages && book.pages + " p."],
+    ["ISBN", book.isbn],
+    ["Tradução", book.translator],
+    ["Título original", book.originalTitle],
+    ["Leitura", book.readDate]
+  ].filter(pair => pair[1]);
+
+  if (specs.length) {
+    detailSpecs.hidden = false;
+    specs.forEach(([label, value]) => {
+      const row = document.createElement("div");
+      row.className = "specs-row";
+      const dt = document.createElement("dt");
+      dt.textContent = label;
+      const dd = document.createElement("dd");
+      dd.textContent = String(value);
+      row.append(dt, dd);
+      detailSpecs.appendChild(row);
+    });
+  }
 
   if (book.pdf) detailLinks.appendChild(buildPdfLink(book));
   const copyBtn = buildCopyButton(book);
@@ -2489,13 +2394,14 @@ function renderBookDetail(book) {
     const img = new Image();
     img.src = book.cover;
     img.alt = "Capa de " + book.title;
+    img.decoding = "async";
     img.addEventListener("error", () => {
       detailCover.innerHTML = "";
-      detailCover.appendChild(makeCoverFallback(book.title));
+      detailCover.appendChild(makeNoCover(book.title));
     });
     detailCover.appendChild(img);
   } else {
-    detailCover.appendChild(makeCoverFallback(book.title));
+    detailCover.appendChild(makeNoCover(book.title));
   }
 }
 
@@ -2504,7 +2410,7 @@ document.getElementById("back-link").addEventListener("click", () => {
 });
 
 // ===========================================
-// Cronologia por década
+// II. Cronologia
 // ===========================================
 const timelineEl = document.getElementById("timeline");
 const chronoCount = document.getElementById("chrono-count");
@@ -2521,81 +2427,73 @@ function renderTimeline() {
     eras.get(dec).push(book);
   });
 
-  chronoCount.textContent = books.length + " " + plural(books.length, "obra", "obras");
+  chronoCount.textContent = books.length + " " + plural(books.length, "obra", "obras") + " no arquivo";
   timelineEl.innerHTML = "";
 
   function buildEra(label, caption, list) {
     const era = document.createElement("div");
     era.className = "era";
 
-    const labelBox = document.createElement("div");
-    labelBox.className = "era-label";
+    const head = document.createElement("div");
+    head.className = "era-head";
     const y = document.createElement("span");
     y.className = "era-year";
     y.textContent = label;
     const c = document.createElement("span");
-    c.className = "era-caption";
+    c.className = "sc era-caption";
     c.textContent = caption;
-    labelBox.append(y, c);
+    head.append(y, c);
 
     const items = document.createElement("div");
     items.className = "era-items";
 
     list.forEach(book => {
-      const item = document.createElement("div");
-      item.className = "timeline-item";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "era-item";
+      btn.addEventListener("click", () => openBook(book));
 
-      const year = document.createElement("div");
-      year.className = "timeline-year";
-      year.textContent = book.year;
+      const y1 = document.createElement("span");
+      y1.className = "ei-year";
+      y1.textContent = book.year;
 
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "timeline-card";
-      card.addEventListener("click", () => openBook(book));
-
-      const title = document.createElement("h3");
-      title.textContent = book.title;
-
-      const author = document.createElement("div");
-      author.className = "card-author";
-      author.textContent = book.author || "";
-
-      const meta = document.createElement("span");
-      meta.className = "meta-caps meta-caps--accent";
-      meta.textContent = [book.category, book.status].filter(Boolean).join(" · ");
-
-      card.append(title, author, meta);
+      const main = document.createElement("span");
+      main.className = "ei-main";
+      const t = document.createElement("strong");
+      t.textContent = book.title;
+      const a = document.createElement("em");
+      a.textContent = book.author || "";
+      main.append(t, a);
 
       const note = getReviewText(book);
       if (note) {
-        const noteEl = document.createElement("div");
-        noteEl.className = "timeline-note";
-        noteEl.textContent = note.length > 170 ? note.slice(0, 167) + "…" : note;
-        card.appendChild(noteEl);
+        const n = document.createElement("span");
+        n.className = "ei-note";
+        n.textContent = note.length > 150 ? note.slice(0, 148) + "…" : note;
+        main.appendChild(n);
       }
 
-      item.append(year, card);
-      items.appendChild(item);
+      const meta = document.createElement("span");
+      meta.className = "ei-meta sc";
+      meta.textContent = [book.category, book.status].filter(Boolean).join(" · ");
+
+      btn.append(y1, main, meta);
+      items.appendChild(btn);
     });
 
-    era.append(labelBox, items);
+    era.append(head, items);
     return era;
   }
 
   const frag = document.createDocumentFragment();
-  eras.forEach((list, dec) => {
-    frag.appendChild(buildEra(String(dec), "década", list));
-  });
-  if (noYear.length) {
-    frag.appendChild(buildEra("—", "sem data", noYear));
-  }
+  eras.forEach((list, dec) => frag.appendChild(buildEra(String(dec), "década", list)));
+  if (noYear.length) frag.appendChild(buildEra("—", "sem data", noYear));
   timelineEl.appendChild(frag);
-  prepareRevealChildren(timelineEl, "left");
+  prepareRevealChildren(timelineEl, "");
 }
 
 // ===========================================
-// Índice de autores
+// III. Autores
 // ===========================================
 const authorsIndex = document.getElementById("authors-index");
 const authorsCount = document.getElementById("authors-count");
@@ -2611,7 +2509,7 @@ function renderAuthorsIndex() {
   const entries = [...groups.entries()].sort((a, b) =>
     invertName(a[0]).localeCompare(invertName(b[0]), "pt-BR")
   );
-  authorsCount.textContent = entries.length + " " + plural(entries.length, "autor", "autores");
+  authorsCount.textContent = entries.length + " " + plural(entries.length, "autor", "autores") + " catalogados";
   authorsIndex.innerHTML = "";
 
   const frag = document.createDocumentFragment();
@@ -2674,58 +2572,61 @@ function renderAuthorsIndex() {
 }
 
 // ===========================================
-// Notas e resenhas (accordions)
+// IV. Cadernos
 // ===========================================
 const notesList = document.getElementById("notes-list");
 const reviewsCount = document.getElementById("reviews-count");
 
-function makeChevron() {
+function makePlus() {
   const span = document.createElement("span");
-  span.className = "note-chevron";
+  span.className = "note-plus";
   span.setAttribute("aria-hidden", "true");
   span.innerHTML =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
-    'stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+    '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" ' +
+    'stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg>';
   return span;
 }
 
 function renderNotesSection() {
   const reviewed = books.filter(book => Boolean(getReviewText(book)));
-  reviewsCount.textContent = reviewed.length + " " + plural(reviewed.length, "resenha", "resenhas");
+  reviewsCount.textContent = reviewed.length + " " +
+    plural(reviewed.length, "caderno", "cadernos") + " escritos";
   notesList.innerHTML = "";
 
   if (reviewed.length === 0) {
-    notesList.innerHTML = '<p class="empty">Nenhuma resenha cadastrada ainda.</p>';
+    notesList.innerHTML = '<p class="empty">Nenhum caderno escrito ainda — as resenhas aparecerão aqui.</p>';
     return;
   }
 
   const frag = document.createDocumentFragment();
-  reviewed.forEach(book => {
+  reviewed.forEach((book, i) => {
     const card = document.createElement("article");
-    card.className = "note-card";
+    card.className = "note";
 
-    const summary = document.createElement("button");
-    summary.type = "button";
-    summary.className = "note-summary";
-    summary.setAttribute("aria-expanded", "false");
-    summary.addEventListener("click", () => {
+    const head = document.createElement("button");
+    head.type = "button";
+    head.className = "note-head";
+    head.setAttribute("aria-expanded", "false");
+
+    const no = document.createElement("span");
+    no.className = "note-no";
+    no.textContent = "Nº " + String(i + 1).padStart(2, "0");
+
+    const mid = document.createElement("span");
+    mid.style.minWidth = "0";
+    const t = document.createElement("span");
+    t.className = "note-title";
+    t.textContent = book.title;
+    const a = document.createElement("span");
+    a.className = "note-sub";
+    a.textContent = book.author || "";
+    mid.append(t, a);
+
+    head.append(no, mid, makePlus());
+    head.addEventListener("click", () => {
       const open = card.classList.toggle("is-open");
-      summary.setAttribute("aria-expanded", String(open));
+      head.setAttribute("aria-expanded", String(open));
     });
-
-    const left = document.createElement("div");
-    const cat = document.createElement("div");
-    cat.className = "meta-caps meta-caps--accent";
-    cat.textContent = [formatMeta(book), book.status].filter(Boolean).join(" · ");
-    const title = document.createElement("h3");
-    title.className = "note-title";
-    title.textContent = book.title;
-    const author = document.createElement("div");
-    author.className = "note-author";
-    author.textContent = book.author || "";
-    left.append(cat, title, author);
-
-    summary.append(left, makeChevron());
 
     const body = document.createElement("div");
     body.className = "note-body";
@@ -2765,7 +2666,7 @@ function renderNotesSection() {
     content.appendChild(links);
     inner.appendChild(content);
     body.appendChild(inner);
-    card.append(summary, body);
+    card.append(head, body);
     frag.appendChild(card);
   });
   notesList.appendChild(frag);
@@ -2773,24 +2674,20 @@ function renderNotesSection() {
 }
 
 // ===========================================
-// Estatísticas e gráfico (seção Sobre)
+// V. Sobre — estatísticas e gráfico
 // ===========================================
 const aboutStats = document.getElementById("about-stats");
 
 function renderAboutStats() {
   const readCount = books.filter(b => b.status === "Lido").length;
   const readingCount = books.filter(b => b.status === "Lendo").length;
-  const toReadCount = books.filter(b => b.status === "A ler").length;
-  const pausedCount = books.filter(b => b.status === "Em pausa").length;
   const totalReviews = books.filter(b => Boolean(getReviewText(b))).length;
 
   const items = [
     { label: "obras", value: books.length },
-    { label: "lidos", value: readCount },
-    { label: "sendo lidos", value: readingCount },
-    { label: "a ler", value: toReadCount },
-    { label: "em pausa", value: pausedCount },
-    { label: plural(totalReviews, "resenha", "resenhas"), value: totalReviews }
+    { label: plural(readCount, "lido", "lidos"), value: readCount },
+    { label: "lendo", value: readingCount },
+    { label: plural(totalReviews, "caderno", "cadernos"), value: totalReviews }
   ];
 
   const years = books.map(b => Number(b.year)).filter(Boolean);
@@ -2802,16 +2699,16 @@ function renderAboutStats() {
   items.forEach(item => {
     const span = document.createElement("span");
     span.className = "stat";
+    const b = document.createElement("b");
     if (typeof item.value === "number") {
-      const strong = document.createElement("strong");
-      strong.className = "stat-num";
-      strong.dataset.target = item.value;
-      strong.textContent = "0";
-      span.appendChild(strong);
-      span.appendChild(document.createTextNode(" " + item.label));
+      b.className = "num";
+      b.dataset.target = item.value;
+      b.textContent = "0";
     } else {
-      span.innerHTML = "<strong>" + item.value + "</strong> " + item.label;
+      b.textContent = item.value;
     }
+    span.appendChild(b);
+    span.appendChild(document.createTextNode(" " + item.label));
     aboutStats.appendChild(span);
   });
   registerReveal(aboutStats);
@@ -2827,8 +2724,8 @@ function renderAboutStats() {
     chartEl.hidden = false;
     chartEl.innerHTML = "";
 
-    const title = document.createElement("div");
-    title.className = "cat-chart-title";
+    const title = document.createElement("span");
+    title.className = "cat-chart-title sc";
     title.textContent = "Distribuição por área";
     chartEl.appendChild(title);
 
@@ -2860,19 +2757,41 @@ function renderAboutStats() {
 }
 
 // ===========================================
-// Estatísticas do hero
+// Metadados da edição (abertura + índice lateral)
 // ===========================================
-function renderHeroStats() {
-  const el = document.getElementById("hero-stats");
-  if (!el) return;
+function monthYear() {
+  const d = new Date(document.lastModified);
+  if (!isNaN(d) && d.getFullYear() >= 2000) {
+    const text = d.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+    return text.charAt(0).toLocaleUpperCase("pt-BR") + text.slice(1);
+  }
+  return "—";
+}
+
+function renderEditionMeta() {
+  const total = books.length;
+  const readCount = books.filter(b => b.status === "Lido").length;
   const areas = new Set(books.map(b => b.category).filter(Boolean));
   const years = books.map(b => Number(b.year)).filter(Boolean);
-  const lidos = books.filter(b => b.status === "Lido").length;
-  const parts = [books.length + " " + plural(books.length, "obra", "obras")];
-  if (lidos) parts.push(lidos + " " + plural(lidos, "lido", "lidos"));
-  if (areas.size) parts.push(areas.size + " " + plural(areas.size, "área", "áreas"));
-  if (years.length) parts.push(Math.min(...years) + "–" + Math.max(...years));
-  el.textContent = parts.join(" · ");
+  const authorsN = new Set(books.map(b => (b.author || "").trim() || "Autor não identificado")).size;
+  const cadernosN = books.filter(b => Boolean(getReviewText(b))).length;
+
+  const issueNo = document.getElementById("issue-no");
+  if (issueNo) issueNo.textContent = String(total);
+
+  const issueDate = document.getElementById("issue-date");
+  if (issueDate) issueDate.textContent = monthYear();
+
+  const last = document.getElementById("last-updated");
+  if (last) last.textContent = monthYear();
+
+  // contagens do índice lateral
+  const tAcervo = document.getElementById("toc-acervo-n");
+  if (tAcervo) tAcervo.textContent = total;
+  const tAutores = document.getElementById("toc-autores-n");
+  if (tAutores) tAutores.textContent = authorsN;
+  const tCadernos = document.getElementById("toc-cadernos-n");
+  if (tCadernos) tCadernos.textContent = cadernosN;
 }
 
 // ===========================================
@@ -2888,7 +2807,7 @@ function applyNight(on) {
       on ? "Voltar ao tema claro" : "Alternar para tema escuro");
   }
   if (themeColorMeta) {
-    themeColorMeta.setAttribute("content", on ? "#12100d" : "#f6f2e9");
+    themeColorMeta.setAttribute("content", on ? "#131110" : "#f7f4ec");
   }
   try { localStorage.setItem("biblioteca-night", on ? "1" : "0"); } catch (e) {}
 }
@@ -2903,7 +2822,7 @@ if (themeBtn) {
 }
 
 // ===========================================
-// Frase do arquivo
+// Citação em destaque
 // ===========================================
 const dailyQuoteBox = document.getElementById("daily-quote");
 
@@ -2954,7 +2873,7 @@ if (dailyQuoteBox) {
 }
 
 // ===========================================
-// Atalho "/" foca a busca
+// Atalho "/"
 // ===========================================
 document.addEventListener("keydown", (e) => {
   if (e.key !== "/") return;
@@ -2962,13 +2881,15 @@ document.addEventListener("keydown", (e) => {
   if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
   e.preventDefault();
   showSection("acervo");
+  history.replaceState(null, "", "#acervo");
+  scrollToContent();
   document.getElementById("search").focus();
 });
 
 // ===========================================
 // Inicialização
 // ===========================================
-let savedView = "grid";
+let savedView = "list";
 try {
   const stored = localStorage.getItem("biblioteca-view");
   if (stored === "list" || stored === "grid") savedView = stored;
@@ -2976,17 +2897,6 @@ try {
 
 document.getElementById("footer-year").textContent = new Date().getFullYear();
 
-// "Última atualização" usa a data de modificação do próprio arquivo
-(function renderLastUpdated() {
-  const d = new Date(document.lastModified);
-  if (!isNaN(d) && d.getFullYear() >= 2000) {
-    const text = d.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
-    document.getElementById("last-updated").textContent =
-      text.charAt(0).toLocaleUpperCase("pt-BR") + text.slice(1);
-  }
-})();
-
-// Busca: debounce + ignora re-render se o texto não mudou
 const searchInput = document.getElementById("search");
 let lastQuery = null;
 searchInput.addEventListener("input", () => {
@@ -3003,11 +2913,10 @@ renderTimeline();
 renderAuthorsIndex();
 renderNotesSection();
 renderAboutStats();
-renderHeroStats();
+renderEditionMeta();
 applyView(savedView);
-applyRoute(false);
+applyRoute(Boolean(window.location.hash));
 
-// Registra os elementos estáticos marcados com data-reveal no HTML
 document.querySelectorAll("[data-reveal]").forEach(registerReveal);
 
 // ===========================================
@@ -3056,11 +2965,10 @@ function rerenderAll() {
   renderAuthorsIndex();
   renderNotesSection();
   renderAboutStats();
-  renderHeroStats();
+  renderEditionMeta();
   populateEditSelect();
 }
 
-// ---------- Leitura dos campos do formulário ----------
 function fieldVal(id) {
   const el = document.getElementById(id);
   return el ? el.value.trim() : "";
@@ -3069,7 +2977,7 @@ function fieldNum(id) {
   const raw = fieldVal(id);
   if (!raw) return "";
   const n = Number(raw);
-  return isNaN(n) ? raw : n; // mantém texto se não for número (ex.: "xii, 340")
+  return isNaN(n) ? raw : n;
 }
 
 function collectForm() {
@@ -3100,13 +3008,10 @@ function collectForm() {
   return book;
 }
 
-// Grava o books.js no repositório.
-// newBook → obra a adicionar/salvar; oldBook → versão anterior (edição ou exclusão)
 async function commitBooks(token, message, newBook, oldBook) {
   const api = "https://api.github.com/repos/" + REPO_OWNER + "/" + REPO_NAME + "/contents/" + DATA_PATH;
   const headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" };
 
-  // Lê o books.js mais recente do repositório (SHA + conteúdo)
   let sha, remote = [];
   const res = await fetch(api + "?ref=" + BRANCH, { headers });
   if (res.ok) {
@@ -3115,11 +3020,10 @@ async function commitBooks(token, message, newBook, oldBook) {
     try { remote = parseBooksJs(base64ToUtf8(data.content)); } catch (e) {}
   }
 
-  // Mescla remoto + esta sessão (sem duplicar título+autor)
   const keyOf = b => ((b.title || "") + "|" + (b.author || "")).toLowerCase();
   const map = new Map();
   remote.forEach(b => map.set(keyOf(b), b));
-  if (oldBook) map.delete(keyOf(oldBook)); // edição/exclusão: tira a versão antiga
+  if (oldBook) map.delete(keyOf(oldBook));
   books.forEach(b => {
     const copy = Object.assign({}, b);
     delete copy.slug;
@@ -3132,7 +3036,7 @@ async function commitBooks(token, message, newBook, oldBook) {
     branch: BRANCH,
     content: utf8ToBase64("const books = " + JSON.stringify([...map.values()], null, 2) + ";")
   };
-  if (sha) payload.sha = sha; // obrigatório para sobrescrever
+  if (sha) payload.sha = sha;
 
   const put = await fetch(api, { method: "PUT", headers, body: JSON.stringify(payload) });
   if (!put.ok) {
@@ -3141,9 +3045,8 @@ async function commitBooks(token, message, newBook, oldBook) {
   }
 }
 
-// ---------- Modo de edição ----------
-let editingBook = null; // referência ao objeto dentro de `books`
-let editList = [];      // ordem usada no <select>
+let editingBook = null;
+let editList = [];
 
 function populateEditSelect() {
   editList = [...books].sort((a, b) =>
@@ -3230,7 +3133,6 @@ function saveTokenPreference(token) {
   } catch (e) {}
 }
 
-// ---------- Enviar: adicionar OU salvar alterações ----------
 adminForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const token = tokenInput.value.trim();
@@ -3250,7 +3152,6 @@ adminForm.addEventListener("submit", async (event) => {
 
   try {
     if (editingBook) {
-      // ---- SALVAR ALTERAÇÕES ----
       before = Object.assign({}, editingBook);
       Object.assign(editingBook, data);
 
@@ -3261,7 +3162,6 @@ adminForm.addEventListener("submit", async (event) => {
 
       await commitBooks(token, "Edita obra: " + (data.title || before.title), forCommit, beforeCopy);
 
-      // Recalcula o slug local (o título pode ter mudado)
       const oldSlug = editingBook.slug;
       if (oldSlug && bookBySlug.get(oldSlug) === editingBook) bookBySlug.delete(oldSlug);
       delete editingBook.slug;
@@ -3272,7 +3172,6 @@ adminForm.addEventListener("submit", async (event) => {
       adminMsg.textContent = "✅ Alterações salvas! O site atualiza sozinho em 1–2 minutos.";
       adminMsg.className = "admin-msg ok";
     } else {
-      // ---- ADICIONAR NOVA OBRA ----
       if (!data.title) {
         adminMsg.textContent = "O título do livro é obrigatório.";
         adminMsg.className = "admin-msg err";
@@ -3289,7 +3188,6 @@ adminForm.addEventListener("submit", async (event) => {
       adminMsg.className = "admin-msg ok";
     }
   } catch (err) {
-    // Edição falhou → desfaz as mudanças locais para manter o site coerente
     if (editingBook && before) {
       Object.assign(editingBook, before);
       if (before.slug) bookBySlug.set(before.slug, editingBook);
@@ -3300,7 +3198,6 @@ adminForm.addEventListener("submit", async (event) => {
   }
 });
 
-// ---------- Excluir obra ----------
 deleteBtn.addEventListener("click", async () => {
   const book = editingBook;
   if (!book) return;
@@ -3329,7 +3226,7 @@ deleteBtn.addEventListener("click", async () => {
     adminMsg.textContent = "✅ Obra excluída! O site atualiza sozinho em 1–2 minutos.";
     adminMsg.className = "admin-msg ok";
   } catch (err) {
-    if (idx !== -1) books.splice(idx, 0, book); // desfaz a exclusão local
+    if (idx !== -1) books.splice(idx, 0, book);
     rerenderAll();
     adminMsg.textContent = "❌ Não foi possível excluir: " + err.message;
     adminMsg.className = "admin-msg err";
@@ -3339,7 +3236,6 @@ deleteBtn.addEventListener("click", async () => {
 populateEditSelect();
 refreshScrollMetrics();
 onScrollFrame();
-updateNavbar();
 </script>
 
 </body>
