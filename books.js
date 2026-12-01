@@ -456,7 +456,7 @@ const books = [
     "readDate": "",
     "status": "A ler",
     "cover": "https://www.marxists.org/portugues/tematica/livros/img/capa_direita01.jpg",
-    "pdf": "",
+    "pdf": "https://www.dropbox.com/scl/fi/ngdkk4nt778udxynaq3po/Como-se-coloca-a-direita-no-poder.pdf?rlkey=pwpfpcypoketmxm14bpjus4l1&st=1d0fpiy6&dl=0",
     "review": "",
     "quote": "",
     "fullReview": ""
