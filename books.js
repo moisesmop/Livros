@@ -418,5 +418,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "China: o socialismo do século XXI",
+    "originalTitle": "",
+    "author": "Elias Jabbour",
+    "category": "Economia",
+    "year": 2021,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/A1f31qV8YsL._AC_UF1000,1000_QL80_FMwebp_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/lgkb27kopfz6z01vxc1cp/China_-O-socialismo-do-s-culo-XXI-Elias-Jabbour-Alberto-Gabriele-2021-Boitempo-Editorial-c757c5a370dfd4c467814f5010c173b9-Anna-s-Archive.pdf?rlkey=987jovuclr1g2a3kqyv6teynm&st=uamqio9e&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
