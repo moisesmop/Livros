@@ -523,5 +523,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "Democracia e luta de classes",
+    "originalTitle": "",
+    "author": "Vladimir Lenin",
+    "category": "Política",
+    "year": 2019,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/6179ZSLPJ+L._AC_UF1000,1000_QL80_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/a4p8xne1fihrypbpfqyh8/Democracia-e-luta-de-classes-Arsenal-L-nin-L-nin-Vladimir-Ilitch-Ulianov-2019-Boitempo-Editorial-97ef300aaaf8ab7b81c5aea6594ac131-Anna-s-Archive.pdf?rlkey=qxkc0o1ugb9p944o0vo91fay6&st=xrkjabpl&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
