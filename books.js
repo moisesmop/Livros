@@ -565,5 +565,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "Dialética da natureza",
+    "originalTitle": "",
+    "author": "Friedrich Engels",
+    "category": "Política",
+    "year": 1925,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/81VpyY9EPIL._UF1000,1000_QL80_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/bnlim4l7jpo9losx8jvly/Dial-tica-da-natureza-Friedrich-Engels-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=2r66nslykt6763e2oel2dgxjf&st=928ygz36&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
