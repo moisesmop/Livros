@@ -544,5 +544,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "Imperialismo, estágio superior do capitalismo",
+    "originalTitle": "",
+    "author": "Vladimir Lenin",
+    "category": "Política",
+    "year": 1917,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/91DoLmeZItL._AC_UF1000,1000_QL80_FMwebp_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/xx9a72yb730imwommtrz3/Imperialismo_-est-gio-superior-do-capitalismo-_Arsenal-Vlad-mir-Ilitch-L-nin-Arsenal-L-nin_-1_-2021.pdf?rlkey=dhserpbhebz5dla1q3wkzw8j1&st=t2d02437&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
