@@ -586,5 +586,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "A origem da família, da propriedade privada e do estado",
+    "originalTitle": "",
+    "author": "Friedrich Engels",
+    "category": "Política",
+    "year": 1884,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/91G8nfIZgBL._UF1000,1000_QL80_.jpg",
+    "pdf": "https://m.media-amazon.com/images/I/91G8nfIZgBL._UF1000,1000_QL80_.jpg",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
