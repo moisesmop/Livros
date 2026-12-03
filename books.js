@@ -628,5 +628,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "Cadernos do cárcere vol. 1",
+    "originalTitle": "",
+    "author": "Antonio Gramsci",
+    "category": "Política",
+    "year": 1948,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/913UiZinpdL._AC_UF1000,1000_QL80_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/4plj36tv4qq9vl6abl2ab/antonio-gramsci-cadernos-do-cc3a1rcere-vol-i.pdf?rlkey=qrxx9m4d71smx82kxv4tyv2tn&st=plhfcoti&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
