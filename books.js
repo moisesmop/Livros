@@ -607,5 +607,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "Odeio os indiferentes",
+    "originalTitle": "",
+    "author": "Antonio Gramsci",
+    "category": "Política",
+    "year": 1917,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/A1iMtrSloFL._UF1000,1000_QL80_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/fz0zfakrmfprendcyillj/Odeio-os-indiferentes-Escritos-gramscianos-Antonio-Gramsci-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=hfzu2mf4gfce7cjxwbkce2jar&st=yagru2no&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
