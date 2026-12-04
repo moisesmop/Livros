@@ -4,20 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Biblioteca — Arquivo de Leituras</title>
-<meta name="description" content="Biblioteca pessoal: acervo de livros com notas, resenhas e citações sobre política, economia e história.">
+<meta name="description" content="Caderno de leituras e estante pessoal: livros, anotações, trechos marcados e resenhas de política, economia e história.">
 <meta property="og:title" content="Biblioteca — Arquivo de Leituras">
-<meta property="og:description" content="Acervo pessoal de livros com notas, resenhas e citações.">
+<meta property="og:description" content="Estante pessoal com anotações, resenhas e trechos destacados.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://moisesmop.github.io/Livros/">
 <meta property="og:image" content="https://centroparalashumanidades.udp.cl/cms/wp-content/uploads/2024/09/marx_conferencias_banner.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://moisesmop.github.io/Livros/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23a62f26'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23fff6ec' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
-<meta name="theme-color" content="#f6f2e9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%239b2c23'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23fbf7ef' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#f5f0e6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,450;9..144,550;9..144,650&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -26,32 +26,28 @@
   "url": "https://moisesmop.github.io/Livros/",
   "inLanguage": "pt-BR",
   "author": { "@type": "Person", "name": "Moisés" },
-  "description": "Acervo pessoal de leituras sobre política, economia e história, com notas, resenhas e citações."
+  "description": "Estante pessoal e caderno de leituras sobre política, economia e história."
 }
 </script>
 <style>
-/* ============ Paleta — ajuste as cores aqui ============ */
 :root {
   color-scheme: light;
-  --bg: #f6f2e9;
-  --surface: #fffdf7;
-  --ink: #241f16;
-  --muted: #6e6355;
-  --line: #e8e0cd;
-  --line-strong: #d5c9ad;
-  --accent: #a62f26;          /* oxblood / vermelhão */
-  --accent-strong: #7f2019;
-  --accent-2: #a5782c;        /* latão antiquado */
-  --accent-soft: rgba(166, 47, 38, 0.09);
-  --gold-soft: rgba(165, 120, 44, 0.12);
-  --accent-contrast: #fff6ec;
-  --grad-accent: linear-gradient(120deg, #a62f26 0%, #c14e2e 55%, #a5782c 100%);
-  --wash-a: rgba(166, 47, 38, 0.055);
-  --wash-b: rgba(165, 120, 44, 0.07);
-  --green: #2f7d50;
-  --amber: #9a6b25;
-  --shadow-sm: 0 1px 2px rgba(58, 42, 22, 0.06), 0 3px 10px rgba(58, 42, 22, 0.06);
-  --shadow-md: 0 2px 6px rgba(58, 42, 22, 0.08), 0 14px 30px rgba(58, 42, 22, 0.11);
+  --bg: #f5f0e6;
+  --surface: #fcf9f2;
+  --ink: #221d15;
+  --muted: #695e4f;
+  --line: #e3dac7;
+  --line-strong: #cbbd9f;
+  --accent: #9b2c23;
+  --accent-strong: #781e17;
+  --accent-2: #9c7228;
+  --accent-soft: rgba(155, 44, 35, 0.08);
+  --wash-soft: rgba(156, 114, 40, 0.08);
+  --accent-contrast: #fcf9f2;
+  --green: #2c6e49;
+  --amber: #8f621e;
+  --shadow-card: 0 2px 6px rgba(34, 29, 21, 0.08), inset 3px 0 0 rgba(34, 29, 21, 0.06);
+  --shadow-lift: 0 10px 24px rgba(34, 29, 21, 0.12), inset 3px 0 0 rgba(34, 29, 21, 0.08);
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
@@ -59,25 +55,22 @@
 
 body.night {
   color-scheme: dark;
-  --bg: #12100d;
-  --surface: #1b1814;
-  --ink: #ece4d2;
-  --muted: #a3977e;
-  --line: #2c261e;
-  --line-strong: #443b2c;
-  --accent: #e08c52;          /* cobre de luminária */
-  --accent-strong: #f0a874;
-  --accent-2: #d7b46a;        /* ouro velho */
-  --accent-soft: rgba(224, 140, 82, 0.14);
-  --gold-soft: rgba(215, 180, 106, 0.12);
-  --accent-contrast: #2a1c0e;
-  --grad-accent: linear-gradient(120deg, #e08c52, #d7b46a);
-  --wash-a: rgba(224, 140, 82, 0.07);
-  --wash-b: rgba(215, 180, 106, 0.06);
-  --green: #7fb896;
-  --amber: #d2a55f;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 3px 10px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.45), 0 14px 30px rgba(0, 0, 0, 0.5);
+  --bg: #14120f;
+  --surface: #1c1915;
+  --ink: #ebe3d3;
+  --muted: #a49880;
+  --line: #2d271f;
+  --line-strong: #463d30;
+  --accent: #dc894e;
+  --accent-strong: #eba370;
+  --accent-2: #cfa95c;
+  --accent-soft: rgba(220, 137, 78, 0.13);
+  --wash-soft: rgba(207, 169, 92, 0.08);
+  --accent-contrast: #1b130b;
+  --green: #78b391;
+  --amber: #cfa059;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.45), inset 3px 0 0 rgba(255, 255, 255, 0.04);
+  --shadow-lift: 0 12px 26px rgba(0, 0, 0, 0.55), inset 3px 0 0 rgba(255, 255, 255, 0.06);
 }
 
 * { box-sizing: border-box; }
@@ -89,325 +82,254 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-serif);
-  font-size: 16px;
-  line-height: 1.65;
-  transition: background-color 0.35s ease, color 0.35s ease;
+  font-size: 16.5px;
+  line-height: 1.68;
+  transition: background-color 0.25s ease, color 0.25s ease;
   -webkit-font-smoothing: antialiased;
-}
-
-/* Lavagem ambiente de cor — camada própria, não repinta no scroll */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  transform: translateZ(0);
-  background:
-    radial-gradient(58vw 58vw at 88% -12%, var(--wash-a), transparent 62%),
-    radial-gradient(52vw 52vw at -12% 34%, var(--wash-b), transparent 62%);
-  opacity: 0.65;
 }
 
 ::selection { background: var(--accent); color: var(--accent-contrast); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb {
-  background: var(--line-strong);
-  border-radius: 999px;
-  border: 2px solid var(--bg);
-}
-::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-
-/* ============ Texto em gradiente ============ */
-.grad-text {
-  background: var(--grad-accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: var(--accent);
+/* ============ Cabeçalho editorial ============ */
+.masthead {
+  padding: 48px 0 28px;
+  border-bottom: 1px solid var(--line-strong);
 }
-
-/* ============ Revelação ao rolar ============ */
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.55s ease,
-    transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
-  transition-delay: var(--d, 0ms);
+.masthead-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
 }
-[data-reveal="left"] { transform: translateX(-18px); }
-[data-reveal].in-view { opacity: 1; transform: none; }
-
-/* ============ Cabeçalho ============ */
-.masthead { padding: 56px 0 0; text-align: center; }
-@keyframes rise {
-  from { opacity: 0; transform: translateY(18px); }
-  to   { opacity: 1; transform: none; }
-}
-.masthead .kicker,
-.masthead h1,
-.masthead .tagline {
-  animation: rise 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
-}
-.masthead h1 { animation-delay: 0.08s; }
-.masthead .tagline { animation-delay: 0.16s; }
 .kicker {
   font: 600 11px var(--font-ui);
-  letter-spacing: 0.24em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  background: var(--grad-accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
   color: var(--accent);
-  margin: 0 0 14px;
+  margin: 0;
 }
 .masthead h1 {
   font-family: var(--font-display);
-  font-weight: 550;
-  font-size: clamp(44px, 7vw, 68px);
-  letter-spacing: -0.01em;
-  line-height: 1.05;
+  font-weight: 500;
+  font-size: clamp(38px, 6vw, 56px);
+  letter-spacing: -0.015em;
+  line-height: 1.06;
   margin: 0;
 }
-.masthead h1::after {
-  content: "";
-  display: block;
-  width: 78px;
-  height: 3px;
-  margin: 18px auto 14px;
-  border-radius: 999px;
-  background: var(--grad-accent);
+.tagline {
+  font-style: italic;
+  color: var(--muted);
+  font-size: 17px;
+  margin: 4px 0 0;
+  max-width: 58ch;
 }
-.tagline { font-style: italic; color: var(--muted); font-size: 17px; margin: 0; }
 
-.hero { margin-top: 36px; }
+.hero { margin-top: 28px; }
 .hero-media, .about-photo {
-  aspect-ratio: 21 / 9;
+  aspect-ratio: 21 / 8.5;
   overflow: hidden;
   border: 1px solid var(--line-strong);
-  border-radius: 12px;
+  border-radius: 3px;
   background: var(--surface);
-  box-shadow: var(--shadow-sm);
 }
 .about-photo { aspect-ratio: 4 / 5; }
-.hero-media { position: relative; }
-.hero-media::after {
-  content: "";
-  position: absolute; inset: 0;
-  background: linear-gradient(to top, color-mix(in srgb, var(--bg) 50%, transparent), transparent 42%);
-  pointer-events: none;
-}
-@keyframes kenburns {
-  from { transform: scale(1.07); }
-  to   { transform: scale(1); }
-}
 .hero-media img, .about-photo img {
-  width: 100%; height: 100%;
-  object-fit: cover; display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
-.hero-media img { animation: kenburns 16s ease-out both; }
-.hero-caption {
-  font: 500 10.5px var(--font-ui);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+.hero-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  font: 500 11px var(--font-ui);
+  letter-spacing: 0.08em;
   color: var(--muted);
-  text-align: center;
-  margin: 10px 0 0;
 }
 .media-fallback {
-  width: 100%; height: 100%;
-  display: flex; align-items: center; justify-content: center;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 20px;
   border: 1px dashed var(--line-strong);
   color: var(--muted);
   font: 500 11px var(--font-ui);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-/* ============ Barra de progresso de leitura (transform, sem layout) ============ */
+/* ============ Barra de leitura e navegação ============ */
 .scroll-progress {
   position: fixed;
-  top: 0; left: 0;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 3px;
-  background: var(--grad-accent);
+  height: 2px;
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: 0 50%;
   z-index: 90;
   pointer-events: none;
-  will-change: transform;
 }
 
-/* ============ Barra de navegação (fundo sólido: sem blur caro) ============ */
 .navbar {
-  position: sticky; top: 0; z-index: 50;
-  margin-top: 34px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--line-strong);
   background: var(--bg);
-  transition: box-shadow 0.25s ease, background-color 0.35s ease;
 }
-.navbar.is-scrolled { box-shadow: var(--shadow-sm); }
+.navbar.is-scrolled {
+  box-shadow: 0 2px 10px rgba(34, 29, 21, 0.06);
+}
 .navbar-inner {
-  display: flex; align-items: center;
-  gap: 18px;
-  min-height: 52px; padding: 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 48px;
 }
 .navbar-brand {
   font-family: var(--font-display);
-  font-weight: 550;
-  font-size: 17px;
+  font-weight: 500;
+  font-size: 16px;
   color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
-  visibility: hidden;
   opacity: 0;
-  transition: opacity 0.25s ease, visibility 0.25s, color 0.15s ease;
+  pointer-events: none;
+  transition: opacity 0.2s ease, color 0.15s ease;
 }
-.navbar.is-scrolled .navbar-brand { visibility: visible; opacity: 1; }
+.navbar.is-scrolled .navbar-brand {
+  opacity: 1;
+  pointer-events: auto;
+}
 .navbar-brand:hover { color: var(--accent); }
 
 .nav-links {
   flex: 1;
-  display: flex; flex-wrap: nowrap;
+  display: flex;
+  flex-wrap: nowrap;
   gap: 22px;
   overflow-x: auto;
   scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
 }
 .nav-links::-webkit-scrollbar { display: none; }
 .nav-link {
   position: relative;
-  font: 500 12px var(--font-ui);
-  letter-spacing: 0.14em;
+  font: 500 11.5px var(--font-ui);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
   text-decoration: none;
-  padding: 14px 0 12px;
+  padding: 14px 0;
   white-space: nowrap;
   transition: color 0.15s ease;
 }
-.nav-link::after {
+.nav-link:hover { color: var(--ink); }
+.nav-link.active { color: var(--accent); }
+.nav-link.active::after {
   content: "";
   position: absolute;
-  left: 0; right: 0; bottom: 6px;
+  left: 0;
+  right: 0;
+  bottom: 0;
   height: 2px;
-  border-radius: 999px;
-  background: var(--grad-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+  background: var(--accent);
 }
-.nav-link:hover { color: var(--ink); }
-.nav-link:hover::after { transform: scaleX(0.4); }
-.nav-link.active { color: var(--accent); }
-.nav-link.active::after { transform: scaleX(1); }
 
 .theme-toggle {
   flex-shrink: 0;
-  width: 36px; height: 36px;
-  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  border-radius: 3px;
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--muted);
-  display: grid; place-items: center;
+  display: grid;
+  place-items: center;
   cursor: pointer;
-  overflow: hidden;
-  transition: color 0.15s ease, border-color 0.15s ease, transform 0.2s ease;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
-.theme-toggle:hover { color: var(--accent); border-color: var(--accent); transform: rotate(12deg); }
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
 .theme-toggle svg {
   grid-area: 1 / 1;
-  width: 17px; height: 17px;
-  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+  width: 16px;
+  height: 16px;
+  transition: opacity 0.2s ease;
 }
-.icon-sun { opacity: 0; transform: rotate(-90deg) scale(0.5); }
-body.night .icon-sun { opacity: 1; transform: none; }
-body.night .icon-moon { opacity: 0; transform: rotate(90deg) scale(0.5); }
+.icon-sun { opacity: 0; }
+body.night .icon-sun { opacity: 1; }
+body.night .icon-moon { opacity: 0; }
 
 /* ============ Botão voltar ao topo ============ */
 .back-top {
   position: fixed;
-  right: 22px; bottom: 22px;
+  right: 20px;
+  bottom: 20px;
   z-index: 60;
-  width: 42px; height: 42px;
-  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  border-radius: 3px;
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--muted);
-  display: grid; place-items: center;
+  display: grid;
+  place-items: center;
   cursor: pointer;
-  box-shadow: var(--shadow-md);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(10px);
-  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s, color 0.15s ease, border-color 0.15s ease;
+  transition: opacity 0.2s ease, visibility 0.2s ease, color 0.15s ease, border-color 0.15s ease;
 }
-.back-top.show { opacity: 1; visibility: visible; transform: none; }
+.back-top.show { opacity: 1; visibility: visible; }
 .back-top:hover { color: var(--accent); border-color: var(--accent); }
-.back-top svg { width: 18px; height: 18px; transition: transform 0.2s ease; }
-.back-top:hover svg { transform: translateY(-2px); }
+.back-top svg { width: 16px; height: 16px; }
 
 /* ============ Seções ============ */
-main { padding: 48px 0 72px; }
+main { padding: 40px 0 72px; }
 .page-section { display: none; }
-.page-section.active { display: block; animation: fadeUp 0.32s cubic-bezier(0.22, 0.61, 0.36, 1); }
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: none; }
-}
+.page-section.active { display: block; }
 
 .section-head {
-  display: flex; align-items: baseline; justify-content: space-between;
-  gap: 16px; flex-wrap: wrap;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
   border-bottom: 1px solid var(--line-strong);
-  padding-bottom: 12px;
-  margin-bottom: 24px;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
 }
 h2 {
   font-family: var(--font-display);
-  font-weight: 550;
+  font-weight: 500;
   font-size: 26px;
   letter-spacing: -0.01em;
   margin: 0;
 }
-.section-head h2 { position: relative; padding-left: 18px; }
-.section-head h2::before {
-  content: "";
-  position: absolute;
-  left: 0; top: 50%;
-  transform: translateY(-50%);
-  width: 5px; height: 22px;
-  border-radius: 999px;
-  background: var(--grad-accent);
-}
 .count {
   font: 500 11px var(--font-ui);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 5px 12px;
-  border-radius: 999px;
+  color: var(--muted);
 }
 .section-intro {
   color: var(--muted);
-  font-size: 15.5px;
-  line-height: 1.7;
-  max-width: 640px;
-  margin: -8px 0 28px;
+  font-size: 16px;
+  line-height: 1.68;
+  max-width: 62ch;
+  margin: -4px 0 26px;
 }
 .meta-caps {
-  font: 500 10px var(--font-ui);
-  letter-spacing: 0.14em;
+  font: 500 10.5px var(--font-ui);
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -416,83 +338,68 @@ h2 {
   color: var(--muted);
   font-style: italic;
   border: 1px dashed var(--line-strong);
-  border-radius: 10px;
-  padding: 34px 24px;
+  border-radius: 3px;
+  padding: 32px 24px;
   text-align: center;
   margin: 0;
   grid-column: 1 / -1;
 }
 
-/* ============ Acervo: resumo ============ */
 .acervo-summary {
   font: 500 12px var(--font-ui);
-  letter-spacing: 0.02em;
   color: var(--muted);
-  margin: -12px 0 26px;
+  margin: -8px 0 22px;
 }
 
-/* ============ Frase do arquivo ============ */
+/* ============ Trecho da estante ============ */
 .pull-quote {
-  position: relative;
-  border: 1px solid var(--line);
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
   background: var(--surface);
-  border-radius: 12px;
-  box-shadow: var(--shadow-sm);
-  padding: 26px 26px 18px;
-  margin: 0 0 30px;
-  text-align: center;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-.pull-quote:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-.pull-quote::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 50%;
-  transform: translateX(-50%);
-  width: 64px; height: 3px;
-  border-radius: 999px;
-  background: var(--grad-accent);
+  padding: 20px 24px;
+  margin: 0 0 28px;
 }
 .pull-quote-label {
   font: 600 10px var(--font-ui);
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 .pull-quote-text {
   margin: 0;
-  font-size: 18px;
+  font-size: 17.5px;
   font-style: italic;
-  line-height: 1.7;
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  line-height: 1.65;
+}
+.pull-quote-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
 }
 .pull-quote-source {
-  margin: 8px 0 0;
-  font: 500 10.5px var(--font-ui);
-  letter-spacing: 0.16em;
+  margin: 0;
+  font: 500 11px var(--font-ui);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
-  transition: opacity 0.18s ease, transform 0.18s ease;
-}
-.pull-quote.is-swapping .pull-quote-text,
-.pull-quote.is-swapping .pull-quote-source {
-  opacity: 0;
-  transform: translateY(6px);
 }
 .pull-quote-refresh {
-  margin-top: 12px;
-  background: none; border: 0;
-  padding: 2px 0;
+  background: none;
+  border: 0;
+  padding: 0;
   font: 600 11px var(--font-ui);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent);
-  border-bottom: 1px solid transparent;
   cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.pull-quote-refresh:hover { border-bottom-color: var(--accent); }
+.pull-quote-refresh:hover { color: var(--accent-strong); }
 
 /* ============ Catálogo: facetas + resultados ============ */
 .catalog-layout {
@@ -500,50 +407,65 @@ h2 {
   grid-template-columns: minmax(0, 1fr);
   gap: 24px;
 }
-@media (min-width: 980px) {
+@media (min-width: 960px) {
   .catalog-layout {
-    grid-template-columns: 216px minmax(0, 1fr);
+    grid-template-columns: 200px minmax(0, 1fr);
     gap: 36px;
     align-items: start;
   }
-  .facet-panel { position: sticky; top: 78px; }
+  .facet-panel {
+    position: sticky;
+    top: 68px;
+  }
 }
 
-.facet-group { padding: 14px 0; border-top: 1px solid var(--line); }
-.facet-group:first-of-type { border-top: 0; padding-top: 0; }
+.facet-group {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.facet-group:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
 .facet-title {
   font: 600 10.5px var(--font-ui);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
-  margin: 0 0 10px;
+  margin: 0 0 8px;
 }
 .facet-options { display: grid; gap: 2px; }
 .facet-option {
-  display: flex; align-items: center; gap: 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   width: 100%;
-  padding: 6px 8px;
-  background: none; border: 0; border-radius: 6px;
+  padding: 5px 6px;
+  background: none;
+  border: 0;
+  border-radius: 2px;
   font: 400 13.5px var(--font-ui);
   color: var(--ink);
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
 }
-.facet-option:hover:not(:disabled):not([aria-pressed="true"]) { background: var(--gold-soft); }
+.facet-option:hover:not(:disabled):not([aria-pressed="true"]) {
+  background: var(--wash-soft);
+}
 .facet-option[aria-pressed="true"] {
   background: var(--accent-soft);
   color: var(--accent);
   font-weight: 500;
 }
-.facet-option:disabled { opacity: 0.45; cursor: default; }
+.facet-option:disabled { opacity: 0.42; cursor: default; }
 .facet-check {
-  width: 13px; height: 13px;
+  width: 13px;
+  height: 13px;
   flex-shrink: 0;
-  border: 1.5px solid var(--line-strong);
-  border-radius: 4px;
-  display: grid; place-items: center;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
 }
 .facet-option[aria-pressed="true"] .facet-check {
   background: var(--accent);
@@ -555,234 +477,252 @@ h2 {
 .facet-n { margin-left: auto; font: 500 11px var(--font-ui); color: var(--muted); }
 .facet-option[aria-pressed="true"] .facet-n { color: var(--accent); }
 
-.facet-clear { margin-top: 16px; }
+.facet-clear { margin-top: 12px; }
 
 .filters-toggle {
   display: none;
-  align-items: center; gap: 8px;
+  align-items: center;
+  gap: 7px;
   font: 500 11px var(--font-ui);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
   background: var(--surface);
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
-  padding: 10px 12px;
+  border-radius: 3px;
+  padding: 9px 12px;
   cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease;
 }
 .filters-toggle:hover { color: var(--accent); border-color: var(--accent); }
 .filters-toggle svg { width: 14px; height: 14px; }
 .ft-badge {
   background: var(--accent);
   color: var(--accent-contrast);
-  border-radius: 999px;
-  padding: 1px 7px;
+  border-radius: 2px;
+  padding: 1px 6px;
   font: 600 10px var(--font-ui);
 }
-@media (max-width: 979px) {
+@media (max-width: 959px) {
   .filters-toggle { display: inline-flex; }
   .facet-panel {
     display: none;
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 3px;
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
-    padding: 6px 16px 16px;
+    padding: 12px 16px;
   }
   .facet-panel.open { display: block; }
-  .facet-group:first-of-type { padding-top: 10px; }
 }
 
 /* ============ Barra de ferramentas ============ */
-.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; margin-bottom: 26px; }
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: stretch;
+  margin-bottom: 24px;
+}
 .input {
   font: 400 13.5px var(--font-ui);
   color: var(--ink);
   background: var(--surface);
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
-  padding: 10px 12px;
-  transition: border-color 0.15s ease, box-shadow 0.2s ease;
+  border-radius: 3px;
+  padding: 9px 12px;
 }
 .input::placeholder { color: var(--muted); }
 .input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-soft);
 }
-input.input { flex: 1 1 240px; }
+input.input { flex: 1 1 220px; }
 select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 
 .segmented {
   display: inline-flex;
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  border-radius: 3px;
   overflow: hidden;
   background: var(--surface);
   margin-left: auto;
 }
 .segmented button {
   font: 500 11px var(--font-ui);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 10px 14px;
+  padding: 9px 13px;
   background: transparent;
   border: 0;
   color: var(--muted);
   cursor: pointer;
-  transition: color 0.15s ease, background-color 0.25s ease;
 }
 .segmented button + button { border-left: 1px solid var(--line-strong); }
 .segmented button:hover:not(.active) { color: var(--accent); }
 .segmented button.active {
-  background: var(--grad-accent);
+  background: var(--accent);
   color: var(--accent-contrast);
 }
 
 /* ============ Grade de livros ============ */
 .book-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  gap: 30px 20px;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 28px 20px;
 }
 .book-card {
-  display: flex; flex-direction: column; gap: 12px;
-  background: none; border: 0; padding: 0;
-  font: inherit; color: inherit; text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
   cursor: pointer;
-  perspective: 700px;
-  -webkit-tap-highlight-color: transparent;
 }
-.book-card:focus-visible { outline-offset: 6px; border-radius: 4px; }
 .cover {
   position: relative;
   aspect-ratio: 2 / 3;
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: 2px;
   overflow: hidden;
   background: var(--surface);
-  box-shadow: var(--shadow-sm);
-  transform-style: preserve-3d;
-  will-change: transform;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  box-shadow: var(--shadow-card);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 @media (hover: hover) {
-  .book-card:hover .cover { transform: translateY(-6px) rotate(-1.2deg); box-shadow: var(--shadow-md); }
-  .cover img { transition: transform 0.5s ease; }
-  .book-card:hover .cover img { transform: scale(1.05); }
+  .book-card:hover .cover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
 }
-/* Brilho que atravessa a capa no hover */
-.cover::after {
-  content: "";
-  position: absolute; inset: 0;
-  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.22) 50%, transparent 60%);
-  transform: translateX(-130%);
-  transition: transform 0.7s ease;
-  pointer-events: none;
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
-.book-card:hover .cover::after { transform: translateX(130%); }
-.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cover-fallback {
-  width: 100%; height: 100%;
-  display: flex; align-items: center; justify-content: center;
-  padding: 16px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
   text-align: center;
   font-style: italic;
   font-size: 14px;
   color: var(--muted);
-  background: linear-gradient(160deg, var(--accent-soft), var(--gold-soft));
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
 }
 .card-title {
   font-family: var(--font-serif);
   font-weight: 500;
   font-size: 16px;
-  line-height: 1.35;
+  line-height: 1.32;
   margin: 0;
-  transition: color 0.15s ease;
 }
 .book-card:hover .card-title { color: var(--accent); }
-.card-author { font-style: italic; font-size: 13.5px; color: var(--muted); margin: 2px 0 0; }
+.card-author {
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 2px 0 0;
+}
 .card-meta {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 8px; flex-wrap: wrap;
-  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
 }
 .status {
-  position: relative;
-  display: inline-flex; align-items: center; gap: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font: 500 10px var(--font-ui);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
 }
-.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
 .status--lido { color: var(--green); }
 .status--lendo { color: var(--accent); }
 .status--aler { color: var(--amber); }
-/* Pulso via transform/opacity (compositado, sem repaint) */
-@keyframes ping {
-  0% { transform: scale(0.9); opacity: 0.7; }
-  70%, 100% { transform: scale(2.4); opacity: 0; }
-}
-.status--lendo::after {
-  content: "";
-  position: absolute;
-  left: 0; top: 50%;
-  width: 7px; height: 7px;
-  margin-top: -3.5px;
-  border-radius: 50%;
-  border: 1.5px solid currentColor;
-  opacity: 0;
-  pointer-events: none;
-  animation: ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
 
 /* ============ Visualização em lista ============ */
 .book-list { border-top: 1px solid var(--line-strong); }
 .list-row {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) auto auto;
+  grid-template-columns: 60px minmax(0, 1fr) auto auto;
   gap: 16px;
   align-items: center;
   width: 100%;
   text-align: left;
-  padding: 14px 10px;
+  padding: 12px 8px;
   background: none;
   border: 0;
   border-bottom: 1px solid var(--line);
-  font: inherit; color: inherit;
+  font: inherit;
+  color: inherit;
   cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.2s ease;
 }
-.list-row:hover { background: var(--surface); transform: translateX(4px); }
-.list-year { font-family: var(--font-display); font-weight: 550; font-size: 15px; color: var(--accent); }
-.list-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.list-row:hover { background: var(--surface); }
+.list-row:hover .list-main strong { color: var(--accent); }
+.list-year {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--muted);
+}
+.list-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
 .list-main strong {
   font-family: var(--font-serif);
   font-weight: 500;
   font-size: 15.5px;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.list-main em { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list-main em {
+  font-size: 13px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .list-status { justify-self: end; }
 
 /* ============ Ficha do livro ============ */
 .back-link {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: none; border: 0;
-  padding: 6px 0;
-  margin-bottom: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  margin-bottom: 20px;
   font: 600 11px var(--font-ui);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
   cursor: pointer;
-  transition: color 0.15s ease, transform 0.2s ease;
 }
-.back-link:hover { color: var(--accent); transform: translateX(-3px); }
+.back-link:hover { color: var(--accent); }
 .back-link svg { width: 14px; height: 14px; }
 
 .detail-layout {
@@ -791,144 +731,154 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   gap: 32px;
 }
 @media (min-width: 720px) {
-  .detail-layout { grid-template-columns: 220px minmax(0, 1fr); }
+  .detail-layout { grid-template-columns: 210px minmax(0, 1fr); }
 }
 .detail-cover {
   aspect-ratio: 2 / 3;
-  max-width: 260px;
+  max-width: 240px;
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  border-radius: 2px;
   overflow: hidden;
   background: var(--surface);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-card);
   align-self: start;
 }
 .detail-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .detail-title {
   font-family: var(--font-display);
-  font-weight: 550;
+  font-weight: 500;
   font-size: clamp(26px, 4vw, 34px);
   line-height: 1.15;
   letter-spacing: -0.01em;
-  margin: 0 0 8px;
+  margin: 0 0 6px;
 }
 .detail-author {
-  background: none; border: 0; padding: 0 0 1px;
+  background: none;
+  border: 0;
+  padding: 0;
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 17px;
   color: var(--muted);
   text-align: left;
   cursor: pointer;
-  border-bottom: 1px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
 }
-.detail-author:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.detail-author:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .detail-meta {
-  display: flex; align-items: center; flex-wrap: wrap;
-  gap: 16px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
   margin: 16px 0 20px;
-  padding-bottom: 18px;
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--line);
 }
 .detail-review {
-  margin-top: 18px;
+  margin-top: 16px;
   font-size: 16.5px;
-  line-height: 1.85;
+  line-height: 1.82;
   white-space: pre-line;
+  max-width: 64ch;
 }
-.detail-links { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
-.detail-more { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); }
-.detail-more .meta-caps { display: block; margin-bottom: 12px; }
+.detail-links {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+.detail-more {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.detail-more .meta-caps { display: block; margin-bottom: 10px; }
 
-/* ============ Texto de link ============ */
 .text-link {
   display: inline-block;
-  background: none; border: 0;
-  padding: 0 0 2px;
+  background: none;
+  border: 0;
+  padding: 0;
   font: 600 11px var(--font-ui);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent);
-  text-decoration: none;
-  border-bottom: 1px solid var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
-.text-link:hover { color: var(--accent-strong); border-bottom-color: var(--accent-strong); transform: translateY(-1px); }
+.text-link:hover { color: var(--accent-strong); }
 
 /* ============ Cronologia por década ============ */
 .era {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-  margin-bottom: 36px;
+  gap: 16px;
+  margin-bottom: 34px;
 }
 .era:last-child { margin-bottom: 0; }
-.era-label { display: flex; align-items: baseline; gap: 10px; }
+.era-label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
 .era-year {
   font-family: var(--font-display);
-  font-weight: 550;
-  font-size: 30px;
+  font-weight: 500;
+  font-size: 28px;
   line-height: 1;
-  background: var(--grad-accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: var(--accent);
+  color: var(--ink);
 }
 .era-caption {
   font: 500 10px var(--font-ui);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
 }
-.era-items { position: relative; padding-left: 30px; }
-.era-items::before {
-  content: "";
-  position: absolute; left: 7px; top: 10px; bottom: 10px;
-  width: 2px;
-  background: var(--line-strong);
+.era-items {
+  position: relative;
+  padding-left: 24px;
+  border-left: 1px solid var(--line-strong);
 }
-.timeline-item { position: relative; padding-bottom: 18px; }
+.timeline-item {
+  position: relative;
+  padding-bottom: 16px;
+}
 .timeline-item:last-child { padding-bottom: 0; }
 .timeline-item::before {
   content: "";
-  position: absolute; left: -28px; top: 8px;
-  width: 8px; height: 8px;
+  position: absolute;
+  left: -28px;
+  top: 7px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--bg);
-  border: 2px solid var(--accent);
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
-}
-.timeline-item:hover::before {
   background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 .timeline-year {
   font-family: var(--font-display);
-  font-weight: 550;
-  font-size: 15px;
+  font-weight: 500;
+  font-size: 14px;
   color: var(--accent);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 .timeline-card {
-  display: block; width: 100%;
+  display: block;
+  width: 100%;
   text-align: left;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 14px 18px;
-  font: inherit; color: inherit;
+  border-radius: 3px;
+  padding: 13px 16px;
+  font: inherit;
+  color: inherit;
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
-.timeline-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow-md);
-}
+.timeline-card:hover { border-color: var(--line-strong); }
+.timeline-card:hover h3 { color: var(--accent); }
 .timeline-card h3 {
   font-family: var(--font-serif);
   font-weight: 500;
@@ -937,280 +887,284 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   line-height: 1.3;
 }
 .timeline-card .card-author { margin-top: 2px; }
-.timeline-card .meta-caps { display: block; margin-top: 8px; }
+.timeline-card .meta-caps { display: block; margin-top: 6px; }
 .timeline-note {
-  margin-top: 10px;
-  padding-top: 10px;
+  margin-top: 9px;
+  padding-top: 9px;
   border-top: 1px dashed var(--line);
   font-size: 13.5px;
-  line-height: 1.65;
+  line-height: 1.62;
   color: var(--muted);
 }
-@media (min-width: 900px) {
-  .era { grid-template-columns: 120px minmax(0, 1fr); gap: 28px; }
+@media (min-width: 880px) {
+  .era { grid-template-columns: 110px minmax(0, 1fr); gap: 28px; }
   .era-label {
     position: sticky;
-    top: 84px;
+    top: 72px;
     align-self: start;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
   }
 }
 
 /* ============ Índice de autores ============ */
-.authors-index { max-width: 780px; display: grid; gap: 4px; }
+.authors-index { max-width: 760px; display: grid; gap: 4px; }
 .index-letter {
   font-family: var(--font-display);
-  font-weight: 550;
-  font-size: 22px;
-  background: var(--grad-accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-weight: 500;
+  font-size: 20px;
   color: var(--accent);
-  margin: 26px 0 4px;
-  padding-bottom: 8px;
+  margin: 24px 0 6px;
+  padding-bottom: 6px;
   border-bottom: 1px solid var(--line-strong);
 }
 .index-letter:first-child { margin-top: 0; }
 .index-group {
-  padding: 4px 10px;
-  margin: 0 -10px;
-  border-radius: 8px;
-  scroll-margin-top: 90px;
-  transition: background-color 0.2s ease;
+  padding: 5px 8px;
+  margin: 0 -8px;
+  border-radius: 2px;
+  scroll-margin-top: 80px;
 }
-.index-group:hover { background: var(--gold-soft); }
-.index-group.is-flash { animation: indexFlash 1.2s ease; }
-@keyframes indexFlash {
-  0%, 100% { background: transparent; }
-  40% { background: var(--accent-soft); }
-}
+.index-group:hover { background: var(--wash-soft); }
+.index-group.is-flash { background: var(--accent-soft); }
 .index-entry { display: flex; align-items: baseline; gap: 10px; }
 .index-name { font-family: var(--font-serif); font-weight: 500; font-size: 17px; }
 .index-leader {
   flex: 1;
-  min-width: 24px;
+  min-width: 20px;
   border-bottom: 1px dotted var(--line-strong);
   transform: translateY(-3px);
 }
-.index-count { font: 500 11px var(--font-ui); letter-spacing: 0.08em; color: var(--muted); }
+.index-count { font: 500 11px var(--font-ui); color: var(--muted); }
 .index-works {
   list-style: none;
-  margin: 8px 0 6px;
-  padding: 0 0 0 18px;
+  margin: 6px 0 4px;
+  padding: 0 0 0 16px;
   display: grid;
-  gap: 6px;
+  gap: 5px;
 }
 .index-works li { display: flex; align-items: baseline; gap: 10px; }
 .index-works button {
-  background: none; border: 0;
+  background: none;
+  border: 0;
   padding: 0;
   font: 400 14.5px var(--font-serif);
   color: var(--ink);
   text-align: left;
   cursor: pointer;
-  border-bottom: 1px solid transparent;
-  transition: color 0.15s ease;
 }
-.index-works button:hover { color: var(--accent); }
-.iw-year { font: 500 11px var(--font-ui); color: var(--muted); letter-spacing: 0.04em; }
+.index-works button:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.iw-year { font: 500 11px var(--font-ui); color: var(--muted); }
 
 /* ============ Notas e resenhas ============ */
-.notes-list { display: grid; gap: 12px; max-width: 780px; }
+.notes-list { display: grid; gap: 10px; max-width: 760px; }
 .note-card {
   background: var(--surface);
   border: 1px solid var(--line);
   border-left: 3px solid var(--accent);
-  border-radius: 10px;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 3px;
 }
-.note-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
 .note-summary {
   width: 100%;
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 16px;
-  padding: 16px 20px;
-  background: none; border: 0;
-  font: inherit; color: inherit;
+  padding: 15px 18px;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.15s ease;
-  border-radius: 10px 7px 0 0;
 }
-.note-summary:hover { background: var(--accent-soft); }
+.note-summary:hover .note-title { color: var(--accent); }
 .note-title {
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: 19px;
+  font-size: 18.5px;
   line-height: 1.3;
-  margin: 4px 0 0;
+  margin: 3px 0 0;
 }
 .note-author { font-style: italic; font-size: 13.5px; color: var(--muted); margin-top: 2px; }
-.note-chevron { width: 18px; height: 18px; flex-shrink: 0; color: var(--muted); transition: transform 0.25s ease, color 0.2s ease; }
+.note-chevron { width: 17px; height: 17px; flex-shrink: 0; color: var(--muted); transition: transform 0.2s ease; }
 .note-chevron svg { width: 100%; height: 100%; display: block; }
 .note-card.is-open .note-chevron { transform: rotate(180deg); color: var(--accent); }
-.note-body {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition: grid-template-rows 0.25s ease, opacity 0.2s ease;
-}
-.note-card.is-open .note-body { grid-template-rows: 1fr; opacity: 1; }
-.note-body-inner { overflow: hidden; }
-.note-content { padding: 0 20px 20px; }
+.note-body { display: none; }
+.note-card.is-open .note-body { display: block; }
+.note-content { padding: 0 18px 18px; }
 .note-text {
   border-top: 1px solid var(--line);
   padding-top: 14px;
   font-size: 15.5px;
-  line-height: 1.85;
+  line-height: 1.82;
   white-space: pre-line;
 }
 .note-quote {
   margin: 14px 0 0;
-  padding: 12px 16px;
+  padding: 10px 14px;
   background: var(--accent-soft);
   border-left: 2px solid var(--accent);
-  border-radius: 0 6px 6px 0;
   font-style: italic;
   font-size: 15px;
-  line-height: 1.75;
+  line-height: 1.72;
 }
-.note-links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 16px; }
+.note-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 14px;
+}
 
 /* ============ Sobre ============ */
-.about-grid { display: grid; gap: 32px; max-width: 880px; }
+.about-grid { display: grid; gap: 32px; max-width: 860px; }
 @media (min-width: 760px) {
-  .about-grid { grid-template-columns: 240px minmax(0, 1fr); align-items: start; }
+  .about-grid { grid-template-columns: 220px minmax(0, 1fr); align-items: start; }
 }
-.about-side { display: flex; flex-direction: column; }
 .about-caption {
-  font: 500 10px var(--font-ui);
-  letter-spacing: 0.16em;
+  font: 500 10.5px var(--font-ui);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
-  text-align: center;
-  margin: 10px 0 0;
+  margin: 8px 0 0;
 }
 .about-lead {
-  margin: 0 0 22px;
-  padding: 14px 18px;
-  background: linear-gradient(120deg, var(--accent-soft), var(--gold-soft));
-  border-left: 3px solid var(--accent);
-  border-radius: 0 8px 8px 0;
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border-left: 2px solid var(--accent);
+  background: var(--surface);
   font-style: italic;
   font-size: 16.5px;
-  line-height: 1.75;
+  line-height: 1.7;
 }
-.about-body p { margin: 0 0 20px; font-size: 16.5px; line-height: 1.85; }
-.has-dropcap::first-letter {
-  font-family: var(--font-display);
-  font-weight: 550;
-  font-size: 3.4em;
-  float: left;
-  line-height: 0.82;
-  padding: 4px 10px 0 0;
-  background: var(--grad-accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: var(--accent);
+.about-body p {
+  margin: 0 0 18px;
+  font-size: 16.5px;
+  line-height: 1.82;
 }
 .stats {
-  display: flex; flex-wrap: wrap; gap: 8px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-strong);
 }
 .stat {
-  padding: 7px 12px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font: 500 11px var(--font-ui);
-  letter-spacing: 0.06em;
+  font: 400 13px var(--font-ui);
   color: var(--muted);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.stat:hover {
-  transform: translateY(-2px);
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow-sm);
+.stat strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--ink);
+  margin-right: 4px;
 }
-.stat strong { color: var(--accent); font-weight: 600; margin-right: 4px; }
 
-.cat-chart { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+.cat-chart {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 9px;
+}
 .cat-chart-title {
   font: 600 10.5px var(--font-ui);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 .cat-chart-row {
   display: grid;
-  grid-template-columns: 120px 1fr 28px;
+  grid-template-columns: 115px 1fr 28px;
   align-items: center;
   gap: 12px;
-  font: 500 11.5px var(--font-ui);
+  font: 400 12.5px var(--font-ui);
   color: var(--muted);
 }
-.cat-chart-bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.cat-chart-bar {
+  height: 6px;
+  background: var(--line);
+  border-radius: 1px;
+  overflow: hidden;
+}
 .cat-chart-fill {
   height: 100%;
-  width: 0%;
-  background: var(--grad-accent);
-  border-radius: 999px;
-  transition: width 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  background: var(--accent);
 }
-.cat-chart-count { text-align: right; color: var(--ink); font-weight: 600; }
+.cat-chart-count {
+  text-align: right;
+  color: var(--ink);
+  font-weight: 500;
+}
 
 /* ============ Rodapé ============ */
-.site-footer { border-top: 1px solid var(--line-strong); padding: 44px 0 30px; }
+.site-footer {
+  border-top: 1px solid var(--line-strong);
+  padding: 38px 0 28px;
+}
 .footer-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 28px;
+  gap: 24px;
 }
 @media (min-width: 720px) {
-  .footer-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+  .footer-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 36px; }
 }
 .footer-mark {
   font-family: var(--font-display);
-  font-weight: 550;
-  font-size: 20px;
-  margin: 0 0 10px;
+  font-weight: 500;
+  font-size: 19px;
+  margin: 0 0 8px;
 }
-.footer-blurb { color: var(--muted); font-size: 14px; line-height: 1.7; max-width: 36ch; margin: 0; }
+.footer-blurb {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+  max-width: 36ch;
+  margin: 0;
+}
 .footer-title {
   font: 600 10.5px var(--font-ui);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
-  margin: 0 0 12px;
+  margin: 0 0 10px;
 }
-.footer-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
 .footer-list a {
   font: 400 13px var(--font-ui);
   color: var(--muted);
   text-decoration: none;
-  transition: color 0.15s ease, padding-left 0.2s ease;
 }
-.footer-list a:hover { color: var(--accent); padding-left: 4px; }
-.footer-fine { font: 400 13px var(--font-ui); color: var(--muted); line-height: 1.6; margin: 0 0 8px; }
+.footer-list a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.footer-fine {
+  font: 400 13px var(--font-ui);
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0 0 6px;
+}
 .footer-base {
   border-top: 1px solid var(--line);
-  margin-top: 36px;
-  padding-top: 18px;
+  margin-top: 30px;
+  padding-top: 16px;
   text-align: center;
   font: 500 10.5px var(--font-ui);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
 /* ============ Admin ============ */
-#admin-form { display: grid; gap: 14px; max-width: 640px; }
+#admin-form { display: grid; gap: 13px; max-width: 640px; }
 #admin-form textarea.input { resize: vertical; font-family: var(--font-ui); }
 .admin-row { display: flex; gap: 10px; flex-wrap: wrap; }
 .admin-row .input { flex: 1; min-width: 120px; }
@@ -1220,21 +1174,19 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 .admin-msg.err { color: var(--accent); }
 .admin-hint { font: 400 12px var(--font-ui); color: var(--muted); margin: 0; line-height: 1.6; }
 
-/* ============ Admin: editor de obras ============ */
 .admin-picker {
   max-width: 640px;
   display: grid;
-  gap: 10px;
-  padding: 16px 18px;
+  gap: 8px;
+  padding: 14px 16px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 10px;
-  box-shadow: var(--shadow-sm);
-  margin-bottom: 22px;
+  border-radius: 3px;
+  margin-bottom: 20px;
 }
 .admin-picker-label {
   font: 600 10.5px var(--font-ui);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -1247,17 +1199,14 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   gap: 10px;
   flex-wrap: wrap;
   padding: 10px 14px;
-  margin-bottom: 18px;
-  background: var(--gold-soft);
-  border: 1px solid var(--line-strong);
+  margin-bottom: 16px;
+  background: var(--accent-soft);
   border-left: 3px solid var(--accent);
-  border-radius: 8px;
   font-size: 14px;
 }
-.admin-editing[hidden] { display: none; }
 .admin-editing-label {
   font: 600 10px var(--font-ui);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -1268,7 +1217,6 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   cursor: pointer;
   font: 500 13px var(--font-ui);
   color: var(--muted);
-  transition: color 0.15s ease;
 }
 .admin-extra summary:hover { color: var(--accent); }
 .admin-extra-grid {
@@ -1277,35 +1225,23 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   padding-top: 12px;
 }
-.admin-actions { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
-.admin-delete { color: var(--amber); border-bottom-color: var(--amber); }
-.admin-delete:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.admin-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.admin-delete { color: var(--amber); }
 
-/* ============ Responsivo ============ */
-@media (max-width: 700px) {
-  .navbar-inner { gap: 14px; }
-  .navbar-brand { font-size: 15px; }
-  .nav-links { gap: 18px; }
-  .back-top { right: 14px; bottom: 14px; }
-}
 @media (max-width: 640px) {
   .list-row { grid-template-columns: 44px minmax(0, 1fr) auto; }
   .list-cat { display: none; }
 }
 @media (max-width: 600px) {
   .wrap { padding: 0 18px; }
-  .masthead { padding-top: 40px; }
+  .masthead { padding-top: 34px; }
   .hero-media { aspect-ratio: 16 / 9; }
   h2 { font-size: 22px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-  [data-reveal] { opacity: 1; transform: none; }
+  *, *::before, *::after { transition: none !important; }
 }
 </style>
 </head>
@@ -1315,15 +1251,20 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 
 <div class="wrap">
   <header class="masthead">
-    <p class="kicker">Arquivo pessoal de leituras</p>
-    <h1>Biblioteca</h1>
-    <p class="tagline">Notas, resenhas e citações sobre política, economia e história.</p>
-  </header>
+    <div class="masthead-top">
+      <p class="kicker">Estante &amp; caderno de notas</p>
+      <h1>Biblioteca</h1>
+      <p class="tagline">Livros que li, estou lendo ou voltei a folhear — com trechos sublinhados, notas de leitura e referências de edição.</p>
+    </div>
 
-  <div class="hero">
-    <div class="hero-media" id="hero-image" data-reveal></div>
-    <p class="hero-caption" id="hero-stats" data-reveal style="--d: 90ms;"></p>
-  </div>
+    <div class="hero">
+      <div class="hero-media" id="hero-image"></div>
+      <div class="hero-meta-bar">
+        <span>Política · Economia · História</span>
+        <span id="hero-stats"></span>
+      </div>
+    </div>
+  </header>
 </div>
 
 <div class="navbar" id="navbar">
@@ -1353,22 +1294,24 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   <main>
 
     <section class="page-section active" id="acervo">
-      <div class="section-head" data-reveal>
+      <div class="section-head">
         <h2>Acervo</h2>
         <span class="count" id="count"></span>
       </div>
 
       <p class="acervo-summary" id="acervo-summary" hidden></p>
 
-      <div class="pull-quote" id="daily-quote" data-reveal hidden>
-        <div class="pull-quote-label">Frase do arquivo</div>
+      <div class="pull-quote" id="daily-quote" hidden>
+        <div class="pull-quote-label">Trecho anotado</div>
         <p class="pull-quote-text" id="daily-quote-text"></p>
-        <p class="pull-quote-source" id="daily-quote-source"></p>
-        <button type="button" class="pull-quote-refresh" id="daily-quote-refresh">Sortear outra</button>
+        <div class="pull-quote-footer">
+          <p class="pull-quote-source" id="daily-quote-source"></p>
+          <button type="button" class="pull-quote-refresh" id="daily-quote-refresh">Outro trecho</button>
+        </div>
       </div>
 
       <div class="catalog-layout">
-        <aside class="facet-panel" id="facet-panel" aria-label="Filtros do acervo" data-reveal>
+        <aside class="facet-panel" id="facet-panel" aria-label="Filtros do acervo">
           <div class="facet-group">
             <div class="facet-title">Área</div>
             <div class="facet-options" id="facet-areas"></div>
@@ -1381,7 +1324,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
         </aside>
 
         <div class="catalog-results">
-          <div class="toolbar" data-reveal>
+          <div class="toolbar">
             <input id="search" class="input" type="search" placeholder="Buscar por título, autor ou assunto…" aria-label="Buscar livros">
             <select id="sort" class="input" aria-label="Ordenar por">
               <option value="title">Título (A–Z)</option>
@@ -1409,37 +1352,35 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
     </section>
 
     <section class="page-section" id="cronologia">
-      <div class="section-head" data-reveal>
+      <div class="section-head">
         <h2>Cronologia</h2>
         <span class="count" id="chrono-count"></span>
       </div>
-      <p class="section-intro" data-reveal>
-        As obras do arquivo agrupadas por década de publicação — uma linha do tempo
-        do pensamento colecionado. Clique em uma obra para abrir a ficha completa.
+      <p class="section-intro">
+        Os livros reunidos aqui ordenados pela década de publicação.
+        Clique em qualquer título para abrir a ficha com notas e dados da edição.
       </p>
-      <div id="timeline" style="max-width: 760px;"></div>
+      <div id="timeline" style="max-width: 740px;"></div>
     </section>
 
     <section class="page-section" id="autores">
-      <div class="section-head" data-reveal>
+      <div class="section-head">
         <h2>Autores</h2>
         <span class="count" id="authors-count"></span>
       </div>
-      <p class="section-intro" data-reveal>
-        Índice onomástico do arquivo, em ordem alfabética pelo sobrenome.
-        Clique em um título para abrir a ficha da obra.
+      <p class="section-intro">
+        Organizado em ordem alfabética pelo sobrenome, como num fichário de estante.
       </p>
       <div class="authors-index" id="authors-index"></div>
     </section>
 
     <section class="page-section" id="resenhas">
-      <div class="section-head" data-reveal>
+      <div class="section-head">
         <h2>Notas e resenhas</h2>
         <span class="count" id="reviews-count"></span>
       </div>
-      <p class="section-intro" data-reveal>
-        Registros de leitura das obras do arquivo.
-        Clique em uma entrada para expandir o texto completo.
+      <p class="section-intro">
+        Impressões de leitura escritas conforme fui avançando pelos volumes.
       </p>
       <div class="notes-list" id="notes-list"></div>
     </section>
@@ -1449,7 +1390,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M19 12H5m7-7-7 7 7 7"/>
         </svg>
-        Acervo
+        Voltar
       </button>
       <div class="detail-layout">
         <div class="detail-cover" id="detail-cover"></div>
@@ -1461,7 +1402,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
           <div class="detail-review" id="detail-review"></div>
           <div class="detail-links" id="detail-links"></div>
           <div class="detail-more" id="detail-more" hidden>
-            <p class="meta-caps meta-caps--accent">Outras obras do autor</p>
+            <p class="meta-caps meta-caps--accent">Outros títulos do mesmo autor</p>
             <ul class="index-works" id="detail-works"></ul>
           </div>
         </div>
@@ -1469,26 +1410,26 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
     </section>
 
     <section class="page-section" id="sobre">
-      <div class="section-head" data-reveal>
-        <h2>Sobre o arquivo</h2>
+      <div class="section-head">
+        <h2>Sobre</h2>
       </div>
       <div class="about-grid">
-        <div class="about-side" data-reveal>
+        <div class="about-side">
           <div class="about-photo" id="about-photo"></div>
-          <p class="about-caption">Registro de leitura · Acervo pessoal</p>
+          <p class="about-caption">Caderno pessoal · Moisés</p>
         </div>
-        <div class="about-body" data-reveal style="--d: 100ms;">
+        <div class="about-body">
           <blockquote class="about-lead">“Condenem-me, não importa, a História me absolverá.”</blockquote>
-          <p class="has-dropcap">
-            Esta biblioteca é um arquivo pessoal de leituras: um espaço dedicado à
-            organização de livros, documentos, ideias e reflexões acumuladas ao longo
-            do percurso.
+          <p>
+            Montei esta página para não deixar minhas leituras soltas em rascunhos
+            perdidos. Aqui junto livros de política, economia e história que fui
+            comprando, baixando ou pegando emprestado ao longo do tempo.
           </p>
           <p>
-            Cada ficha registra a edição original e a edição consultada da obra, o
-            status da leitura e, quando existem, notas críticas e citações que marcaram
-            a passagem do texto. As resenhas refletem a leitura pessoal de cada obra no
-            momento do registro.
+            Nem tudo aqui está terminado — alguns volumes ficaram pela metade ou na
+            fila —, mas cada ficha guarda o que chamei atenção na época: a edição
+            consultada, uma passagem que quis copiar e o que achei do livro depois
+            de fechar.
           </p>
           <div class="stats" id="about-stats"></div>
           <div class="cat-chart" id="cat-chart" hidden></div>
@@ -1497,12 +1438,12 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
     </section>
 
     <section class="page-section" id="admin">
-      <div class="section-head" data-reveal>
+      <div class="section-head">
         <h2>Publicar e editar</h2>
         <span class="count">área do curador</span>
       </div>
 
-      <div class="admin-picker" data-reveal>
+      <div class="admin-picker">
         <label class="admin-picker-label" for="f-edit">Editar obra existente</label>
         <div class="admin-picker-row">
           <select class="input" id="f-edit" aria-label="Escolher obra para editar">
@@ -1510,8 +1451,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
           </select>
         </div>
         <p class="admin-hint">
-          Ao escolher uma obra, o formulário abaixo é preenchido com os dados atuais
-          para você alterar o que quiser e salvar. Também é possível excluí-la.
+          Selecione um livro para carregar os campos e atualizar ou remover do repositório.
         </p>
       </div>
 
@@ -1567,8 +1507,8 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
         </div>
         <p class="admin-msg" id="admin-msg"></p>
         <p class="admin-hint">
-          O token fica só no seu navegador e vale apenas para este repositório.
-          Após publicar, o site leva de 1 a 2 minutos para atualizar (GitHub Pages recompilando).
+          O token fica apenas neste navegador e grava o <code>books.js</code> direto no GitHub.
+          O GitHub Pages costuma atualizar em 1 a 2 minutos.
         </p>
       </form>
     </section>
@@ -1580,12 +1520,11 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
       <div class="footer-col">
         <p class="footer-mark">Biblioteca</p>
         <p class="footer-blurb">
-          Arquivo pessoal de leituras sobre política, economia e história —
-          organizado com notas, resenhas e citações.
+          Caderno pessoal de leituras sobre política, economia e história.
         </p>
       </div>
       <nav class="footer-col" aria-label="Índice do rodapé">
-        <p class="footer-title">Índice</p>
+        <p class="footer-title">Seções</p>
         <ul class="footer-list">
           <li><a href="#acervo">Acervo</a></li>
           <li><a href="#cronologia">Cronologia</a></li>
@@ -1596,12 +1535,12 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
       </nav>
       <div class="footer-col">
         <p class="footer-title">Colofão</p>
-        <p class="footer-fine">Curadoria: Moisés.</p> <!-- ajuste para o nome que preferir -->
-        <p class="footer-fine">Composto em Fraunces e Newsreader. Página estática, sem rastreadores.</p>
-        <p class="footer-fine">Última atualização: <span id="last-updated">—</span></p>
+        <p class="footer-fine">Mantido por Moisés.</p>
+        <p class="footer-fine">Fraunces e Newsreader. Sem rastreadores.</p>
+        <p class="footer-fine">Atualizado em: <span id="last-updated">—</span></p>
       </div>
     </div>
-    <div class="footer-base">Ex-Libris · Coleção pessoal · <span id="footer-year"></span></div>
+    <div class="footer-base">Coleção pessoal · <span id="footer-year"></span></div>
   </footer>
 </div>
 
@@ -1613,15 +1552,12 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 
 <script src="books.js"></script>
 <script>
-// ===========================================
-// IMAGENS FIXAS DO SITE (troque os links aqui)
-// ===========================================
 const siteImages = {
   heroImage: {
     src: "https://centroparalashumanidades.udp.cl/cms/wp-content/uploads/2024/09/marx_conferencias_banner.jpg",
     alt: "Imagem de abertura do arquivo",
     placeholder: "Imagem do acervo",
-    eager: true   // acima da dobra: carrega com prioridade
+    eager: true
   },
   aboutPhoto: {
     src: "https://cdn.britannica.com/75/44175-050-3A072862/Fidel-Castro-1964.jpg",
@@ -1657,15 +1593,6 @@ function setMediaImage(containerId, config) {
 setMediaImage("hero-image", siteImages.heroImage);
 setMediaImage("about-photo", siteImages.aboutPhoto);
 
-// ===========================================
-// O acervo de livros agora vive no arquivo books.js
-// (carregado logo acima deste script) e é atualizado
-// pelo formulário Admin (#admin) do site.
-// ===========================================
-
-// ===========================================
-// Slugs e índice de obras (deep links)
-// ===========================================
 const BASE_TITLE = "Biblioteca — Arquivo de Leituras";
 
 function slugify(text) {
@@ -1691,26 +1618,10 @@ function openBook(book) {
   window.location.hash = "livro=" + book.slug;
 }
 
-// ===========================================
-// Utilidades
-// ===========================================
-const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
 function plural(n, singular, pluralForm) {
   return n === 1 ? singular : pluralForm;
 }
 
-function debounce(fn, ms) {
-  let t;
-  return function () {
-    const args = arguments;
-    clearTimeout(t);
-    t = setTimeout(() => fn.apply(null, args), ms);
-  };
-}
-
-// ---------- Truncagem de citações longas ----------
 const MAX_QUOTE_LEN = 320;
 
 function truncate(text, max = MAX_QUOTE_LEN) {
@@ -1749,106 +1660,6 @@ function makeCoverFallback(title) {
   return el;
 }
 
-// ===========================================
-// Revelação ao rolar (IntersectionObserver)
-// ===========================================
-const registeredReveals = new WeakSet();
-const revealIO = ("IntersectionObserver" in window) && !prefersReduced
-  ? new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        el.classList.add("in-view");
-        if (el.id === "about-stats") animateStatNumbers(el);
-        if (el.id === "cat-chart") animateChartBars(el);
-        revealIO.unobserve(el);
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" })
-  : null;
-
-function registerReveal(el) {
-  if (!el || registeredReveals.has(el)) return;
-  registeredReveals.add(el);
-  if (!revealIO) {
-    el.classList.add("in-view");
-    if (el.id === "about-stats") animateStatNumbers(el);
-    if (el.id === "cat-chart") animateChartBars(el);
-    return;
-  }
-  revealIO.observe(el);
-}
-
-// Aplica data-reveal + stagger aos filhos de um container dinâmico.
-// animate=false → os filhos aparecem instantaneamente (usado em re-render
-// de busca/filtros, para não re-animar tudo a cada tecla).
-function prepareRevealChildren(container, type, animate = true) {
-  if (!container || !animate) return;
-  [...container.children].forEach((child, i) => {
-    child.setAttribute("data-reveal", type || "");
-    child.style.setProperty("--d", Math.min(i * 50, 420) + "ms");
-    registerReveal(child);
-  });
-}
-
-// ---------- Contadores animados (seção Sobre) ----------
-function animateStatNumbers(container) {
-  container.querySelectorAll(".stat-num[data-target]").forEach(el => {
-    const target = Number(el.dataset.target) || 0;
-    const dur = 900;
-    const t0 = performance.now();
-    function tick(now) {
-      const p = Math.min((now - t0) / dur, 1);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  });
-}
-
-// ---------- Barras do gráfico animadas ----------
-function animateChartBars(chartEl) {
-  chartEl.querySelectorAll(".cat-chart-fill").forEach((fill, i) => {
-    setTimeout(() => { fill.style.width = fill.dataset.w || "0%"; }, i * 90);
-  });
-}
-
-// ---------- Tilt 3D nas capas (throttled, sem layout thrashing) ----------
-function attachTilt(card) {
-  if (!canHover || prefersReduced) return;
-  const cover = card.querySelector(".cover");
-  if (!cover) return;
-  let rect = null, rectScroll = 0, raf = 0, px = 0, py = 0;
-
-  card.addEventListener("pointerenter", () => {
-    rect = cover.getBoundingClientRect();
-    rectScroll = window.scrollY;
-  }, { passive: true });
-
-  card.addEventListener("pointermove", (e) => {
-    // Recalcula o rect só se a página rolou desde a última medição
-    if (!rect || window.scrollY !== rectScroll) {
-      rect = cover.getBoundingClientRect();
-      rectScroll = window.scrollY;
-    }
-    px = (e.clientX - rect.left) / rect.width - 0.5;
-    py = (e.clientY - rect.top) / rect.height - 0.5;
-    if (!raf) {
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        cover.style.transform =
-          "translateY(-6px) rotateX(" + (-py * 7).toFixed(2) + "deg) rotateY(" + (px * 7).toFixed(2) + "deg)";
-      });
-    }
-  }, { passive: true });
-
-  card.addEventListener("pointerleave", () => {
-    if (raf) { cancelAnimationFrame(raf); raf = 0; }
-    rect = null;
-    cover.style.transform = "";
-  }, { passive: true });
-}
-
-// ---------- Copiar para a área de transferência ----------
 function copyToClipboard(text, btn) {
   const original = btn.textContent;
   function done() {
@@ -1892,13 +1703,12 @@ function buildCopyButton(book) {
   return btn;
 }
 
-// ---------- Link externo do PDF (Dropbox) ----------
 function buildPdfLink(book) {
   if (!book || !book.pdf) return null;
   const link = document.createElement("a");
   link.className = "text-link";
   link.textContent = "Abrir PDF";
-  link.title = "Abrir o PDF hospedado no Dropbox em uma nova aba";
+  link.title = "Abrir o PDF em uma nova aba";
   link.href = book.pdf;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
@@ -1906,7 +1716,6 @@ function buildPdfLink(book) {
   return link;
 }
 
-// ---------- Citação ABNT (copiável) ----------
 function abntCitation(book) {
   if (!book.author && !book.title) return "";
   let cite = book.author ? invertName(book.author).toUpperCase() + ". " : "";
@@ -1934,9 +1743,6 @@ function buildAbntButton(book) {
   return btn;
 }
 
-// ===========================================
-// Roteamento: seções e fichas (#livro=slug)
-// ===========================================
 const navLinks = document.querySelectorAll(".nav-link");
 const pageSections = document.querySelectorAll(".page-section");
 const validSections = ["acervo", "cronologia", "autores", "resenhas", "sobre", "admin"];
@@ -1992,10 +1798,6 @@ navLinks.forEach(link => {
   });
 });
 
-// ===========================================
-// Scroll: navbar, progresso e voltar ao topo
-// (métricas em cache — nada de leitura de layout por frame)
-// ===========================================
 const navbarEl = document.getElementById("navbar");
 const mastheadEl = document.querySelector(".masthead");
 const scrollProgress = document.getElementById("scroll-progress");
@@ -2022,7 +1824,7 @@ function onScrollFrame() {
     scrollProgress.style.transform = "scaleX(" + p.toFixed(4) + ")";
   }
   if (backTop) {
-    backTop.classList.toggle("show", window.scrollY > 560);
+    backTop.classList.toggle("show", window.scrollY > 520);
   }
 }
 window.addEventListener("scroll", () => {
@@ -2032,22 +1834,18 @@ window.addEventListener("scroll", () => {
   }
 }, { passive: true });
 
-// Recalcula métricas só quando o conteúdo ou a viewport mudam
 if ("ResizeObserver" in window) {
   new ResizeObserver(refreshScrollMetrics).observe(document.body);
 }
-window.addEventListener("resize", debounce(refreshScrollMetrics, 150));
+window.addEventListener("resize", refreshScrollMetrics);
 window.addEventListener("load", refreshScrollMetrics);
 
 if (backTop) {
   backTop.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 }
 
-// ===========================================
-// Facetas do acervo
-// ===========================================
 const facetPanel = document.getElementById("facet-panel");
 const facetAreasEl = document.getElementById("facet-areas");
 const facetStatusesEl = document.getElementById("facet-statuses");
@@ -2174,18 +1972,11 @@ filtersToggle.addEventListener("click", () => {
   filtersToggle.setAttribute("aria-expanded", String(open));
 });
 
-// ===========================================
-// Acervo: renderização (grade e lista)
-// ===========================================
 const grid = document.getElementById("grid");
 const bookList = document.getElementById("book-list");
 const count = document.getElementById("count");
 const acervoSummary = document.getElementById("acervo-summary");
 const sort = document.getElementById("sort");
-
-// O stagger animado acontece só na 1ª renderização;
-// buscas e filtros seguintes atualizam instantaneamente.
-let catalogAnimated = false;
 
 function sortFiltered(list) {
   const mode = sort.value;
@@ -2235,7 +2026,6 @@ function buildBookCard(book) {
       open();
     }
   });
-  attachTilt(card);
 
   const cover = document.createElement("div");
   cover.className = "cover";
@@ -2317,8 +2107,8 @@ function renderBooks(filtered) {
   bookList.innerHTML = "";
 
   if (filtered.length === 0) {
-    grid.innerHTML = '<p class="empty">Nenhum livro corresponde aos filtros selecionados.</p>';
-    bookList.innerHTML = '<p class="empty">Nenhum livro corresponde aos filtros selecionados.</p>';
+    grid.innerHTML = '<p class="empty">Nenhum livro encontrado com esses filtros.</p>';
+    bookList.innerHTML = '<p class="empty">Nenhum livro encontrado com esses filtros.</p>';
     return;
   }
 
@@ -2340,15 +2130,11 @@ function renderCatalog() {
   sortFiltered(filtered);
 
   count.textContent = filtered.length + " " +
-    plural(filtered.length, "título", "títulos") + " no acervo";
+    plural(filtered.length, "título", "títulos");
   renderSummary(filtered);
   renderBooks(filtered);
-  prepareRevealChildren(grid, "", !catalogAnimated);
-  prepareRevealChildren(bookList, "", !catalogAnimated);
-  catalogAnimated = true;
 }
 
-// ---------- Alternador Grade / Lista ----------
 const viewBtns = document.querySelectorAll(".view-btn");
 
 function applyView(mode) {
@@ -2363,9 +2149,6 @@ viewBtns.forEach(btn => {
   btn.addEventListener("click", () => applyView(btn.dataset.view));
 });
 
-// ===========================================
-// Ficha do livro (#livro=slug)
-// ===========================================
 const detailCover = document.getElementById("detail-cover");
 const detailTitle = document.getElementById("detail-title");
 const detailAuthor = document.getElementById("detail-author");
@@ -2386,10 +2169,8 @@ function goToAuthorEntry(author) {
     });
     if (target) {
       target.scrollIntoView({ behavior: "smooth", block: "center" });
-      target.classList.remove("is-flash");
-      void target.offsetWidth;
       target.classList.add("is-flash");
-      setTimeout(() => target.classList.remove("is-flash"), 1200);
+      setTimeout(() => target.classList.remove("is-flash"), 1100);
     }
   });
 }
@@ -2405,10 +2186,11 @@ function renderBookDetail(book) {
     detailAuthor.hidden = true;
     detailMeta.innerHTML = "";
     detailQuote.hidden = true;
-    detailReview.textContent = "Este link aponta para uma obra que não consta no arquivo atual.";
+    detailReview.textContent = "Este link aponta para um título que não está neste acervo.";
     return;
   }
 
+  detailTitle.textContent = book.title || "";
   detailAuthor.hidden = !book.author;
   detailAuthor.textContent = book.author || "";
   detailAuthor.onclick = () => goToAuthorEntry(book.author);
@@ -2419,7 +2201,6 @@ function renderBookDetail(book) {
   cat.textContent = formatMeta(book) || "—";
   detailMeta.appendChild(cat);
 
-  // Ficha bibliográfica: edição, editora, páginas, ISBN, data de leitura
   [
     book.edition && book.edition + " ed.",
     book.editionYear && "ed. " + book.editionYear,
@@ -2450,7 +2231,7 @@ function renderBookDetail(book) {
   }
 
   detailReview.textContent =
-    getReviewText(book) || "Nenhuma nota registrada para esta obra ainda.";
+    getReviewText(book) || "Sem anotações registradas para este título.";
 
   if (book.pdf) detailLinks.appendChild(buildPdfLink(book));
   const copyBtn = buildCopyButton(book);
@@ -2503,9 +2284,6 @@ document.getElementById("back-link").addEventListener("click", () => {
   window.location.hash = lastSection || "acervo";
 });
 
-// ===========================================
-// Cronologia por década
-// ===========================================
 const timelineEl = document.getElementById("timeline");
 const chronoCount = document.getElementById("chrono-count");
 
@@ -2591,12 +2369,8 @@ function renderTimeline() {
     frag.appendChild(buildEra("—", "sem data", noYear));
   }
   timelineEl.appendChild(frag);
-  prepareRevealChildren(timelineEl, "left");
 }
 
-// ===========================================
-// Índice de autores
-// ===========================================
 const authorsIndex = document.getElementById("authors-index");
 const authorsCount = document.getElementById("authors-count");
 
@@ -2670,12 +2444,8 @@ function renderAuthorsIndex() {
   });
 
   authorsIndex.appendChild(frag);
-  prepareRevealChildren(authorsIndex);
 }
 
-// ===========================================
-// Notas e resenhas (accordions)
-// ===========================================
 const notesList = document.getElementById("notes-list");
 const reviewsCount = document.getElementById("reviews-count");
 
@@ -2695,7 +2465,7 @@ function renderNotesSection() {
   notesList.innerHTML = "";
 
   if (reviewed.length === 0) {
-    notesList.innerHTML = '<p class="empty">Nenhuma resenha cadastrada ainda.</p>';
+    notesList.innerHTML = '<p class="empty">Nenhuma resenha registrada ainda.</p>';
     return;
   }
 
@@ -2729,8 +2499,6 @@ function renderNotesSection() {
 
     const body = document.createElement("div");
     body.className = "note-body";
-    const inner = document.createElement("div");
-    inner.className = "note-body-inner";
     const content = document.createElement("div");
     content.className = "note-content";
 
@@ -2763,18 +2531,13 @@ function renderNotesSection() {
     links.appendChild(openBtn);
 
     content.appendChild(links);
-    inner.appendChild(content);
-    body.appendChild(inner);
+    body.appendChild(content);
     card.append(summary, body);
     frag.appendChild(card);
   });
   notesList.appendChild(frag);
-  prepareRevealChildren(notesList);
 }
 
-// ===========================================
-// Estatísticas e gráfico (seção Sobre)
-// ===========================================
 const aboutStats = document.getElementById("about-stats");
 
 function renderAboutStats() {
@@ -2787,7 +2550,7 @@ function renderAboutStats() {
   const items = [
     { label: "obras", value: books.length },
     { label: "lidos", value: readCount },
-    { label: "sendo lidos", value: readingCount },
+    { label: "lendo", value: readingCount },
     { label: "a ler", value: toReadCount },
     { label: "em pausa", value: pausedCount },
     { label: plural(totalReviews, "resenha", "resenhas"), value: totalReviews }
@@ -2802,19 +2565,9 @@ function renderAboutStats() {
   items.forEach(item => {
     const span = document.createElement("span");
     span.className = "stat";
-    if (typeof item.value === "number") {
-      const strong = document.createElement("strong");
-      strong.className = "stat-num";
-      strong.dataset.target = item.value;
-      strong.textContent = "0";
-      span.appendChild(strong);
-      span.appendChild(document.createTextNode(" " + item.label));
-    } else {
-      span.innerHTML = "<strong>" + item.value + "</strong> " + item.label;
-    }
+    span.innerHTML = "<strong>" + item.value + "</strong> " + item.label;
     aboutStats.appendChild(span);
   });
-  registerReveal(aboutStats);
 
   const chartEl = document.getElementById("cat-chart");
   const counts = {};
@@ -2829,7 +2582,7 @@ function renderAboutStats() {
 
     const title = document.createElement("div");
     title.className = "cat-chart-title";
-    title.textContent = "Distribuição por área";
+    title.textContent = "Por área";
     chartEl.appendChild(title);
 
     const max = Math.max(...Object.values(counts));
@@ -2844,8 +2597,7 @@ function renderAboutStats() {
       bar.className = "cat-chart-bar";
       const fill = document.createElement("div");
       fill.className = "cat-chart-fill";
-      fill.dataset.w = Math.round((counts[cat] / max) * 100) + "%";
-      fill.style.width = "0%";
+      fill.style.width = Math.round((counts[cat] / max) * 100) + "%";
       bar.appendChild(fill);
 
       const num = document.createElement("span");
@@ -2855,29 +2607,18 @@ function renderAboutStats() {
       row.append(name, bar, num);
       chartEl.appendChild(row);
     });
-    registerReveal(chartEl);
   }
 }
 
-// ===========================================
-// Estatísticas do hero
-// ===========================================
 function renderHeroStats() {
   const el = document.getElementById("hero-stats");
   if (!el) return;
-  const areas = new Set(books.map(b => b.category).filter(Boolean));
-  const years = books.map(b => Number(b.year)).filter(Boolean);
   const lidos = books.filter(b => b.status === "Lido").length;
   const parts = [books.length + " " + plural(books.length, "obra", "obras")];
   if (lidos) parts.push(lidos + " " + plural(lidos, "lido", "lidos"));
-  if (areas.size) parts.push(areas.size + " " + plural(areas.size, "área", "áreas"));
-  if (years.length) parts.push(Math.min(...years) + "–" + Math.max(...years));
   el.textContent = parts.join(" · ");
 }
 
-// ===========================================
-// Tema claro / escuro
-// ===========================================
 const themeBtn = document.getElementById("theme-toggle");
 const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
@@ -2888,7 +2629,7 @@ function applyNight(on) {
       on ? "Voltar ao tema claro" : "Alternar para tema escuro");
   }
   if (themeColorMeta) {
-    themeColorMeta.setAttribute("content", on ? "#12100d" : "#f6f2e9");
+    themeColorMeta.setAttribute("content", on ? "#14120f" : "#f5f0e6");
   }
   try { localStorage.setItem("biblioteca-night", on ? "1" : "0"); } catch (e) {}
 }
@@ -2902,60 +2643,40 @@ if (themeBtn) {
   if (saved) applyNight(true);
 }
 
-// ===========================================
-// Frase do arquivo
-// ===========================================
 const dailyQuoteBox = document.getElementById("daily-quote");
 
 if (dailyQuoteBox) {
   const quotesPool = books
     .filter(book => book.quote && book.quote.trim())
     .map(book => ({
-      text: book.quote.trim(),
+      text: truncate(book.quote.trim()),
       author: book.author || "",
       title: book.title || ""
-    }))
-    .map(q => ({ ...q, text: truncate(q.text) }));
+    }));
 
   if (quotesPool.length) {
     dailyQuoteBox.hidden = false;
-
     const quoteText = document.getElementById("daily-quote-text");
     const quoteSource = document.getElementById("daily-quote-source");
     let lastIdx = -1;
 
-    function setQuote(pick) {
-      quoteText.textContent = pick.text;
-      quoteSource.textContent = "— " + [pick.author, pick.title].filter(Boolean).join(", ");
-    }
-
-    function sortearFrase(animated) {
+    function sortearFrase() {
       let idx = Math.floor(Math.random() * quotesPool.length);
       if (quotesPool.length > 1 && idx === lastIdx) {
         idx = (idx + 1) % quotesPool.length;
       }
       lastIdx = idx;
       const pick = quotesPool[idx];
-      if (animated && !prefersReduced) {
-        dailyQuoteBox.classList.add("is-swapping");
-        setTimeout(() => {
-          setQuote(pick);
-          dailyQuoteBox.classList.remove("is-swapping");
-        }, 180);
-      } else {
-        setQuote(pick);
-      }
+      quoteText.textContent = "\u201C" + pick.text + "\u201D";
+      quoteSource.textContent = [pick.author, pick.title].filter(Boolean).join(" — ");
     }
 
-    sortearFrase(false);
+    sortearFrase();
     document.getElementById("daily-quote-refresh")
-      .addEventListener("click", () => sortearFrase(true));
+      .addEventListener("click", sortearFrase);
   }
 }
 
-// ===========================================
-// Atalho "/" foca a busca
-// ===========================================
 document.addEventListener("keydown", (e) => {
   if (e.key !== "/") return;
   const tag = (document.activeElement && document.activeElement.tagName) || "";
@@ -2965,9 +2686,6 @@ document.addEventListener("keydown", (e) => {
   document.getElementById("search").focus();
 });
 
-// ===========================================
-// Inicialização
-// ===========================================
 let savedView = "grid";
 try {
   const stored = localStorage.getItem("biblioteca-view");
@@ -2976,7 +2694,6 @@ try {
 
 document.getElementById("footer-year").textContent = new Date().getFullYear();
 
-// "Última atualização" usa a data de modificação do próprio arquivo
 (function renderLastUpdated() {
   const d = new Date(document.lastModified);
   if (!isNaN(d) && d.getFullYear() >= 2000) {
@@ -2986,7 +2703,6 @@ document.getElementById("footer-year").textContent = new Date().getFullYear();
   }
 })();
 
-// Busca: debounce + ignora re-render se o texto não mudou
 const searchInput = document.getElementById("search");
 let lastQuery = null;
 searchInput.addEventListener("input", () => {
@@ -3007,15 +2723,9 @@ renderHeroStats();
 applyView(savedView);
 applyRoute(false);
 
-// Registra os elementos estáticos marcados com data-reveal no HTML
-document.querySelectorAll("[data-reveal]").forEach(registerReveal);
-
-// ===========================================
-// Admin — publica, edita e exclui obras gravando o books.js no repositório
-// ===========================================
 const REPO_OWNER = "moisesmop";
 const REPO_NAME  = "Livros";
-const BRANCH     = "main";   // troque para "master" se for o seu branch
+const BRANCH     = "main";
 const DATA_PATH  = "books.js";
 
 const adminForm  = document.getElementById("admin-form");
@@ -3060,7 +2770,6 @@ function rerenderAll() {
   populateEditSelect();
 }
 
-// ---------- Leitura dos campos do formulário ----------
 function fieldVal(id) {
   const el = document.getElementById(id);
   return el ? el.value.trim() : "";
@@ -3069,7 +2778,7 @@ function fieldNum(id) {
   const raw = fieldVal(id);
   if (!raw) return "";
   const n = Number(raw);
-  return isNaN(n) ? raw : n; // mantém texto se não for número (ex.: "xii, 340")
+  return isNaN(n) ? raw : n;
 }
 
 function collectForm() {
@@ -3100,13 +2809,10 @@ function collectForm() {
   return book;
 }
 
-// Grava o books.js no repositório.
-// newBook → obra a adicionar/salvar; oldBook → versão anterior (edição ou exclusão)
 async function commitBooks(token, message, newBook, oldBook) {
   const api = "https://api.github.com/repos/" + REPO_OWNER + "/" + REPO_NAME + "/contents/" + DATA_PATH;
   const headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" };
 
-  // Lê o books.js mais recente do repositório (SHA + conteúdo)
   let sha, remote = [];
   const res = await fetch(api + "?ref=" + BRANCH, { headers });
   if (res.ok) {
@@ -3115,11 +2821,10 @@ async function commitBooks(token, message, newBook, oldBook) {
     try { remote = parseBooksJs(base64ToUtf8(data.content)); } catch (e) {}
   }
 
-  // Mescla remoto + esta sessão (sem duplicar título+autor)
   const keyOf = b => ((b.title || "") + "|" + (b.author || "")).toLowerCase();
   const map = new Map();
   remote.forEach(b => map.set(keyOf(b), b));
-  if (oldBook) map.delete(keyOf(oldBook)); // edição/exclusão: tira a versão antiga
+  if (oldBook) map.delete(keyOf(oldBook));
   books.forEach(b => {
     const copy = Object.assign({}, b);
     delete copy.slug;
@@ -3132,7 +2837,7 @@ async function commitBooks(token, message, newBook, oldBook) {
     branch: BRANCH,
     content: utf8ToBase64("const books = " + JSON.stringify([...map.values()], null, 2) + ";")
   };
-  if (sha) payload.sha = sha; // obrigatório para sobrescrever
+  if (sha) payload.sha = sha;
 
   const put = await fetch(api, { method: "PUT", headers, body: JSON.stringify(payload) });
   if (!put.ok) {
@@ -3141,9 +2846,8 @@ async function commitBooks(token, message, newBook, oldBook) {
   }
 }
 
-// ---------- Modo de edição ----------
-let editingBook = null; // referência ao objeto dentro de `books`
-let editList = [];      // ordem usada no <select>
+let editingBook = null;
+let editList = [];
 
 function populateEditSelect() {
   editList = [...books].sort((a, b) =>
@@ -3193,7 +2897,7 @@ function startEdit(book) {
   submitBtn.textContent = "Salvar alterações";
   deleteBtn.hidden = false;
   adminMsg.textContent = "";
-  adminForm.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+  adminForm.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function exitEdit() {
@@ -3230,7 +2934,6 @@ function saveTokenPreference(token) {
   } catch (e) {}
 }
 
-// ---------- Enviar: adicionar OU salvar alterações ----------
 adminForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const token = tokenInput.value.trim();
@@ -3250,7 +2953,6 @@ adminForm.addEventListener("submit", async (event) => {
 
   try {
     if (editingBook) {
-      // ---- SALVAR ALTERAÇÕES ----
       before = Object.assign({}, editingBook);
       Object.assign(editingBook, data);
 
@@ -3261,7 +2963,6 @@ adminForm.addEventListener("submit", async (event) => {
 
       await commitBooks(token, "Edita obra: " + (data.title || before.title), forCommit, beforeCopy);
 
-      // Recalcula o slug local (o título pode ter mudado)
       const oldSlug = editingBook.slug;
       if (oldSlug && bookBySlug.get(oldSlug) === editingBook) bookBySlug.delete(oldSlug);
       delete editingBook.slug;
@@ -3269,10 +2970,9 @@ adminForm.addEventListener("submit", async (event) => {
 
       rerenderAll();
       exitEdit();
-      adminMsg.textContent = "✅ Alterações salvas! O site atualiza sozinho em 1–2 minutos.";
+      adminMsg.textContent = "Alterações salvas. O site atualiza em 1 a 2 minutos.";
       adminMsg.className = "admin-msg ok";
     } else {
-      // ---- ADICIONAR NOVA OBRA ----
       if (!data.title) {
         adminMsg.textContent = "O título do livro é obrigatório.";
         adminMsg.className = "admin-msg err";
@@ -3285,22 +2985,20 @@ adminForm.addEventListener("submit", async (event) => {
       adminForm.reset();
       tokenInput.value = token;
       rememberEl.checked = rememberWas;
-      adminMsg.textContent = "✅ Publicado! O site atualiza sozinho em 1–2 minutos.";
+      adminMsg.textContent = "Publicado. O site atualiza em 1 a 2 minutos.";
       adminMsg.className = "admin-msg ok";
     }
   } catch (err) {
-    // Edição falhou → desfaz as mudanças locais para manter o site coerente
     if (editingBook && before) {
       Object.assign(editingBook, before);
       if (before.slug) bookBySlug.set(before.slug, editingBook);
       rerenderAll();
     }
-    adminMsg.textContent = "❌ Não foi possível publicar: " + err.message;
+    adminMsg.textContent = "Não foi possível publicar: " + err.message;
     adminMsg.className = "admin-msg err";
   }
 });
 
-// ---------- Excluir obra ----------
 deleteBtn.addEventListener("click", async () => {
   const book = editingBook;
   if (!book) return;
@@ -3326,12 +3024,12 @@ deleteBtn.addEventListener("click", async () => {
     if (book.slug && bookBySlug.get(book.slug) === book) bookBySlug.delete(book.slug);
     exitEdit();
     rerenderAll();
-    adminMsg.textContent = "✅ Obra excluída! O site atualiza sozinho em 1–2 minutos.";
+    adminMsg.textContent = "Obra excluída. O site atualiza em 1 a 2 minutos.";
     adminMsg.className = "admin-msg ok";
   } catch (err) {
-    if (idx !== -1) books.splice(idx, 0, book); // desfaz a exclusão local
+    if (idx !== -1) books.splice(idx, 0, book);
     rerenderAll();
-    adminMsg.textContent = "❌ Não foi possível excluir: " + err.message;
+    adminMsg.textContent = "Não foi possível excluir: " + err.message;
     adminMsg.className = "admin-msg err";
   }
 });
@@ -3343,4 +3041,4 @@ updateNavbar();
 </script>
 
 </body>
-</html> 
+</html>
