@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Biblioteca — Arquivo de Leituras</title>
-<meta name="description" content="Caderno de leituras e estante pessoal: livros, anotações, trechos marcados e resenhas de política, economia e história.">
+<meta name="description" content="Acervo pessoal para guardar e consultar leituras feitas, ajudar outras pessoas/amigos a terem acesso ao meu conjunto de livros/pdfs.">
 <meta property="og:title" content="Biblioteca — Arquivo de Leituras">
-<meta property="og:description" content="Estante pessoal com anotações, resenhas e trechos destacados.">
+<meta property="og:description" content="Estante pessoal com anotações, reviews e trechos destacados.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://moisesmop.github.io/Livros/">
 <meta property="og:image" content="https://centroparalashumanidades.udp.cl/cms/wp-content/uploads/2024/09/marx_conferencias_banner.jpg">
@@ -26,7 +26,7 @@
   "url": "https://moisesmop.github.io/Livros/",
   "inLanguage": "pt-BR",
   "author": { "@type": "Person", "name": "Moisés" },
-  "description": "Estante pessoal e caderno de leituras sobre política, economia e história."
+  "description": "Acervo pessoal para guardar e consultar leituras feitas, ajudar outras pessoas/amigos a terem acesso ao meu conjunto de livros/pdfs."
 }
 </script>
 <style>
@@ -55,18 +55,18 @@
 
 body.night {
   color-scheme: dark;
-  --bg: #14120f;
-  --surface: #1c1915;
-  --ink: #ebe3d3;
-  --muted: #a49880;
-  --line: #2d271f;
-  --line-strong: #463d30;
-  --accent: #dc894e;
-  --accent-strong: #eba370;
-  --accent-2: #cfa95c;
-  --accent-soft: rgba(220, 137, 78, 0.13);
-  --wash-soft: rgba(207, 169, 92, 0.08);
-  --accent-contrast: #1b130b;
+  --bg: #141111;
+  --surface: #1d1818;
+  --ink: #ede3e1;
+  --muted: #a69592;
+  --line: #2e2524;
+  --line-strong: #473938;
+  --accent: #cf463b;
+  --accent-strong: #e35c50;
+  --accent-2: #c4928c;
+  --accent-soft: rgba(207, 70, 59, 0.14);
+  --wash-soft: rgba(207, 70, 59, 0.07);
+  --accent-contrast: #fff7f6;
   --green: #78b391;
   --amber: #cfa059;
   --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.45), inset 3px 0 0 rgba(255, 255, 255, 0.04);
@@ -93,16 +93,16 @@ body {
 
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
-/* ============ Cabeçalho editorial ============ */
+/* ============ Cabeçalho ============ */
 .masthead {
-  padding: 48px 0 28px;
-  border-bottom: 1px solid var(--line-strong);
+  padding: 40px 0 0;
 }
 .masthead-top {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: 6px;
+  padding-bottom: 22px;
 }
 .kicker {
   font: 600 11px var(--font-ui);
@@ -114,20 +114,134 @@ body {
 .masthead h1 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(38px, 6vw, 56px);
+  font-size: clamp(38px, 6vw, 54px);
   letter-spacing: -0.015em;
   line-height: 1.06;
   margin: 0;
 }
-.tagline {
-  font-style: italic;
+
+/* ============ Seletor de seções (logo no topo) ============ */
+.section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--surface);
+  padding: 0 14px;
+  border-radius: 3px;
+}
+.section-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+}
+.section-tabs::-webkit-scrollbar { display: none; }
+.nav-link {
+  position: relative;
+  font: 500 11.5px var(--font-ui);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
   color: var(--muted);
-  font-size: 17px;
-  margin: 4px 0 0;
-  max-width: 58ch;
+  text-decoration: none;
+  padding: 13px 14px;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.nav-link:hover {
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+.nav-link.active {
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+  background: var(--accent-soft);
 }
 
-.hero { margin-top: 28px; }
+/* Barra fixa ao rolar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--bg);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.navbar.is-scrolled {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 48px;
+}
+.navbar-brand {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.navbar-brand:hover { color: var(--accent); }
+.navbar .section-tabs { gap: 2px; }
+.navbar .nav-link { padding: 14px 10px; }
+
+.theme-toggle {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 3px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.theme-toggle svg {
+  grid-area: 1 / 1;
+  width: 16px;
+  height: 16px;
+  transition: opacity 0.2s ease;
+}
+.icon-sun { opacity: 0; }
+body.night .icon-sun { opacity: 1; }
+body.night .icon-moon { opacity: 0; }
+
+/* ============ Imagem de abertura ============ */
+.hero { margin-top: 24px; }
 .hero-media, .about-photo {
   aspect-ratio: 21 / 8.5;
   overflow: hidden;
@@ -148,6 +262,8 @@ body {
   justify-content: space-between;
   gap: 10px;
   margin-top: 8px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line-strong);
   font: 500 11px var(--font-ui);
   letter-spacing: 0.08em;
   color: var(--muted);
@@ -165,109 +281,6 @@ body {
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-
-/* ============ Barra de leitura e navegação ============ */
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  z-index: 90;
-  pointer-events: none;
-}
-
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  border-bottom: 1px solid var(--line-strong);
-  background: var(--bg);
-}
-.navbar.is-scrolled {
-  box-shadow: 0 2px 10px rgba(34, 29, 21, 0.06);
-}
-.navbar-inner {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  min-height: 48px;
-}
-.navbar-brand {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 16px;
-  color: var(--ink);
-  text-decoration: none;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease, color 0.15s ease;
-}
-.navbar.is-scrolled .navbar-brand {
-  opacity: 1;
-  pointer-events: auto;
-}
-.navbar-brand:hover { color: var(--accent); }
-
-.nav-links {
-  flex: 1;
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 22px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.nav-links::-webkit-scrollbar { display: none; }
-.nav-link {
-  position: relative;
-  font: 500 11.5px var(--font-ui);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-decoration: none;
-  padding: 14px 0;
-  white-space: nowrap;
-  transition: color 0.15s ease;
-}
-.nav-link:hover { color: var(--ink); }
-.nav-link.active { color: var(--accent); }
-.nav-link.active::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--accent);
-}
-
-.theme-toggle {
-  flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  border-radius: 3px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--muted);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
-.theme-toggle svg {
-  grid-area: 1 / 1;
-  width: 16px;
-  height: 16px;
-  transition: opacity 0.2s ease;
-}
-.icon-sun { opacity: 0; }
-body.night .icon-sun { opacity: 1; }
-body.night .icon-moon { opacity: 0; }
 
 /* ============ Botão voltar ao topo ============ */
 .back-top {
@@ -293,7 +306,7 @@ body.night .icon-moon { opacity: 0; }
 .back-top svg { width: 16px; height: 16px; }
 
 /* ============ Seções ============ */
-main { padding: 40px 0 72px; }
+main { padding: 36px 0 72px; }
 .page-section { display: none; }
 .page-section.active { display: block; }
 
@@ -415,7 +428,7 @@ h2 {
   }
   .facet-panel {
     position: sticky;
-    top: 68px;
+    top: 64px;
   }
 }
 
@@ -900,7 +913,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   .era { grid-template-columns: 110px minmax(0, 1fr); gap: 28px; }
   .era-label {
     position: sticky;
-    top: 72px;
+    top: 66px;
     align-self: start;
     flex-direction: column;
     gap: 3px;
@@ -923,7 +936,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   padding: 5px 8px;
   margin: 0 -8px;
   border-radius: 2px;
-  scroll-margin-top: 80px;
+  scroll-margin-top: 76px;
 }
 .index-group:hover { background: var(--wash-soft); }
 .index-group.is-flash { background: var(--accent-soft); }
@@ -956,7 +969,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 .index-works button:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .iw-year { font: 500 11px var(--font-ui); color: var(--muted); }
 
-/* ============ Notas e resenhas ============ */
+/* ============ Reviews ============ */
 .notes-list { display: grid; gap: 10px; max-width: 760px; }
 .note-card {
   background: var(--surface);
@@ -1123,7 +1136,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   color: var(--muted);
   font-size: 14px;
   line-height: 1.65;
-  max-width: 36ch;
+  max-width: 40ch;
   margin: 0;
 }
 .footer-title {
@@ -1234,7 +1247,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 }
 @media (max-width: 600px) {
   .wrap { padding: 0 18px; }
-  .masthead { padding-top: 34px; }
+  .masthead { padding-top: 28px; }
   .hero-media { aspect-ratio: 16 / 9; }
   h2 { font-size: 22px; }
 }
@@ -1249,12 +1262,54 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 
 <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
+<div class="navbar" id="navbar">
+  <div class="wrap navbar-inner">
+    <a href="#acervo" class="navbar-brand" tabindex="-1" aria-hidden="true">Biblioteca</a>
+    <nav class="section-tabs" aria-label="Seções do arquivo">
+      <a href="#acervo" class="nav-link active" data-section="acervo">Acervo</a>
+      <a href="#cronologia" class="nav-link" data-section="cronologia">Cronologia</a>
+      <a href="#autores" class="nav-link" data-section="autores">Autores</a>
+      <a href="#resenhas" class="nav-link" data-section="resenhas">Reviews</a>
+      <a href="#sobre" class="nav-link" data-section="sobre">Sobre</a>
+      <a href="#admin" class="nav-link" data-section="admin">Admin</a>
+    </nav>
+    <button type="button" class="theme-toggle theme-toggle--sticky" aria-label="Alternar tema claro e escuro">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
 <div class="wrap">
   <header class="masthead">
     <div class="masthead-top">
       <p class="kicker">Estante &amp; caderno de notas</p>
       <h1>Biblioteca</h1>
-      <p class="tagline">Livros que li, estou lendo ou voltei a folhear — com trechos sublinhados, notas de leitura e referências de edição.</p>
+    </div>
+
+    <div class="section-bar" id="top-section-bar">
+      <nav class="section-tabs" aria-label="Seções principais">
+        <a href="#acervo" class="nav-link active" data-section="acervo">Acervo</a>
+        <a href="#cronologia" class="nav-link" data-section="cronologia">Cronologia</a>
+        <a href="#autores" class="nav-link" data-section="autores">Autores</a>
+        <a href="#resenhas" class="nav-link" data-section="resenhas">Reviews</a>
+        <a href="#sobre" class="nav-link" data-section="sobre">Sobre</a>
+        <a href="#admin" class="nav-link" data-section="admin">Admin</a>
+      </nav>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+        </svg>
+      </button>
     </div>
 
     <div class="hero">
@@ -1265,29 +1320,6 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
       </div>
     </div>
   </header>
-</div>
-
-<div class="navbar" id="navbar">
-  <div class="wrap navbar-inner">
-    <a href="#acervo" class="navbar-brand" tabindex="-1" aria-hidden="true">Biblioteca</a>
-    <nav class="nav-links" aria-label="Seções do arquivo">
-      <a href="#acervo" class="nav-link active" data-section="acervo">Acervo</a>
-      <a href="#cronologia" class="nav-link" data-section="cronologia">Cronologia</a>
-      <a href="#autores" class="nav-link" data-section="autores">Autores</a>
-      <a href="#resenhas" class="nav-link" data-section="resenhas">Notas e resenhas</a>
-      <a href="#sobre" class="nav-link" data-section="sobre">Sobre</a>
-      <a href="#admin" class="nav-link" data-section="admin">Admin</a>
-    </nav>
-    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro">
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
-      </svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4"/>
-        <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
-      </svg>
-    </button>
-  </div>
 </div>
 
 <div class="wrap">
@@ -1376,7 +1408,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 
     <section class="page-section" id="resenhas">
       <div class="section-head">
-        <h2>Notas e resenhas</h2>
+        <h2>Reviews</h2>
         <span class="count" id="reviews-count"></span>
       </div>
       <p class="section-intro">
@@ -1421,15 +1453,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
         <div class="about-body">
           <blockquote class="about-lead">“Condenem-me, não importa, a História me absolverá.”</blockquote>
           <p>
-            Montei esta página para não deixar minhas leituras soltas em rascunhos
-            perdidos. Aqui junto livros de política, economia e história que fui
-            comprando, baixando ou pegando emprestado ao longo do tempo.
-          </p>
-          <p>
-            Nem tudo aqui está terminado — alguns volumes ficaram pela metade ou na
-            fila —, mas cada ficha guarda o que chamei atenção na época: a edição
-            consultada, uma passagem que quis copiar e o que achei do livro depois
-            de fechar.
+            Acervo pessoal para guardar e consultar leituras feitas, ajudar outras pessoas/amigos a terem acesso ao meu conjunto de livros/pdfs.
           </p>
           <div class="stats" id="about-stats"></div>
           <div class="cat-chart" id="cat-chart" hidden></div>
@@ -1477,8 +1501,8 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
         <input class="input" id="f-cover" placeholder="Link da capa (https://…)">
         <input class="input" id="f-pdf" type="url" placeholder="Link compartilhado do PDF no Dropbox (https://…)">
         <p class="admin-hint">Cole o link compartilhado do Dropbox. Na ficha do livro, o botão “Abrir PDF” abrirá esse link em uma nova aba.</p>
-        <input class="input" id="f-review" placeholder="Resenha curta (opcional)">
-        <textarea class="input" id="f-full" rows="4" placeholder="Resenha completa / nota de leitura (opcional)"></textarea>
+        <input class="input" id="f-review" placeholder="Review curta (opcional)">
+        <textarea class="input" id="f-full" rows="4" placeholder="Review completa / nota de leitura (opcional)"></textarea>
         <textarea class="input" id="f-quote" rows="3" placeholder="Citação favorita (opcional)"></textarea>
 
         <details class="admin-extra">
@@ -1520,7 +1544,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
       <div class="footer-col">
         <p class="footer-mark">Biblioteca</p>
         <p class="footer-blurb">
-          Caderno pessoal de leituras sobre política, economia e história.
+          Acervo pessoal para guardar e consultar leituras feitas, ajudar outras pessoas/amigos a terem acesso ao meu conjunto de livros/pdfs.
         </p>
       </div>
       <nav class="footer-col" aria-label="Índice do rodapé">
@@ -1529,7 +1553,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
           <li><a href="#acervo">Acervo</a></li>
           <li><a href="#cronologia">Cronologia</a></li>
           <li><a href="#autores">Autores</a></li>
-          <li><a href="#resenhas">Notas e resenhas</a></li>
+          <li><a href="#resenhas">Reviews</a></li>
           <li><a href="#sobre">Sobre</a></li>
         </ul>
       </nav>
@@ -1763,9 +1787,9 @@ function showSection(sectionId) {
 }
 
 function scrollToContent() {
-  const top = mainEl.offsetTop - 8;
+  const top = mainEl.offsetTop - 52;
   if (window.scrollY > top) {
-    window.scrollTo({ top: top, behavior: "smooth" });
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   }
 }
 
@@ -1799,7 +1823,7 @@ navLinks.forEach(link => {
 });
 
 const navbarEl = document.getElementById("navbar");
-const mastheadEl = document.querySelector(".masthead");
+const topBarEl = document.getElementById("top-section-bar");
 const scrollProgress = document.getElementById("scroll-progress");
 const backTop = document.getElementById("back-top");
 
@@ -1807,7 +1831,7 @@ let navThreshold = 0;
 let maxScroll = 1;
 
 function refreshScrollMetrics() {
-  navThreshold = mastheadEl.offsetTop + mastheadEl.offsetHeight;
+  navThreshold = topBarEl.offsetTop + topBarEl.offsetHeight;
   maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
 }
 
@@ -2461,11 +2485,11 @@ function makeChevron() {
 
 function renderNotesSection() {
   const reviewed = books.filter(book => Boolean(getReviewText(book)));
-  reviewsCount.textContent = reviewed.length + " " + plural(reviewed.length, "resenha", "resenhas");
+  reviewsCount.textContent = reviewed.length + " " + plural(reviewed.length, "review", "reviews");
   notesList.innerHTML = "";
 
   if (reviewed.length === 0) {
-    notesList.innerHTML = '<p class="empty">Nenhuma resenha registrada ainda.</p>';
+    notesList.innerHTML = '<p class="empty">Nenhuma review cadastrada ainda.</p>';
     return;
   }
 
@@ -2553,7 +2577,7 @@ function renderAboutStats() {
     { label: "lendo", value: readingCount },
     { label: "a ler", value: toReadCount },
     { label: "em pausa", value: pausedCount },
-    { label: plural(totalReviews, "resenha", "resenhas"), value: totalReviews }
+    { label: plural(totalReviews, "review", "reviews"), value: totalReviews }
   ];
 
   const years = books.map(b => Number(b.year)).filter(Boolean);
@@ -2619,29 +2643,30 @@ function renderHeroStats() {
   el.textContent = parts.join(" · ");
 }
 
-const themeBtn = document.getElementById("theme-toggle");
+const themeBtns = document.querySelectorAll(".theme-toggle");
 const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
 function applyNight(on) {
   document.body.classList.toggle("night", on);
-  if (themeBtn) {
-    themeBtn.setAttribute("aria-label",
+  themeBtns.forEach(btn => {
+    btn.setAttribute("aria-label",
       on ? "Voltar ao tema claro" : "Alternar para tema escuro");
-  }
+  });
   if (themeColorMeta) {
-    themeColorMeta.setAttribute("content", on ? "#14120f" : "#f5f0e6");
+    themeColorMeta.setAttribute("content", on ? "#141111" : "#f5f0e6");
   }
   try { localStorage.setItem("biblioteca-night", on ? "1" : "0"); } catch (e) {}
 }
 
-if (themeBtn) {
-  themeBtn.addEventListener("click", () =>
+themeBtns.forEach(btn => {
+  btn.addEventListener("click", () =>
     applyNight(!document.body.classList.contains("night"))
   );
-  let saved = false;
-  try { saved = localStorage.getItem("biblioteca-night") === "1"; } catch (e) {}
-  if (saved) applyNight(true);
-}
+});
+
+let savedNight = false;
+try { savedNight = localStorage.getItem("biblioteca-night") === "1"; } catch (e) {}
+if (savedNight) applyNight(true);
 
 const dailyQuoteBox = document.getElementById("daily-quote");
 
