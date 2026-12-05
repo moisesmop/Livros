@@ -649,5 +649,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "Marx, uma introdução",
+    "originalTitle": "",
+    "author": "Jorge Grespan",
+    "category": "Política",
+    "year": 2006,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/71JTPRpBZoL._AC_UF1000,1000_QL80_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/p8qt2wva34hixs5vwa3no/Marx-Uma-introducao-Em-Portugues-do-Brasil-Jorge-Grespan-1st-US-2021-Boitempo-Editorial-isbn13-9786557170694-6e67ed17e15b4c39776b641a01ab21e6-An.pdf?rlkey=7mvlcerbkiu4yz89x09fnvi67&st=193l73tk&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
