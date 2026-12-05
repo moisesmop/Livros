@@ -1216,5 +1216,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 19",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 2012,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/81Fm6jq0XDS._AC_UF1000,1000_QL80_FMwebp_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/363hx174fbsi0luaufber/19.-O-Semin-rio.-Livro-19.-.Ou-Pior-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=1olyw386o1gd1yvyd0htk4nue&st=6w2xkix5&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
