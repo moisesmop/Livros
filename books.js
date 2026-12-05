@@ -943,5 +943,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 6",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 2016,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjYOwqED7NIBtq9EmN2IpP6GNa9gAaMgL1KSARonCmtxSjSMDeBRtmLE0&s=10",
+    "pdf": "https://www.dropbox.com/scl/fi/2uf7h8f6hb9zofo0r84h6/6.-O-semin-rio-livro-06-O-desejo-e-sua-interpreta-o-LACAN-J-LACAN-J-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=i9pfrstvedl4lc6txtkdw7gdn&st=03jf3otl&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
