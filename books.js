@@ -1111,5 +1111,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 14",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 2024,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/81Wf2I4JldL.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/tewahe4w1utq4k71butdr/14.-O-seminario-Livro-14-A-l-gica-do-fantasma-Jaques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=hjxzgvfijrv5v5ft5g54arwzq&st=ymxevp2p&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
