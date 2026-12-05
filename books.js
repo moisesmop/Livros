@@ -838,5 +838,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 1",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 1979,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/71ObPE2+tiL.jpg",
+    "pdf": "https://m.media-amazon.com/images/I/61vuFYRQ4RL._AC_UF1000,1000_QL80_.jpg",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
