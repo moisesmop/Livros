@@ -964,5 +964,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 7",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 1988,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMfQ6Eu4VaQ1VtPAE9_uOvYAiVHuuONDBnLSgun0vjKPwUMDz8B77a2bcZ&s=10",
+    "pdf": "https://www.dropbox.com/scl/fi/0yq0obkr4066d76j8wdil/7.-O-semin-rio-livro-7-A-tica-da-psican-lise-1959-60-LACAN-Jacques-LACAN-Jacques-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=thy07qda6e3j71azhuxpz3t6v&st=zmgpl75q&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
