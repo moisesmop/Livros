@@ -1048,5 +1048,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 11",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 1985,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/91esiDQdwcL.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/2fupkvdrkepy8p0jxvwkk/11.-O-Semin-rio-livro-11-os-quatro-conceitos-fundamentais-da-psican-lise-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=o73yjteod8ds64us59ory0n4m&st=0x4nptsx&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
