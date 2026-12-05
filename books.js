@@ -1027,5 +1027,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 10",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 2005,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/71QgJPeE1HS.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/epubsr9d0bieuglkobnkf/10.-O-Semin-rio-Livro-10-A-angustia-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=vrnvrlw291u7xg5jn2x3rcruu&st=bl481w4k&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
