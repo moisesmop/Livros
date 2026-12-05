@@ -985,5 +985,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 8",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 1992,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/71P3X9mSAWL.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/hr1rx0kw0upmmqb01dd15/8.-O-semin-rio-Livro-8-A-transfer-ncia-LACAN-Jacques-LACAN-Jacques-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=mt97ylzzju3bu9mimn4jqklbu&st=mc9ykc8s&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
