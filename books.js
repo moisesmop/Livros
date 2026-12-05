@@ -1258,5 +1258,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 21",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 2018,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://static.wixstatic.com/media/48d206_094919b6122b4e6ba8beda2efe8dd7d9~mv2.jpg/v1/fill/w_280,h_398,al_c,q_90,enc_avif,quality_auto/48d206_094919b6122b4e6ba8beda2efe8dd7d9~mv2.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/7r8yideqlv7nra293puzw/21.-O-semin-rio-livro-21-Os-n-o-tolos-erram-os-nomes-do-pai-1973-1974-Jacques-Lacan-etc.-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=z57ytno22uhhi7allgoqh608s&st=43fbnkzo&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
