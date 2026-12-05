@@ -817,5 +817,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O triunfo da religião",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 2005,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://www.dropbox.com/scl/fi/0b8fhgkfhlsj3npac0w8o/O-triunfo-da-religi-o-Jacques-Lacan-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=59v6r2dcljo5indy8gt3qkbiy&st=0nsdf0b5&dl=0",
+    "pdf": "https://www.dropbox.com/scl/fi/0b8fhgkfhlsj3npac0w8o/O-triunfo-da-religi-o-Jacques-Lacan-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=59v6r2dcljo5indy8gt3qkbiy&st=0nsdf0b5&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
