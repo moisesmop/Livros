@@ -1069,5 +1069,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 12",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 2026,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/91esiDQdwcL.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/4hq3m9vt94k4usv7ogdvh/12.-O-Semin-rio-Livro-12-Problemas-cruciais-para-a-psican-lise-1964-65-LACAN-Jacques-LACAN-Jacques-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=oebwfnnzjma65yocxgkz7zoc8&st=0tukuz31&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
