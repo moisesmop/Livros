@@ -754,5 +754,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "Da Psicose Paranoica em suas Relações com a Personalidade",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 1932,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/61IJNrRQ8dL._AC_UF1000,1000_QL80_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/pnoh3rqx4s83gfxzyhw2r/Da-psicose-paranoica-em-suas-rela-es-com-a-personalidade-seguido-de-Primeiros-escritos-sobre-a-paranoia.-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=wof4ucqmbr1ra4y27ne44smt8&st=vzj2t737&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
