@@ -1153,5 +1153,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 16",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 2008,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/71zi7R1eihS._AC_UF1000,1000_QL80_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/d5bg13ebuyu9whxua3j5b/16.-O-Semin-rio.-Livro-16.-De-Um-Outro-Ao-Outro-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=oa0hn3dm5vhpguscsf3xxeqg3&st=d0gwvjsm&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
