@@ -901,5 +901,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 4",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 1995,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/81DB04P1qlL.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/e1eiajd8m7ab5ru65hkv9/documentlacan.pdf?rlkey=zl8tuqfy6534fd5t9d70kan3d&st=3iar2rpf&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
