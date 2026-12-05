@@ -1006,5 +1006,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 9",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 2003,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://imgv2-2-f.scribdassets.com/img/document/581714889/original/b00282aa56/1?v=1",
+    "pdf": "https://www.dropbox.com/scl/fi/rrbaybz2igibshcuxa6xa/9.-O-semin-rio-Livro-9-A-identifica-o-LACAN-Jacques-LACAN-Jacques-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=54rafph8axsffflkv3cgjd4vj&st=4kewi3vh&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
