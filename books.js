@@ -1237,5 +1237,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 20",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 1985,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/81TwJY3NGZL.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/6ohk0vlzpzwt8gl70lnbb/20.-O-semin-rio-livro-20-Mais-ainda-Jacques-Lacan-Jacques-Alain-Miller-Jacques-Lacan-Jacques-Alain-Miller-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=ga4jfh8yjrl4cct29t67wjlxd&st=2z9vx3m5&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
