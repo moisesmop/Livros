@@ -1132,5 +1132,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 15",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 2025,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/61nw9KkShXL._AC_UF1000,1000_QL80_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/sry57sai709eibwnw028p/15.-O-Semin-rio-15-Jacques-Lacan-O-Ato-Psicanal-tico-libgen.li.pdf?rlkey=e82wyyeh49fl8fsv4n70o1xgv&st=15cpkpns&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
