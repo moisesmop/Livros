@@ -1174,5 +1174,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 17",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 1992,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTd2-ueO1Na_MsKX8HmlIzyr6ZA015tgiHfDuc81YekOWKXxbeZNmkwAO89&s=10",
+    "pdf": "https://www.dropbox.com/scl/fi/fok95dxl0nbqbs8kecwkd/17.-O-semin-rio-livro-17-o-avesso-da-psican-lise-Jacques-Lacan-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=h332rrgs4i48m6mf2m2hyyw4f&st=ga30bknc&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
