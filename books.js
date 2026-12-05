@@ -922,5 +922,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 5",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 1999,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/71KSU4XFapL.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/1psxvrcb867b77rhpmh9m/5.-O-Semin-rio-Livro-5-As-forma-es-do-inconsciente-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=t55gw08sl5zch5ey6r3o62j8i&st=xuspypuk&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
