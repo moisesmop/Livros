@@ -712,5 +712,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "Duas táticas da social-democracia na revolução democrática",
+    "originalTitle": "",
+    "author": "Vladimir Lenin",
+    "category": "Política",
+    "year": 1905,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/61LbDybIyeL._AC_UF1000,1000_QL80_FMwebp_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/bksao6pte2d4vtfhv60w6/Duas-t-ticas-da-social-democracia-na-revolu-o-democr-tica.pdf?rlkey=qfxwdunmao238jx35lohl25xy&st=pkq4avqr&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
