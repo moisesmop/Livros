@@ -775,5 +775,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "Outros escritos",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 2001,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/71rb5HZ9F0S.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/rj0j3it727y2fism2e5cf/Outros-Escritos-Jacques-Lacan-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=qcbk2c85a5zwu3jvt3u2u4bt4&st=db0r90w4&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
