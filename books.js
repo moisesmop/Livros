@@ -691,5 +691,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "Esquerdismo, doença infantil do comunismo",
+    "originalTitle": "",
+    "author": "Vladimir Lenin",
+    "category": "Política",
+    "year": 1920,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://expressaopopular.com.br/wp-content/uploads/2022/04/capa-esquerdismo_11mm_2019-scaled.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/fr7ncm9msxiv0ti3ddhdp/Esquerdismo_-Doen-a-Infantil-do-Comunismo-Vladimir-Ilitch-Ulianov-L-nin-2012-a9bce2a2eba6a402427ca95d61c36c6e-Anna-s-Archive.pdf?rlkey=jty3tricxmrsvgy9xdlc2cphm&st=5fd23ivi&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
