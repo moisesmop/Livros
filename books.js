@@ -670,5 +670,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O que fazer?",
+    "originalTitle": "",
+    "author": "Vladimir Lenin",
+    "category": "Política",
+    "year": 1902,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/815r9gXFFlL._UF1000,1000_QL80_FMwebp_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/mloba482veh1kbo3bje9a/O-que-fazer_-Quest-es-candentes-de-nosso-movimento-Vlad-mir-Ilitch-L-nin-1-2020-Boitempo-Editorial-isbn13-9788575597651-90cfb1322b98b170e110684e2d486dcd.pdf?rlkey=nmuamx2a3rshny7txhizj9fxe&st=gvs146b3&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
