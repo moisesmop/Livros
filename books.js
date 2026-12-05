@@ -1090,5 +1090,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 13",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 2018,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/819TcRay0aL._AC_UF1000,1000_QL80_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/tormx3juq2sa1oil7de0e/document-1.pdf?rlkey=d5vvbu4625x15710d5sidn7yc&st=f8pa4rsz&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
