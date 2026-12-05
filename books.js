@@ -880,5 +880,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 3",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 1985,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/81DB04P1qlL.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/c0duk5qcongk87t597sg8/3.-O-semin-rio-Livro-3-As-psicoses-Jacques-Lacan-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=buitxpdkar95uzwjqpu6hhcjx&st=r14gkfav&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
