@@ -665,7 +665,7 @@ const books = [
     "pages": "",
     "readDate": "",
     "status": "A ler",
-    "cover": "https://www.dropbox.com/scl/fi/uk4yoisqkrqxrijf04a60/Screenshot_20261205_133545_Dropbox.jpg",
+    "cover": "https://i.imgur.com/VXkwavW.jpeg",
     "pdf": "https://www.dropbox.com/scl/fi/9k8k632rphh7wqqyg3uo8/Livro-Cole-o.pdf?rlkey=vxms4etncttl791uzdytbjufn&st=ywfnywq1&dl=0",
     "review": "",
     "quote": "",
