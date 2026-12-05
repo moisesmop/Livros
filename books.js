@@ -733,5 +733,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "Escritos",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 1966,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/71GsuvEwN2L.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/cbwpxa59clpgm7rhok3aa/Escritos-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=p8x1q6mpaihx0a73ugqpze3tr&st=a6wxmyud&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
