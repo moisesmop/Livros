@@ -859,5 +859,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 2",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 1985,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/71pVoABw1GL.jpg",
+    "pdf": "https://m.media-amazon.com/images/I/71pVoABw1GL.jpg",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
