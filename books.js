@@ -1195,5 +1195,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 18",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 2009,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/715TBAjQF4L.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/iogu3mxo0hulnv0g1mle2/18.-O-Semin-rio-Livro-18-De-Um-Discurso-Que-N-o-Fosse-Semblante-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=s514oiodbvx9qvzxse12y97v3&st=3gswduvv&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
