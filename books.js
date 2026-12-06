@@ -1300,5 +1300,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 23",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 2007,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn-OvGb3YVUr55gfnZm9NGiQjQPue48mxnHf0o0XYhFohizo8ucd_-UOGT&s=10",
+    "pdf": "https://www.dropbox.com/scl/fi/uvrs09ce5c47qstmjtks6/23.-O-Semin-rio-Livro-23-O-Sinthoma-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=9j9ab59g9gwhoj5oi04vpteo1&st=g5wshtlz&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
