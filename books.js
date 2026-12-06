@@ -1426,5 +1426,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "A revolução chinesa",
+    "originalTitle": "",
+    "author": "Wladimir Pomar",
+    "category": "História",
+    "year": 2004,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://img.travessa.com.br/livro/GR/f8/f8b87431-d718-4ae3-94f4-5e957a8d6a7f.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/n91ifdtf9rhm8by6gybu7/A-revolu-o-chinesa.pdf?rlkey=5phb8qtf2clx33uooqe7g3vrn&st=h7lmab3e&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
