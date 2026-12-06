@@ -1342,5 +1342,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 26",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 2019,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ81qkTWjEqRrZtbcWzxRgOPjJApBdeck5cov0vl42eHB2oS-iEJFcopge0&s=10",
+    "pdf": "https://www.dropbox.com/scl/fi/ythgczg96pch8haf6ip1x/26.-A-Topologia-e-o-Tempo-Livro-26-Lacan.pdf?rlkey=pb1ohwb4sb4lrii2i1a607qge&st=cb4b8xlj&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
