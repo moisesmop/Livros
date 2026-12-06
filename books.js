@@ -1279,5 +1279,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 22",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 1975,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://imgv2-2-f.scribdassets.com/img/document/342381189/original/c66fc2336f/1?v=1",
+    "pdf": "https://www.dropbox.com/scl/fi/a2hz8zirxd8xagl96w6oi/22.-Jacques-lacan-o-seminario-livro-22-rsipdf-pdf-free.pdf?rlkey=c9p6f9nhtww0ft47jd5l8lbus&st=18r180il&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
