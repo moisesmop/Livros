@@ -1468,5 +1468,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "A ideologia alemã",
+    "originalTitle": "",
+    "author": "Karl Marx, Friedrich Engels",
+    "category": "Política",
+    "year": 1845,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/81jKmgKIlmL.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/uityqtr76nxfyj5kgsd4f/A-ideologia-alem.pdf?rlkey=2kzobmcpfe7fr3lumxb13sp7m&st=z0e6ezhe&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
