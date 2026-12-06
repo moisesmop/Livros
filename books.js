@@ -1384,5 +1384,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "A história da revolução russa, tentativa de contrarrevolução",
+    "originalTitle": "",
+    "author": "Leon Trotsky",
+    "category": "História",
+    "year": 1930,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/51UKEiOqXfL._UF1000,1000_QL80_FMwebp_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/xum0jpm424vj0k9yn71dn/vol02.pdf?rlkey=u4um5v1emipk88ia1e4p7ea3i&st=e2wadoyb&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
