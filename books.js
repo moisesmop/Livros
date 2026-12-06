@@ -1321,5 +1321,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "O seminário 24",
+    "originalTitle": "",
+    "author": "Jacques Lacan",
+    "category": "Psicanálise",
+    "year": 1976,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsF3m_8BtsOaug2nflxXf-R5jT80Fh6FSNkhwPcCZoCnEU_FePb1rLE3VB&s=10",
+    "pdf": "https://www.dropbox.com/scl/fi/hb04fu22j5f876g3lpgad/24.-O-semin-rio-livro-24-Jacques-Lacan-1-2021-dbe389ac24e6d757af8365c9375dec35-Anna-s-Archive.pdf?rlkey=tehhuskmk78jecorn1fyhs08l&st=ya58siyz&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
