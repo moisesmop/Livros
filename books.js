@@ -1447,5 +1447,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "A miséria da filosofia",
+    "originalTitle": "",
+    "author": "Karl Marx",
+    "category": "Política",
+    "year": 1847,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/81ETY2wRYbL._UF1000,1000_QL80_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/yem51tlmq8rwp2ekk1hfv/A-mis-ria-da-Filosofia.pdf?rlkey=zh8zayhvxaiu803gw0wnd4xcb&st=yuv7y169&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
