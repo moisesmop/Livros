@@ -1405,5 +1405,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "A história da revolução russa, o triunfo dos sovietes",
+    "originalTitle": "",
+    "author": "Leon Trotsky",
+    "category": "História",
+    "year": 1930,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR267ulBUZ0SqinMaixlNKeHA5uZx9r-oX_AlSQFhpxOOIGeJ5UXAhf6O8&s=10",
+    "pdf": "https://www.dropbox.com/scl/fi/jc7sizvnoioz4h3kkj03r/vol03.pdf?rlkey=hl95r72py6jm71icen50kqojm&st=3vrcyolk&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
