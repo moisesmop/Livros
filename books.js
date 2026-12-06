@@ -1489,5 +1489,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "Grundisse",
+    "originalTitle": "",
+    "author": "Karl Marx",
+    "category": "Economia",
+    "year": 1857,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/91XGx5y96EL._AC_UF1000,1000_QL80_FMwebp_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/82qsshg2ov8iccbe35okj/Karl_Marx_-_Grundrisse_-boitempo-_completo.pdf?rlkey=43os7j1rt06zyvtwzth6ublmt&st=lrxuu1d1&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
