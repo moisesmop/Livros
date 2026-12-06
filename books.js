@@ -1363,5 +1363,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "A historia da revolução russa, a queda do Tzarismo",
+    "originalTitle": "",
+    "author": "Leon Trotsky",
+    "category": "História",
+    "year": 1930,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/51K2ZAzG35L._UF1000,1000_QL80_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/ps4ocls2x4ll1kr2xcdno/vol01.pdf?rlkey=ghl4650rsx9ur8yboz3g89sfd&st=vkmt61b4&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
