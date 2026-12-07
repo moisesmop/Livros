@@ -21,27 +21,6 @@ const books = [
     "fullReview": "Um livro que mudou completamente a minha visão sobre a vida e sobre o Estado."
   },
   {
-    "title": "O Capital: Crítica da economia política — Livro I",
-    "originalTitle": "Das Kapital. Kritik der politischen Ökonomie — Buch I",
-    "author": "Karl Marx",
-    "category": "Economia",
-    "year": 1867,
-    "editionYear": 2013,
-    "edition": "1ª",
-    "publisher": "Boitempo",
-    "city": "São Paulo",
-    "translator": "Rubens Enderle",
-    "isbn": "9788575593073",
-    "pages": 894,
-    "readDate": "",
-    "status": "A ler",
-    "cover": "https://blogdaboitempo.com.br/wp-content/uploads/2013/02/o-capital_capa-provisc3b3ria_envio.jpg",
-    "pdf": "https://www.marxists.org/archive/marx/works/download/pdf/Capital-Volume-I.pdf",
-    "review": "Crítica da economia política.",
-    "quote": "",
-    "fullReview": "Crítica da economia política que parte da mercadoria para investigar o valor, o trabalho excedente e a dinâmica histórica da acumulação capitalista."
-  },
-  {
     "title": "Do socialismo utópico ao socialismo científico",
     "originalTitle": "Die Entwicklung des Sozialismus von der Utopie zur Wissenschaft",
     "author": "Friedrich Engels",
@@ -1530,6 +1509,27 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/kis37063o2p7sy2y9o2gk/feuerbach.pdf?rlkey=vsirxz5m14dwbp1wjyhuxfuc8&st=bb9ho73d&dl=0",
     "review": "",
     "quote": "Os filósofos não fizeram mais que interpretar o mundo de forma diferente; trata-se porém de modificá-lo.",
+    "fullReview": ""
+  },
+  {
+    "title": "O Capital: Crítica da economia política — Livro I",
+    "originalTitle": "Das Kapital. Kritik der politischen Ökonomie — Buch I",
+    "author": "Karl Marx",
+    "category": "Economia",
+    "year": 1867,
+    "editionYear": 2013,
+    "edition": "1ª",
+    "publisher": "Boitempo",
+    "city": "São Paulo",
+    "translator": "Rubens Enderle",
+    "isbn": "9788575593073",
+    "pages": 894,
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://blogdaboitempo.com.br/wp-content/uploads/2013/02/o-capital_capa-provisc3b3ria_envio.jpg",
+    "pdf": "https://www.marxists.org/archive/marx/works/download/pdf/Capital-Volume-I.pdf",
+    "review": "",
+    "quote": "",
     "fullReview": ""
   }
 ];
