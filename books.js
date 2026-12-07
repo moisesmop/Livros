@@ -1510,5 +1510,26 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "Teses de Feuerbach",
+    "originalTitle": "Thesen über Feuerbach",
+    "author": "Karl Marx",
+    "category": "Filosofia",
+    "year": 1888,
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": 11,
+    "readDate": "",
+    "status": "Lido",
+    "cover": "https://m.media-amazon.com/images/I/91KrIdFxuHL._UF1000,1000_QL80_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/kis37063o2p7sy2y9o2gk/feuerbach.pdf?rlkey=vsirxz5m14dwbp1wjyhuxfuc8&st=bb9ho73d&dl=0",
+    "review": "",
+    "quote": "Os filósofos não fizeram mais que interpretar o mundo de forma diferente; trata-se porém de modificá-lo.",
+    "fullReview": ""
   }
 ];
