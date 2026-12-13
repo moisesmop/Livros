@@ -1437,19 +1437,26 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 }
 
 /* ============ Admin ============ */
-#admin-form { display: grid; gap: 13px; max-width: 640px; }
+#admin { overflow-x: clip; }
+#admin-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 13px;
+  max-width: 640px;
+}
 #admin-form textarea.input { resize: vertical; font-family: var(--font-ui); }
 .admin-row { display: flex; gap: 10px; flex-wrap: wrap; }
 .admin-row .input { flex: 1; min-width: 120px; }
 .admin-row select.input { flex: 0 0 auto; }
-.admin-msg { font: 500 13px var(--font-ui); margin: 0; }
+.admin-msg { font: 500 13px var(--font-ui); margin: 0; overflow-wrap: anywhere; }
 .admin-msg.ok { color: var(--green); }
 .admin-msg.err { color: var(--accent); }
-.admin-hint { font: 400 12px var(--font-ui); color: var(--muted); margin: 0; line-height: 1.6; }
+.admin-hint { font: 400 12px var(--font-ui); color: var(--muted); margin: 0; line-height: 1.6; overflow-wrap: anywhere; }
 
 .admin-picker {
   max-width: 640px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   padding: 14px 16px;
   background: var(--surface);
@@ -1463,7 +1470,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   text-transform: uppercase;
   color: var(--muted);
 }
-.admin-picker-row { display: flex; gap: 10px; }
+.admin-picker-row { display: flex; gap: 10px; min-width: 0; }
 .admin-picker-row select.input { flex: 1; min-width: 0; }
 .admin-editing {
   max-width: 640px;
@@ -1477,13 +1484,20 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   border-left: 3px solid var(--accent);
   font-size: 14px;
 }
+.admin-editing > * { min-width: 0; }
 .admin-editing-label {
   font: 600 10px var(--font-ui);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
 }
-.admin-editing strong { font-family: var(--font-serif); font-weight: 500; }
+.admin-editing strong {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .admin-editing .text-link { margin-left: auto; }
 .admin-extra { max-width: 640px; }
 .admin-extra summary {
@@ -3106,50 +3120,58 @@ function buildCorridorCover(book) {
 
 function renderCorridor() {
   if (!corridorTrack) return;
-  corridorTrack.innerHTML = "";
+  try {
+    corridorTrack.innerHTML = "";
 
-  if (!books.length) {
-    corridorTrack.innerHTML = '<p class="empty">A coleção está vazia por enquanto.</p>';
-    return;
+    if (!books.length) {
+      corridorTrack.innerHTML = '<p class="empty">A coleção está vazia por enquanto.</p>';
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    books.forEach(book => frag.appendChild(buildCorridorCover(book)));
+    corridorTrack.appendChild(frag);
+  } catch (e) {
+    /* Rede de segurança: se algo no corredor falhar, ele some
+       sem derrubar livros e imagens do resto do site */
+    corridorTrack.hidden = true;
   }
-
-  const frag = document.createDocumentFragment();
-  books.forEach(book => frag.appendChild(buildCorridorCover(book)));
-  corridorTrack.appendChild(frag);
 }
 
 /* Arrastar o corredor com o mouse (no celular, o deslize é nativo) */
 (function enableCorridorDrag() {
   if (!corridorTrack) return;
-  let down = false, startX = 0, startScroll = 0, moved = 0;
+  try {
+    let down = false, startX = 0, startScroll = 0, moved = 0;
 
-  corridorTrack.addEventListener("pointerdown", (e) => {
-    if (e.pointerType !== "mouse" || e.button !== 0) return;
-    down = true;
-    moved = 0;
-    startX = e.clientX;
-    startScroll = corridorTrack.scrollLeft;
-    corridorTrack.classList.add("is-dragging");
-  });
-  window.addEventListener("pointermove", (e) => {
-    if (!down) return;
-    const dx = e.clientX - startX;
-    moved = Math.abs(dx);
-    corridorTrack.scrollLeft = startScroll - dx;
-  });
-  window.addEventListener("pointerup", () => {
-    if (!down) return;
-    down = false;
-    corridorTrack.classList.remove("is-dragging");
-  });
-  /* Evita abrir a ficha quando o clique foi, na verdade, um arrasto */
-  corridorTrack.addEventListener("click", (e) => {
-    if (moved > 6) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-    moved = 0;
-  }, true);
+    corridorTrack.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      down = true;
+      moved = 0;
+      startX = e.clientX;
+      startScroll = corridorTrack.scrollLeft;
+      corridorTrack.classList.add("is-dragging");
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      moved = Math.abs(dx);
+      corridorTrack.scrollLeft = startScroll - dx;
+    });
+    window.addEventListener("pointerup", () => {
+      if (!down) return;
+      down = false;
+      corridorTrack.classList.remove("is-dragging");
+    });
+    /* Evita abrir a ficha quando o clique foi, na verdade, um arrasto */
+    corridorTrack.addEventListener("click", (e) => {
+      if (moved > 6) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      moved = 0;
+    }, true);
+  } catch (e) {}
 })();
 
 function renderHeroStats() {
@@ -3304,7 +3326,7 @@ searchInput.addEventListener("input", () => {
 sort.addEventListener("change", renderCatalog);
 
 renderCatalog();
-renderCorridor();
+try { renderCorridor(); } catch (e) {}
 renderTimeline();
 renderAuthorsIndex();
 renderNotesSection();
@@ -3352,7 +3374,7 @@ function parseBooksJs(text) {
 }
 function rerenderAll() {
   renderCatalog();
-  renderCorridor();
+  try { renderCorridor(); } catch (e) {}
   renderTimeline();
   renderAuthorsIndex();
   renderNotesSection();
