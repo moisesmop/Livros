@@ -51,6 +51,8 @@
   --glass: rgba(252, 249, 242, 0.55);
   --glass-strong: rgba(252, 249, 242, 0.80);
   --glass-shadow: 0 4px 16px rgba(34, 29, 21, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.40);
+  --plank-a: #b58a55;
+  --plank-b: #6f4a26;
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
@@ -77,6 +79,8 @@ body.night {
   --glass: rgba(29, 24, 24, 0.55);
   --glass-strong: rgba(29, 24, 24, 0.82);
   --glass-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --plank-a: #6b4a2f;
+  --plank-b: #3f2a16;
 }
 
 * { box-sizing: border-box; }
@@ -885,6 +889,275 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 }
 .list-status { flex-shrink: 0; margin-left: 4px; }
 
+/* ============ Visualização em estante (lombas de livro) ============ */
+.book-shelf {
+  display: grid;
+  gap: 34px;
+  padding-top: 4px;
+}
+.shelf-row { padding: 0 6px; }
+.shelf-books {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  min-height: 170px;
+  padding: 0 4px;
+}
+.shelf-plank {
+  height: 12px;
+  border-radius: 2px 2px 3px 3px;
+  background: linear-gradient(180deg, var(--plank-a) 0%, var(--plank-b) 70%);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  margin-top: -1px;
+}
+.spine {
+  position: relative;
+  flex-shrink: 0;
+  width: 40px;
+  border: 0;
+  border-radius: 2px;
+  cursor: pointer;
+  writing-mode: vertical-rl;
+  padding: 26px 0 26px;
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--sp-b) 0%, var(--sp-a) 26%, var(--sp-a) 74%, var(--sp-b) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), inset -2px 0 4px rgba(0, 0, 0, 0.28), 1px 2px 5px rgba(0, 0, 0, 0.3);
+  color: rgba(252, 249, 242, 0.94);
+  font: 600 12px var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.spine:hover {
+  transform: translateY(-9px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), inset -2px 0 4px rgba(0, 0, 0, 0.28), 2px 8px 14px rgba(0, 0, 0, 0.35);
+}
+.spine.lean {
+  transform: rotate(6.5deg);
+  transform-origin: bottom left;
+  margin-left: 12px;
+  margin-right: -3px;
+}
+.spine.lean:hover {
+  transform: rotate(6.5deg) translateY(-7px);
+}
+.spine::before,
+.spine::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  height: 5px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(0, 0, 0, 0.3));
+}
+.spine::before { top: 6px; }
+.spine::after { top: 13px; }
+.spine-year {
+  position: absolute;
+  bottom: 7px;
+  left: 0;
+  right: 0;
+  writing-mode: horizontal-tb;
+  text-align: center;
+  font: 600 9px var(--font-ui);
+  letter-spacing: 0.05em;
+  color: rgba(252, 249, 242, 0.8);
+}
+
+/* ============ Palco: livro saindo da estante ============ */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(12, 9, 7, 0.62);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  animation: stageIn 0.25s ease both;
+}
+@keyframes stageIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.stage.closing {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+.stage-close {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(252, 249, 242, 0.35);
+  background: rgba(252, 249, 242, 0.12);
+  color: #fcf9f2;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.stage-close:hover { background: rgba(252, 249, 242, 0.22); border-color: rgba(252, 249, 242, 0.55); }
+.stage-close svg { width: 16px; height: 16px; }
+
+.stage-book {
+  position: fixed;
+  z-index: 2;
+  perspective: 1400px;
+  border-radius: 2px 3px 3px 2px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+  transition: left 0.62s cubic-bezier(0.22, 0.85, 0.28, 1.04),
+              top 0.62s cubic-bezier(0.22, 0.85, 0.28, 1.04),
+              width 0.62s cubic-bezier(0.22, 0.85, 0.28, 1.04),
+              height 0.62s cubic-bezier(0.22, 0.85, 0.28, 1.04);
+}
+.stage-book .stage-spine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--sp-b) 0%, var(--sp-a) 26%, var(--sp-a) 74%, var(--sp-b) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), inset -3px 0 6px rgba(0, 0, 0, 0.25);
+  color: rgba(252, 249, 242, 0.94);
+  font: 600 13px var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 22px 0;
+  transform-origin: left center;
+  transition: transform 0.5s ease, color 0.3s ease;
+}
+.stage-spine::before,
+.stage-spine::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  height: 5px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(0, 0, 0, 0.3));
+}
+.stage-spine::before { top: 8px; }
+.stage-spine::after { top: 15px; }
+.stage-book.fly .stage-spine { color: transparent; }
+.stage-book.open .stage-spine { transform: perspective(900px) rotateY(-10deg); }
+
+.stage-book .stage-cover {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  transform-origin: left center;
+  transform: perspective(1400px) rotateY(-94deg);
+  opacity: 0;
+  overflow: hidden;
+  border-radius: 2px 4px 4px 2px;
+  box-shadow: -14px 14px 34px rgba(0, 0, 0, 0.4);
+  background: var(--surface);
+  transition: transform 0.75s cubic-bezier(0.2, 0.85, 0.3, 1) 0.12s, opacity 0.35s ease 0.12s;
+}
+.stage-book.open .stage-cover {
+  transform: perspective(1400px) rotateY(0deg);
+  opacity: 1;
+}
+.stage-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.stage-cover .gen-cover {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px;
+  text-align: center;
+  background: linear-gradient(160deg, var(--sp-a), var(--sp-b));
+  color: #fcf9f2;
+}
+.gen-cover .gc-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 19px;
+  line-height: 1.25;
+}
+.gen-cover .gc-rule { width: 46px; border-top: 1px solid rgba(252, 249, 242, 0.5); }
+.gen-cover .gc-author { font-style: italic; font-size: 13.5px; color: rgba(252, 249, 242, 0.85); }
+.gen-cover .gc-year { font: 600 10.5px var(--font-ui); letter-spacing: 0.14em; color: rgba(252, 249, 242, 0.7); }
+
+.stage-panel {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%) translateY(14px);
+  padding: 16px 18px 14px;
+  border-radius: 6px;
+  background: rgba(20, 15, 12, 0.55);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(252, 249, 242, 0.22);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease 0.1s, transform 0.4s ease 0.1s;
+}
+.stage-panel.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+.stage-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 1.25;
+  color: #fcf9f2;
+  margin: 0;
+}
+.stage-author {
+  font-style: italic;
+  font-size: 14.5px;
+  color: rgba(252, 249, 242, 0.75);
+  margin: 4px 0 12px;
+}
+.stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.stage-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(252, 249, 242, 0.3);
+  background: rgba(252, 249, 242, 0.12);
+  color: #fcf9f2;
+  font: 600 12px var(--font-ui);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.stage-btn:hover {
+  background: rgba(252, 249, 242, 0.22);
+  border-color: rgba(252, 249, 242, 0.5);
+  transform: translateY(-1px);
+}
+.stage-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.stage-btn.primary:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
 /* ============ Ficha do livro ============ */
 .back-link {
   display: inline-flex;
@@ -1444,6 +1717,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   .list-row { padding: 9px 10px; gap: 12px; }
   .list-cover { width: 52px; }
   .list-status { display: none; }
+  .spine { width: 34px; font-size: 11px; }
 }
 @media (max-width: 600px) {
   .wrap { padding: 0 18px; }
@@ -1586,11 +1860,13 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
             <div class="segmented" role="group" aria-label="Modo de visualização">
               <button type="button" class="view-btn" data-view="grid">Grade</button>
               <button type="button" class="view-btn active" data-view="list">Lista</button>
+              <button type="button" class="view-btn" data-view="shelf">Estante</button>
             </div>
           </div>
 
           <div class="book-grid" id="grid"></div>
           <div class="book-list" id="book-list" hidden></div>
+          <div class="book-shelf" id="book-shelf" hidden></div>
         </div>
       </div>
     </section>
@@ -2279,9 +2555,13 @@ filtersToggle.addEventListener("click", () => {
 
 const grid = document.getElementById("grid");
 const bookList = document.getElementById("book-list");
+const shelfEl = document.getElementById("book-shelf");
 const count = document.getElementById("count");
 const acervoSummary = document.getElementById("acervo-summary");
 const sort = document.getElementById("sort");
+
+let activeView = "list";
+let lastFiltered = [];
 
 function sortFiltered(list) {
   const mode = sort.value;
@@ -2443,6 +2723,282 @@ function buildListRow(book) {
   return row;
 }
 
+/* ============ Estante: lombas de livro ============ */
+function spineHash(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+  return h;
+}
+
+const spinePalette = [8, 205, 150, 28, 262, 352, 95, 190];
+
+function spineColors(book) {
+  const key = book.category || book.title || "";
+  const hue = spinePalette[spineHash(key) % spinePalette.length];
+  const off = (spineHash(book.title || "") % 10) - 5;
+  const h = (hue + off + 360) % 360;
+  const dark = document.body.classList.contains("night");
+  const l = dark ? 28 : 36;
+  const l2 = dark ? 17 : 25;
+  return { a: "hsl(" + h + ", 42%, " + l + "%)", b: "hsl(" + h + ", 45%, " + l2 + "%)" };
+}
+
+function spineHeight(book) {
+  const p = Number(book.pages);
+  if (p) return Math.round(160 + (Math.min(p, 600) / 600) * 90);
+  return 168 + (spineHash(book.title || "") % 5) * 14;
+}
+
+function buildSpine(book, pos, rowLen) {
+  const el = document.createElement("button");
+  el.type = "button";
+  el.className = "spine";
+  const canLean = pos > 0 && pos < rowLen - 1 && spineHash(book.title || "") % 6 === 2;
+  if (canLean) el.classList.add("lean");
+
+  const c = spineColors(book);
+  el.style.setProperty("--sp-a", c.a);
+  el.style.setProperty("--sp-b", c.b);
+  el.style.height = spineHeight(book) + "px";
+  el.title = book.title + (book.author ? " — " + book.author : "");
+  el.setAttribute("aria-label", el.title);
+
+  el.textContent = book.title || "";
+
+  if (book.year) {
+    const y = document.createElement("span");
+    y.className = "spine-year";
+    y.textContent = book.year;
+    el.appendChild(y);
+  }
+
+  el.addEventListener("click", () => openStage(book, el));
+  return el;
+}
+
+function renderShelf(filtered) {
+  shelfEl.innerHTML = "";
+
+  if (!filtered.length) {
+    shelfEl.innerHTML = '<p class="empty">Nenhum livro na estante com esses filtros.</p>';
+    return;
+  }
+
+  const w = shelfEl.clientWidth || 700;
+  const perRow = Math.max(4, Math.floor((w - 30) / 47));
+
+  for (let i = 0; i < filtered.length; i += perRow) {
+    const chunk = filtered.slice(i, i + perRow);
+
+    const row = document.createElement("div");
+    row.className = "shelf-row";
+
+    const booksBox = document.createElement("div");
+    booksBox.className = "shelf-books";
+    chunk.forEach((b, j) => booksBox.appendChild(buildSpine(b, j, chunk.length)));
+
+    const plank = document.createElement("div");
+    plank.className = "shelf-plank";
+
+    row.append(booksBox, plank);
+    shelfEl.appendChild(row);
+  }
+}
+
+let shelfResizeTimer = null;
+window.addEventListener("resize", () => {
+  if (activeView !== "shelf") return;
+  clearTimeout(shelfResizeTimer);
+  shelfResizeTimer = setTimeout(() => renderShelf(lastFiltered), 160);
+});
+
+/* ============ Palco: livro saindo da estante ============ */
+let stageState = null;
+
+function buildGeneratedCover(book) {
+  const g = document.createElement("div");
+  g.className = "gen-cover";
+
+  const t = document.createElement("div");
+  t.className = "gc-title";
+  t.textContent = book.title || "";
+
+  const r = document.createElement("div");
+  r.className = "gc-rule";
+
+  const a = document.createElement("div");
+  a.className = "gc-author";
+  a.textContent = book.author || "";
+
+  const y = document.createElement("div");
+  y.className = "gc-year";
+  y.textContent = book.year || "";
+
+  g.append(t, r, a, y);
+  return g;
+}
+
+function buildStageCover(book, cw, ch) {
+  const cover = document.createElement("div");
+  cover.className = "stage-cover";
+  cover.style.width = cw + "px";
+  cover.style.height = ch + "px";
+
+  if (book.cover) {
+    const img = new Image();
+    img.src = book.cover;
+    img.alt = "Capa de " + book.title;
+    img.addEventListener("error", () => {
+      cover.innerHTML = "";
+      cover.appendChild(buildGeneratedCover(book));
+    });
+    cover.appendChild(img);
+  } else {
+    cover.appendChild(buildGeneratedCover(book));
+  }
+  return cover;
+}
+
+function openStage(book, spineEl) {
+  if (stageState) return;
+  const rect = spineEl.getBoundingClientRect();
+  const colors = spineColors(book);
+
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const maxW = Math.min(vw * 0.6, 300);
+  const maxH = Math.min(vh * 0.52, 430);
+  let ch = maxH, cw = ch / 1.5;
+  if (cw > maxW) { cw = maxW; ch = cw * 1.5; }
+  const sw = Math.max(40, Math.min(Math.round(rect.width), 56));
+  const totalW = sw + cw;
+  const bx = (vw - totalW) / 2;
+  const by = Math.max(64, Math.min((vh - ch) / 2 - 12, vh - ch - 168));
+
+  const stage = document.createElement("div");
+  stage.className = "stage";
+  stage.setAttribute("role", "dialog");
+  stage.setAttribute("aria-modal", "true");
+  stage.setAttribute("aria-label", "Visualização do livro");
+
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "stage-close";
+  closeBtn.setAttribute("aria-label", "Fechar");
+  closeBtn.innerHTML =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+    'stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+
+  const stageBook = document.createElement("div");
+  stageBook.className = "stage-book";
+  stageBook.style.setProperty("--sp-a", colors.a);
+  stageBook.style.setProperty("--sp-b", colors.b);
+  /* posição inicial = a lomba clicada (animação "saindo da estante") */
+  stageBook.style.left = rect.left + "px";
+  stageBook.style.top = rect.top + "px";
+  stageBook.style.width = rect.width + "px";
+  stageBook.style.height = rect.height + "px";
+
+  const sSpine = document.createElement("div");
+  sSpine.className = "stage-spine";
+  sSpine.textContent = book.title || "";
+  stageBook.appendChild(sSpine);
+
+  const sCover = buildStageCover(book, cw, ch);
+  stageBook.appendChild(sCover);
+
+  const panel = document.createElement("div");
+  panel.className = "stage-panel";
+  panel.style.top = (by + ch + 14) + "px";
+  panel.style.width = Math.min(vw * 0.92, Math.max(totalW + 60, 320)) + "px";
+
+  const st = document.createElement("div");
+  st.className = "stage-title";
+  st.textContent = book.title || "";
+
+  const sa = document.createElement("div");
+  sa.className = "stage-author";
+  sa.textContent = book.author || "";
+
+  const acts = document.createElement("div");
+  acts.className = "stage-actions";
+
+  const ficha = document.createElement("button");
+  ficha.type = "button";
+  ficha.className = "stage-btn primary";
+  ficha.textContent = "Abrir ficha completa";
+  ficha.addEventListener("click", () => {
+    closeStage();
+    window.location.hash = "livro=" + book.slug;
+  });
+  acts.appendChild(ficha);
+
+  if (book.pdf) {
+    const pdf = document.createElement("a");
+    pdf.className = "stage-btn";
+    pdf.href = book.pdf;
+    pdf.target = "_blank";
+    pdf.rel = "noopener noreferrer";
+    pdf.textContent = "Abrir PDF";
+    acts.appendChild(pdf);
+  }
+
+  const copyBtn = buildCopyButton(book);
+  if (copyBtn) {
+    copyBtn.className = "stage-btn";
+    copyBtn.textContent = "Copiar citação";
+    acts.appendChild(copyBtn);
+  }
+
+  const abntBtn = buildAbntButton(book);
+  if (abntBtn) {
+    abntBtn.className = "stage-btn";
+    acts.appendChild(abntBtn);
+  }
+
+  panel.append(st, sa, acts);
+  stage.append(closeBtn, stageBook, panel);
+  document.body.appendChild(stage);
+
+  const prevOverflow = document.body.style.overflow;
+  document.body.style.overflow = "hidden";
+
+  function closeStage() {
+    if (!stageState) return;
+    stageState = null;
+    document.removeEventListener("keydown", onEsc);
+    document.body.style.overflow = prevOverflow;
+    stage.classList.add("closing");
+    setTimeout(() => stage.remove(), 260);
+  }
+
+  function onEsc(e) {
+    if (e.key === "Escape") closeStage();
+  }
+
+  stageState = { stage, book };
+  closeBtn.addEventListener("click", closeStage);
+  stage.addEventListener("click", (e) => { if (e.target === stage) closeStage(); });
+  document.addEventListener("keydown", onEsc);
+  closeBtn.focus();
+
+  /* Fase 1 — voar da lomba até o centro da tela */
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      stageBook.classList.add("fly");
+      stageBook.style.left = bx + "px";
+      stageBook.style.top = by + "px";
+      stageBook.style.width = sw + "px";
+      stageBook.style.height = ch + "px";
+    });
+  });
+
+  /* Fase 2 — a capa se desdobra + painel de opções surge */
+  setTimeout(() => {
+    stageBook.classList.add("open");
+    panel.classList.add("show");
+  }, 700);
+}
+
 function renderBooks(filtered) {
   grid.innerHTML = "";
   bookList.innerHTML = "";
@@ -2474,15 +3030,20 @@ function renderCatalog() {
     plural(filtered.length, "título", "títulos");
   renderSummary(filtered);
   renderBooks(filtered);
+  lastFiltered = filtered;
+  if (activeView === "shelf") renderShelf(filtered);
 }
 
 const viewBtns = document.querySelectorAll(".view-btn");
 
 function applyView(mode) {
-  const view = mode === "list" ? "list" : "grid";
+  const view = (mode === "grid" || mode === "list" || mode === "shelf") ? mode : "list";
+  activeView = view;
   viewBtns.forEach(btn => btn.classList.toggle("active", btn.dataset.view === view));
   grid.hidden = view !== "grid";
   bookList.hidden = view !== "list";
+  shelfEl.hidden = view !== "shelf";
+  if (view === "shelf") renderShelf(lastFiltered);
   try { localStorage.setItem("biblioteca-view2", view); } catch (e) {}
 }
 
@@ -2973,6 +3534,8 @@ function applyNight(on) {
     themeColorMeta.setAttribute("content", on ? "#141111" : "#f5f0e6");
   }
   try { localStorage.setItem("biblioteca-night", on ? "1" : "0"); } catch (e) {}
+  /* As lombas derivam cor do tema — re-renderiza a estante se estiver ativa */
+  if (activeView === "shelf") renderShelf(lastFiltered);
 }
 
 themeBtns.forEach(btn => {
@@ -3031,7 +3594,7 @@ document.addEventListener("keydown", (e) => {
 let savedView = "list";
 try {
   const stored = localStorage.getItem("biblioteca-view2");
-  if (stored === "list" || stored === "grid") savedView = stored;
+  if (stored === "list" || stored === "grid" || stored === "shelf") savedView = stored;
 } catch (e) {}
 
 document.getElementById("footer-year").textContent = new Date().getFullYear();
