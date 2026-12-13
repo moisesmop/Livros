@@ -761,6 +761,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 /* ============ Visualização em lista (capa à esquerda, texto à direita) ============ */
 .book-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 .list-row {
