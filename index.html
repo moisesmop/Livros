@@ -758,53 +758,91 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 .status--lendo { color: var(--accent); }
 .status--aler { color: var(--amber); }
 
-/* ============ Visualização em lista ============ */
-.book-list { border-top: 1px solid var(--line-strong); }
-.list-row {
+/* ============ Visualização em lista (capa à esquerda, texto à direita) ============ */
+.book-list {
   display: grid;
-  grid-template-columns: 60px minmax(0, 1fr) auto auto;
-  gap: 16px;
+  gap: 10px;
+}
+.list-row {
+  display: flex;
   align-items: center;
+  gap: 14px;
   width: 100%;
   text-align: left;
-  padding: 12px 8px;
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--line);
+  padding: 10px 14px 10px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line-strong);
+  border-radius: 3px;
   font: inherit;
   color: inherit;
   cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
-.list-row:hover { background: var(--surface); }
+.list-row:hover { border-color: var(--line-strong); }
 .list-row:hover .list-main strong { color: var(--accent); }
-.list-year {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 15px;
-  color: var(--muted);
+.list-row.is-lido { border-left-color: var(--green); }
+.list-row.is-lendo { border-left-color: var(--accent); }
+.list-row.is-aler { border-left-color: var(--amber); }
+.list-row.is-pausa { border-left-color: var(--accent-2); }
+
+.list-cover {
+  width: 62px;
+  aspect-ratio: 2 / 3;
+  flex-shrink: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--surface);
+  align-self: center;
+  display: block;
+}
+.list-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.list-cover .cover-fallback {
+  padding: 6px;
+  font-size: 10.5px;
+  line-height: 1.35;
+  border-left-width: 3px;
 }
 .list-main {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  min-width: 0;
+  gap: 3px;
 }
 .list-main strong {
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: 15.5px;
+  font-size: 16px;
+  line-height: 1.3;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .list-main em {
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.list-status { justify-self: end; }
+.list-main .meta-caps { margin-top: 2px; }
+.list-note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 1px;
+}
+.list-status { flex-shrink: 0; margin-left: 4px; }
 
 /* ============ Ficha do livro ============ */
 .back-link {
@@ -1328,8 +1366,9 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 .admin-delete { color: var(--amber); }
 
 @media (max-width: 640px) {
-  .list-row { grid-template-columns: 44px minmax(0, 1fr) auto; }
-  .list-cat { display: none; }
+  .list-row { padding: 9px 10px; gap: 12px; }
+  .list-cover { width: 52px; }
+  .list-status { display: none; }
 }
 @media (max-width: 600px) {
   .wrap { padding: 0 18px; }
@@ -1467,8 +1506,8 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
               <span class="ft-badge" id="ft-badge" hidden></span>
             </button>
             <div class="segmented" role="group" aria-label="Modo de visualização">
-              <button type="button" class="view-btn active" data-view="grid">Grade</button>
-              <button type="button" class="view-btn" data-view="list">Lista</button>
+              <button type="button" class="view-btn" data-view="grid">Grade</button>
+              <button type="button" class="view-btn active" data-view="list">Lista</button>
             </div>
           </div>
 
@@ -1763,6 +1802,16 @@ function statusClass(status) {
     case "Lendo": return "status status--lendo";
     case "A ler": return "status status--aler";
     default: return "status";
+  }
+}
+
+function listAccentClass(status) {
+  switch (status) {
+    case "Lido": return "is-lido";
+    case "Lendo": return "is-lendo";
+    case "A ler": return "is-aler";
+    case "Em pausa": return "is-pausa";
+    default: return "";
   }
 }
 
@@ -2228,24 +2277,60 @@ function buildListRow(book) {
   const row = document.createElement("button");
   row.type = "button";
   row.className = "list-row";
+  const accent = listAccentClass(book.status);
+  if (accent) row.classList.add(accent);
 
-  const year = document.createElement("span");
-  year.className = "list-year";
-  year.textContent = book.year || "—";
+  /* Capa à esquerda */
+  const cover = document.createElement("span");
+  cover.className = "list-cover";
+  if (book.cover) {
+    const img = new Image();
+    img.src = book.cover;
+    img.alt = "Capa de " + book.title;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.addEventListener("error", () => {
+      cover.innerHTML = "";
+      cover.appendChild(makeCoverFallback(book.title));
+    });
+    cover.appendChild(img);
+  } else {
+    cover.appendChild(makeCoverFallback(book.title));
+  }
 
+  /* Textos à direita */
   const main = document.createElement("span");
   main.className = "list-main";
+
   const t = document.createElement("strong");
   t.textContent = book.title;
-  const a = document.createElement("em");
-  a.textContent = book.author || "";
-  main.append(t, a);
+  main.appendChild(t);
 
-  const cat = document.createElement("span");
-  cat.className = "meta-caps list-cat";
-  cat.textContent = book.category || "";
+  if (book.author) {
+    const a = document.createElement("em");
+    a.textContent = book.author;
+    main.appendChild(a);
+  }
 
-  row.append(year, main, cat);
+  const metaLine = [book.category, book.year].filter(Boolean).join(" · ");
+  if (metaLine) {
+    const m = document.createElement("span");
+    m.className = "meta-caps";
+    m.textContent = metaLine;
+    main.appendChild(m);
+  }
+
+  const note = getReviewText(book);
+  if (note) {
+    const n = document.createElement("span");
+    n.className = "list-note";
+    n.textContent = note;
+    main.appendChild(n);
+  }
+
+  row.append(cover, main);
+
+  /* Situação à extrema direita */
   if (book.status) {
     const st = document.createElement("span");
     st.className = statusClass(book.status) + " list-status";
@@ -2297,7 +2382,7 @@ function applyView(mode) {
   viewBtns.forEach(btn => btn.classList.toggle("active", btn.dataset.view === view));
   grid.hidden = view !== "grid";
   bookList.hidden = view !== "list";
-  try { localStorage.setItem("biblioteca-view", view); } catch (e) {}
+  try { localStorage.setItem("biblioteca-view2", view); } catch (e) {}
 }
 
 viewBtns.forEach(btn => {
@@ -2842,9 +2927,9 @@ document.addEventListener("keydown", (e) => {
   document.getElementById("search").focus();
 });
 
-let savedView = "grid";
+let savedView = "list";
 try {
-  const stored = localStorage.getItem("biblioteca-view");
+  const stored = localStorage.getItem("biblioteca-view2");
   if (stored === "list" || stored === "grid") savedView = stored;
 } catch (e) {}
 
