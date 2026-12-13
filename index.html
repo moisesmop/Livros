@@ -113,6 +113,28 @@ body {
   pointer-events: none;
 }
 
+/* ============ Grão de papel (textura sutil sobre o fundo) ============ */
+.paper-grain {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  margin-bottom: -100vh;
+  z-index: -1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  pointer-events: none;
+}
+body.night .paper-grain { opacity: 0.07; }
+
+/* ============ Revelação circular na troca de tema ============ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 ::selection { background: var(--accent); color: var(--accent-contrast); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -285,6 +307,14 @@ body.night .icon-moon { opacity: 0; }
     rgba(22, 15, 9, 0.16) 44%,
     rgba(22, 15, 9, 0.68) 100%);
 }
+/* Vinheta cinematográfica: escurece as bordas, como lente de cinema */
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow: inset 0 0 120px 24px rgba(10, 6, 3, 0.5);
+}
 .hero-overlay {
   position: absolute;
   inset: 0;
@@ -362,7 +392,8 @@ body.night .icon-moon { opacity: 0; }
   50% { transform: translateY(5px); }
 }
 .hero-stage.is-gone .hero-visual,
-.hero-stage.is-gone .hero-overlay { visibility: hidden; }
+.hero-stage.is-gone .hero-overlay,
+.hero-stage.is-gone .hero-vignette { visibility: hidden; }
 
 /* ============ Foto da seção Sobre ============ */
 .about-photo {
@@ -1446,6 +1477,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 <body>
 
 <div class="bg-detail" id="bg-detail" aria-hidden="true" hidden></div>
+<div class="paper-grain" aria-hidden="true"></div>
 
 <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
@@ -1478,6 +1510,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
       <div class="hero-media" id="hero-image"></div>
       <div class="hero-veil" aria-hidden="true"></div>
     </div>
+    <div class="hero-vignette" id="hero-vignette" aria-hidden="true"></div>
     <div class="hero-overlay" id="hero-overlay">
       <div class="wrap hero-overlay-content">
         <p class="kicker">Estante &amp; caderno de notas</p>
@@ -2059,6 +2092,7 @@ const backTop = document.getElementById("back-top");
 const heroStage = document.getElementById("hero-stage");
 const heroVisual = document.getElementById("hero-visual");
 const heroOverlay = document.getElementById("hero-overlay");
+const heroVignette = document.getElementById("hero-vignette");
 const reduceMotion = window.matchMedia &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -2085,6 +2119,7 @@ function updateHero() {
   if (fade >= 1) {
     heroVisual.style.opacity = "0";
     heroOverlay.style.opacity = "0";
+    if (heroVignette) heroVignette.style.opacity = "0";
     heroStage.classList.add("is-gone");
     return;
   }
@@ -2093,6 +2128,7 @@ function updateHero() {
   heroVisual.style.opacity = (1 - fade).toFixed(3);
   heroOverlay.style.opacity =
     (1 - Math.min(y / (heroFadeRange * 0.55), 1)).toFixed(3);
+  if (heroVignette) heroVignette.style.opacity = (1 - fade).toFixed(3);
 
   if (!reduceMotion) {
     heroVisual.style.transform =
@@ -2959,10 +2995,56 @@ function applyNight(on) {
   try { localStorage.setItem("biblioteca-night", on ? "1" : "0"); } catch (e) {}
 }
 
+/* Revelação circular: o tema novo se expande em um círculo
+   a partir do botão que foi clicado (View Transitions API).
+   Em navegadores sem suporte, a troca acontece normalmente. */
+function applyNightReveal(on, originX, originY) {
+  if (reduceMotion || typeof document.startViewTransition !== "function") {
+    applyNight(on);
+    return;
+  }
+  try {
+    const endRadius = Math.hypot(
+      Math.max(originX, window.innerWidth - originX),
+      Math.max(originY, window.innerHeight - originY)
+    );
+    const transition = document.startViewTransition(() => {
+      document.body.style.transition = "none";
+      applyNight(on);
+    });
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            "circle(0px at " + originX.toFixed(1) + "px " + originY.toFixed(1) + "px)",
+            "circle(" + endRadius.toFixed(1) + "px at " + originX.toFixed(1) + "px " + originY.toFixed(1) + "px)"
+          ]
+        },
+        {
+          duration: 650,
+          easing: "ease-in-out",
+          pseudoElement: "::view-transition-new(root)"
+        }
+      );
+    }).catch(() => {});
+    transition.finished.finally(() => {
+      document.body.style.transition = "";
+    });
+  } catch (e) {
+    applyNight(on);
+  }
+}
+
 themeBtns.forEach(btn => {
-  btn.addEventListener("click", () =>
-    applyNight(!document.body.classList.contains("night"))
-  );
+  btn.addEventListener("click", () => {
+    const turnOn = !document.body.classList.contains("night");
+    const rect = btn.getBoundingClientRect();
+    applyNightReveal(
+      turnOn,
+      rect.left + rect.width / 2,
+      rect.top + rect.height / 2
+    );
+  });
 });
 
 let savedNight = false;
