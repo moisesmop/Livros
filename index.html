@@ -81,7 +81,7 @@ body.night {
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; overflow-x: clip; }
 
 body {
   margin: 0;
@@ -1294,6 +1294,85 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   font-weight: 500;
 }
 
+/* ============ Corredor de capas (Sobre) ============ */
+.corridor-band {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-top: 38px;
+  padding: 22px 0 24px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.corridor { padding: 0 44px; }
+.corridor-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.corridor-label {
+  font: 600 10.5px var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.corridor-hint {
+  font: 500 10px var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.corridor-track {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+  user-select: none;
+  padding: 12px 10px 16px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+}
+.corridor-track::-webkit-scrollbar { display: none; }
+.corridor-track.is-dragging { cursor: grabbing; }
+.corridor-cover {
+  position: relative;
+  flex-shrink: 0;
+  width: 84px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  display: block;
+  cursor: pointer;
+  padding: 0;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.corridor-cover:hover {
+  transform: rotate(var(--tilt, 0deg)) translateY(-8px);
+  box-shadow: var(--shadow-lift);
+}
+.corridor-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.corridor-cover .cover-fallback {
+  height: 100%;
+  width: 100%;
+  font-size: 10.5px;
+  padding: 8px;
+  border-left-width: 3px;
+}
+
 /* ============ Rodapé ============ */
 .site-footer {
   border-top: 1px solid var(--line-strong);
@@ -1435,7 +1514,8 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   .segmented,
   .filters-toggle,
   .admin-picker,
-  .admin-editing {
+  .admin-editing,
+  .corridor-band {
     background: var(--glass);
     -webkit-backdrop-filter: blur(12px) saturate(135%);
     backdrop-filter: blur(12px) saturate(135%);
@@ -1460,6 +1540,8 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   .list-row { padding: 9px 10px; gap: 12px; }
   .list-cover { width: 52px; }
   .list-status { display: none; }
+  .corridor { padding: 0 28px; }
+  .corridor-cover { width: 68px; }
 }
 @media (max-width: 600px) {
   .wrap { padding: 0 18px; }
@@ -1686,6 +1768,16 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
           </p>
           <div class="stats" id="about-stats"></div>
           <div class="cat-chart" id="cat-chart" hidden></div>
+        </div>
+      </div>
+
+      <div class="corridor-band">
+        <div class="corridor">
+          <div class="corridor-head">
+            <span class="corridor-label">O corredor — toda a coleção</span>
+            <span class="corridor-hint">arraste para explorar</span>
+          </div>
+          <div class="corridor-track" id="corridor-track"></div>
         </div>
       </div>
     </section>
@@ -2299,6 +2391,7 @@ filtersToggle.addEventListener("click", () => {
 
 const grid = document.getElementById("grid");
 const bookList = document.getElementById("book-list");
+const corridorTrack = document.getElementById("corridor-track");
 const count = document.getElementById("count");
 const acervoSummary = document.getElementById("acervo-summary");
 const sort = document.getElementById("sort");
@@ -2971,6 +3064,94 @@ function renderAboutStats() {
   }
 }
 
+/* ============ Corredor de capas (Sobre) ============ */
+const corridorTrack = document.getElementById("corridor-track");
+
+function corridorHash(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+  return h;
+}
+
+function buildCorridorCover(book) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "corridor-cover";
+
+  const hsh = corridorHash((book.title || "") + (book.author || ""));
+  /* alturas levemente variadas e inclinação sutil, sempre iguais por livro */
+  btn.style.height = (132 + ((hsh % 5) * 6) - 12) + "px";
+  btn.style.setProperty("--tilt", (((hsh % 5) - 2) * 0.9).toFixed(2) + "deg");
+  btn.title = book.title + (book.author ? " — " + book.author : "");
+  btn.setAttribute("aria-label", btn.title);
+
+  if (book.cover) {
+    const img = new Image();
+    img.src = book.cover;
+    img.alt = "Capa de " + book.title;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.addEventListener("error", () => {
+      btn.innerHTML = "";
+      btn.appendChild(makeCoverFallback(book.title));
+    });
+    btn.appendChild(img);
+  } else {
+    btn.appendChild(makeCoverFallback(book.title));
+  }
+
+  btn.addEventListener("click", () => openBook(book));
+  return btn;
+}
+
+function renderCorridor() {
+  if (!corridorTrack) return;
+  corridorTrack.innerHTML = "";
+
+  if (!books.length) {
+    corridorTrack.innerHTML = '<p class="empty">A coleção está vazia por enquanto.</p>';
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+  books.forEach(book => frag.appendChild(buildCorridorCover(book)));
+  corridorTrack.appendChild(frag);
+}
+
+/* Arrastar o corredor com o mouse (no celular, o deslize é nativo) */
+(function enableCorridorDrag() {
+  if (!corridorTrack) return;
+  let down = false, startX = 0, startScroll = 0, moved = 0;
+
+  corridorTrack.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    down = true;
+    moved = 0;
+    startX = e.clientX;
+    startScroll = corridorTrack.scrollLeft;
+    corridorTrack.classList.add("is-dragging");
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    moved = Math.abs(dx);
+    corridorTrack.scrollLeft = startScroll - dx;
+  });
+  window.addEventListener("pointerup", () => {
+    if (!down) return;
+    down = false;
+    corridorTrack.classList.remove("is-dragging");
+  });
+  /* Evita abrir a ficha quando o clique foi, na verdade, um arrasto */
+  corridorTrack.addEventListener("click", (e) => {
+    if (moved > 6) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    moved = 0;
+  }, true);
+})();
+
 function renderHeroStats() {
   const el = document.getElementById("hero-stats");
   if (!el) return;
@@ -3123,6 +3304,7 @@ searchInput.addEventListener("input", () => {
 sort.addEventListener("change", renderCatalog);
 
 renderCatalog();
+renderCorridor();
 renderTimeline();
 renderAuthorsIndex();
 renderNotesSection();
@@ -3170,6 +3352,7 @@ function parseBooksJs(text) {
 }
 function rerenderAll() {
   renderCatalog();
+  renderCorridor();
   renderTimeline();
   renderAuthorsIndex();
   renderNotesSection();
