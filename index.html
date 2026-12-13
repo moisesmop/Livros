@@ -48,6 +48,9 @@
   --amber: #8f621e;
   --shadow-card: 0 2px 6px rgba(34, 29, 21, 0.08), inset 3px 0 0 rgba(34, 29, 21, 0.06);
   --shadow-lift: 0 10px 24px rgba(34, 29, 21, 0.12), inset 3px 0 0 rgba(34, 29, 21, 0.08);
+  --glass: rgba(252, 249, 242, 0.55);
+  --glass-strong: rgba(252, 249, 242, 0.80);
+  --glass-shadow: 0 4px 16px rgba(34, 29, 21, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.40);
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
@@ -71,6 +74,9 @@ body.night {
   --amber: #cfa059;
   --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.45), inset 3px 0 0 rgba(255, 255, 255, 0.04);
   --shadow-lift: 0 12px 26px rgba(0, 0, 0, 0.55), inset 3px 0 0 rgba(255, 255, 255, 0.06);
+  --glass: rgba(29, 24, 24, 0.55);
+  --glass-strong: rgba(29, 24, 24, 0.82);
+  --glass-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 * { box-sizing: border-box; }
@@ -96,7 +102,7 @@ body {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  opacity: 0.06;
+  opacity: 0.12;
   pointer-events: none;
 }
 
@@ -1378,6 +1384,40 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 .admin-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 .admin-delete { color: var(--amber); }
 
+/* ============ Efeito vidro fosco (blur atrás dos blocos) ============ */
+@supports ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+  .section-bar,
+  .navbar,
+  .list-row,
+  .note-card,
+  .pull-quote,
+  .timeline-card,
+  .about-lead,
+  .input,
+  .segmented,
+  .filters-toggle,
+  .admin-picker,
+  .admin-editing {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(12px) saturate(135%);
+    backdrop-filter: blur(12px) saturate(135%);
+  }
+  .navbar {
+    background: var(--glass-strong);
+  }
+  .list-row:hover {
+    background: var(--glass-strong);
+  }
+  .list-row,
+  .note-card,
+  .pull-quote,
+  .timeline-card,
+  .admin-picker,
+  .admin-editing {
+    box-shadow: var(--glass-shadow);
+  }
+}
+
 @media (max-width: 640px) {
   .list-row { padding: 9px 10px; gap: 12px; }
   .list-cover { width: 52px; }
@@ -1739,7 +1779,7 @@ const siteImages = {
   },
   backgroundImage: {
     src: "https://i.imgur.com/jPOE773.jpeg",
-    opacity: 0.06
+    opacity: 0.12
   }
 };
 
