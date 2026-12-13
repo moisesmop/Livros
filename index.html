@@ -88,6 +88,18 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* ============ Detalhe de fundo (imagem sutil atrás de tudo) ============ */
+.bg-detail {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
 ::selection { background: var(--accent); color: var(--accent-contrast); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -1386,6 +1398,8 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 </head>
 <body>
 
+<div class="bg-detail" id="bg-detail" aria-hidden="true" hidden></div>
+
 <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
 <div class="navbar" id="navbar">
@@ -1722,6 +1736,10 @@ const siteImages = {
     src: "https://cdn.britannica.com/75/44175-050-3A072862/Fidel-Castro-1964.jpg",
     alt: "Retrato exibido na seção Sobre",
     placeholder: "Retrato"
+  },
+  backgroundImage: {
+    src: "https://i.imgur.com/jPOE773.jpeg",
+    opacity: 0.06
   }
 };
 
@@ -1749,8 +1767,27 @@ function setMediaImage(containerId, config) {
   box.appendChild(img);
 }
 
+/* Fundo sutil do site inteiro: só aparece se a imagem carregar */
+function setSiteBackground(config) {
+  const el = document.getElementById("bg-detail");
+  if (!el) return;
+  const src = config && config.src ? String(config.src).trim() : "";
+  if (!src) return;
+  const probe = new Image();
+  probe.onload = () => {
+    if (config && typeof config.opacity === "number") {
+      el.style.opacity = String(config.opacity);
+    }
+    el.style.backgroundImage = 'url("' + src.replace(/"/g, "%22") + '")';
+    el.hidden = false;
+  };
+  probe.onerror = () => { el.hidden = true; };
+  probe.src = src;
+}
+
 setMediaImage("hero-image", siteImages.heroImage);
 setMediaImage("about-photo", siteImages.aboutPhoto);
+setSiteBackground(siteImages.backgroundImage);
 
 const BASE_TITLE = "Biblioteca — Arquivo de Leituras";
 
