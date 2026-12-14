@@ -94,10 +94,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ============ Detalhe de fundo (imagem sutil atrás de tudo) ============
-   position: sticky em vez de fixed: mesmo efeito visual (a imagem fica
-   "colada" na tela enquanto você rola), mas sem o bug de redesenho
-   durante a rolagem nos navegadores de celular. */
 .bg-detail {
   position: sticky;
   top: 0;
@@ -113,7 +109,6 @@ body {
   pointer-events: none;
 }
 
-/* ============ Grão de papel (textura sutil sobre o fundo) ============ */
 .paper-grain {
   position: sticky;
   top: 0;
@@ -128,7 +123,6 @@ body {
 }
 body.night .paper-grain { opacity: 0.07; }
 
-/* ============ Revelação circular na troca de tema ============ */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -140,7 +134,6 @@ body.night .paper-grain { opacity: 0.07; }
 
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
-/* ============ Cabeçalho ============ */
 .masthead { padding: 0; }
 .masthead-bar { padding-top: 20px; }
 .kicker {
@@ -151,7 +144,6 @@ body.night .paper-grain { opacity: 0.07; }
   margin: 0;
 }
 
-/* ============ Seletor de seções (logo no topo) ============ */
 .section-bar {
   display: flex;
   align-items: center;
@@ -196,7 +188,6 @@ body.night .paper-grain { opacity: 0.07; }
   background: var(--accent-soft);
 }
 
-/* Barra fixa ao rolar */
 .scroll-progress {
   position: fixed;
   top: 0;
@@ -271,7 +262,6 @@ body.night .paper-grain { opacity: 0.07; }
 body.night .icon-sun { opacity: 1; }
 body.night .icon-moon { opacity: 0; }
 
-/* ============ Hero de abertura (apresentação) ============ */
 .hero-stage {
   position: relative;
   height: 100vh;
@@ -307,7 +297,6 @@ body.night .icon-moon { opacity: 0; }
     rgba(22, 15, 9, 0.16) 44%,
     rgba(22, 15, 9, 0.68) 100%);
 }
-/* Vinheta cinematográfica: escurece as bordas, como lente de cinema */
 .hero-vignette {
   position: absolute;
   inset: 0;
@@ -395,7 +384,6 @@ body.night .icon-moon { opacity: 0; }
 .hero-stage.is-gone .hero-overlay,
 .hero-stage.is-gone .hero-vignette { visibility: hidden; }
 
-/* ============ Foto da seção Sobre ============ */
 .about-photo {
   aspect-ratio: 4 / 5;
   border: 1px solid var(--line-strong);
@@ -424,7 +412,6 @@ body.night .icon-moon { opacity: 0; }
 }
 .hero-media .media-fallback { background: var(--surface); }
 
-/* ============ Botão voltar ao topo ============ */
 .back-top {
   position: fixed;
   right: 20px;
@@ -447,7 +434,6 @@ body.night .icon-moon { opacity: 0; }
 .back-top:hover { color: var(--accent); border-color: var(--accent); }
 .back-top svg { width: 16px; height: 16px; }
 
-/* ============ Seções ============ */
 main { padding: 36px 0 72px; }
 .page-section { display: none; }
 .page-section.active { display: block; }
@@ -506,7 +492,6 @@ h2 {
   margin: -8px 0 22px;
 }
 
-/* ============ Trecho da estante ============ */
 .pull-quote {
   border-top: 1px solid var(--line-strong);
   border-bottom: 1px solid var(--line-strong);
@@ -556,7 +541,6 @@ h2 {
 }
 .pull-quote-refresh:hover { color: var(--accent-strong); }
 
-/* ============ Catálogo: facetas + resultados ============ */
 .catalog-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -669,7 +653,6 @@ h2 {
   .facet-panel.open { display: block; }
 }
 
-/* ============ Barra de ferramentas ============ */
 .toolbar {
   display: flex;
   gap: 10px;
@@ -718,7 +701,6 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   color: var(--accent-contrast);
 }
 
-/* ============ Grade de livros ============ */
 .book-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
@@ -814,7 +796,6 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 .status--lendo { color: var(--accent); }
 .status--aler { color: var(--amber); }
 
-/* ============ Visualização em lista (capa à esquerda, texto à direita) ============ */
 .book-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -901,7 +882,6 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 }
 .list-status { flex-shrink: 0; margin-left: 4px; }
 
-/* ============ Ficha do livro ============ */
 .back-link {
   display: inline-flex;
   align-items: center;
@@ -1006,7 +986,6 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 }
 .text-link:hover { color: var(--accent-strong); }
 
-/* ============ Cronologia por década ============ */
 .era {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1101,7 +1080,6 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   }
 }
 
-/* ============ Índice de autores ============ */
 .authors-index { max-width: 760px; display: grid; gap: 4px; }
 .index-letter {
   font-family: var(--font-display);
@@ -1150,7 +1128,6 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 .index-works button:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .iw-year { font: 500 11px var(--font-ui); color: var(--muted); }
 
-/* ============ Reviews ============ */
 .notes-list { display: grid; gap: 10px; max-width: 760px; }
 .note-card {
   background: var(--surface);
@@ -1211,7 +1188,6 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   margin-top: 14px;
 }
 
-/* ============ Sobre ============ */
 .about-grid { display: grid; gap: 32px; max-width: 860px; }
 @media (min-width: 760px) {
   .about-grid { grid-template-columns: 220px minmax(0, 1fr); align-items: start; }
@@ -1294,7 +1270,6 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   font-weight: 500;
 }
 
-/* ============ Corredor de capas (Sobre) ============ */
 .corridor-band {
   width: 100vw;
   margin-left: calc(50% - 50vw);
@@ -1373,7 +1348,6 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   border-left-width: 3px;
 }
 
-/* ============ Rodapé ============ */
 .site-footer {
   border-top: 1px solid var(--line-strong);
   padding: 38px 0 28px;
@@ -1436,7 +1410,6 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   color: var(--muted);
 }
 
-/* ============ Admin ============ */
 #admin { overflow-x: clip; }
 #admin-form {
   display: grid;
@@ -1515,7 +1488,6 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 .admin-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 .admin-delete { color: var(--amber); }
 
-/* ============ Efeito vidro fosco (blur atrás dos blocos) ============ */
 @supports ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
   .section-bar,
   .navbar,
@@ -1953,7 +1925,6 @@ function setMediaImage(containerId, config) {
   box.appendChild(img);
 }
 
-/* Fundo sutil do site inteiro: só aparece se a imagem carregar */
 function setSiteBackground(config) {
   const el = document.getElementById("bg-detail");
   if (!el) return;
@@ -2176,7 +2147,6 @@ function applyRoute(scroll) {
 
   const id = validSections.includes(raw) ? raw : "acervo";
   showSection(id);
-  /* Se o URL já veio com #seção, pula direto o hero */
   if (scroll || raw) scrollToContent();
 }
 
@@ -2216,7 +2186,6 @@ function updateNavbar() {
   navbarEl.classList.toggle("is-scrolled", window.scrollY > navThreshold);
 }
 
-/* Imagem de abertura: esvaine com leve parallax e zoom ao rolar */
 function updateHero() {
   if (!heroStage) return;
   const y = window.scrollY;
@@ -2405,7 +2374,6 @@ filtersToggle.addEventListener("click", () => {
 
 const grid = document.getElementById("grid");
 const bookList = document.getElementById("book-list");
-const corridorTrack = document.getElementById("corridor-track");
 const count = document.getElementById("count");
 const acervoSummary = document.getElementById("acervo-summary");
 const sort = document.getElementById("sort");
@@ -2508,7 +2476,6 @@ function buildListRow(book) {
   const accent = listAccentClass(book.status);
   if (accent) row.classList.add(accent);
 
-  /* Capa à esquerda */
   const cover = document.createElement("span");
   cover.className = "list-cover";
   if (book.cover) {
@@ -2526,7 +2493,6 @@ function buildListRow(book) {
     cover.appendChild(makeCoverFallback(book.title));
   }
 
-  /* Textos à direita */
   const main = document.createElement("span");
   main.className = "list-main";
 
@@ -2558,7 +2524,6 @@ function buildListRow(book) {
 
   row.append(cover, main);
 
-  /* Situação à extrema direita */
   if (book.status) {
     const st = document.createElement("span");
     st.className = statusClass(book.status) + " list-status";
@@ -3093,7 +3058,6 @@ function buildCorridorCover(book) {
   btn.className = "corridor-cover";
 
   const hsh = corridorHash((book.title || "") + (book.author || ""));
-  /* alturas levemente variadas e inclinação sutil, sempre iguais por livro */
   btn.style.height = (132 + ((hsh % 5) * 6) - 12) + "px";
   btn.style.setProperty("--tilt", (((hsh % 5) - 2) * 0.9).toFixed(2) + "deg");
   btn.title = book.title + (book.author ? " — " + book.author : "");
@@ -3132,13 +3096,10 @@ function renderCorridor() {
     books.forEach(book => frag.appendChild(buildCorridorCover(book)));
     corridorTrack.appendChild(frag);
   } catch (e) {
-    /* Rede de segurança: se algo no corredor falhar, ele some
-       sem derrubar livros e imagens do resto do site */
     corridorTrack.hidden = true;
   }
 }
 
-/* Arrastar o corredor com o mouse (no celular, o deslize é nativo) */
 (function enableCorridorDrag() {
   if (!corridorTrack) return;
   try {
@@ -3163,7 +3124,6 @@ function renderCorridor() {
       down = false;
       corridorTrack.classList.remove("is-dragging");
     });
-    /* Evita abrir a ficha quando o clique foi, na verdade, um arrasto */
     corridorTrack.addEventListener("click", (e) => {
       if (moved > 6) {
         e.preventDefault();
@@ -3198,9 +3158,6 @@ function applyNight(on) {
   try { localStorage.setItem("biblioteca-night", on ? "1" : "0"); } catch (e) {}
 }
 
-/* Revelação circular: o tema novo se expande em um círculo
-   a partir do botão que foi clicado (View Transitions API).
-   Em navegadores sem suporte, a troca acontece normalmente. */
 function applyNightReveal(on, originX, originY) {
   if (reduceMotion || typeof document.startViewTransition !== "function") {
     applyNight(on);
