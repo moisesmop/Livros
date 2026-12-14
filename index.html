@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -135,7 +136,6 @@ body.text-bold .note-title,
 body.text-bold .timeline-card h3,
 body.text-bold .index-name,
 body.text-bold .index-letter,
-body.text-bold .compare-title,
 body.text-bold .footer-mark,
 body.text-bold .era-year,
 body.text-bold .stat strong,
@@ -1492,78 +1492,6 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 }
 .heatmap-legend .heatmap-cell { width: 10px; height: 10px; }
 
-/* ---- Comparar livros ---- */
-.compare-pickers {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  flex-wrap: wrap;
-  margin-bottom: 22px;
-}
-.compare-pickers select.input { flex: 1; min-width: 200px; }
-.compare-vs {
-  font: 600 11px var(--font-ui);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.compare-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
-}
-@media (min-width: 720px) {
-  .compare-grid { grid-template-columns: 1fr 1fr; }
-}
-.compare-col {
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  background: var(--surface);
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
-.compare-cover {
-  width: 120px;
-  aspect-ratio: 2 / 3;
-  border: 1px solid var(--line-strong);
-  border-radius: 2px;
-  overflow: hidden;
-  background: var(--surface);
-}
-.compare-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.compare-cover .cover-fallback {
-  padding: 8px;
-  font-size: 11px;
-  border-left-width: 3px;
-}
-.compare-title {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: 18px;
-  line-height: 1.3;
-  margin: 0;
-}
-.compare-author {
-  font-style: italic;
-  color: var(--muted);
-  margin: 0;
-  font-size: 14px;
-}
-.cf { display: grid; gap: 2px; }
-.cf .meta-caps { color: var(--muted); }
-.cf-value { font: 400 13.5px var(--font-ui); }
-.compare-review {
-  font-size: 14.5px;
-  line-height: 1.7;
-  white-space: pre-line;
-  border-top: 1px dashed var(--line);
-  padding-top: 10px;
-}
-.compare-col .note-quote { margin-top: 0; }
-
 /* ---- Command palette ---- */
 body.palette-open { overflow: hidden; }
 .palette-overlay {
@@ -2336,13 +2264,6 @@ body.palette-open { overflow: hidden; }
                 <p class="export-hint">Exporta os livros com os filtros e a ordenação atuais.</p>
               </div>
             </details>
-            <button type="button" class="toolbar-btn" id="compare-open-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="7" height="16" rx="1"/>
-                <rect x="14" y="4" width="7" height="16" rx="1"/>
-              </svg>
-              <span>Comparar</span>
-            </button>
             <div class="segmented" role="group" aria-label="Modo de visualização">
               <button type="button" class="view-btn" data-view="grid">Grade</button>
               <button type="button" class="view-btn active" data-view="list">Lista</button>
@@ -2420,28 +2341,6 @@ body.palette-open { overflow: hidden; }
           </div>
         </div>
       </div>
-    </section>
-
-    <section class="page-section" id="comparar" aria-labelledby="compare-title">
-      <button type="button" class="back-link" id="compare-back">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M19 12H5m7-7-7 7 7 7"/>
-        </svg>
-        Voltar
-      </button>
-      <div class="section-head">
-        <h2 id="compare-title">Comparar livros</h2>
-        <span class="count">duas colunas</span>
-      </div>
-      <p class="section-intro">
-        Escolha dois títulos para ver ficha, review e citação lado a lado.
-      </p>
-      <div class="compare-pickers">
-        <select class="input" id="compare-a" aria-label="Primeiro livro"></select>
-        <span class="compare-vs">vs</span>
-        <select class="input" id="compare-b" aria-label="Segundo livro"></select>
-      </div>
-      <div class="compare-grid" id="compare-grid"></div>
     </section>
 
     <section class="page-section" id="sobre">
@@ -3889,152 +3788,6 @@ document.getElementById("back-link").addEventListener("click", () => {
   window.location.hash = lastSection || "acervo";
 });
 
-/* ============ Comparar dois livros ============ */
-const compareA = document.getElementById("compare-a");
-const compareB = document.getElementById("compare-b");
-const compareGrid = document.getElementById("compare-grid");
-
-function buildCompareSelects() {
-  const list = [...books].sort((a, b) =>
-    (a.title || "").localeCompare(b.title || "", "pt-BR"));
-
-  function fill(sel) {
-    const prev = sel.value;
-    sel.innerHTML = "";
-    const ph = document.createElement("option");
-    ph.value = "";
-    ph.textContent = "— Escolher livro —";
-    sel.appendChild(ph);
-    list.forEach((b, i) => {
-      const o = document.createElement("option");
-      o.value = String(i);
-      o.textContent = b.title + (b.author ? " — " + b.author : "");
-      sel.appendChild(o);
-    });
-    if (prev !== "" && list[Number(prev)]) sel.value = prev;
-  }
-  fill(compareA);
-  fill(compareB);
-
-  const withReviews = list.filter(b => getReviewText(b));
-  if (compareA.value === "") {
-    const i = list.indexOf(withReviews[0]);
-    if (i !== -1) compareA.value = String(i);
-    else if (list.length) compareA.value = "0";
-  }
-  if (compareB.value === "" || compareB.value === compareA.value) {
-    const current = list[Number(compareA.value)];
-    const alt = withReviews.find(b => b !== current) ||
-      list.find(b => b !== current);
-    const i = list.indexOf(alt);
-    if (i !== -1) compareB.value = String(i);
-  }
-}
-
-function compareColumn(book) {
-  const col = document.createElement("div");
-  col.className = "compare-col";
-  if (!book) {
-    const p = document.createElement("p");
-    p.className = "empty";
-    p.style.gridColumn = "auto";
-    p.textContent = "Escolha um livro acima.";
-    col.appendChild(p);
-    return col;
-  }
-
-  const cover = document.createElement("div");
-  cover.className = "compare-cover";
-  if (book.cover) {
-    const img = makeCoverImg(book, { sizes: "120px", eager: true });
-    img.addEventListener("error", () => {
-      cover.innerHTML = "";
-      cover.appendChild(makeCoverFallback(book.title));
-    });
-    cover.appendChild(img);
-  } else {
-    cover.appendChild(makeCoverFallback(book.title));
-  }
-  col.appendChild(cover);
-
-  const h3 = document.createElement("h3");
-  h3.className = "compare-title";
-  h3.textContent = book.title || "";
-  col.appendChild(h3);
-
-  if (book.author) {
-    const a = document.createElement("p");
-    a.className = "compare-author";
-    a.textContent = book.author;
-    col.appendChild(a);
-  }
-
-  const fields = [
-    ["Área / ano", [book.category, book.year].filter(Boolean).join(" · ")],
-    ["Situação", book.status || ""],
-    ["Série", book.series ? book.series + (book.volume ? " · vol. " + book.volume : "") : ""],
-    ["Tags", getBookTags(book).join(", ")],
-    ["Edição", [
-      book.publisher && ((book.city ? book.city + ": " : "") + book.publisher),
-      book.pages && book.pages + " p.",
-      book.isbn && "ISBN " + book.isbn
-    ].filter(Boolean).join(" · ")],
-    ["Leitura", book.readDate || ""]
-  ];
-  fields.forEach(([label, value]) => {
-    if (!value) return;
-    const f = document.createElement("div");
-    f.className = "cf";
-    const l = document.createElement("span");
-    l.className = "meta-caps";
-    l.textContent = label;
-    const v = document.createElement("span");
-    v.className = "cf-value";
-    v.textContent = value;
-    f.append(l, v);
-    col.appendChild(f);
-  });
-
-  const review = getReviewText(book);
-  if (review) {
-    const r = document.createElement("div");
-    r.className = "compare-review";
-    r.textContent = review;
-    col.appendChild(r);
-  }
-  const q = (book.quote || "").trim();
-  if (q) {
-    const blockquote = document.createElement("blockquote");
-    blockquote.className = "note-quote";
-    blockquote.textContent = "\u201C" + q + "\u201D";
-    col.appendChild(blockquote);
-  }
-  return col;
-}
-
-function renderCompare() {
-  const a = books[Number(compareA.value)] || null;
-  const b = books[Number(compareB.value)] || null;
-  compareGrid.innerHTML = "";
-  compareGrid.append(compareColumn(a), compareColumn(b));
-}
-
-function openCompare() {
-  if (currentSection !== "comparar") lastSection = currentSection;
-  buildCompareSelects();
-  showSection("comparar");
-  renderCompare();
-  scrollToContent();
-}
-
-compareA.addEventListener("change", renderCompare);
-compareB.addEventListener("change", renderCompare);
-document.getElementById("compare-open-btn").addEventListener("click", openCompare);
-document.getElementById("compare-back").addEventListener("click", () => {
-  showSection(lastSection && lastSection !== "comparar" ? lastSection : "acervo");
-  scrollToContent();
-});
-
 const timelineEl = document.getElementById("timeline");
 const chronoCount = document.getElementById("chrono-count");
 
@@ -4999,10 +4752,6 @@ function buildPaletteActions() {
         closePalette();
         openAppearance(document.getElementById("theme-toggle"));
       }
-    },
-    {
-      label: "Comparar dois livros",
-      run: () => { closePalette(); openCompare(); }
     },
     {
       label: "Exportar acervo filtrado (CSV)",
