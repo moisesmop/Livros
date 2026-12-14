@@ -17,7 +17,37 @@
 <meta name="theme-color" content="#f5f0e6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" as="style">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<script>
+/* Pré-carrega os arquivos woff2 da Fraunces (fonte mais pesada, usada no hero) */
+(function () {
+  try {
+    var cssUrl = "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap";
+    fetch(cssUrl).then(function (r) { return r.ok ? r.text() : ""; }).then(function (css) {
+      if (!css) return;
+      var blocks = css.match(/@font-face\s*{[^}]*}/g) || [];
+      var seen = {}, added = 0;
+      blocks.forEach(function (blk) {
+        if (added >= 3) return;
+        if (!/Fraunces/i.test(blk)) return;
+        if (!/U\+0000-00FF/i.test(blk)) return; /* apenas subset latino */
+        var m = blk.match(/url\((https:[^)]+?\.woff2)\)/);
+        if (!m || seen[m[1]]) return;
+        seen[m[1]] = 1;
+        var l = document.createElement("link");
+        l.rel = "preload";
+        l.as = "font";
+        l.type = "font/woff2";
+        l.crossOrigin = "anonymous";
+        l.href = m[1];
+        document.head.appendChild(l);
+        added++;
+      });
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -133,6 +163,25 @@ body.night .paper-grain { opacity: 0.07; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* ---- Skip to content ---- */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 200;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  padding: 10px 16px;
+  border-radius: 3px;
+  font: 600 12px var(--font-ui);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transform: translateY(-220%);
+  transition: transform 0.15s ease;
+}
+.skip-link:focus { transform: translateY(0); }
+#conteudo:focus { outline: none; }
 
 .masthead { padding: 0; }
 .masthead-bar { padding-top: 20px; }
@@ -261,6 +310,22 @@ body.night .paper-grain { opacity: 0.07; }
 .icon-sun { opacity: 0; }
 body.night .icon-sun { opacity: 1; }
 body.night .icon-moon { opacity: 0; }
+
+.palette-trigger {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 3px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.palette-trigger:hover { color: var(--accent); border-color: var(--accent); }
+.palette-trigger svg { width: 15px; height: 15px; }
 
 .hero-stage {
   position: relative;
@@ -574,6 +639,10 @@ h2 {
   margin: 0 0 8px;
 }
 .facet-options { display: grid; gap: 2px; }
+.facet-options.scroll-y {
+  max-height: 240px;
+  overflow-y: auto;
+}
 .facet-option {
   display: flex;
   align-items: center;
@@ -699,6 +768,60 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 .segmented button.active {
   background: var(--accent);
   color: var(--accent-contrast);
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 500 11px var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+.toolbar-btn:hover { color: var(--accent); border-color: var(--accent); }
+.toolbar-btn svg { width: 14px; height: 14px; }
+
+.export-menu { position: relative; }
+.export-menu summary { list-style: none; }
+.export-menu summary::-webkit-details-marker { display: none; }
+.export-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  min-width: 210px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  box-shadow: var(--shadow-lift);
+  padding: 6px;
+  display: grid;
+  gap: 2px;
+}
+.export-opt {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  padding: 7px 10px;
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  font: 500 13px var(--font-ui);
+  color: var(--ink);
+  cursor: pointer;
+}
+.export-opt:hover { background: var(--accent-soft); color: var(--accent); }
+.export-hint {
+  font: 400 11px var(--font-ui);
+  color: var(--muted);
+  margin: 4px 2px 0;
+  line-height: 1.5;
 }
 
 .book-grid {
@@ -950,6 +1073,28 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   padding-bottom: 16px;
   border-bottom: 1px solid var(--line);
 }
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+.tag-chip {
+  font: 500 11px var(--font-ui);
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.tag-chip:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
 .detail-review {
   margin-top: 16px;
   font-size: 16.5px;
@@ -970,6 +1115,11 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   border-top: 1px solid var(--line);
 }
 .detail-more .meta-caps { display: block; margin-bottom: 10px; }
+.rec-why {
+  font: 400 12px var(--font-ui);
+  color: var(--muted);
+  margin-top: 2px;
+}
 
 .text-link {
   display: inline-block;
@@ -1115,7 +1265,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   display: grid;
   gap: 5px;
 }
-.index-works li { display: flex; align-items: baseline; gap: 10px; }
+.index-works li { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .index-works button {
   background: none;
   border: 0;
@@ -1268,6 +1418,235 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   text-align: right;
   color: var(--ink);
   font-weight: 500;
+}
+
+/* ---- Heatmap de leituras ---- */
+.heatmap {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  max-width: 640px;
+}
+.heatmap-title {
+  font: 600 10.5px var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.heatmap-row {
+  display: grid;
+  grid-template-columns: 40px repeat(12, minmax(0, 1fr));
+  gap: 4px;
+  align-items: center;
+  margin-top: 4px;
+}
+.heatmap-months {
+  margin-top: 10px;
+  font: 500 9px var(--font-ui);
+  color: var(--muted);
+  text-align: center;
+}
+.heatmap-year {
+  font: 500 11px var(--font-ui);
+  color: var(--muted);
+  text-align: left;
+}
+.heatmap-cell {
+  display: block;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.heatmap-cell.hm-1 { background: var(--accent); opacity: 0.3; }
+.heatmap-cell.hm-2 { background: var(--accent); opacity: 0.52; }
+.heatmap-cell.hm-3 { background: var(--accent); opacity: 0.74; }
+.heatmap-cell.hm-4 { background: var(--accent); }
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+  font: 400 10px var(--font-ui);
+  color: var(--muted);
+}
+.heatmap-legend .heatmap-cell { width: 10px; height: 10px; }
+
+/* ---- Comparar livros ---- */
+.compare-pickers {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.compare-pickers select.input { flex: 1; min-width: 200px; }
+.compare-vs {
+  font: 600 11px var(--font-ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.compare-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+@media (min-width: 720px) {
+  .compare-grid { grid-template-columns: 1fr 1fr; }
+}
+.compare-col {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.compare-cover {
+  width: 120px;
+  aspect-ratio: 2 / 3;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.compare-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.compare-cover .cover-fallback {
+  padding: 8px;
+  font-size: 11px;
+  border-left-width: 3px;
+}
+.compare-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.3;
+  margin: 0;
+}
+.compare-author {
+  font-style: italic;
+  color: var(--muted);
+  margin: 0;
+  font-size: 14px;
+}
+.cf { display: grid; gap: 2px; }
+.cf .meta-caps { color: var(--muted); }
+.cf-value { font: 400 13.5px var(--font-ui); }
+.compare-review {
+  font-size: 14.5px;
+  line-height: 1.7;
+  white-space: pre-line;
+  border-top: 1px dashed var(--line);
+  padding-top: 10px;
+}
+.compare-col .note-quote { margin-top: 0; }
+
+/* ---- Command palette ---- */
+body.palette-open { overflow: hidden; }
+.palette-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(20, 15, 10, 0.45);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 16px 16px;
+}
+.palette {
+  width: 100%;
+  max-width: 560px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+.palette-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.palette-input-row svg { width: 16px; height: 16px; color: var(--muted); flex-shrink: 0; }
+#palette-input {
+  flex: 1;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 400 15px var(--font-ui);
+  outline: none;
+  min-width: 0;
+}
+#palette-input::placeholder { color: var(--muted); }
+.palette kbd {
+  font: 600 10px var(--font-ui);
+  color: var(--muted);
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  padding: 2px 6px;
+  text-transform: uppercase;
+}
+.palette-results {
+  max-height: 46vh;
+  overflow-y: auto;
+  padding: 6px;
+}
+.palette-group {
+  font: 600 10px var(--font-ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 8px 10px 4px;
+}
+.palette-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  background: none;
+  border-radius: 4px;
+  font: 400 14px var(--font-ui);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.palette-item .pi-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.palette-item .pi-hint {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 45%;
+  flex-shrink: 0;
+}
+.palette-item.active { background: var(--accent-soft); color: var(--accent); }
+.palette-item.active .pi-hint { color: var(--accent); }
+.palette-empty {
+  padding: 18px;
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
+  font-size: 14px;
+  margin: 0;
+}
+.palette-foot {
+  border-top: 1px solid var(--line);
+  padding: 8px 14px;
+  font: 500 10px var(--font-ui);
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 
 .corridor-band {
@@ -1499,6 +1878,8 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   .input,
   .segmented,
   .filters-toggle,
+  .toolbar-btn,
+  .export-pop,
   .admin-picker,
   .admin-editing,
   .corridor-band {
@@ -1516,6 +1897,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   .note-card,
   .pull-quote,
   .timeline-card,
+  .export-pop,
   .admin-picker,
   .admin-editing {
     box-shadow: var(--glass-shadow);
@@ -1540,9 +1922,59 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ---- Print stylesheet: ficha de livro limpa ---- */
+@media print {
+  @page { margin: 1.5cm; }
+  body {
+    background: #fff !important;
+    color: #000;
+    font-size: 11.5pt;
+  }
+  .bg-detail, .paper-grain, .scroll-progress, .navbar, .masthead,
+  .back-top, .site-footer, .palette-overlay, .skip-link, .back-link,
+  .detail-links, .toolbar, .facet-panel, .filters-toggle, .export-menu,
+  .theme-toggle, .palette-trigger, .pull-quote-refresh, .segmented {
+    display: none !important;
+  }
+  .page-section { display: none !important; }
+  .page-section.active { display: block !important; }
+  .wrap { max-width: none; padding: 0; }
+  .cover, .detail-cover, .list-row, .note-card, .timeline-card { box-shadow: none !important; }
+  .detail-cover { max-width: 150px; }
+  .detail-title { font-size: 20pt; }
+  .detail-review { font-size: 11.5pt; max-width: none; }
+  .book-card, .list-row, .timeline-card, .note-card { break-inside: avoid; }
+  .book-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .tag-chip { border-color: #bbb; color: #333; background: none; }
+  .status, .meta-caps { color: #444; }
+  .status, .cat-chart-fill, .heatmap-cell, .detail-cover img {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  a[href] { text-decoration: none; color: inherit; }
+}
 </style>
 </head>
 <body>
+
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<script>
+/* Tema antecipado: respeita preferência salva ou usa prefers-color-scheme como fallback */
+(function () {
+  var stored = null;
+  try { stored = localStorage.getItem("biblioteca-night"); } catch (e) {}
+  var dark = stored === "1" ||
+    (stored === null && window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches);
+  if (dark) {
+    document.body.classList.add("night");
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", "#141111");
+  }
+})();
+</script>
 
 <div class="bg-detail" id="bg-detail" aria-hidden="true" hidden></div>
 <div class="paper-grain" aria-hidden="true"></div>
@@ -1560,6 +1992,11 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
       <a href="#sobre" class="nav-link" data-section="sobre">Sobre</a>
       <a href="#admin" class="nav-link" data-section="admin">Admin</a>
     </nav>
+    <button type="button" class="palette-trigger palette-trigger--sticky" aria-label="Busca rápida (Ctrl+K)" title="Busca rápida (Ctrl+K)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+      </svg>
+    </button>
     <button type="button" class="theme-toggle theme-toggle--sticky" aria-label="Alternar tema claro e escuro">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
@@ -1606,6 +2043,11 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
         <a href="#sobre" class="nav-link" data-section="sobre">Sobre</a>
         <a href="#admin" class="nav-link" data-section="admin">Admin</a>
       </nav>
+      <button type="button" class="palette-trigger" id="palette-trigger" aria-label="Busca rápida (Ctrl+K)" title="Busca rápida (Ctrl+K)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+        </svg>
+      </button>
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro e escuro">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
@@ -1620,7 +2062,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
 </header>
 
 <div class="wrap">
-  <main>
+  <main id="conteudo" tabindex="-1">
 
     <section class="page-section active" id="acervo">
       <div class="section-head">
@@ -1649,6 +2091,10 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
             <div class="facet-title">Situação</div>
             <div class="facet-options" id="facet-statuses"></div>
           </div>
+          <div class="facet-group" id="facet-tags-group">
+            <div class="facet-title">Tags</div>
+            <div class="facet-options scroll-y" id="facet-tags"></div>
+          </div>
           <button type="button" class="text-link facet-clear" id="facet-clear" hidden>Limpar filtros</button>
         </aside>
 
@@ -1667,6 +2113,26 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
               </svg>
               <span>Filtros</span>
               <span class="ft-badge" id="ft-badge" hidden></span>
+            </button>
+            <details class="export-menu" id="export-menu">
+              <summary class="toolbar-btn" aria-haspopup="true" aria-label="Exportar acervo filtrado">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/>
+                </svg>
+                <span>Exportar</span>
+              </summary>
+              <div class="export-pop">
+                <button type="button" class="export-opt" data-export="csv">CSV — planilha</button>
+                <button type="button" class="export-opt" data-export="json">JSON — dados</button>
+                <p class="export-hint">Exporta os livros com os filtros e a ordenação atuais.</p>
+              </div>
+            </details>
+            <button type="button" class="toolbar-btn" id="compare-open-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="7" height="16" rx="1"/>
+                <rect x="14" y="4" width="7" height="16" rx="1"/>
+              </svg>
+              <span>Comparar</span>
             </button>
             <div class="segmented" role="group" aria-label="Modo de visualização">
               <button type="button" class="view-btn" data-view="grid">Grade</button>
@@ -1727,6 +2193,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
           <h2 class="detail-title" id="detail-title"></h2>
           <button type="button" class="detail-author" id="detail-author"></button>
           <div class="detail-meta" id="detail-meta"></div>
+          <div class="detail-tags" id="detail-tags" hidden></div>
           <blockquote class="note-quote" id="detail-quote" hidden></blockquote>
           <div class="detail-review" id="detail-review"></div>
           <div class="detail-links" id="detail-links"></div>
@@ -1734,8 +2201,38 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
             <p class="meta-caps meta-caps--accent">Outros títulos do mesmo autor</p>
             <ul class="index-works" id="detail-works"></ul>
           </div>
+          <div class="detail-more" id="detail-series" hidden>
+            <p class="meta-caps meta-caps--accent" id="detail-series-label"></p>
+            <ul class="index-works" id="detail-series-list"></ul>
+          </div>
+          <div class="detail-more" id="detail-recs" hidden>
+            <p class="meta-caps meta-caps--accent" id="detail-recs-label"></p>
+            <ul class="index-works" id="detail-recs-list"></ul>
+          </div>
         </div>
       </div>
+    </section>
+
+    <section class="page-section" id="comparar" aria-labelledby="compare-title">
+      <button type="button" class="back-link" id="compare-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5m7-7-7 7 7 7"/>
+        </svg>
+        Voltar
+      </button>
+      <div class="section-head">
+        <h2 id="compare-title">Comparar livros</h2>
+        <span class="count">duas colunas</span>
+      </div>
+      <p class="section-intro">
+        Escolha dois títulos para ver ficha, review e citação lado a lado.
+      </p>
+      <div class="compare-pickers">
+        <select class="input" id="compare-a" aria-label="Primeiro livro"></select>
+        <span class="compare-vs">vs</span>
+        <select class="input" id="compare-b" aria-label="Segundo livro"></select>
+      </div>
+      <div class="compare-grid" id="compare-grid"></div>
     </section>
 
     <section class="page-section" id="sobre">
@@ -1754,6 +2251,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
           </p>
           <div class="stats" id="about-stats"></div>
           <div class="cat-chart" id="cat-chart" hidden></div>
+          <div class="heatmap" id="heatmap" hidden></div>
         </div>
       </div>
 
@@ -1804,6 +2302,11 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
             <option>A ler</option>
             <option>Em pausa</option>
           </select>
+        </div>
+        <input class="input" id="f-tags" placeholder="Tags separadas por vírgula (ex.: marxismo, filosofia política, século XIX)">
+        <div class="admin-row">
+          <input class="input" id="f-series" placeholder="Série (ex.: O Capital)">
+          <input class="input" id="f-volume" placeholder="Volume na série (ex.: 2)">
         </div>
         <input class="input" id="f-cover" placeholder="Link da capa (https://…)">
         <input class="input" id="f-pdf" type="url" placeholder="Link compartilhado do PDF no Dropbox (https://…)">
@@ -1880,6 +2383,25 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
     <path d="M12 19V5m-7 7 7-7 7 7"/>
   </svg>
 </button>
+
+<div class="palette-overlay" id="palette-overlay" hidden>
+  <div class="palette" role="dialog" aria-modal="true" aria-label="Busca rápida">
+    <div class="palette-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+      </svg>
+      <input id="palette-input" type="text" placeholder="Buscar livros, seções e ações…" aria-label="Buscar no site" autocomplete="off" spellcheck="false">
+      <kbd>esc</kbd>
+    </div>
+    <div class="palette-results" id="palette-results" role="listbox" aria-label="Resultados"></div>
+    <div class="palette-foot">
+      <span>↑↓ navegar</span>
+      <span>↵ abrir</span>
+      <span>esc fechar</span>
+      <span style="margin-left:auto">Ctrl/⌘ + K</span>
+    </div>
+  </div>
+</div>
 
 <script src="books.js"></script>
 <script>
@@ -2023,6 +2545,151 @@ function makeCoverFallback(title) {
   return el;
 }
 
+/* ============ Tags ============ */
+function getBookTags(book) {
+  if (!book) return [];
+  const raw = book.tags;
+  if (Array.isArray(raw)) return raw.map(t => String(t).trim()).filter(Boolean);
+  if (typeof raw === "string") {
+    return raw.split(/[,;]+/).map(t => t.trim()).filter(Boolean);
+  }
+  return [];
+}
+
+/* ============ Séries ============ */
+function seriesKey(s) {
+  return (s || "").trim().toLowerCase();
+}
+
+function getSeriesGroup(book) {
+  const k = seriesKey(book && book.series);
+  if (!k) return [];
+  return books
+    .filter(b => seriesKey(b.series) === k)
+    .sort((a, b) => {
+      const va = parseFloat(a.volume), vb = parseFloat(b.volume);
+      const na = isNaN(va), nb = isNaN(vb);
+      if (na && nb) {
+        return ((Number(a.year) || 0) - (Number(b.year) || 0)) ||
+          (a.title || "").localeCompare(b.title || "", "pt-BR");
+      }
+      if (na) return 1;
+      if (nb) return -1;
+      return va - vb;
+    });
+}
+
+/* ============ Recomendações cruzadas ============ */
+function recommendBooks(book, limit = 4) {
+  const ownSet = new Set(getBookTags(book).map(t => t.toLowerCase()));
+  const scored = [];
+  books.forEach(b => {
+    if (b === book) return;
+    const shared = getBookTags(b).filter(t => ownSet.has(t.toLowerCase()));
+    let score = shared.length * 3;
+    if (book.category && b.category &&
+        book.category.trim().toLowerCase() === b.category.trim().toLowerCase()) score += 1;
+    if (book.author && b.author &&
+        book.author.trim().toLowerCase() === b.author.trim().toLowerCase()) score += 2;
+    if (score >= 3) scored.push({ b, score, shared });
+  });
+  scored.sort((x, y) =>
+    y.score - x.score || (x.b.title || "").localeCompare(y.b.title || "", "pt-BR"));
+  const result = scored.slice(0, limit).map(x => ({ b: x.b, shared: x.shared }));
+  if (result.length < limit) {
+    const chosen = new Set(result.map(r => r.b));
+    books.forEach(b => {
+      if (result.length >= limit) return;
+      if (b === book || chosen.has(b)) return;
+      if (book.category && b.category &&
+          book.category.trim().toLowerCase() === b.category.trim().toLowerCase()) {
+        result.push({ b, shared: [] });
+        chosen.add(b);
+      }
+    });
+  }
+  return result;
+}
+
+/* ============ Heatmap: parser de data de leitura ============ */
+const MONTHS_PT = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+function parseReadMonth(rawInput) {
+  const raw = String(rawInput || "").toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  if (!raw) return null;
+
+  let m = raw.match(/(\d{4})-(\d{1,2})(?:-\d{1,2})?/);   /* 2024-03 / 2024-03-15 */
+  if (m) {
+    const mo = Number(m[2]);
+    if (mo >= 1 && mo <= 12) return { y: Number(m[1]), mo: mo - 1 };
+  }
+
+  m = raw.match(/(\d{1,2})\/(\d{2,4})/);                 /* 03/2024, 3/24 */
+  if (m) {
+    let y = Number(m[2]);
+    if (y < 100) y += 2000;
+    const mo = Number(m[1]);
+    if (mo >= 1 && mo <= 12) return { y, mo: mo - 1 };
+  }
+
+  m = raw.match(/([a-z]{3,9})[^0-9a-z]*(\d{2,4})/);      /* mar/2024, marco 2024 */
+  if (m) {
+    const idx = MONTHS_PT.indexOf(m[1].slice(0, 3));
+    if (idx !== -1) {
+      let y = Number(m[2]);
+      if (y < 100) y += 2000;
+      return { y, mo: idx };
+    }
+  }
+  return null;
+}
+
+/* ============ Capas: srcset + sizes ============ */
+function coverSrcSet(url) {
+  if (!url) return "";
+  const parts = [];
+  const seen = new Set();
+  const add = (w, u) => {
+    if (!u || seen.has(u)) return;
+    seen.add(u);
+    parts.push(u + " " + w + "w");
+  };
+
+  /* Open Library: variantes -S / -M / -L */
+  const ol = url.match(/^(https?:\/\/covers\.openlibrary\.org\/.+?)-(S|M|L)\.(jpg|jpeg|png)$/i);
+  if (ol) {
+    const base = ol[1], ext = ol[3];
+    add(180, base + "-S." + ext);
+    add(430, base + "-M." + ext);
+    add(1000, base + "-L." + ext);
+    return parts.join(", ");
+  }
+
+  /* Google Books: varia o zoom quando existir */
+  if (/books\.google\./i.test(url) || /gbs_api/.test(url)) {
+    if (/zoom=\d+/.test(url)) {
+      add(300, url.replace(/zoom=\d+/, "zoom=1"));
+      add(600, url.replace(/zoom=\d+/, "zoom=2"));
+    }
+  }
+
+  add(600, url);
+  return parts.join(", ");
+}
+
+function makeCoverImg(book, opts) {
+  const img = new Image();
+  const set = coverSrcSet(book.cover);
+  if (set) img.srcset = set;
+  if (opts && opts.sizes) img.sizes = opts.sizes;
+  img.src = book.cover;
+  img.alt = "Capa de " + (book.title || "");
+  img.loading = (opts && opts.eager) ? "eager" : "lazy";
+  img.decoding = "async";
+  return img;
+}
+
 function copyToClipboard(text, btn) {
   const original = btn.textContent;
   function done() {
@@ -2106,6 +2773,37 @@ function buildAbntButton(book) {
   return btn;
 }
 
+/* ============ Dados estruturados (schema.org/Book) ============ */
+const BOOK_SCHEMA_ID = "book-ld-json";
+
+function setBookSchema(book) {
+  let el = document.getElementById(BOOK_SCHEMA_ID);
+  if (!book) {
+    if (el) el.remove();
+    return;
+  }
+  if (!el) {
+    el = document.createElement("script");
+    el.type = "application/ld+json";
+    el.id = BOOK_SCHEMA_ID;
+    document.head.appendChild(el);
+  }
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    name: book.title || "",
+    author: book.author ? { "@type": "Person", name: book.author } : undefined,
+    isbn: book.isbn || undefined,
+    genre: book.category || undefined,
+    numberOfPages: book.pages ? (Number(book.pages) || undefined) : undefined,
+    datePublished: book.year ? String(book.year) : undefined,
+    publisher: book.publisher ? { "@type": "Organization", name: book.publisher } : undefined,
+    inLanguage: "pt-BR",
+    url: "https://moisesmop.github.io/Livros/#livro=" + book.slug
+  };
+  el.textContent = JSON.stringify(data);
+}
+
 const navLinks = document.querySelectorAll(".nav-link");
 const pageSections = document.querySelectorAll(".page-section");
 const validSections = ["acervo", "cronologia", "autores", "resenhas", "sobre", "admin"];
@@ -2123,6 +2821,7 @@ function showSection(sectionId) {
   pageSections.forEach(section => {
     section.classList.toggle("active", section.id === sectionId);
   });
+  if (sectionId !== "livro") setBookSchema(null);
 }
 
 function scrollToContent() {
@@ -2141,6 +2840,7 @@ function applyRoute(scroll) {
     if (currentSection !== "livro") lastSection = currentSection;
     showSection("livro");
     document.title = book ? book.title + " — Biblioteca" : "Obra não encontrada — Biblioteca";
+    setBookSchema(book || null);
     if (scroll) scrollToContent();
     return;
   }
@@ -2249,12 +2949,16 @@ if (backTop) {
 const facetPanel = document.getElementById("facet-panel");
 const facetAreasEl = document.getElementById("facet-areas");
 const facetStatusesEl = document.getElementById("facet-statuses");
+const facetTagsEl = document.getElementById("facet-tags");
+const facetTagsGroup = document.getElementById("facet-tags-group");
 const facetClear = document.getElementById("facet-clear");
 const filtersToggle = document.getElementById("filters-toggle");
 const ftBadge = document.getElementById("ft-badge");
 
 const selectedAreas = new Set();
 const selectedStatuses = new Set();
+const selectedTags = new Set(); /* guarda chaves em minúsculas */
+const tagLabels = new Map();    /* chave minúscula -> rótulo original */
 
 const areaValues = [...new Set(books.map(b => b.category).filter(Boolean))]
   .sort((a, b) => a.localeCompare(b, "pt-BR"));
@@ -2286,6 +2990,8 @@ function matchesSearch(book, q) {
     (book.author || "") + " " +
     (book.category || "") + " " +
     (book.status || "") + " " +
+    (book.series || "") + " " +
+    getBookTags(book).join(" ") + " " +
     (book.review || "") + " " +
     (book.fullReview || "")
   ).toLowerCase();
@@ -2295,10 +3001,12 @@ function matchesSearch(book, q) {
 function passesFacets(book) {
   const areaOk = !selectedAreas.size || selectedAreas.has(book.category || "");
   const statusOk = !selectedStatuses.size || selectedStatuses.has(book.status || "");
-  return areaOk && statusOk;
+  const tagsOk = !selectedTags.size ||
+    getBookTags(book).some(t => selectedTags.has(t.toLowerCase()));
+  return areaOk && statusOk && tagsOk;
 }
 
-function renderFacetGroup(container, values, selectedSet, counts) {
+function renderFacetGroup(container, values, selectedSet, counts, labelFn) {
   container.innerHTML = "";
   values.forEach(value => {
     const n = counts[value] || 0;
@@ -2319,7 +3027,7 @@ function renderFacetGroup(container, values, selectedSet, counts) {
 
     const label = document.createElement("span");
     label.className = "facet-label";
-    label.textContent = facetLabel(value, container);
+    label.textContent = labelFn ? labelFn(value) : facetLabel(value, container);
 
     const nEl = document.createElement("span");
     nEl.className = "facet-n";
@@ -2337,25 +3045,46 @@ function renderFacetGroup(container, values, selectedSet, counts) {
 
 function renderFacets() {
   const q = getQuery();
+  const base = books.filter(b => matchesSearch(b, q));
+  const passArea = b => !selectedAreas.size || selectedAreas.has(b.category || "");
+  const passStatus = b => !selectedStatuses.size || selectedStatuses.has(b.status || "");
+  const passTags = b => !selectedTags.size ||
+    getBookTags(b).some(t => selectedTags.has(t.toLowerCase()));
+
   const areaCounts = {};
   const statusCounts = {};
+  const tagCounts = {};
 
-  books.forEach(book => {
-    if (!matchesSearch(book, q)) return;
-    if (!selectedStatuses.size || selectedStatuses.has(book.status || "")) {
+  base.forEach(book => {
+    if (passStatus(book) && passTags(book)) {
       const c = book.category || "";
       areaCounts[c] = (areaCounts[c] || 0) + 1;
     }
-    if (!selectedAreas.size || selectedAreas.has(book.category || "")) {
+    if (passArea(book) && passTags(book)) {
       const s = book.status || "";
       statusCounts[s] = (statusCounts[s] || 0) + 1;
     }
+    if (passArea(book) && passStatus(book)) {
+      getBookTags(book).forEach(t => {
+        const k = t.toLowerCase();
+        if (!tagLabels.has(k)) tagLabels.set(k, t);
+        tagCounts[k] = (tagCounts[k] || 0) + 1;
+      });
+    }
   });
+
+  const allTagKeys = new Set();
+  books.forEach(b => getBookTags(b).forEach(t => allTagKeys.add(t.toLowerCase())));
+  const tagValues = [...allTagKeys].sort((a, b) =>
+    ((tagCounts[b] || 0) - (tagCounts[a] || 0)) || a.localeCompare(b, "pt-BR"));
 
   renderFacetGroup(facetAreasEl, areaValues, selectedAreas, areaCounts);
   renderFacetGroup(facetStatusesEl, statusValues, selectedStatuses, statusCounts);
+  facetTagsGroup.hidden = tagValues.length === 0;
+  renderFacetGroup(facetTagsEl, tagValues, selectedTags, tagCounts,
+    k => tagLabels.get(k) || k);
 
-  const active = selectedAreas.size + selectedStatuses.size;
+  const active = selectedAreas.size + selectedStatuses.size + selectedTags.size;
   facetClear.hidden = active === 0;
   ftBadge.hidden = active === 0;
   if (active) ftBadge.textContent = active;
@@ -2364,6 +3093,7 @@ function renderFacets() {
 facetClear.addEventListener("click", () => {
   selectedAreas.clear();
   selectedStatuses.clear();
+  selectedTags.clear();
   renderCatalog();
 });
 
@@ -2372,11 +3102,24 @@ filtersToggle.addEventListener("click", () => {
   filtersToggle.setAttribute("aria-expanded", String(open));
 });
 
+function filterByTag(tag) {
+  selectedAreas.clear();
+  selectedStatuses.clear();
+  selectedTags.clear();
+  selectedTags.add(String(tag).toLowerCase());
+  showSection("acervo");
+  history.replaceState(null, "", "#acervo");
+  renderCatalog();
+  scrollToContent();
+}
+
 const grid = document.getElementById("grid");
 const bookList = document.getElementById("book-list");
 const count = document.getElementById("count");
 const acervoSummary = document.getElementById("acervo-summary");
 const sort = document.getElementById("sort");
+
+let lastFiltered = [];
 
 function sortFiltered(list) {
   const mode = sort.value;
@@ -2430,11 +3173,9 @@ function buildBookCard(book) {
   const cover = document.createElement("div");
   cover.className = "cover";
   if (book.cover) {
-    const img = new Image();
-    img.src = book.cover;
-    img.alt = "Capa de " + book.title;
-    img.loading = "lazy";
-    img.decoding = "async";
+    const img = makeCoverImg(book, {
+      sizes: "(max-width: 600px) 45vw, (max-width: 959px) 30vw, 200px"
+    });
     img.addEventListener("error", () => {
       cover.innerHTML = "";
       cover.appendChild(makeCoverFallback(book.title));
@@ -2479,11 +3220,7 @@ function buildListRow(book) {
   const cover = document.createElement("span");
   cover.className = "list-cover";
   if (book.cover) {
-    const img = new Image();
-    img.src = book.cover;
-    img.alt = "Capa de " + book.title;
-    img.loading = "lazy";
-    img.decoding = "async";
+    const img = makeCoverImg(book, { sizes: "62px" });
     img.addEventListener("error", () => {
       cover.innerHTML = "";
       cover.appendChild(makeCoverFallback(book.title));
@@ -2561,12 +3298,74 @@ function renderCatalog() {
     matchesSearch(b, getQuery()) && passesFacets(b)
   );
   sortFiltered(filtered);
+  lastFiltered = filtered;
 
   count.textContent = filtered.length + " " +
     plural(filtered.length, "título", "títulos");
   renderSummary(filtered);
   renderBooks(filtered);
 }
+
+/* ============ Exportar lista (CSV / JSON) ============ */
+function downloadBlob(filename, mime, content) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function csvCell(v) {
+  const s = v === undefined || v === null ? "" : String(v);
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+
+function exportStamp() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function exportCSV() {
+  const header = ["Título", "Autor", "Área", "Ano", "Situação", "Tags", "Série", "Volume",
+    "Editora", "Cidade", "Páginas", "ISBN", "Leitura", "Review", "Citação", "PDF"];
+  const lines = [header.map(csvCell).join(";")];
+  lastFiltered.forEach(b => {
+    lines.push([
+      b.title, b.author, b.category, b.year, b.status,
+      getBookTags(b).join("; "),
+      b.series, b.volume, b.publisher, b.city,
+      b.pages, b.isbn, b.readDate,
+      getReviewText(b), b.quote, b.pdf
+    ].map(csvCell).join(";"));
+  });
+  downloadBlob("biblioteca-" + exportStamp() + ".csv",
+    "text/csv;charset=utf-8", "\uFEFF" + lines.join("\r\n"));
+}
+
+function exportJSON() {
+  const data = lastFiltered.map(b => {
+    const copy = Object.assign({}, b);
+    delete copy.slug;
+    return copy;
+  });
+  downloadBlob("biblioteca-" + exportStamp() + ".json",
+    "application/json;charset=utf-8", JSON.stringify(data, null, 2));
+}
+
+const exportMenu = document.getElementById("export-menu");
+exportMenu.querySelectorAll(".export-opt").forEach(btn => {
+  btn.addEventListener("click", () => {
+    exportMenu.open = false;
+    if (btn.dataset.export === "csv") exportCSV();
+    else exportJSON();
+  });
+});
+document.addEventListener("click", (e) => {
+  if (exportMenu.open && !exportMenu.contains(e.target)) exportMenu.open = false;
+});
 
 const viewBtns = document.querySelectorAll(".view-btn");
 
@@ -2586,11 +3385,18 @@ const detailCover = document.getElementById("detail-cover");
 const detailTitle = document.getElementById("detail-title");
 const detailAuthor = document.getElementById("detail-author");
 const detailMeta = document.getElementById("detail-meta");
+const detailTagsEl = document.getElementById("detail-tags");
 const detailQuote = document.getElementById("detail-quote");
 const detailReview = document.getElementById("detail-review");
 const detailLinks = document.getElementById("detail-links");
 const detailMore = document.getElementById("detail-more");
 const detailWorks = document.getElementById("detail-works");
+const detailSeriesBox = document.getElementById("detail-series");
+const detailSeriesLabel = document.getElementById("detail-series-label");
+const detailSeriesList = document.getElementById("detail-series-list");
+const detailRecsBox = document.getElementById("detail-recs");
+const detailRecsLabel = document.getElementById("detail-recs-label");
+const detailRecsList = document.getElementById("detail-recs-list");
 
 function goToAuthorEntry(author) {
   showSection("autores");
@@ -2613,6 +3419,14 @@ function renderBookDetail(book) {
   detailLinks.innerHTML = "";
   detailMore.hidden = true;
   detailWorks.innerHTML = "";
+  detailTagsEl.innerHTML = "";
+  detailTagsEl.hidden = true;
+  detailSeriesBox.hidden = true;
+  detailSeriesList.innerHTML = "";
+  detailSeriesLabel.textContent = "";
+  detailRecsBox.hidden = true;
+  detailRecsList.innerHTML = "";
+  detailRecsLabel.textContent = "";
 
   if (!book) {
     detailTitle.textContent = "Obra não encontrada";
@@ -2634,6 +3448,13 @@ function renderBookDetail(book) {
   cat.textContent = formatMeta(book) || "—";
   detailMeta.appendChild(cat);
 
+  if (book.series) {
+    const se = document.createElement("span");
+    se.className = "meta-caps meta-caps--accent";
+    se.textContent = book.series + (book.volume ? " · vol. " + book.volume : "");
+    detailMeta.appendChild(se);
+  }
+
   [
     book.edition && book.edition + " ed.",
     book.editionYear && "ed. " + book.editionYear,
@@ -2653,6 +3474,21 @@ function renderBookDetail(book) {
     st.className = statusClass(book.status);
     st.textContent = book.status;
     detailMeta.appendChild(st);
+  }
+
+  /* Tags clicáveis */
+  const tags = getBookTags(book);
+  if (tags.length) {
+    tags.forEach(t => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "tag-chip";
+      chip.textContent = "#" + t;
+      chip.title = "Filtrar o acervo pela tag “" + t + "”";
+      chip.addEventListener("click", () => filterByTag(t));
+      detailTagsEl.appendChild(chip);
+    });
+    detailTagsEl.hidden = false;
   }
 
   const quote = (book.quote || "").trim();
@@ -2699,10 +3535,66 @@ function renderBookDetail(book) {
     });
   }
 
+  /* Séries */
+  if (book.series) {
+    const siblings = getSeriesGroup(book);
+    if (siblings.length > 1) {
+      detailSeriesLabel.textContent =
+        "Série: " + book.series + " — " + siblings.length + " volumes";
+      siblings.forEach(sb => {
+        const li = document.createElement("li");
+        const volLabel = (sb.volume ? "vol. " + sb.volume + " — " : "") + sb.title;
+        if (sb === book) {
+          const cur = document.createElement("span");
+          cur.textContent = volLabel;
+          cur.style.color = "var(--accent)";
+          cur.style.fontWeight = "500";
+          li.appendChild(cur);
+        } else {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = volLabel;
+          btn.addEventListener("click", () => openBook(sb));
+          li.appendChild(btn);
+        }
+        const y = document.createElement("span");
+        y.className = "iw-year";
+        y.textContent = sb.year || "";
+        li.appendChild(y);
+        detailSeriesList.appendChild(li);
+      });
+      detailSeriesBox.hidden = false;
+    }
+  }
+
+  /* Recomendações cruzadas */
+  const recs = recommendBooks(book);
+  if (recs.length) {
+    detailRecsLabel.textContent =
+      "Se você leu “" + book.title + "”, leia também";
+    recs.forEach(({ b, shared }) => {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = b.title;
+      btn.addEventListener("click", () => openBook(b));
+      const y = document.createElement("span");
+      y.className = "iw-year";
+      y.textContent = b.year || "";
+      li.append(btn, y);
+      if (shared.length) {
+        const why = document.createElement("div");
+        why.className = "rec-why";
+        why.textContent = "Em comum: " + shared.slice(0, 3).join(", ");
+        li.appendChild(why);
+      }
+      detailRecsList.appendChild(li);
+    });
+    detailRecsBox.hidden = false;
+  }
+
   if (book.cover) {
-    const img = new Image();
-    img.src = book.cover;
-    img.alt = "Capa de " + book.title;
+    const img = makeCoverImg(book, { sizes: "210px", eager: true });
     img.addEventListener("error", () => {
       detailCover.innerHTML = "";
       detailCover.appendChild(makeCoverFallback(book.title));
@@ -2715,6 +3607,152 @@ function renderBookDetail(book) {
 
 document.getElementById("back-link").addEventListener("click", () => {
   window.location.hash = lastSection || "acervo";
+});
+
+/* ============ Comparar dois livros ============ */
+const compareA = document.getElementById("compare-a");
+const compareB = document.getElementById("compare-b");
+const compareGrid = document.getElementById("compare-grid");
+
+function buildCompareSelects() {
+  const list = [...books].sort((a, b) =>
+    (a.title || "").localeCompare(b.title || "", "pt-BR"));
+
+  function fill(sel) {
+    const prev = sel.value;
+    sel.innerHTML = "";
+    const ph = document.createElement("option");
+    ph.value = "";
+    ph.textContent = "— Escolher livro —";
+    sel.appendChild(ph);
+    list.forEach((b, i) => {
+      const o = document.createElement("option");
+      o.value = String(i);
+      o.textContent = b.title + (b.author ? " — " + b.author : "");
+      sel.appendChild(o);
+    });
+    if (prev !== "" && list[Number(prev)]) sel.value = prev;
+  }
+  fill(compareA);
+  fill(compareB);
+
+  const withReviews = list.filter(b => getReviewText(b));
+  if (compareA.value === "") {
+    const i = list.indexOf(withReviews[0]);
+    if (i !== -1) compareA.value = String(i);
+    else if (list.length) compareA.value = "0";
+  }
+  if (compareB.value === "" || compareB.value === compareA.value) {
+    const current = list[Number(compareA.value)];
+    const alt = withReviews.find(b => b !== current) ||
+      list.find(b => b !== current);
+    const i = list.indexOf(alt);
+    if (i !== -1) compareB.value = String(i);
+  }
+}
+
+function compareColumn(book) {
+  const col = document.createElement("div");
+  col.className = "compare-col";
+  if (!book) {
+    const p = document.createElement("p");
+    p.className = "empty";
+    p.style.gridColumn = "auto";
+    p.textContent = "Escolha um livro acima.";
+    col.appendChild(p);
+    return col;
+  }
+
+  const cover = document.createElement("div");
+  cover.className = "compare-cover";
+  if (book.cover) {
+    const img = makeCoverImg(book, { sizes: "120px", eager: true });
+    img.addEventListener("error", () => {
+      cover.innerHTML = "";
+      cover.appendChild(makeCoverFallback(book.title));
+    });
+    cover.appendChild(img);
+  } else {
+    cover.appendChild(makeCoverFallback(book.title));
+  }
+  col.appendChild(cover);
+
+  const h3 = document.createElement("h3");
+  h3.className = "compare-title";
+  h3.textContent = book.title || "";
+  col.appendChild(h3);
+
+  if (book.author) {
+    const a = document.createElement("p");
+    a.className = "compare-author";
+    a.textContent = book.author;
+    col.appendChild(a);
+  }
+
+  const fields = [
+    ["Área / ano", [book.category, book.year].filter(Boolean).join(" · ")],
+    ["Situação", book.status || ""],
+    ["Série", book.series ? book.series + (book.volume ? " · vol. " + book.volume : "") : ""],
+    ["Tags", getBookTags(book).join(", ")],
+    ["Edição", [
+      book.publisher && ((book.city ? book.city + ": " : "") + book.publisher),
+      book.pages && book.pages + " p.",
+      book.isbn && "ISBN " + book.isbn
+    ].filter(Boolean).join(" · ")],
+    ["Leitura", book.readDate || ""]
+  ];
+  fields.forEach(([label, value]) => {
+    if (!value) return;
+    const f = document.createElement("div");
+    f.className = "cf";
+    const l = document.createElement("span");
+    l.className = "meta-caps";
+    l.textContent = label;
+    const v = document.createElement("span");
+    v.className = "cf-value";
+    v.textContent = value;
+    f.append(l, v);
+    col.appendChild(f);
+  });
+
+  const review = getReviewText(book);
+  if (review) {
+    const r = document.createElement("div");
+    r.className = "compare-review";
+    r.textContent = review;
+    col.appendChild(r);
+  }
+  const q = (book.quote || "").trim();
+  if (q) {
+    const blockquote = document.createElement("blockquote");
+    blockquote.className = "note-quote";
+    blockquote.textContent = "\u201C" + q + "\u201D";
+    col.appendChild(blockquote);
+  }
+  return col;
+}
+
+function renderCompare() {
+  const a = books[Number(compareA.value)] || null;
+  const b = books[Number(compareB.value)] || null;
+  compareGrid.innerHTML = "";
+  compareGrid.append(compareColumn(a), compareColumn(b));
+}
+
+function openCompare() {
+  if (currentSection !== "comparar") lastSection = currentSection;
+  buildCompareSelects();
+  showSection("comparar");
+  renderCompare();
+  scrollToContent();
+}
+
+compareA.addEventListener("change", renderCompare);
+compareB.addEventListener("change", renderCompare);
+document.getElementById("compare-open-btn").addEventListener("click", openCompare);
+document.getElementById("compare-back").addEventListener("click", () => {
+  showSection(lastSection && lastSection !== "comparar" ? lastSection : "acervo");
+  scrollToContent();
 });
 
 const timelineEl = document.getElementById("timeline");
@@ -2973,6 +4011,91 @@ function renderNotesSection() {
 
 const aboutStats = document.getElementById("about-stats");
 
+/* ============ Heatmap de leituras ============ */
+function renderHeatmap() {
+  const hm = document.getElementById("heatmap");
+  if (!hm) return;
+
+  const counts = new Map(); /* "ano-mês" -> [títulos] */
+  const withDate = books.filter(b => (b.readDate || "").trim());
+  const source = withDate.filter(b => b.status === "Lido");
+  const pool = source.length ? source : withDate;
+
+  pool.forEach(b => {
+    const d = parseReadMonth(b.readDate);
+    if (!d) return;
+    const k = d.y + "-" + d.mo;
+    if (!counts.has(k)) counts.set(k, []);
+    counts.get(k).push(b.title);
+  });
+
+  if (!counts.size) {
+    hm.hidden = true;
+    return;
+  }
+
+  const yearsFound = [...counts.keys()].map(k => Number(k.split("-")[0]));
+  const yMin = Math.min(...yearsFound);
+  const yMax = Math.max(...yearsFound);
+
+  let max = 1;
+  counts.forEach(v => { max = Math.max(max, v.length); });
+
+  hm.hidden = false;
+  hm.innerHTML = "";
+
+  const title = document.createElement("div");
+  title.className = "heatmap-title";
+  title.textContent = "Ritmo de leitura";
+  hm.appendChild(title);
+
+  const monthRow = document.createElement("div");
+  monthRow.className = "heatmap-row heatmap-months";
+  monthRow.appendChild(document.createElement("span"));
+  ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"].forEach(l => {
+    const s = document.createElement("span");
+    s.textContent = l;
+    monthRow.appendChild(s);
+  });
+  hm.appendChild(monthRow);
+
+  for (let y = yMax; y >= yMin; y--) {
+    const row = document.createElement("div");
+    row.className = "heatmap-row";
+
+    const label = document.createElement("span");
+    label.className = "heatmap-year";
+    label.textContent = y;
+    row.appendChild(label);
+
+    for (let mo = 0; mo < 12; mo++) {
+      const cell = document.createElement("span");
+      cell.className = "heatmap-cell";
+      const arr = counts.get(y + "-" + mo);
+      if (arr && arr.length) {
+        const lvl = Math.max(1, Math.ceil((arr.length / max) * 4));
+        cell.classList.add("hm-" + lvl);
+        cell.title = arr.length + " " + plural(arr.length, "leitura", "leituras") +
+          " em " + MONTHS_PT[mo] + "/" + y + " — " + arr.join(", ");
+      } else {
+        cell.title = "Sem leituras registradas em " + MONTHS_PT[mo] + "/" + y;
+      }
+      row.appendChild(cell);
+    }
+    hm.appendChild(row);
+  }
+
+  const legend = document.createElement("div");
+  legend.className = "heatmap-legend";
+  legend.innerHTML = "<span>menos</span>" +
+    '<span class="heatmap-cell hm-1"></span>' +
+    '<span class="heatmap-cell hm-2"></span>' +
+    '<span class="heatmap-cell hm-3"></span>' +
+    '<span class="heatmap-cell hm-4"></span>' +
+    "<span>mais</span>";
+  hm.appendChild(legend);
+}
+
 function renderAboutStats() {
   const readCount = books.filter(b => b.status === "Lido").length;
   const readingCount = books.filter(b => b.status === "Lendo").length;
@@ -3041,6 +4164,8 @@ function renderAboutStats() {
       chartEl.appendChild(row);
     });
   }
+
+  renderHeatmap();
 }
 
 /* ============ Corredor de capas (Sobre) ============ */
@@ -3064,11 +4189,7 @@ function buildCorridorCover(book) {
   btn.setAttribute("aria-label", btn.title);
 
   if (book.cover) {
-    const img = new Image();
-    img.src = book.cover;
-    img.alt = "Capa de " + book.title;
-    img.loading = "lazy";
-    img.decoding = "async";
+    const img = makeCoverImg(book, { sizes: "84px" });
     img.addEventListener("error", () => {
       btn.innerHTML = "";
       btn.appendChild(makeCoverFallback(book.title));
@@ -3146,7 +4267,7 @@ function renderHeroStats() {
 const themeBtns = document.querySelectorAll(".theme-toggle");
 const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
-function applyNight(on) {
+function applyNight(on, persist = true) {
   document.body.classList.toggle("night", on);
   themeBtns.forEach(btn => {
     btn.setAttribute("aria-label",
@@ -3155,7 +4276,9 @@ function applyNight(on) {
   if (themeColorMeta) {
     themeColorMeta.setAttribute("content", on ? "#141111" : "#f5f0e6");
   }
-  try { localStorage.setItem("biblioteca-night", on ? "1" : "0"); } catch (e) {}
+  if (persist) {
+    try { localStorage.setItem("biblioteca-night", on ? "1" : "0"); } catch (e) {}
+  }
 }
 
 function applyNightReveal(on, originX, originY) {
@@ -3207,9 +4330,29 @@ themeBtns.forEach(btn => {
   });
 });
 
-let savedNight = false;
-try { savedNight = localStorage.getItem("biblioteca-night") === "1"; } catch (e) {}
-if (savedNight) applyNight(true);
+/* Tema: preferência salva > sistema (prefers-color-scheme) */
+let storedNight = null;
+try {
+  const v = localStorage.getItem("biblioteca-night");
+  if (v === "1") storedNight = true;
+  else if (v === "0") storedNight = false;
+} catch (e) {}
+const systemDark = window.matchMedia
+  ? window.matchMedia("(prefers-color-scheme: dark)")
+  : null;
+
+if (storedNight === true) applyNight(true);
+else if (storedNight === false) applyNight(false);
+else if (systemDark && systemDark.matches) applyNight(true, false);
+
+if (systemDark) {
+  const onSystemTheme = (e) => {
+    if (storedNight !== null) return;
+    applyNight(e.matches, false);
+  };
+  if (systemDark.addEventListener) systemDark.addEventListener("change", onSystemTheme);
+  else if (systemDark.addListener) systemDark.addListener(onSystemTheme);
+}
 
 const dailyQuoteBox = document.getElementById("daily-quote");
 
@@ -3245,7 +4388,218 @@ if (dailyQuoteBox) {
   }
 }
 
+/* ============ Atalhos: / para busca, Ctrl+K para a palette ============ */
+const paletteOverlay = document.getElementById("palette-overlay");
+const paletteInput = document.getElementById("palette-input");
+const paletteResults = document.getElementById("palette-results");
+const paletteTriggers = document.querySelectorAll(".palette-trigger");
+
+let paletteItems = [];
+let paletteActive = 0;
+let paletteLastFocus = null;
+
+const SECTION_LABELS = {
+  acervo: "Acervo",
+  cronologia: "Cronologia",
+  autores: "Autores",
+  resenhas: "Reviews",
+  sobre: "Sobre",
+  admin: "Admin"
+};
+
+function paletteRunSection(id) {
+  closePalette();
+  showSection(id);
+  history.replaceState(null, "", "#" + id);
+  scrollToContent();
+}
+
+function buildPaletteActions() {
+  return [
+    {
+      label: "Alternar tema claro/escuro",
+      run: () => { closePalette(); if (themeBtns[0]) themeBtns[0].click(); }
+    },
+    {
+      label: "Comparar dois livros",
+      run: () => { closePalette(); openCompare(); }
+    },
+    {
+      label: "Exportar acervo filtrado (CSV)",
+      run: () => { closePalette(); exportCSV(); }
+    },
+    {
+      label: "Exportar acervo filtrado (JSON)",
+      run: () => { closePalette(); exportJSON(); }
+    },
+    {
+      label: "Limpar filtros do acervo",
+      run: () => {
+        closePalette();
+        selectedAreas.clear();
+        selectedStatuses.clear();
+        selectedTags.clear();
+        showSection("acervo");
+        history.replaceState(null, "", "#acervo");
+        renderCatalog();
+        scrollToContent();
+      }
+    }
+  ];
+}
+
+function renderPalette() {
+  const q = paletteInput.value.toLowerCase().trim();
+  paletteItems = [];
+
+  Object.keys(SECTION_LABELS).forEach(id => {
+    const label = SECTION_LABELS[id];
+    if (!q || label.toLowerCase().includes(q)) {
+      paletteItems.push({
+        group: "Seções",
+        label: label,
+        hint: "#" + id,
+        run: () => paletteRunSection(id)
+      });
+    }
+  });
+
+  buildPaletteActions().forEach(a => {
+    if (!q || a.label.toLowerCase().includes(q)) {
+      paletteItems.push({ group: "Ações", label: a.label, hint: "", run: a.run });
+    }
+  });
+
+  const matchedBooks = books
+    .filter(b => (
+      (b.title || "") + " " + (b.author || "") + " " + (b.category || "") + " " +
+      getBookTags(b).join(" ")
+    ).toLowerCase().includes(q))
+    .slice(0, 7);
+
+  matchedBooks.forEach(b => {
+    paletteItems.push({
+      group: "Livros",
+      label: b.title || "Sem título",
+      hint: b.author || "",
+      run: () => { closePalette(); openBook(b); }
+    });
+  });
+
+  paletteActive = Math.min(paletteActive, Math.max(paletteItems.length - 1, 0));
+
+  paletteResults.innerHTML = "";
+  if (!paletteItems.length) {
+    const p = document.createElement("p");
+    p.className = "palette-empty";
+    p.textContent = "Nada encontrado para “" + paletteInput.value.trim() + "”.";
+    paletteResults.appendChild(p);
+    return;
+  }
+
+  let lastGroup = null;
+  paletteItems.forEach((item, i) => {
+    if (item.group !== lastGroup) {
+      const g = document.createElement("div");
+      g.className = "palette-group";
+      g.textContent = item.group;
+      paletteResults.appendChild(g);
+      lastGroup = item.group;
+    }
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "palette-item" + (i === paletteActive ? " active" : "");
+    btn.id = "palette-item-" + i;
+    btn.setAttribute("role", "option");
+    btn.setAttribute("aria-selected", String(i === paletteActive));
+
+    const l = document.createElement("span");
+    l.className = "pi-label";
+    l.textContent = item.label;
+    btn.appendChild(l);
+
+    if (item.hint) {
+      const h = document.createElement("span");
+      h.className = "pi-hint";
+      h.textContent = item.hint;
+      btn.appendChild(h);
+    }
+
+    btn.addEventListener("click", item.run);
+    btn.addEventListener("mousemove", () => setPaletteActive(i));
+    paletteResults.appendChild(btn);
+  });
+}
+
+function setPaletteActive(i) {
+  if (!paletteItems.length) return;
+  paletteActive = (i + paletteItems.length) % paletteItems.length;
+  [...paletteResults.querySelectorAll(".palette-item")].forEach((el, idx) => {
+    el.classList.toggle("active", idx === paletteActive);
+    el.setAttribute("aria-selected", String(idx === paletteActive));
+  });
+  const active = paletteResults.querySelector(".palette-item.active");
+  if (active) active.scrollIntoView({ block: "nearest" });
+}
+
+function openPalette() {
+  if (!paletteOverlay.hidden) return;
+  paletteLastFocus = document.activeElement;
+  paletteOverlay.hidden = false;
+  document.body.classList.add("palette-open");
+  paletteInput.value = "";
+  paletteActive = 0;
+  renderPalette();
+  requestAnimationFrame(() => paletteInput.focus());
+}
+
+function closePalette() {
+  if (paletteOverlay.hidden) return;
+  paletteOverlay.hidden = true;
+  document.body.classList.remove("palette-open");
+  if (paletteLastFocus && document.contains(paletteLastFocus) &&
+      typeof paletteLastFocus.focus === "function") {
+    paletteLastFocus.focus();
+  }
+  paletteLastFocus = null;
+}
+
+paletteTriggers.forEach(btn => btn.addEventListener("click", openPalette));
+paletteInput.addEventListener("input", () => {
+  paletteActive = 0;
+  renderPalette();
+});
+paletteInput.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowDown") {
+    e.preventDefault();
+    setPaletteActive(paletteActive + 1);
+  } else if (e.key === "ArrowUp") {
+    e.preventDefault();
+    setPaletteActive(paletteActive - 1);
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    const item = paletteItems[paletteActive];
+    if (item) item.run();
+  } else if (e.key === "Escape") {
+    e.preventDefault();
+    closePalette();
+  }
+});
+paletteOverlay.addEventListener("mousedown", (e) => {
+  if (e.target === paletteOverlay) closePalette();
+});
+
 document.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === "k") {
+    e.preventDefault();
+    if (paletteOverlay.hidden) openPalette();
+    else closePalette();
+    return;
+  }
+  if (e.key === "Escape" && !paletteOverlay.hidden) {
+    closePalette();
+    return;
+  }
   if (e.key !== "/") return;
   const tag = (document.activeElement && document.activeElement.tagName) || "";
   if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -3352,12 +4706,19 @@ function fieldNum(id) {
 }
 
 function collectForm() {
+  const tagsRaw = fieldVal("f-tags");
+  const tagList = tagsRaw
+    ? tagsRaw.split(/[,;]+/).map(s => s.trim()).filter(Boolean)
+    : [];
+
   const book = {
     title:         fieldVal("f-title"),
     originalTitle: fieldVal("f-originalTitle"),
     author:        fieldVal("f-author"),
     category:      fieldVal("f-category"),
     year:          fieldNum("f-year"),
+    series:        fieldVal("f-series"),
+    volume:        fieldVal("f-volume"),
     edition:       fieldNum("f-edition"),
     editionYear:   fieldNum("f-editionYear"),
     publisher:     fieldVal("f-publisher"),
@@ -3371,8 +4732,10 @@ function collectForm() {
     pdf:           fieldVal("f-pdf"),
     review:        fieldVal("f-review"),
     quote:         fieldVal("f-quote"),
-    fullReview:    fieldVal("f-full")
+    fullReview:    fieldVal("f-full"),
+    tags:          tagList
   };
+  if (!book.tags.length) delete book.tags;
   ["cover", "pdf"].forEach(k => {
     if (book[k] && !/^https?:\/\//i.test(book[k])) book[k] = "https://" + book[k];
   });
@@ -3445,16 +4808,19 @@ function fillForm(book) {
   [
     ["f-title", "title"], ["f-originalTitle", "originalTitle"],
     ["f-author", "author"], ["f-category", "category"],
-    ["f-year", "year"], ["f-edition", "edition"], ["f-editionYear", "editionYear"],
+    ["f-year", "year"], ["f-series", "series"], ["f-volume", "volume"],
+    ["f-edition", "edition"], ["f-editionYear", "editionYear"],
     ["f-publisher", "publisher"], ["f-city", "city"],
     ["f-translator", "translator"], ["f-isbn", "isbn"], ["f-pages", "pages"],
     ["f-readDate", "readDate"], ["f-cover", "cover"], ["f-pdf", "pdf"],
-    ["f-review", "review"], ["f-full", "fullReview"], ["f-quote", "quote"]
+    ["f-review", "review"], ["f-full", "fullReview"], ["f-quote", "quote"],
+    ["f-tags", "tags"]
   ].forEach(([id, prop]) => {
     const el = document.getElementById(id);
     if (!el) return;
     const v = book[prop];
-    el.value = (v === undefined || v === null) ? "" : String(v);
+    el.value = (v === undefined || v === null) ? "" :
+      (Array.isArray(v) ? v.join(", ") : String(v));
   });
   document.getElementById("f-status").value = book.status || "Lido";
 }
