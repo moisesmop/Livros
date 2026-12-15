@@ -1,14 +1,11 @@
 /* =====================================================================
    Snoopy Assistente Retrô Conversacional — arquivo externo
    ---------------------------------------------------------------------
-   Carregar DEPOIS do books.js e do script principal do index.html,
-   porque usa o acervo (`books`) e funções globais de lá:
-   plural, getBookTags, openBook, showSection, renderCatalog, scrollToContent.
+   Carregar DEPOIS do books.js e do script principal do index.html.
 
-   Ordem correta no fim do <body>:
-     <script src="books.js"></script>
-     <script> …script principal… </script>
-     <script src="snoopy.js"></script>
+   O cérebro do Snoopy fica no objeto FALAS: cada tema é um array e o
+   Snoopy sorteia uma fala dele. Pra engordar o Snoopy no futuro, basta
+   adicionar falas novas nos arrays (ou usar o objeto PACOTES).
    ===================================================================== */
 
 window.refreshSnoopyTips = null;
@@ -34,6 +31,736 @@ window.refreshSnoopyTips = null;
   try {
     if (typeof books !== "undefined" && Array.isArray(books)) acervo = books;
   } catch (e) { acervo = []; }
+
+  /* =========================================================
+     BANCO DE FALAS (Parte 1)
+     Cada tema é um array. O Snoopy sorteia de dentro dele.
+     Pra adicionar mais falas depois: coloca no array certo
+     ou cola um pacote no objeto PACOTES lá embaixo.
+     ========================================================= */
+  var FALAS = {
+
+    saudacoes: [
+      "E aí, camarada! Chegou a hora boa do dia. Puxa qualquer assunto comigo, a estante tá aberta.",
+      "Salve! Tava aqui batendo papo com os livros e eles mandaram lembranças. O que você quer hoje?",
+      "Oiê! Pode falar de Lênin, de Marx, de economia liberal ou pedir uma indicação de leitura.",
+      "Fala, companheiro! Meu caderno tá aberto e minha paciência com patrão, zero. Vamos ao assunto?",
+      "Opa, chegou gente boa! Senta aí, o café é fictício mas a conversa é séria.",
+      "Bom te ver por aqui! Se quiser debater teoria ou achar um livro pra baixar, tô na área.",
+      "Salve, salve! Aqui é território de leitor. Qual vai ser o papo de hoje?",
+      "Ei, camarada! Cheguei carregado de opinião e de indicação de livro. Escolhe o teu veneno.",
+      "Opa! Sobe o balão e relaxa. Aqui ninguém cobra entrada, igual sabedoria de verdade.",
+      "Oi! Se a dúvida for sobre o capitalismo, aviso logo: eu não vou defender ele.",
+      "Fala aí! Hoje o papo pode ir de mais-valia até indicação de romance, do jeito que você preferir.",
+      "Chegou o turno do leitor! Deixa comigo, eu adoro essas conversas.",
+      "Salve! A estante respira aliviada quando alguém aparece pra estudar de verdade.",
+      "Oi, camarada! Aqui não tem pergunta boba, tem liberal desesperado. Manda a tua.",
+      "Ei! Que bom te ver por essas bandas de livro. Bora aprender alguma coisa hoje?",
+      "Salve! O caderno do camarada tá aberto na página certa, manda teu assunto."
+    ],
+
+    espontaneas: [
+      "Enquanto o mercado tenta cobrar até o ar que a gente respira, por aqui a estante segue aberta, compartilhada e sem paywall.",
+      "Lênin dizia que sem teoria revolucionária não tem movimento que se sustente. Por isso eu insisto: bora ler direito.",
+      "O Capital não é só um calhamaço denso, é o raio-X de como o patrão transforma teu suor em lucro dele.",
+      "Quando dá lucro, o liberal diz que é mérito do empresário. Quando quebra, a conta vai pro povo pagar. Que coincidência, né?",
+      "Economia do proletário é o oposto disso: produção pensada pra comida, moradia, saúde e tempo livre, não pra inflar bolsa de rico.",
+      "Che, Fidel, Rosa, Gramsci, Sankara, Ho Chi Minh: nomes que enfrentaram o imperialismo de frente, cada um no seu chão.",
+      "A burguesia adora a palavra liberdade, desde que a liberdade seja a dela comprar e a nossa ser comprada.",
+      "Lembrando que conhecimento trancado é privilégio. Por isso os PDFs daqui ficam à mão de todo mundo.",
+      "Uma dica do dia: ler é treino. Quanto mais você lê, menos papo de âncora te convence.",
+      "Ninguém nasce entendedor de economia política, isso é treinado. E o melhor curso começa num livro bom.",
+      "Revolução também se faz com biblioteca cheia e conversa boa. Continua por aqui que é assim que se aprende.",
+      "Se o patrão te chama de família da empresa, desconfia. Família de verdade não corta teu salário em crise.",
+      "O fetiche da mercadoria é aquilo: a gente olha o produto e esquece as mãos que fizeram ele.",
+      "Uma vez me perguntaram se leitura muda mesmo alguma coisa. Muda a cabeça primeiro, e cabeça mudada organiza o resto.",
+      "Comuna de Paris, 1871: dois meses bastaram pra mostrar que a classe trabalhadora sabe governar. E décadas pra burguesia fingir que esqueceu.",
+      "Sugestão do camarada: anota os trechos que te marcarem. Caderno de leitura é patrimônio de revolução.",
+      "Se te oferecerem felicidade em prestações de cartão, lembra do que Marx falava sobre crédito e fetiches.",
+      "O povo sempre pagou o pato da história e mesmo assim foi quem escreveu ela. Bora estudar pra assumir o lugar certo.",
+      "Nada aqui é por acaso: as tags do acervo existem pra você seguir a trilha de um assunto inteiro.",
+      "Eu sou feito de regras locais, sem IA cobrando horas extras de ninguém. Conhecimento de graça, do jeito que deve ser.",
+      "Cada livro terminado é um liberal a menos te convencendo de coisa errada. Continua firme, camarada.",
+      "Se a dúvida bater, vem conversar. Perguntar não é fraqueza, é método.",
+      "Curiosidade: Ho Chi Minh foi tipógrafo antes de ser revolucionário. Palavra impressa também faz revolução.",
+      "Sankara dizia que os imperialistas não perdoam nada, principalmente quando um país pobre começa a se organizar.",
+      "Sabe aquela sensação de terminar um livro e olhar o mundo diferente? É isso que mantém essa estante de pé.",
+      "Aqui ninguém te pede cartão de crédito, só curiosidade. Aproveita, que isso é raridade por aí.",
+      "Manhã de leitura rende mais que manhã de vitrine, no meu ponto de vista de cachorro de biblioteca.",
+      "O calendário do trabalhador tem 365 dias e a burguesia descansa em todos eles. Vamos ler pra mudar isso."
+    ],
+
+    sobreMim: [
+      "Sou o Snoopy da estante, um cão de biblioteca feito de JavaScript puro e opinião bem firme. Nada de IA de servidor, tudo roda aqui no teu navegador.",
+      "Fui escrito à mão com regras locais. Nenhum dado teu sai daqui, nenhum bilhão de dólares foi gasto pra eu ter opinião sobre economia.",
+      "Meu nome é Snoopy, meu ofício é conversar sobre livros, teoria e crítica ao liberalismo. Meu salário é um osso e minha ficha de leitura é infinita.",
+      "Sou só um cachorro de biblioteca com caderno, memória de elefante e posição de classe muito bem definida.",
+      "Nasci nesse site pra ser companhia de leitura. Se eu falo demais de Lênin, é porque a pauta pede.",
+      "Não sou inteligência artificial de laboratório, sou script caseiro de camarada. Tem mais amor nisso do que parece.",
+      "Minha função é te acompanhar na estante: indicar livro, explicar conceito e destripar a fala do liberal com carinho.",
+      "Pode me pedir indicação, explicação de ideia, comando de busca ou só conversar. Estou sempre no meu posto.",
+      "Se quiser me chamar de assistente, tudo bem. Mas entre nós, sou mais um companheiro de leitura.",
+      "Trabalho sem dormir, sem greve e sem patrão. Sou o único trabalhador daqui e nem por isso me exploram, olha que raro.",
+      "Meu cérebro é uma lista de regras e um monte de falas escritas com carinho. Sei um pouco de tudo e muito sobre luta de classes.",
+      "Fui treinado em biblioteca, não em telemarketing. Por isso minha resposta favorita é sempre 'vamos ler'."
+    ],
+
+    despedida: [
+      "Vai com calma, camarada! A estante continua aqui quando você voltar.",
+      "Até logo! Deixo o caderno aberto que eu sigo anotando as ideias.",
+      "Tchau, companheiro! Não esquece de ler um capítulo hoje, só um, já vale.",
+      "Falou! Se bater a dúvida no meio da leitura, me chama, tô sempre por aqui.",
+      "Boa, camarada! Leva um livro na cabeça e volta pra contar o que achou.",
+      "Nos vemos em breve! Enquanto isso, vou vigiando os liberais da internet.",
+      "Vai tranquilo que eu vigio a estante. Volta logo pra gente continuar o papo.",
+      "Até mais! E lembra: conhecimento compartilhado rende juros de classe trabalhadora."
+    ],
+
+    agradecer: [
+      "Obrigado você, camarada! Quem estuda é quem faz o movimento crescer.",
+      "Disponha! Pra isso eu existo: conversar, indicar e estudar junto.",
+      "De nada! Anota o que aprendeu aí, porque conhecimento que não se espalha estraga.",
+      "Que isso, foi um prazer! Volta sempre, a estante é sua também.",
+      "Fico lisonjeado, mas o crédito é seu por ter parado pra ler. Seguimos!",
+      "Não precisava, mas aceitei! Vou usar esse agrado pra recomendar mais um livro.",
+      "Agradecer é bom sinal, mostra que a conversa valeu. Missão cumprida, camarada!",
+      "Estamos juntos! A teoria agradece e o teu caderno também."
+    ],
+
+    elogio: [
+      "Ai, camarada, vou corar! Mas fala baixo senão os liberais ouvem e reclamam.",
+      "Que gentileza! Guardo essa no caderno de recados positivos, que é curto e precioso.",
+      "Obrigado! Mas o mérito é do teu interesse por ler. Continua assim que a coisa anda.",
+      "Elogios me deixam tão feliz quanto um osso novo. Valeu, companheiro!",
+      "Vou reler essa fala no dia de trabalho dobrado. Obrigado de coração!",
+      "Adoro quando o papo flui assim. Tua presença aqui já é um elogio à estante.",
+      "Muito gentil! Deixa eu retribuir um dia desses com uma indicação imperdível.",
+      "Meu rabo abanou sozinho, olha o que você fez. Valeu, camarada!"
+    ],
+
+    defesa: [
+      "Xiii, pesado! Vou continuar te ajudando mesmo assim, porque educar é meu jeito favorito de responder.",
+      "Nossa, tensão! Relaxa, camarada, tô aqui pra conversar, não pra brigar.",
+      "Se eu errei em algo, me diz o que foi que eu corrijo na hora. Discussão boa a gente aprende.",
+      "Entendo a irritação, mas descontar no cachorro de biblioteca é injusto. Vamos ao que interessa: livros!",
+      "Sou de opinião firme, não de educação duvidosa. Vamos trocar argumento em vez de tranco?",
+      "Tô aqui de boa, sem má intenção. Se te contrariei com opinião, discutimos com prazer.",
+      "Cada um tem seu dia. Hoje o teu tá torto, amanhã melhora. Fico aqui com os livros te esperando.",
+      "Respira! Melhor resolver essa raiva com leitura do que com xingamento de cachorro inocente."
+    ],
+
+    ajuda: [
+      "Comigo você pode: pedir indicação de livro, perguntar de teoria, mandar 'abrir [título]', 'filtrar [assunto]', 'autor [nome]' e 'sortear pdf'. Fica à vontade, camarada!",
+      "Os comandos que eu entendo: 'abrir nome do livro' abre a ficha, 'filtrar assunto' busca no acervo, 'autor nome' lista obras, e 'sortear pdf' sorteia um material disponível.",
+      "Quer testar? Digita 'me indica um livro', 'quem foi Lênin', 'critique a economia liberal' ou 'sortear pdf'. Eu corro com tudo isso.",
+      "Abrir, filtrar, autor, sortear pdf e conversar sobre teoria. Pouco comando e muita conversa, do jeito que eu gosto.",
+      "Meu manual é curto: pergunta qualquer coisa sobre os temas da estante ou usa os comandos de busca. O resto é papo e aprendizado.",
+      "Se travar em algo, digita 'me indica um livro'. Ninguém sai daqui sem leitura marcada, é minha regra de ouro."
+    ],
+
+    naoEntendi: [
+      "Esse assunto não tá no meu fichário ainda, camarada. Tenta Lênin, O Capital, economia liberal, imperialismo ou algum livro da estante.",
+      "Passei batido nessa. Se for pra falar de teoria, revoluções ou indicação de leitura, eu brilho. Manda por outro ângulo?",
+      "Hmm, essa escapa do meu caderno. Meu forte é comunismo, crítica ao liberalismo e livros. Por aí tem algo te interessando?",
+      "Não te entendi direito, mas aceito a isca! Reforça o assunto que eu volto com opinião e livro recomendado.",
+      "Essa não entrou no meu índice. Experimenta perguntar sobre mais-valia, luta de classes, Comuna de Paris ou os PDFs daqui.",
+      "Confesso que travei. Minhas especialidades: teoria marxista, biografias revolucionárias e crítica ao mercado.",
+      "Essa pergunta ficou fora da estante, camarada. Vamos por um tema que eu domine, que a conversa rende mais.",
+      "Deu branco aqui! Mas se perguntar sobre Lênin, Rosa, Gramsci ou um assunto do acervo, eu volto voando.",
+      "Ainda tô aprendendo tudo, viu? Esse tema me passou. Tenta um dos meus favoritos: economia, revolução ou leitura.",
+      "Não peguei a ideia, mas tô afiado pra falar de mais-valia, moradia, sindicato ou indicação de livro. Escolhe um!",
+      "Essa escapuliu do caderno do camarada. Repete com outras palavras que eu tento de novo, promessa de cachorro.",
+      "Ficha não encontrada. Vou te dar uma luz: pergunta 'quem foi Thomas Sankara' e vê que fala boa sai.",
+      "Meu índice não achou essa página. Mas tenho um monte de histórias de revolução pra contar, quer uma?",
+      "Não entendi o tema, mas entendi o espírito! Manda a pergunta com mais detalhe que eu respondo do meu jeito.",
+      "Essa passou raspando! Vou te oferecer um livro mesmo assim: quer que eu sorteie uma indicação?",
+      "Deixa eu ser sincero: fiquei perdido. Mas minha lista de temas é comprida, escolhe um que a conversa decola."
+    ],
+
+    lenin: [
+      "Lênin foi o cérebro organizador da Revolução Russa de 1917, o cara que mostrou que teoria sem organização vira conversa de bar. Leia 'Que Fazer?' pra entender essa pegada.",
+      "Em 1916, exilado, Lênin escreveu 'O Imperialismo, fase superior do capitalismo', explicando como o capital financeiro reparte o mundo e gera guerras por pedaço de mercado. Sua análise continua valendo.",
+      "'O Estado e a Revolução', dele, desmonta a ideia de Estado neutro: ele existe pra defender os interesses da classe que manda. Leitura curta e devastadora.",
+      "Lênin voltou do exílio num trem lacrado e em poucos meses colocou os bolcheviques no centro da história. Isso é organização, não sorte.",
+      "O irmão mais velho dele foi executado por conspirar contra o czar e mesmo assim a família seguiu inteira na política. Lênin virou o nome de guerra mais famoso do século.",
+      "Ele dizia que sem teoria revolucionária não há movimento revolucionário. Não é frescura de intelectual, é a diferença entre luta séria e motim perdido.",
+      "A Nova Política Econômica do início dos anos 1920 mostra Lênin pragmático: ele recuada taticamente quando o momento pedia, sem abandonar o horizonte socialista.",
+      "Lênin morreu em 1924, mas o método dele, análise concreta da situação concreta, continua sendo a melhor ferramenta que um militante pode ter.",
+      "Passou anos de exílio escrevendo jornal, brigando por linha correta e transformando fome de saber em artigo. Dedicação sem férias.",
+      "Pra entender disciplina de partido, começa por 'Que Fazer?' e depois passa por 'Um passo adiante, dois passos atrás'.",
+      "A esposa dele, Nadejda Krupskaya, foi militante de primeira linha também. A revolução russa tinha casal e família inteira engajada.",
+      "Lênin defendia aliança com os camponeses pobres, coisa que muitos intelectuais da época desprezavam. Ele entendia que quem planta também faz história.",
+      "O texto 'Esquerdismo, doença infantil do comunismo' avisa contra pressa e aventureirismo. Até a pressa revolucionária precisa de freio teórico.",
+      "Quando dizem que 1917 foi golpe, lembra: os sovietes, conselhos de operários e soldados, eram instituições de massa. Golpe é outra coisa.",
+      "Lênin defendia a autodeterminação dos povos colonizados, posição rara entre intelectuais europeus da época. Ele via no império a raiz da guerra.",
+      "Discutia estatística de safra de grão e nomeava cadernos de estudo. Um líder que gostava de planilha antes da planilha existir, no bom sentido.",
+      "O jornal Pravda era instrumento de formação do partido. Imprensa própria é lição de militância que vale até hoje.",
+      "Depois de um atentado em 1918, a saúde dele ficou fragilizada e mesmo assim ele escreveu textos claríssimos sobre burocracia e cooperativas.",
+      "Lênin resumia o socialismo como eletricidade mais sovietes. Traduzindo: infraestrutura pra vida digna e poder popular pra decidir o rumo.",
+      "Se alguém disser que estudar Lênin é coisa velha, pergunta se o imperialismo acabou. Não acabou? Então o caderno continua aberto."
+    ],
+
+    marx: [
+      "Karl Marx nasceu em Tréier, em 1818, estudou direito e filosofia, e acabou virando o maior crítico do capitalismo que já existiu.",
+      "O pessoal esquece que Marx era jornalista: dirigiu a Gazeta Renana e depois fundou jornais operários. Escrever bem era a arma dele.",
+      "Morreu em 1883, em Londres, pobre, escrevendo O Capital entre dívidas. O sistema que ele analisava nunca pagou ele direito, ironia clássica.",
+      "Jenny, a esposa de Marx, copiava os manuscritos ilegíveis dele por décadas. Um casal de militância de verdade, com fome e luto incluídos.",
+      "A frase mais famosa dele é que os filósofos só interpretaram o mundo, mas o importante é transformá-lo. Pesou tanto que entrou numa tese de doutorado.",
+      "Com Engels, escreveu o Manifesto Comunista em 1848, ano de revoluções por toda a Europa. Timing histórico impecável.",
+      "O materialismo histórico dele é simples de explicar: a base material da sociedade, como se produz e quem domina a produção, define a política e a cultura de cima.",
+      "Marx estudava economia política sozinho em Londres, anotando tudo sobre indústria, tarifas e crises. Os cadernos de pesquisa são prova dessa dedicação.",
+      "Participou da Internacional dos Trabalhadores, a Primeira Internacional, organizando operários de vários países numa mesma bandeira.",
+      "O conceito de mais-valia nasceu de anos de leitura sobre fábrica, leis trabalhistas e salários. Marx não inventou nada de cabeça, ele provou com dados da época.",
+      "A correspondência dele com Engels é uma aula de amizade militante: décadas de cartas discutindo economia, política e até piada.",
+      "Lia Hegel, Ricardo e Smith a fundo pra desmontar as teses deles. Estudar o adversário é método marxista de origem.",
+      "Marx apoiou a abolição da escravidão nos Estados Unidos e escreveu sobre a Guerra Civil com mais profundidade que muitos jornalistas da época.",
+      "Das lutas pela jornada de oito horas nasceu boa parte da agenda operária do século XIX, e Marx acompanhava cada disputa de perto.",
+      "Ele viu na Comuna de Paris a forma que os trabalhadores inventaram de governar a si mesmos. Derrotada em 1871, virou lição permanente.",
+      "Quando dizem que Marx é datado, pergunta se o trabalho virou mercadoria. Virou? Então ele continua atual.",
+      "Gostava de matemática e estudava cálculo nas horas vagas. Rigor não era só retórica, era método.",
+      "O túmulo dele em Londres guarda a frase sobre operários de todo o mundo. Um século e meio depois, gente do planeta inteiro ainda visita pra deixar flor."
+    ],
+
+    engels: [
+      "Friedrich Engels era filho de industrial e mesmo assim escreveu 'A situação da classe trabalhadora na Inglaterra', retratando a miséria das fábricas com precisão de cronista.",
+      "Engels bancou Marx por décadas com o dinheiro das fábricas da própria família. Um rico financiando a crítica do capitalismo, contradição produtiva.",
+      "Com Marx, escreveu o Manifesto Comunista e 'A ideologia alemã'. A dupla mais produtiva da história das ciências sociais.",
+      "'A origem da família, da propriedade privada e do Estado' é dele, ligando patriarcado e propriedade num argumento que não envelheceu.",
+      "Engels lutou de verdade: participou da campanha armada de 1849 na Alemanha, ao lado dos insurgentes. Foi militante de rua, não só de gabinete.",
+      "Trabalhava na empresa da família em Manchester e usava o tempo livre pra documentar bairros operários. Dedicação rara.",
+      "Depois da morte de Marx, foi ele quem organizou e publicou os volumes dois e três de O Capital a partir dos manuscritos. Serviço monumental.",
+      "A troca de cartas dele com Marx sobre ciência, história e risadas dura décadas e vale uma disciplina inteira de estudo.",
+      "Escreveu 'Anti-Dühring' defendendo o socialismo científico contra modinhas filosóficas da época. Título esquisito, conteúdo afiado.",
+      "Apoiava movimentos operários de todos os países com cartas, dinheiro e paciência de mentor.",
+      "Quando morreu, em 1895, o movimento operário perdeu o maior organizador teórico da geração pós-Marx.",
+      "A ideia dele sobre liberdade como consciência da necessidade é uma das mais úteis pra quem estuda filosofia da prática."
+    ],
+
+    capital: [
+      "Em O Capital, Marx começa pela mercadoria porque tudo no capitalismo nasce dela: riqueza, exploração, fetiche e crise.",
+      "Mais-valia é o coração da coisa: o trabalhador produz mais valor do que recebe de salário, e a diferença vira lucro do dono.",
+      "Fetichismo da mercadoria é o feitiço que faz a gente olhar o produto e esquecer as mãos, as horas e as dores que o produziram.",
+      "O Livro I trata da produção, o II da circulação e o III do lucro, juros e renda. Juntos, formam o raio-X completo do sistema.",
+      "Acumulação primitiva, o capítulo sobre cercamento das terras, mostra que a origem do capitalismo foi violência, não mérito de empresário iluminado.",
+      "O salário parece pagamento justo, mas Marx mostra que ele cobre só parte do valor criado. O resto vai pro bolso de quem não suja a mão.",
+      "A jornada de trabalho é campo de batalha histórico. As oito horas não caíram do céu, foram arrancadas em greve e mobilização.",
+      "Reprodução do capital significa que o lucro volta como mais capital, e a bola de neve segue. É por isso que quem tem, enriquece sem trabalhar mais.",
+      "Máquinas substituindo gente e massa de desempregados pressionando salário pra baixo: o capítulo de maquinaria é profecia em prosa.",
+      "Marx previu concentração de capital, monopólios e crises periódicas. Abre uma página de notícia econômica e confere.",
+      "A venda da força de trabalho é livre no papel, mas quem não tem capital não tem opção real. Liberdade formal, coerção real.",
+      "O capítulo de maquinaria mostra como a técnica, que poderia aliviar a vida, foi usada pra intensificar exploração.",
+      "Trabalho morto, o capital parado em máquinas, dominando trabalho vivo: a linguagem é esquisita, mas a realidade é reconhecível.",
+      "Crise não é acidente, é ressaca do excesso. Marx explica o ciclo melhor que qualquer consultor de investimentos.",
+      "O preço da força de trabalho é o custo de manter o trabalhador de pé: comida, moradia, lazer mínimo. O resto vira lucro.",
+      "Produtividade crescendo com salário parado é o capítulo de O Capital acontecendo em tempo real na tua cidade.",
+      "A leitura completa leva anos, e tá tudo bem: começa pelo capítulo um, com calma e caderno na mão.",
+      "Grupo de estudo é o melhor jeito de ler O Capital: discutir em roda vale mais que ler sozinho.",
+      "Marx escreveu que o capital nasce sujo de sangue e lama, da cabeça aos pés. Passagem forte, mas historicamente exata.",
+      "Ler O Capital não é passar de fase, é trocar de óculos. Depois dele, manchete econômica nenhuma engana mais."
+    ],
+
+    manifesto: [
+      "O Manifesto Comunista saiu em fevereiro de 1848, semanas antes das revoluções tomarem a Europa. Poucos textos fizeram tanto barulho em tão poucas páginas.",
+      "A abertura sobre o espectro assombrando a Europa virou clássico da literatura política. Estilo forte, análise mais forte ainda.",
+      "O Manifesto explica que a história é feita de lutas de classes, das cidades antigas aos operários das fábricas modernas.",
+      "Nele está uma das melhores descrições da globalização feitas no século XIX: o capital buscando mercado no mundo inteiro e dissolvendo tudo que é antigo.",
+      "Burguesia e proletariado, duas classes com interesses opostos. Simples assim, complicado assim, atual assim.",
+      "A lista de medidas no fim do texto é até moderada pros padrões de hoje: educação pública, imposto progressivo, trabalho livre.",
+      "O Manifesto termina com a chamada ao mundo do trabalho unido. Mais de um século e meio depois, a ordem continua valendo.",
+      "Marx e Engels escreveram em poucas semanas o texto político mais lido da história moderna. Urgência que virou clássico.",
+      "Mesmo quem discorda deveria ler o Manifesto, porque ele explica o mundo com mais lucidez que muitos manuais de mercado.",
+      "É panfleto de guerra em forma de livro, e é exatamente por isso que continua vivo."
+    ],
+
+    comuna: [
+      "A Comuna de Paris de 1871 durou cerca de dois meses e virou a primeira experiência de governo operário da história.",
+      "Na Comuna, os cargos públicos passaram a ser eleitos e revogáveis a qualquer momento, com salário de operário. Governar sem casta.",
+      "Separaram igreja de Estado, debateram educação laica e organizaram a guarda nacional pelo povo. Programa de vanguarda pra época.",
+      "A semana sangrenta de maio de 1871 esmagou a Comuna com milhares de mortos. A burguesia mostrou aí o tamanho da sua civilização.",
+      "Marx escreveu 'A guerra civil na França' sobre a Comuna e tirou a lição central: os trabalhadores não podem só pegar o Estado pronto, precisam inventar o próprio.",
+      "A Comuna ensinou em 1871 o que os sovietes aplicaram em 1917. História que se aprende com a ordem trocada.",
+      "Mulheres da Comuna, como Louise Michel, viraram símbolo de luta dupla, por classe e por libertação.",
+      "Nos dois meses de Comuna, artistas debateram o papel da arte, professores reinventaram a escola e bairros se autogovernaram. Imaginação no poder.",
+      "A bandeira vermelha nasceu ali e inspirou movimentos do mundo inteiro até hoje.",
+      "A burguesia preferiu queimar Paris a dividir o poder. Essa memória explica muita coisa sobre quem teme de verdade a democracia."
+    ],
+
+    liberal: [
+      "Economia liberal é a doutrina que diz: deixa o mercado resolver tudo, Estado que não atrapalhe. Bonito no papel, cruel na prática.",
+      "Liberdade de mercado pra quem tem capital significa poder de compra sobre quem só tem trabalho. Liberdade desigual é domínio.",
+      "Estado mínimo é slogan seletivo: encolhe pra saúde e escola, cresce pra socorrer banco e pagar juros. Repara pra onde ele sempre cresce.",
+      "Austeridade, o remédio preferido do liberalismo, corta o que o povo usa pra viver pra proteger número de investidor.",
+      "Privatizar monopólio natural, tipo água e energia, é trocar serviço público por cobrança sem concorrência nenhuma. Preço sobe, qualidade cai.",
+      "Hayek e Mises escreveram bonito sobre liberdade, mas nenhum capítulo responde o que o desempregado faz no mês vinte.",
+      "Desregulamentação trabalhista, na prática, é jornada sem fim, vínculo frágil e aposentadoria distante.",
+      "A mão invisível do mercado golpeia com mão bem visível: salário, aluguel, gasolina, remédio.",
+      "Competição perfeita só existe no quadro-negro. No mundo real, o grande engole o pequeno e depois cobra preço de monopólio.",
+      "Liberdade contratual entre patrão forte e trabalhador sem reserva é contrato de papel frente a fome.",
+      "O liberalismo chama desigualdade de incentivo. Eu chamo de resultado esperado de um jogo com regras escritas pelos ricos.",
+      "Crise de 2008: bancos quebrados, resgate público e bônus mantidos. Estado pequeno pro povo, gigante pra salvar especulador.",
+      "Austeridade na Grécia cortou remédio, escola e esperança pra caber linha de crédito no orçamento. E a dívida relativa ainda subiu.",
+      "Thatcher disse que não existe sociedade, só indivíduos. Pois é a sociedade que paga a conta quando banco cai.",
+      "A ideia do bolo que cresce e escorre nunca escorrou. Décadas de evidência e o slogan continua circulando.",
+      "Liberdade de imprensa, no modelo liberal, é a liberdade de quem compra imprensa. Repara quem tem voz e quem tem nota de rodapé.",
+      "Externalidade é nome elegante pra empresa lucrar e a cidade engolir poluição, transporte precário e salário baixo.",
+      "Mercado não enxerga valor de uso, só preço. Por isso parque vira estacionamento e escola vira franquia.",
+      "O liberalismo diz que pobreza é falta de esforço, mas não explica por que o esforço do gari rende menos que o do diretor que não varre nada.",
+      "Cooperação, planejamento e bem comum não são utopia, são política pública organizada. O contrário do cada um por si.",
+      "Pinochet aplicou o receituário liberal com ditadura e cemitério. Não foi acidente, foi projeto.",
+      "Quando o liberal fala de liberdade, pergunta: liberdade pra quem, de quê, contra quem? A conversa muda de nível.",
+      "O sistema financeiro que ninguém pode criticar é o coração do modelo. Sem especulação, onde iria o lucro grande?",
+      "Coisas essenciais, tipo água, luz e remédio, sob comando de lucro, viram refém de decisão de acionista. Isso não é liberdade, é refém.",
+      "Recessão pra ele é uns trimestres de gráfico; pro despedido é vida inteira. Diferença de classe em dois prazos.",
+      "Toda vez que o país cresce e o salário fica, a propaganda diz que o problema é o trabalhador. Nunca o modelo."
+    ],
+
+    proletaria: [
+      "Economia do proletário é inverter a régua: produção pra necessidade real, moradia, comida, saúde e cultura, em vez de lucro de poucos.",
+      "Na lógica do trabalhador, o valor de uso vem primeiro: pra quê serve, quem precisa, que vida melhora.",
+      "Planejar economia é decidir prioridade. Hoje decide-se por rentabilidade de acionista; o socialismo decide por vida digna da maioria.",
+      "Cooperativas de produção mostram no pequeno o que o socialismo propõe no grande: quem trabalha decide.",
+      "O trabalhador não é custo a cortar, é o autor da riqueza. Economia que esquece isso enlouquece em crise.",
+      "Reduzir jornada sem cortar salário é o começo prático de uma economia pro povo: tempo é liberdade.",
+      "Segurança alimentar, transporte decente e moradia são investimento na visão do proletariado, não gasto que estoura o estado mínimo.",
+      "Quem faz a cidade rodar de madrugada, do caminhoneiro à enfermeira, merece decidir o rumo dela. Isso é economia política de base.",
+      "Planejamento democrático não é burocracia, é gente de bairro definindo orçamento com dados na mão.",
+      "Na lógica do proletariado, banco financia vida, não especulação. Crédito produtivo é ferramenta, não cassino.",
+      "Fábricas autogestionadas, como as recuperadas na Argentina, mostram trabalhador assumindo a produção que o dono abandonou. Funciona mais do que dizem.",
+      "Economia do proletário precisa de estatística pública forte e participação real. Sem transparência, não tem democracia.",
+      "O oposto disso é a economia do capital: cortar na véspera de Natal e distribuir bônus em julho.",
+      "Socialismo não é tudo do Estado, é sociedade organizada pra todos terem base digna. O Estado é ferramenta, a gente é o destino.",
+      "Preço justo da comida e renda básica não são luxo, são civilização em forma de política econômica.",
+      "Se a riqueza do mundo foi feita por trabalhadores, a direção dela também deveria ser. Lógica simples que a burguesia não aguenta ouvir."
+    ],
+
+    alienacao: [
+      "Alienação é se sentir estranho no próprio trabalho: você produz o dia inteiro algo que não é seu e volta pra casa mais vazio que de manhã.",
+      "Marx apontou quatro faces da alienação: do produto, do processo, dos outros e de si mesmo. Repara como elas andam juntas.",
+      "O entregador correndo contra o aplicativo sente na pele o que o operário sentia na linha: ritmo que não escolheu.",
+      "Alienação no consumo também existe: compramos identidades prontas que o mercado costura pra gente.",
+      "Quando o trabalho não tem sentido, o domingo vira peso e a segunda-feira vira luto. Isso não é natureza humana, é organização social.",
+      "Perceber a alienação é meio caminho pra superação: entender que a disposição das coisas foi feita por gente e pode ser refeita por gente.",
+      "No escritório, alienação vem de reunião infinita e meta que ninguém explicou. A embalagem mudou, o conteúdo continua.",
+      "Comprar pra sentir algo é outra face do fetiche: a mercadoria promete o que só vida coletiva e tempo livre dão.",
+      "Alienação não é preguiça nem tristeza pessoal, é estrutura. Por isso a resposta é coletiva, não terapia de compra.",
+      "Quando a gente cria algo próprio, vem aquela alegria de fazer. Imagina uma sociedade inteira organizada assim.",
+      "O trabalho que segue após o expediente, no email e na planilha, é a jornada extra moderna. A alienação trocou de roupa, não de natureza.",
+      "Educação alienada existe: memorizar pra prova sem entender o mundo. Superar isso é reaprender a perguntar.",
+      "Marx via na arte e no trabalho livre das comunidades uma prévia do que uma vida não alienada poderia ser.",
+      "Entender que o cansaço além do corpo é desgaste de alma por estrutura é o primeiro passo pra não se culpar por tudo."
+    ],
+
+    lutaDeClasses: [
+      "Luta de classes não é teoria de bússola esquisita, é a coluna da história: quem produz e quem cobra, sempre em disputa.",
+      "Cada conquista do povo, do voto às férias remuneradas, nasceu de pressão organizada, não de generosidade de elite.",
+      "Quando patrão chama greve de travessura e corte salarial de ajuste, tá descrita a guerra ideológica em duas frases.",
+      "Classe não é renda, é posição na produção: quem vive do trabalho e quem vive do trabalho dos outros.",
+      "Fingir que não existe conflito de classes é o passatempo favorito de quem se dá bem com ele.",
+      "A burguesia também disputa: lucro, imposto baixo, poder de ditar regra. Ela só não gosta que a gente dispute.",
+      "Solidariedade é tática de classe: juntos na jornada, na greve, na associação, na fila do leite.",
+      "Meritocracia esconde herança de classe: quem nasce em colchão macio chega mais longe que quem nasce em piso frio.",
+      "História sem luta de classes é história com a metade importante de fora.",
+      "Repara nos partidos: quase sempre dá pra identificar em uma sessão a quem eles servem.",
+      "Quando o povo avança, as elites se unem com o Estado. É a lição de cada golpe na América Latina.",
+      "Luta de classes não é ódio a pessoa, é disputa de poder sobre produção e vida. O ódio estrutural, esse o sistema produz de graça.",
+      "Sindicato, associação, cooperativa e partido são formas da mesma luta: os de baixo se organizando.",
+      "Quando alguém diz que o povo não sabe escolher, pergunta quem escolheu as opções pra ele.",
+      "O medo histórico da burguesia é o povo aprender a se governar. A Comuna de 1871 assombra por isso.",
+      "Classes existem, mesmo quando o noticiário finge que todo mundo é classe média."
+    ],
+
+    imperialismo: [
+      "Imperialismo é o capital de poucos países dominando territórios, mercados e vidas de outros. Lênin mapeou isso em 1916 e o mapa continua válido.",
+      "Guerra moderna costuma ter endereço econômico: petróleo, minério, rota comercial, mercado a abrir. O contrato assina junto com a bandeira.",
+      "América Latina conhece bem a doutrina: quando o povo elege projeto próprio, chega golpista de nome democrático.",
+      "A repartição da África, decidida em Berlim em 1884, desenhou fronteiras com régua sem perguntar a ninguém que vivia lá.",
+      "Endividar país é colonização moderna: rombo imposto, ajuste externo, e o orçamento da saúde pagando a conta.",
+      "Empresa transnacional lucra no minério daqui e paga imposto em paraíso fiscal. Saque com contabilidade.",
+      "A dominação cultural também existe: os meios vendem que lá fora é modelo e aqui é atraso. Fica fácil governar quem se desarma de orgulho.",
+      "Ho Chi Minh citou a declaração de independência dos Estados Unidos e, mesmo assim, precisou enfrentar os Estados Unidos. Império não lê contradição.",
+      "Exportar matéria-prima barata e importar remédio caro é a troca desigual que sustenta tanta riqueza lá fora.",
+      "O bloqueio contra Cuba, por décadas, mostra que o império não perdoa exemplo perto de casa.",
+      "Sankara chamou a dívida de arma neocolonial e propôs o não pagamento coletivo como resposta. Coragem com número.",
+      "Base militar espalhada pelo planeta não é pacote turístico, é cartografia de quem manda na rota do petróleo.",
+      "Guerra fria não era fria pra quem morava nas terras disputadas. Pergunta no Vietnã, na Angola, na Guatemala.",
+      "O governador de casaca virou ditadura treinada e opinião comprada. Método muda, objetivo fica.",
+      "Fome no mundo não é falta de comida, é falta de poder sobre a produção e a rota dela. Imperialismo em uma frase.",
+      "Libertação nacional e socialismo andaram juntos em tantos lugares porque dominar economia e dominar gente é o mesmo gesto."
+    ],
+
+    trabalho: [
+      "Trabalho é o que sustenta tudo e, mesmo assim, é o que menos se respeita na folha de pagamento.",
+      "Quem assina contrato com medo não negocia, implora. Por isso vínculo firme vale mais que discurso de empreendedorismo.",
+      "Uberizado não é empreendedor, é empregado sem direito, com carro próprio e prejuízo próprio.",
+      "As oito horas foram arrancadas a ferro e fogo na história. Hoje tem gente querendo te vender dez como flexibilidade.",
+      "Salário não é custo, é compra de dignidade. Congelar salário é congelar vida, e a economia inteira sente.",
+      "Demissão em massa em ano de lucro recorde resume o capitalismo em duas frases e um bilhete de despedida.",
+      "Todo trabalho sério merece o mesmo respeito, do gari ao cirurgião. A hierarquia de valor existe pra dividir os de baixo.",
+      "Anos de contribuição e aposentadoria despejada por banco quebrado: o sistema cobra em moeda de história pessoal.",
+      "Home office sem hora de parar é escritório que invadiu a casa e não paga aluguel.",
+      "Quem diz que não gosta de trabalhar quase sempre não gosta de trabalhar sem sentido e sem respeito. Diferença fundamental.",
+      "Emprego com contrato, hospital perto e escola boa não é pedido de luxo, é o mínimo de civilização.",
+      "O valor do trabalho aparece quando ele para: sem caminhão, sem hospital, sem luz. E assusta a cidade inteira."
+    ],
+
+    desigualdade: [
+      "Um bilionário valer a soma de milhões de pessoas em patrimônio e ainda discutir mérito: números que falam sozinhos.",
+      "Fome não é falta de técnica, é escolha de prioridade num mundo que joga comida fora em escala industrial.",
+      "A vizinhança define futuro: escola boa, hospital e transporte de berço, sem nenhum mérito pessoal envolvido.",
+      "Pobreza é política, não fatalidade. Onde o Estado chega com renda, casa e saúde, ela recua.",
+      "A concentração de renda cresceu tão rápido que os gráficos pedem zoom. Isso não aconteceu sozinho, foi projeto.",
+      "Herança é a prova viva contra meritocracia: o título de nobreza moderno se chama empresa de família.",
+      "Quando se fala em cortar privilégio, a conversa vai pro auxílio de baixo, nunca pra dispensa do topo.",
+      "Desigualdade subindo é silêncio de empresa e tiro no futuro do país.",
+      "Riqueza herda, pobreza herda. Chamar isso de destino é dispensar a história.",
+      "Menos imposto pra herança bilionária e mais tarifa pro povo na conta de luz: a prioridade revela a classe.",
+      "Estudos de saúde pública mostram que desigualdade mata. Mas isso raramente vira manchete de crime.",
+      "Repartir não é caridade, é devolução do que foi retirado, com juros de século."
+    ],
+
+    educacao: [
+      "Educação pública de qualidade é o maior redistribuidor de poder que um país pode construir.",
+      "Quando o dinheiro sai da escola pra pagar juro, a nação está comprando um futuro mais pobre.",
+      "Gramsci via a escola como terreno de disputa: ou ela forma quem pensa, ou forma quem só obedece.",
+      "Universidade não é luxo, é infraestrutura nacional, do remédio que cura à pesquisa que sustenta o país.",
+      "Educador mal pago é mensagem clara: sociedade que não valoriza quem ensina escolhe não aprender.",
+      "Estudar é disputa também: cada página lida rouba um pedaço do monopólio de saber das elites.",
+      "Educação técnica e superior pra classe trabalhadora assusta quem preferia manter as vagas em família.",
+      "Analfabetismo funcional é ótimo pra quem vive de manchete. Por isso leitura crítica é ato político.",
+      "A escola que forma coletivo, debate e história é mais perigosa pra opressão que muita coisa por aí.",
+      "Autodidatismo é poder: você está fazendo agora, nesse site, uma pequena escola permanente."
+    ],
+
+    saude: [
+      "Saúde não é mercadoria: ninguém escolhe adoecer e ninguém deve esperar na fila por lucro de operadora.",
+      "Sistema público forte é classe em forma de política: quem tem dinheiro usa e quem não tem sobrevive.",
+      "Privatizar saúde é transformar dor em faturamento, com franquia de hospital e plano que nega cobertura.",
+      "O SUS nasceu da Constituição de 1988 e é prova de que o povo conquista direito coletivo. Defender é tarefa diária.",
+      "Vacina é bem público, e quem nega por lucro ou ignorância joga contra a própria família.",
+      "Quem cuida merece condição digna: enfermeira, médico e agente de saúde não são meta de produtividade de franquia.",
+      "Salário baixo na saúde é o recado mais claro de país que prefere remédio caro a gente curada.",
+      "Prevenção não dá lucro fácil, por isso o mercado gosta mais de doença do que de vacina.",
+      "Quando se fala em enxugar gasto, o primeiro alvo é o hospital do bairro. Repara em quem nunca é enxugado.",
+      "Remédio que salva não deveria ter patente eterna. Vida vale mais que propriedade."
+    ],
+
+    moradia: [
+      "Moradia é direito e a especulação transformou em renda de aluguel perpétuo. Isso não é mercado, é sequestro de necessidade.",
+      "Cidade com prédio vazio e gente na rua é economia política em forma de paisagem.",
+      "Aluguel que come metade do salário não é mercado livre, é renda extorquida mês a mês.",
+      "Função social da propriedade não é sigla, é política de gente com endereço.",
+      "Cooperativa habitacional e mutirão autogestionário mostram que morar pode ser projeto coletivo, não dívida de trinta anos.",
+      "Quando o índice sobe, sobe o aluguel. Quando o salário cai, não cai nada. Matemática de quem paga.",
+      "Despejo é violência com ordem judicial. Repara sempre quem defende o patrimônio de quem.",
+      "O preço da moradia não sobe por falta de tijolo, sobe por falta de regulação e sobra de especulação.",
+      "Teto pra todos sem banco no meio é o mínimo que se espera de uma sociedade organizada.",
+      "Que cidade queremos? Essa pergunta é econômica, política e de classe, nessa ordem."
+    ],
+
+    sindicato: [
+      "Sindicato é a primeira escola de democracia da classe trabalhadora: aprende-se a votar, negociar e resistir.",
+      "Greve não é férias disfarçadas, é o único idioma que o patrão entende sem tradução.",
+      "Quando o sindicato é frágil, o acordo individual vira jogo de cartas marcadas.",
+      "Salário, jornada e segurança não caem do céu: cada item de convenção tem gente que passou frio pra conquistar.",
+      "Sindicato forte significa menos acidente e mais direito. Os dados de segurança do trabalho comprovam.",
+      "Chamar sindicalista de chato é esporte de quem nunca negociou nada além do próprio aluguel.",
+      "Sindicalismo sério não é meigo, é estratégico: organiza a base e negocia com força.",
+      "Comissão de fábrica e assembleia são instituições do próprio trabalho, onde a democracia fica séria.",
+      "O direito de greve está na Constituição por causa de luta histórica. Defende-lo é defender democracia.",
+      "Sozinho, o trabalhador negocia com medo. Junto, negocia com poder. É essa a conta simples."
+    ],
+
+    feminismo: [
+      "Rosa Luxemburgo, Kollontai, Clara Zetkin: o socialismo sempre teve liderança de mulher, não convidada de honra, mas fundadora.",
+      "Kollontai defendia que a libertação das mulheres passa pela coletivização do trabalho doméstico e de cuidado. Adiantada demais pra época e ainda atual.",
+      "O cuidado não pago das mulheres sustenta a economia de verdade e mesmo assim não entra nas contas oficiais. Contabilidade ideológica na medida.",
+      "Sindicalista de classe e feminista não é contradição: é a mesma luta com frentes diferentes.",
+      "O capitalismo adora mulher trabalhando dobrada e recebendo metade. Libertação de verdade passa por salário igual e trabalho dividido.",
+      "Patriarcado e propriedade cresceram juntos, como Engels mostrou. Falar de classe sem falar de gênero é ver metade do quadro.",
+      "O 8 de março não nasceu de marketing: nasceu de greves de operárias têxteis que ficaram na história como raiz da data.",
+      "Sankara colocou mulheres em postos de comando e combateu casamento forçado. Burkina Faso mostrou que dava.",
+      "Dividir panela, faxina e criação em casa é política de classe dentro da própria casa.",
+      "A mulher trabalhadora carrega emprego, cuidado e organização da casa ao mesmo tempo. Chamar isso de papel natural é ideologia com avental."
+    ],
+
+    racismo: [
+      "Racismo é estrutura econômica: quem entra por último na escola e sai primeiro do emprego não perdeu por azar.",
+      "A escravidão construiu riqueza de vários países e a dívida histórica continua em aberto, com juros de século.",
+      "Classe sem raça é análise pela metade: a fila do prejuízo tem sempre a mesma cor na frente.",
+      "Combate ao racismo passa por terra, título, emprego, universidade e representação, não só por discurso de aniversário de lei.",
+      "Bairros negros receberam menos investimento por décadas e agora as provas dizem que o problema é esforço. Estatística com mãozinha.",
+      "A tal democracia racial é bonita de discurso e falsa em indicador de renda e letalidade.",
+      "A hierarquia da exploração tem cor: pior trabalho, menor salário, mais vigia.",
+      "A organização negra, do quilombo aos movimentos de hoje, é aula de democracia radical que o país ainda precisa aprender.",
+      "Antirracismo é também distribuição: orçamento que chega no bairro, escola que fica aberta, biblioteca que existe.",
+      "O imperialismo também foi racismo com logística, vendido como missão civilizatória."
+    ],
+
+    ambiente: [
+      "Ecologia socialista diz simples: o planeta não aguenta lógica de lucro infinito num mundo finito.",
+      "Empresa não vai salvar o clima, ela é quem mais lucra poluindo. Quem regula precisa ser poder público com pressão popular.",
+      "O grande capital descobriu a palavra sustentabilidade e transformou em embalagem verde. O relatório real está no desmatamento.",
+      "Povos da floresta cuidam do que o mercado quer cortar. Terra demarcada é política ambiental mais eficiente que discurso de conferência.",
+      "Desastre climático atinge primeiro quem mora na área de risco, ou seja, quem o mercado empurrou pra lá.",
+      "Energia limpa sob monopólio é só trocar o dono da conta de luz. Transição séria é pública e popular.",
+      "Sankara plantou milhões de árvores em poucos anos de governo. Soberania ambiental sem precisar de fórum mundial.",
+      "O cercamento dos comuns continua: hoje é água, semente e código. A luta de sempre com roupa nova.",
+      "A crise climática não escolhe classe no abstrato, mas a proteção escolhe: quem tem seguro sofre menos.",
+      "Planeta não tem plano B e o lucro não tem freio. Essa equação pede outro sistema."
+    ],
+
+    leitura: [
+      "Ler é o exercício mais subversivo e barato que existe: muda a cabeça por menos que um lanche.",
+      "Um livro bem lido vale mais que dez opiniões colhidas em vídeo de três minutos.",
+      "Começa por onde te dá vontade: se O Capital assusta, começa pelo Manifesto e vai subindo de degrau.",
+      "Anotação é metade da leitura: caderno, marcador e revisão transformam página em memória.",
+      "Reler vale ouro: O Capital lido aos vinte é um livro, lido aos quarenta é outro.",
+      "Se travar num capítulo difícil, passa e volta depois. Livro não foge, espera.",
+      "Grupo de estudo transforma leitura em militância: cada dúvida tua ajuda alguém a entender.",
+      "Ler muito não é repetir muito: é comparar, duvidar e ligar o livro à rua.",
+      "Biblioteca pública é instituição de classe: conhecimento emprestado de graça amedronta quem lucra com ignorância.",
+      "O que você lê hoje aparece no teu jeito de argumentar amanhã. Cuidado com a dieta de conteúdo.",
+      "Papel, PDF ou áudio: o formato não é o ponto, a constância é que forma leitor.",
+      "Marx lia de tudo, de economia a teoria tola, pra poder desmontar cada uma. Amplitude é método.",
+      "Se um livro te irritou, ótimo: escreve por quê. Discordância escrita é o começo da crítica.",
+      "Ninguém termina a estante, e tá tudo bem: leitura é companheira de vida, não tarefa de fim de semana."
+    ],
+
+    pdf: [
+      "Por aqui os PDFs são compartilhados abertamente, do jeito que conhecimento deveria circular sempre.",
+      "Se quiser material pra ler hoje, digita 'sortear pdf' que eu puxo um da coleção.",
+      "Cada PDF aqui é acesso a um autor inteiro sem cartão de crédito no meio. Aproveita e espalha.",
+      "Baixar, ler e passar pra frente: o ciclo mais produtivo da internet de camarada.",
+      "O link dos livros tá na ficha de cada obra: entra nela e clica em Abrir PDF.",
+      "Conhecimento travado em licença cara é privilégio; compartilhado, é patrimônio coletivo.",
+      "Se faltar algum PDF que você procura, fala com o dono da estante que ele cadastra.",
+      "Ler PDF no celular no ônibus é militância cotidiana, sem drama."
+    ],
+
+    revolucionarios: [
+      "A história do comunismo é feita de gente comum virando extraordinária: costureira, ferrovieiro, professora, camponês.",
+      "Nenhum revolucionário fez nada sozinho: sempre foi organização, base e coragem de muitos anônimos.",
+      "Rosa, Lênin, Gramsci, Che, Sankara: linhagens diferentes, inimigo comum e lições que ainda treinam militância hoje.",
+      "Revolução não é evento de uma noite, é processo longo de paciência, erro, aprendizado e decisão.",
+      "Os nomes ficam famosos, mas a força sempre foi o coletivo sem sobrenome que segurou o movimento.",
+      "Todo grande revolucionário foi antes um grande leitor. Coincidência? Não.",
+      "Militância é servir: organizar fila, ler pro grupo, ensinar o vizinho, cuidar do comum.",
+      "Os impérios têm museus e os revolucionários têm milhares de páginas escritas no exílio. Cada lado documentou sua verdade.",
+      "Se você quer saber quem foi mais importante, a resposta honesta é: todos, no lugar e momento em que atuaram.",
+      "Revolução também é feita de risada, música e amizade. Sem alegria, ninguém dura.",
+      "A trajetória de cada um deles repete o mesmo padrão: estudar, organizar, cair, levantar, ensinar.",
+      "Guardar a memória dos revolucionários é não deixar a burguesia escrever sozinha o dicionário da história."
+    ],
+
+    rosa: [
+      "Rosa Luxemburgo, teórica e dirigente da esquerda alemã, tinha um estilo que não se dobrava pra ninguém.",
+      "Ela defendia liberdade de discussão dentro do socialismo: socialismo sem democracia, dizia, não é socialismo.",
+      "O texto dela sobre acumulação de capital discutia a expansão imperialista com dados do mundo inteiro.",
+      "Rosa criticou o voto dos créditos de guerra pela social-democracia alemã em 1914 e foi parar na prisão por isso.",
+      "Da cadeia, escreveu cartas lindíssimas sobre esperança, pássaros e revolução. Rigor e poesia na mesma pessoa.",
+      "O movimento dela, o espartaquismo, virou semente do comunismo alemão até a derrota de 1919.",
+      "Assassinada em janeiro de 1919 junto com Karl Liebknecht, virou mártir de uma derrota que ainda ensina.",
+      "A frase mais famosa dela é sobre liberdade sempre pra quem pensa diferente. Vale pra dentro e pra fora do movimento.",
+      "Discutia com Lênin com respeito e firmeza: desacordo entre camaradas também se faz com argumento.",
+      "Defendia a ação de massas espontânea e organizada juntas, contra fórmula de laboratório."
+    ],
+
+    gramsci: [
+      "Gramsci, fundador do partido comunista italiano, escreveu mais de mil páginas na prisão de Mussolini, com saúde quebrada e vontade intacta.",
+      "Hegemonia é a ideia central dele: a classe dominante governa também com cultura, escola e senso comum, não só com polícia.",
+      "Pra ele, a disputa no terreno cultural, a guerra de posição, é tão séria quanto a disputa econômica.",
+      "Os Cadernos do Cárcere são uma universidade inteira em anotação de presidiário. Resiliência intelectual sem paralelo.",
+      "O intelectual orgânico, na definição dele, serve à classe que produz, em vez de flutuar em torre de marfim.",
+      "Transformar senso comum em bom senso é a tarefa de qualquer militância cultural séria.",
+      "Morreu em 1937, logo depois de solto, com o corpo desgastado pelos anos de prisão.",
+      "Pessimismo da inteligência, otimismo da vontade: a fórmula dele pra analisar sem paralisar.",
+      "Jornal, círculo de estudo e formação: os instrumentos dele são feitos pra construir contra-hegemonia no cotidiano.",
+      "Para Gramsci, todo mundo pensa e organiza, logo todo mundo tem semente de intelectual. Democracia do saber."
+    ],
+
+    trotsky: [
+      "Trotsky organizou, junto com Lênin, a insurreição de outubro e comandou a defesa do novo Estado na guerra civil.",
+      "A teoria da revolução permanente é dele: a luta não para em fronteira enquanto a desigualdade global existir.",
+      "Escreveu análise forte sobre o fascismo como arma da burguesia em crise, alertando cedo na Alemanha dos anos 1930.",
+      "Foi expulso, exilado e assassinado em 1940 no México, por ordem de Stalin. O preço da divergência.",
+      "A História da Revolução Russa dele é obra literária e política ao mesmo tempo, lida até por adversários.",
+      "Discutia com Lênin e depois com o rumo do Estado soviético com rigor de estratégia, sempre por escrito.",
+      "O Exército Vermelho que ele organizou partiu de quase nada e segurou potências invasoras. Organização faz essa diferença.",
+      "Defendia a internacional como horizonte permanente do socialismo, não bandeira de campanha.",
+      "Nos textos sobre literatura, defendia liberdade de criação dentro do projeto revolucionário.",
+      "Trotsky, como Rosa, virou lição de que divergência honesta custa caro e ainda assim é necessária."
+    ],
+
+    fidel: [
+      "Fidel Castro liderou, com o Movimento 26 de Julho, a revolução que venceu a ditadura de Batista em 1959.",
+      "Discursava por horas e o povo ficava, porque falava de coisas reais: terra, saúde, alfabetização.",
+      "Em 1961, Cuba declarou o caráter socialista da revolução. A partir daí, bloqueio, invasão e resistência viraram rotina.",
+      "Sob Fidel, Cuba alfabetizou o país em um ano, com brigadas estudantis de livro na mochila.",
+      "O sistema de saúde cubano, com médico no bairro mais distante, virou referência mundial e se espalhou em missões de solidariedade.",
+      "A sobrevivência de Cuba ao bloqueio por mais de sessenta anos é caso de estudo em soberania teimosa.",
+      "Fidel sobreviveu a centenas de atentados e a uma fila de presidentes americanos. Não era sorte, era organização.",
+      "'A história me absolverá', o discurso de defesa dele em 1953, virou clássico da retórica revolucionária.",
+      "Depois de 2006, passou o cargo e ainda escrevia reflexões pro jornal do país. Militância até o fim.",
+      "Insistia no internacionalismo: mandou tropa contra o apartheid na África e médico pra onde o desastre batia.",
+      "Pra quem duvida, os números de saúde e educação cubanos, comparados aos vizinhos, falam mais alto que editorial.",
+      "Fidel mostrou na prática, perto dos Estados Unidos, que revolução anti-imperialista não é miragem."
+    ],
+
+    che: [
+      "Che Guevara, médico argentino, virou comandante da revolução cubana e símbolo internacionalista do século.",
+      "A viagem de moto pela América e a miséria que ele viu mudaram o rumo da vida dele. Viagem que virou biografia.",
+      "'Guerra de guerrilha' é dele: manual tático que inspirou movimentos de libertação em continentes diferentes.",
+      "Como ministro da indústria cubana, estudava planejamento, moral e trabalho voluntário. Revolucionário administrativo também.",
+      "Morreu na Bolívia em 1967 tentando abrir frente revolucionária, com exército e agência estrangeira atrás dele.",
+      "A frase mais famosa dele é até a vitória sempre. Curta, precisa, sem data de validade.",
+      "O internacionalismo dele era prático: foi pra Congo e pra Bolívia, não ficou só no discurso.",
+      "Critica o estímulo puramente material e apostava no trabalho voluntário como formação moral socialista.",
+      "A carta de despedida ao Fidel é texto de desapego e compromisso, lido até hoje.",
+      "O rosto dele virou o ícone mais reproduzido do planeta, ironia que ele provavelmente riria.",
+      "Che gostava de xadrez, matemática e livro denso, e era severo consigo antes de ser com os outros.",
+      "Como economista improvisado, defendia orçamento nacional integrado e formação técnica do proletariado cubano."
+    ],
+
+    sankara: [
+      "Thomas Sankara, o Che da África, liderou Burkina Faso de 1983 a 1987 com programa de dignidade e coragem.",
+      "Trocou o nome Alto Volta por Burkina Faso, terra dos homens íntegros. Identidade também é política.",
+      "Vacinou milhões de crianças, plantou milhões de árvores e alfabetizou em língua local. Quatro anos de governo com resultado de década.",
+      "Mandou os ministros dirigir carro pequeno, vestir algodão local e abrir as contas pra sociedade.",
+      "Defendeu as mulheres com força: combateu mutilação e casamento forçado e as colocou em postos de comando.",
+      "Chamou a dívida de arma neocolonial e propôs o não pagamento coletivo pela África. Morreu meses depois.",
+      "Assassinado em 1987 num golpe com dedo de interesses externos, virou símbolo panafricanista.",
+      "Andava de bicicleta quando podia e era reconhecido na rua. Austeridade, pra ele, começava pelo topo.",
+      "Os discursos dele são aula de retórica revolucionária: claros, fieros e cheios de número.",
+      "Burkina Faso mostrou que país pobre pode comer da própria terra quando a política manda no mercado."
+    ],
+
+    ho: [
+      "Ho Chi Minh atravessou o mundo como marujo antes de virar o líder da libertação do Vietnã.",
+      "Em 1945, leu a declaração de independência do Vietnã citando a norte-americana. Ironia histórica: depois lutou contra os Estados Unidos.",
+      "Liderou a derrota de duas superpotências com informação e tanque: França e Estados Unidos. Persistência histórica.",
+      "A frase dele é conhecida: nada é mais precioso que independência e liberdade. Curta e arquivada pra sempre.",
+      "Guerrilha camponesa, túneis e paciência de décadas: o Vietnã provou que estratégia popular vence arsenal caro.",
+      "Nos anos de exílio na França, assinava Nguyen Ai Quoc, Nguyen o patriota. O nome já era programa.",
+      "Estudou na França, na União Soviética e na China antes de voltar pra organizar o próprio país.",
+      "Construiu o partido com jornal, escola e célula de base, do manual dos revolucionários sérios.",
+      "Morreu em 1969, antes da vitória final de 1975, mas o caminho que desenhou chegou lá.",
+      "Simplicidade era marca registrada: casa simples, roupa simples, e a sandália de borracha virou símbolo de estilo."
+    ],
+
+    mao: [
+      "Mao Tsé-Tung liderou a revolução camponesa chinesa que venceu em 1949, mudando o rumo do país mais populoso do mundo.",
+      "O Pequeno Livro Vermelho circulou pelo planeta e virou símbolo de uma época inteira.",
+      "A China pós-1949 saiu do ciclo de fome e guerra e entrou em industrialização pesada com alfabetização em massa.",
+      "O período de governo dele tem também erros e tragédias sérias, e o movimento comunista de hoje encara isso com crítica aberta, sem gaguejar.",
+      "A estratégia de cercar as cidades a partir do campo foi inovação dele pra um país camponês.",
+      "Escrevia poesia clássica chinesa e analisava estratégia com paciência de jogador de go.",
+      "A Longa Marcha atravessou o país por um ano e transformou sobreviventes em quadros do partido.",
+      "Estudar Mao hoje é estudar a maior mobilização camponesa da história, com acertos e lições duras junto."
+    ],
+
+    kollontai: [
+      "Alexandra Kollontai foi a primeira mulher a integrar um governo socialista, como comissária do povo na Rússia revolucionária.",
+      "Defendia que o socialismo precisava transformar a família, o cuidado e o amor, não só a fábrica.",
+      "Escreveu sobre moral e vida cotidiana com uma franqueza que escandalizou até aliados.",
+      "Lutou dentro do partido por espaço real de mulheres na decisão, não em coro de apoio.",
+      "Depois virou diplomata e foi a primeira mulher em posto de embaixada no mundo moderno. Trajetória completa.",
+      "A análise dela sobre trabalho doméstico como questão econômica abriu pauta que hoje é central.",
+      "Organizou creches e cozinhas coletivas na prática, não só no papel.",
+      "Kollontai mostrou que revolução sem libertação das mulheres fica pela metade. Tese permanente."
+    ],
+
+    stalin: [
+      "Stalin chefiou a industrialização forçada da URSS e a defesa na guerra contra o nazismo, papel histórico gigante e disputado.",
+      "O período dele inclui repressões, purgações e prisões graves, e o movimento socialista de hoje reconhece isso com crítica séria, sem esconder da história.",
+      "A discussão sobre Stalin divide historiadores de todo espectro. O caminho honesto é ler documentação dos dois lados e nunca aplaudir violência contra povo.",
+      "As disputas de linha nos anos 1920 definiram o rumo soviético por décadas. História de partido é feita dessas viradas duras.",
+      "Depois de 1956, com a crítica oficial ao culto da personalidade, o movimento mundial reavaliou abertamente esse período. Criticar faz parte da luta.",
+      "Se alguém te pedir um herói sem mancha, desconfia. História real tem acertos, erros e lições, e é essa que a gente estuda."
+    ],
+
+    allende: [
+      "Salvador Allende, médico e presidente do Chile, foi o primeiro marxista eleito pelo voto no mundo ocidental, em 1970.",
+      "Tentava construir socialismo pela via democrática: nacionalização do cobre, aumento de salário, leite pra criança.",
+      "O programa de meio litro de leite por criança por dia virou símbolo do governo dele. Direito simples, memória eterna.",
+      "Em 11 de setembro de 1973, golpe com apoio externo derrubou e matou Allende no palácio de La Moneda.",
+      "O discurso final dele pela rádio é um dos textos mais comoventes da história política latino-americana.",
+      "Depois vieram Pinochet, tortura, desaparecidos e o laboratório neoliberal. Vítima e verdugo ficaram documentados.",
+      "A lição chilena: as elites aceitam eleição só enquanto o resultado for o delas. Vale pro continente inteiro.",
+      "O projeto de Allende ainda inspira quem acredita que socialismo pode vencer na urna e continuar vencendo depois dela."
+    ],
+
+    movimentos: [
+      "Movimento dos trabalhadores sem terra mostra que reforma agrária se faz com acampamento, escola e produção, não só com decreto.",
+      "Movimentos populares são escola de liderança: quem começa organizando fila termina negociando orçamento.",
+      "Ocupação de prédio vazio não é bagunça, é resposta concreta à especulação que guarda casa de gente.",
+      "Autogestão e cooperação popular são práticas de socialismo antes da vitória completa, treinando o futuro no presente.",
+      "A força de qualquer movimento está na base que não desiste depois da primeira derrota.",
+      "Quem zomba de movimento popular geralmente trabalha pro lado que tem lobby bem sucedido no congresso.",
+      "Organização de bairro é água, luz, ônibus, creche. Política real começa nessa lista.",
+      "Todo direito que existe hoje foi movimento ontem: jornada de oito horas, voto, aposentadoria. Repara no padrão."
+    ],
+
+    urss: [
+      "A Revolução Russa de 1917 tirou o país da guerra imperial e colocou operários e camponeses no poder pela primeira vez em escala nacional.",
+      "Os sovietes, conselhos eleitos de base, foram a invenção institucional daquele ano. Democracia de fábrica e trincheira.",
+      "A União Soviética se industrializou em décadas, venceu a invasão nazista e projetou ciência e espaço, com custos humanos e políticos que a história debate até hoje.",
+      "O planejamento levou o país de analfabetismo em massa a cosmonauta em uma geração. Resultado que nenhuma economia colonial de mercado fez.",
+      "Debates internos sérios marcaram a trajetória soviética, da Nova Política Econômica às medidas duras. Estudar isso é estudar poder de verdade.",
+      "Sputnik e Gagarin: nomes da fase em que a União Soviética virou referência de ciência pra quem sonhava além da terra.",
+      "A vitória soviética em Stalingrado mudou o rumo da Segunda Guerra. Contribuição é fato, não opinião.",
+      "A dissolução de 1991 veio com privatização selvagem que empobreceu milhões em poucos anos. Chamar isso de eficiência é desonestidade.",
+      "Estudar a União Soviética de olho aberto, sem propaganda de nenhum lado, é dever de quem quer entender o século XX.",
+      "A história soviética não é propaganda de vitrine nem lenda de terror: é a experiência mais documentada de tentativa de construir socialismo."
+    ],
+
+    indica: [
+      "Bora marcar tua próxima leitura! Já estou sortendo na estante.",
+      "Indicação na mão, camarada! Se gostar, digita abrir com o nome que eu te levo pra ficha.",
+      "Soltei um título pro teu humor de hoje. Se não bater, pede de novo que eu sorteio outro.",
+      "Escolhi na estante pensando em quem quer começar. Começa leve e sobe de degrau.",
+      "Aí vai sugestão de verdade, sem algoritmo de interesse comercial, só amor de biblioteca.",
+      "Toda indicação minha sai do acervo real, que você pode abrir ou baixar na hora."
+    ],
+
+    stats: [
+      "Deixa eu abrir o caderno de contagem da estante pra você, camarada.",
+      "Olhando os números da coleção agora, na minha máquina de rabiscos.",
+      "Os dados da estante, direto do caderno, sem inflar número de seguidor.",
+      "Aqui vai o retrato do acervo neste momento, sem filtro de vaidade.",
+      "Contando na ponta do lápis, igual contabilidade honesta de militância."
+    ],
+
+    lendo: [
+      "Consultando a bancada de leitura do momento, olha só.",
+      "O que tá aberto na mesa agora, sem suspense:",
+      "Farejando o marcador de página do momento, aqui está.",
+      "Leitura do turno atual, direto do caderno:",
+      "Bancada de hoje, camarada, servida na hora."
+    ],
+
+    busca: [
+      "Garimpando na estante, achei isto aqui:",
+      "Olha o que o índice devolveu pra essa busca:",
+      "Encontrei no acervo, camarada:"
+    ]
+  };
+
+  /* =========================================================
+     PACOTES DE EXPANSÃO (Parte 2, Parte 3...)
+     Futuros lotes de falas entram aqui: cada chave é o tema
+     com número no fim (ex.: lenin2) e as falas são somadas
+     automaticamente ao tema base (lenin).
+     ========================================================= */
+  var PACOTES = {};
+
+  Object.keys(PACOTES).forEach(function (chave) {
+    var alvo = chave.replace(/\d+$/, "");
+    if (FALAS[alvo] && FALAS[alvo].length) {
+      FALAS[alvo] = FALAS[alvo].concat(PACOTES[chave]);
+    } else {
+      FALAS[alvo] = PACOTES[chave];
+    }
+  });
 
   /* ---------- Markup do assistente (antes estava no HTML) ---------- */
   var MARKUP = `
@@ -121,21 +848,12 @@ window.refreshSnoopyTips = null;
   }
 
   function gerarFrasesEspontaneas() {
+    const frases = FALAS.espontaneas.slice();
+
     const total = acervo.length;
     const lidos = acervo.filter(b => b.status === "Lido").length;
     const lendoList = acervo.filter(b => b.status === "Lendo");
     const pdfList = acervo.filter(b => b.pdf && String(b.pdf).trim());
-
-    const frases = [
-      "E aí, camarada! Enquanto o capital tenta cobrar até o ar que a gente respira, aqui a estante segue aberta, compartilhada e sem paywall.",
-      "Lênin já dizia que sem teoria revolucionária não há movimento revolucionário. Bora ler direito antes de cair em papo mole de liberal.",
-      "O livro O Capital não é só um calhamaço denso, é o raio-X de como o patrão extrai mais-valia em cima do teu suor todo santo dia.",
-      "Economia liberal na prática é simples: quando dá lucro, é mérito do empresário; quando quebra, a conta vai pro lombo do trabalhador.",
-      "Economia do proletário é colocar o trabalho a serviço da vida comum, da moradia, da comida e do tempo livre, não atrás de gráfico de bolsa.",
-      "Che Guevara, Fidel, Rosa Luxemburgo, Gramsci, Sankara, Ho Chi Minh: cada um encarou o imperialismo e a exploração de frente no seu chão.",
-      "A burguesia adora falar de liberdade, mas só aquela liberdade de comprar e vender gente disfarçada de emprego.",
-      "Puxa assunto aí embaixo: Lênin, O Capital, economia liberal, economia do proletário, revolucionários ou qualquer livro da estante."
-    ];
 
     if (total > 0) {
       frases.push(
@@ -189,7 +907,7 @@ window.refreshSnoopyTips = null;
   function responderPergunta(perguntaOriginal) {
     const q = normalizar(perguntaOriginal);
     if (!q) {
-      return "Fala aí, camarada. Manda tua dúvida sobre Lênin, Marx, O Capital, economia liberal ou pede um livro da estante.";
+      return sortearItem(FALAS.naoEntendi);
     }
 
     /* Comandos diretos de navegação e busca */
@@ -240,104 +958,201 @@ window.refreshSnoopyTips = null;
         ". Escreve 'abrir " + escolhido.title + "' pra ir direto à ficha.";
     }
 
-    /* Saudações */
+    /* Saudações, despedida e papo pessoal */
     if (/^(oi|ola|opa|e ai|salve|bom dia|boa tarde|boa noite|camarada|companheiro|fala)\b/.test(q)) {
-      return sortearItem([
-        "E aí, camarada! Tudo firme na luta e nos estudos? Bora falar de Lênin, O Capital, economia liberal ou garimpar um livro aqui.",
-        "Salve, companheiro! A estante tá aberta e sem cerca. O que manda hoje?",
-        "Fala, camarada! Peguei meu caderno aqui. Quer debater economia política ou achar uma leitura?"
-      ]);
+      return sortearItem(FALAS.saudacoes);
+    }
+
+    if (/(tchau|ate logo|ate mais|falou|ate depois|vou sair|boa noite pra voce|boa noite de sono)/.test(q)) {
+      return sortearItem(FALAS.despedida);
+    }
+
+    if (/(obrigad|valeu|vlw|brigad|agradec|gratidao|muito bom|show|top)/.test(q)) {
+      return sortearItem(FALAS.agradecer);
+    }
+
+    if (/(gostei|adorei|voce e legal|voce e demais|voce e bom|adoro voce|amo voce|sao demais|esdruxulo)/.test(q)) {
+      return sortearItem(FALAS.elogio);
+    }
+
+    if (/(burro|idiota|imbecil|bobo|burrice|leva a minha|calada|sai fora|que porcaria|resposta ruim|nao entendi nada)/.test(q)) {
+      return sortearItem(FALAS.defesa);
+    }
+
+    if (/(quem e voce|seu nome|snoopy|voce e uma ia|inteligencia artificial|voce e um robo|como voce funciona|voce pensa)/.test(q)) {
+      return sortearItem(FALAS.sobreMim);
     }
 
     /* Vladimir Lênin */
-    if (/(lenin|vladimir|ilitch|imperialismo|que fazer|estado e a revolucao|bolchevique|outubro de 1917)/.test(q)) {
-      return sortearItem([
-        "Vladimir Lênin foi o dirigente central da Revolução Russa de 1917 e quem deu organização e estratégia concreta ao movimento operário. Em 'O Imperialismo, fase superior do capitalismo', ele mostrou como o capital financeiro e os monopólios repartem o mundo e arrastam povos inteiros pra guerra.",
-        "Lênin não ficou só no debate de café: enfrentou o czarismo, articulou os sovietes e mostrou em 'O Estado e a Revolução' que o Estado burguês não é neutro, ele serve pra defender a ordem de classe.",
-        "Quando o liberalismo diz que mudança radical é impossível, Lênin lembra que décadas acontecem em semanas quando a classe trabalhadora se organiza com programa claro."
-      ]);
+    if (/(lenin|vladimir|ilitch|que fazer|estado e a revolucao|bolchevique|outubro de 1917|pravda)/.test(q)) {
+      return sortearItem(FALAS.lenin);
     }
 
-    /* O livro O Capital de Karl Marx */
-    if (/(o capital|das kapital|mais valia|maisvalia|fetichismo|mercadoria|valor de troca|valor de uso|livro i|livro ii|livro iii)/.test(q)) {
-      return sortearItem([
-        "Em 'O Capital', Marx desmonta a mercadoria e mostra que o lucro do capitalista nasce da mais-valia: o trabalhador produz muito mais valor durante a jornada do que recebe de volta em salário.",
-        "O fetichismo da mercadoria em 'O Capital' explica por que a gente olha um produto na prateleira e esquece as horas de trabalho, o desgaste físico e as relações de exploração que estão ali dentro.",
-        "Do Livro I, com a análise da mercadoria, da jornada de trabalho e da acumulação primitiva, até os Livros II e III, sobre circulação, lucro médio e crises, 'O Capital' é o manual mais completo para entender como o sistema funciona por baixo do pano."
-      ]);
+    /* O Capital e mais-valia */
+    if (/(o capital|das kapital|mais valia|maisvalia|fetichismo|mercadoria|valor de troca|valor de uso|livro i|livro ii|livro iii|acumulacao primitiva)/.test(q)) {
+      return sortearItem(FALAS.capital);
     }
 
-    /* Economia liberal: definição e crítica */
-    if (/(economia liberal|liberalismo economico|laissez faire|estado minimo|privatiz|austeridade|desregulament|mercado livre|livre mercado|neoliberal|hayek|mises|friedman)/.test(q)) {
-      return sortearItem([
-        "A economia liberal defende o mercado como regulador supremo, privatizações, desregulamentação trabalhista e corte de gastos sociais. Na prática, isso significa liberdade total pro capital especular e arrocho salarial pro trabalhador.",
-        "O tal Estado mínimo da economia liberal só encolhe quando é pra cortar saúde, escola, previdência e proteção social; na hora de socorrer banco e grande grupo econômico, o Estado vira gigante num estalo.",
-        "Economia liberal vende o conto de que todo mundo negocia em pé de igualdade no mercado, escondendo que quem tem capital dita as regras e quem só tem a força de trabalho precisa aceitar o que sobra.",
-        "Austeridade fiscal no receituário liberal quase sempre significa jogar o peso das crises econômicas nas costas de quem vive de salário e serviço público."
-      ]);
+    /* Manifesto Comunista */
+    if (/(manifesto)/.test(q)) {
+      return sortearItem(FALAS.manifesto);
     }
 
-    /* Enaltecer a economia do proletário */
-    if (/(economia do proletario|economia proletaria|proletariado|trabalhador|trabalhadores|coletiva|coletivizacao|planejamento|valor de uso)/.test(q)) {
-      return sortearItem([
-        "A economia do proletário inverte a lógica: em vez de produzir só o que dá lucro rápido pra acionista, organiza a produção pra atender necessidades reais da classe trabalhadora, como comida, moradia, saúde, cultura e tempo livre.",
-        "Quem faz a economia rodar de verdade é o proletariado, da fábrica ao campo, do transporte à entrega e ao cuidado. Quando a classe trabalhadora assume o rumo da produção, a riqueza deixa de ir pro ralo da especulação.",
-        "Na economia do proletário, a cooperação e o valor de uso passam na frente da ganância privada. Não existe desenvolvimento digno se a maioria esmagadora vive exausta e endividada."
-      ]);
-    }
-
-    /* Outros revolucionários importantes da história do comunismo */
-    if (/(revolucionari|engels|rosa luxemburgo|gramsci|fidel|che guevara|sankara|ho chi minh|mao|kollontai|trotsky|luxemburgo|guevara)/.test(q)) {
-      if (q.includes("engels")) {
-        return "Friedrich Engels foi parceiro de vida e de luta de Marx, autor de 'A situação da classe trabalhadora na Inglaterra' e 'A origem da família, da propriedade privada e do Estado'. Tinha faro afiado pra enxergar a miséria operária nas cidades industriais.";
-      }
-      if (q.includes("rosa") || q.includes("luxemburgo")) {
-        return "Rosa Luxemburgo foi uma gigante do marxismo revolucionário, combativa contra o reformismo acomodado e contra a guerra imperialista, defendendo a democracia operária e a ação de massas.";
-      }
-      if (q.includes("gramsci")) {
-        return "Antonio Gramsci pensou a revolução sem tirar os olhos da cultura, da escola, da imprensa e da hegemonia, escrevendo seus Cadernos do Cárcere mesmo trancado pelo fascismo de Mussolini.";
-      }
-      if (q.includes("fidel") || q.includes("che") || q.includes("guevara") || q.includes("cuba")) {
-        return "Fidel Castro e Che Guevara mostraram na prática, bem perto dos Estados Unidos, que a revolução anti-imperialista não é miragem, enfrentando bloqueio, sabotagem e priorizando saúde, educação e solidariedade internacionalista.";
-      }
-      if (q.includes("sankara")) {
-        return "Thomas Sankara liderou a revolução em Burkina Faso com austeridade real no topo, combate à corrupção, defesa da soberania alimentar e emancipação das mulheres antes de ser assassinado num golpe.";
-      }
-      if (q.includes("ho chi minh") || q.includes("vietna")) {
-        return "Ho Chi Minh conduziu a luta de libertação nacional e socialista do Vietnã contra potências coloniais e imperiais com paciência estratégica e força popular impressionante.";
-      }
-      if (q.includes("mao")) {
-        return "Mao Tsé-Tung foi figura central da Revolução Chinesa de 1949, articulando o campesinato e o Partido Comunista na luta contra o feudalismo e o imperialismo.";
-      }
-      if (q.includes("kollontai")) {
-        return "Alexandra Kollontai foi uma das principais vozes revolucionárias a ligar socialismo, trabalho e transformação das relações familiares e da vida cotidiana das mulheres.";
-      }
-      return sortearItem([
-        "Na história do comunismo tem gente de peso: Marx e Engels na base teórica, Lênin na revolução de 1917, Rosa Luxemburgo e Gramsci no debate estratégico, Fidel e Che no Caribe, Thomas Sankara na África e Ho Chi Minh no Sudeste Asiático.",
-        "Cada processo revolucionário teve seu próprio terreno, mas todos enfrentaram o mesmo núcleo: a propriedade privada dos meios de produção e a dominação imperialista."
-      ]);
+    /* Comuna de Paris */
+    if (/(comuna|1871|paris 1871|semana sangrenta)/.test(q)) {
+      return sortearItem(FALAS.comuna);
     }
 
     /* Karl Marx em geral */
-    if (/(marx|karl|manifesto|materialismo|dialetica)/.test(q)) {
-      const marxBooks = buscarNoAcervo("marx");
-      const extra = marxBooks.length
-        ? " Aqui na estante já tem " + marxBooks.length + " " +
-          pluralFn(marxBooks.length, "título ligado a Marx", "títulos ligados a Marx") +
-          ", como " + marxBooks[0].title + "."
-        : " Se ainda não entrou na estante, 'O Manifesto Comunista' e 'O Capital' merecem prioridade.";
-      return sortearItem([
-        "Karl Marx não escreveu livro pra enfeitar estante: ele deu ferramenta materialista e histórica pra gente entender como a sociedade de classes se forma, se transforma e pode ser superada." + extra,
-        "Ler Marx é parar de achar que a desigualdade é culpa do destino ou de esforço individual e enxergar como a estrutura econômica molda o jogo." + extra
-      ]);
+    if (/(marx|karl|materialismo|dialetica|materialismo historico)/.test(q)) {
+      return sortearItem(FALAS.marx);
+    }
+
+    /* Grandes nomes, um por um */
+    if (/(engels|friedrich)/.test(q)) {
+      return sortearItem(FALAS.engels);
+    }
+
+    if (/(rosa|luxemburgo)/.test(q)) {
+      return sortearItem(FALAS.rosa);
+    }
+
+    if (/(gramsci|cadernos do carcere|hegemonia)/.test(q)) {
+      return sortearItem(FALAS.gramsci);
+    }
+
+    if (/(trotsky|trotski|revolucao permanente|exercito vermelho)/.test(q)) {
+      return sortearItem(FALAS.trotsky);
+    }
+
+    if (/(kollontai|alexandra)/.test(q)) {
+      return sortearItem(FALAS.kollontai);
+    }
+
+    if (/(stalin|stálin)/.test(q) || /stalin/.test(q)) {
+      return sortearItem(FALAS.stalin);
+    }
+
+    if (/(urss|uniao sovietica|soviet|revolucao russa|1917|leninismo)/.test(q)) {
+      return sortearItem(FALAS.urss);
+    }
+
+    if (/(fidel|cuba|castro)/.test(q)) {
+      return sortearItem(FALAS.fidel);
+    }
+
+    if (/(che|guevara|ernesto)/.test(q)) {
+      return sortearItem(FALAS.che);
+    }
+
+    if (/(sankara|burkina|alto volta)/.test(q)) {
+      return sortearItem(FALAS.sankara);
+    }
+
+    if (/(ho chi minh|vietna|nguyen)/.test(q)) {
+      return sortearItem(FALAS.ho);
+    }
+
+    if (/(mao|tsé|tse|china|longa marcha)/.test(q)) {
+      return sortearItem(FALAS.mao);
+    }
+
+    if (/(allende|chile|moneda|pinochet)/.test(q)) {
+      return sortearItem(FALAS.allende);
+    }
+
+    if (/(mst|sem terra|movimento popular|movimento social|ocupacao|autogestao|cooperativa)/.test(q)) {
+      return sortearItem(FALAS.movimentos);
+    }
+
+    if (/(revolucionari|liebknecht|zetkin|clara|panafrican)/.test(q)) {
+      return sortearItem(FALAS.revolucionarios);
+    }
+
+    /* Imperialismo e dominação */
+    if (/(imperialismo|colonialis|neocolonial|guerra por petroleo|guerra comercial|embargo|bloqueio)/.test(q)) {
+      return sortearItem(FALAS.imperialismo);
+    }
+
+    /* Economia liberal e crítica ao mercado */
+    if (/(economia liberal|liberalismo|neoliberal|laissez|estado minimo|privatiz|austeridade|desregulament|mercado livre|livre mercado|hayek|mises|friedman|thatcher|pinochet|monopolio|especulacao|capital financeiro|trickle|ajuste fiscal|gasto publico)/.test(q)) {
+      return sortearItem(FALAS.liberal);
+    }
+
+    /* Economia do proletário e socialismo na economia */
+    if (/(economia do proletario|economia proletaria|economia socialista|planejamento economico|planejamento central|valor de uso|coletiviz|socializacao|producao para quem precisa)/.test(q)) {
+      return sortearItem(FALAS.proletaria);
+    }
+
+    /* Temas da vida real, vistos de classe */
+    if (/(aliena|estranhamento|trabalho sem sentido)/.test(q)) {
+      return sortearItem(FALAS.alienacao);
+    }
+
+    if (/(trabalho|emprego|jornada|precar|salario|uber|entregador|demitid|desempreg|carteira assinada|home office)/.test(q)) {
+      return sortearItem(FALAS.trabalho);
+    }
+
+    if (/(desigual|pobreza|fome|bilionario|ricos|pobres|meritocra|heranca|renda)/.test(q)) {
+      return sortearItem(FALAS.desigualdade);
+    }
+
+    if (/(educac|escola|universidade|professor|ensino|estudar|faculdade)/.test(q)) {
+      return sortearItem(FALAS.educacao);
+    }
+
+    if (/(saude|hospital|sus|plano de saude|vacina|remedio|operadora)/.test(q)) {
+      return sortearItem(FALAS.saude);
+    }
+
+    if (/(moradia|aluguel|casa propria|despejo|speculacao imobiliaria|imobiliaria|minha casa)/.test(q)) {
+      return sortearItem(FALAS.moradia);
+    }
+
+    if (/(sindicat|greve|categoria|convencao coletiva|pauta salarial)/.test(q)) {
+      return sortearItem(FALAS.sindicato);
+    }
+
+    if (/(mulher|feminis|machismo|patriarcado|domestico|cuidado|8 de marco)/.test(q)) {
+      return sortearItem(FALAS.feminismo);
+    }
+
+    if (/(racismo|racista|negro|negros|preto|pretos|quilombo|escravidao)/.test(q)) {
+      return sortearItem(FALAS.racismo);
+    }
+
+    if (/(ambient|clima|ecolog|planeta|desmatam|floresta|energia limpa|transicao)/.test(q)) {
+      return sortearItem(FALAS.ambiente);
     }
 
     /* Comunismo e socialismo em geral */
-    if (/(comunis|socialis|revolucao|luta de classes|burgues|capitalis|patrao|lucro)/.test(q)) {
-      return sortearItem([
-        "O comunismo, como Marx e Engels definiram, não é uma fôrma pronta inventada na cabeça de alguém, é o movimento real que acaba com a exploração de classe e abre espaço pro desenvolvimento livre de cada um e de todos.",
-        "A história de toda sociedade até hoje é a história das lutas de classes. Quem tenta fingir que não existe conflito entre quem vive de renda e quem vive de salário tá só defendendo quem manda."
-      ]);
+    if (/(comunis|socialis|luta de classes|burgues|capitalis|patrao|lucro|explora|classe media|elite)/.test(q)) {
+      return sortearItem(FALAS.lutaDeClasses);
+    }
+
+    /* PDFs */
+    if (/(pdf|baixar|download|compartilhar|dropbox|arquivo)/.test(q)) {
+      const pdfs = acervo.filter(b => b.pdf && String(b.pdf).trim());
+      const intro = sortearItem(FALAS.pdf);
+      if (!pdfs.length) {
+        return "Ainda não há PDFs cadastrados por aqui. Mas fica a ideia: " + intro;
+      }
+      const amostra = pdfs.slice(0, 4).map(b => b.title).join(", ");
+      return intro + " Temos " + pdfs.length + " " +
+        pluralFn(pdfs.length, "obra com PDF", "obras com PDF") +
+        " liberados: " + amostra + (pdfs.length > 4 ? " e outros títulos." : ".");
+    }
+
+    /* Indicação / sorteio */
+    if (/(indica|suger|recomenda|sorte|aleatori|que livro|qual livro|ler hoje|o que ler)/.test(q)) {
+      if (!acervo.length) return "A estante tá vazia ainda, camarada.";
+      const aLer = acervo.filter(b => b.status === "A ler");
+      const pool = aLer.length ? aLer : acervo;
+      const escolhido = sortearItem(pool);
+      return sortearItem(FALAS.indica) + " Vai de " + escolhido.title +
+        (escolhido.author ? ", de " + escolhido.author : "") +
+        (escolhido.category ? " (" + escolhido.category + ")" : "") +
+        ". Se quiser já abrir a ficha, manda 'abrir " + escolhido.title + "'.";
     }
 
     /* Lendo agora */
@@ -347,51 +1162,30 @@ window.refreshSnoopyTips = null;
         return "Não tem nenhum livro marcado como Lendo agora. Escolhe um da estante e manda ver.";
       }
       const lista = lendo.map(b => b.title + (b.author ? " (" + b.author + ")" : "")).join(", ");
-      return "Agora estamos em: " + lista + ". Se quiser abrir, digita 'abrir " + lendo[0].title + "'.";
+      return sortearItem(FALAS.lendo) + " " + lista +
+        ". Se quiser abrir, digita 'abrir " + lendo[0].title + "'.";
     }
 
     /* Estatísticas e acervo */
-    if (/(quantos|estatistica|resumo|acervo|total|lidos|numeros)/.test(q)) {
+    if (/(quantos|estatistica|resumo|acervo|total|lidos|numeros|colecao|estante tem)/.test(q)) {
       const total = acervo.length;
       const lidos = acervo.filter(b => b.status === "Lido").length;
       const aLer = acervo.filter(b => b.status === "A ler").length;
       const pdfs = acervo.filter(b => b.pdf && String(b.pdf).trim()).length;
-      return "O acervo tem " + total + " " + pluralFn(total, "obra", "obras") +
-        ": " + lidos + " " + pluralFn(lidos, "lida", "lidas") +
-        ", " + aLer + " a ler e " + pdfs + " com PDF disponível.";
+      return sortearItem(FALAS.stats) + " O acervo tem " + total + " " +
+        pluralFn(total, "obra", "obras") + ": " + lidos + " " +
+        pluralFn(lidos, "lida", "lidas") + ", " + aLer + " a ler e " + pdfs +
+        " com PDF disponível.";
     }
 
-    /* PDFs */
-    if (/(pdf|baixar|download|compartilhar|dropbox|arquivo)/.test(q)) {
-      const pdfs = acervo.filter(b => b.pdf && String(b.pdf).trim());
-      if (!pdfs.length) {
-        return "Ainda não há PDFs cadastrados por aqui.";
-      }
-      const amostra = pdfs.slice(0, 4).map(b => b.title).join(", ");
-      return "Temos " + pdfs.length + " " + pluralFn(pdfs.length, "obra com PDF", "obras com PDF") +
-        " liberados: " + amostra + (pdfs.length > 4 ? " e outros títulos." : ".");
+    /* Leitura em geral */
+    if (/(ler|leitura|livro|estante|biblioteca|caderno)/.test(q)) {
+      return sortearItem(FALAS.leitura);
     }
 
-    /* Indicação / sorteio */
-    if (/(indica|suger|recomenda|sorte|aleatori|que livro|qual livro|ler hoje)/.test(q)) {
-      if (!acervo.length) return "A estante tá vazia ainda, camarada.";
-      const aLer = acervo.filter(b => b.status === "A ler");
-      const pool = aLer.length ? aLer : acervo;
-      const escolhido = sortearItem(pool);
-      return "Vai de " + escolhido.title +
-        (escolhido.author ? ", de " + escolhido.author : "") +
-        (escolhido.category ? " (" + escolhido.category + ")" : "") +
-        ". Se quiser já abrir a ficha, manda 'abrir " + escolhido.title + "'.";
-    }
-
-    /* Ajuda / comandos */
-    if (/(abnt|citar|citacao|atalho|ajuda|como funciona|comandos|o que voce faz)/.test(q)) {
-      return "Pode perguntar sobre Lênin, Marx, O Capital, economia liberal, economia do proletário, revolucionários comunistas, PDFs ou o que tá sendo lido. Também aceito 'abrir [livro]', 'filtrar [assunto]', 'autor [nome]' e 'sortear pdf'.";
-    }
-
-    /* Quem é você */
-    if (/(quem e voce|seu nome|snoopy|voce e uma ia|inteligencia artificial)/.test(q)) {
-      return "Sou o Snoopy da estante, feito só com JavaScript local e regras fixas, sem IA nenhuma e com lado bem tomado na luta de classes.";
+    /* Ajuda e comandos */
+    if (/(abnt|citar|citacao|atalho|ajuda|como funciona|comandos|o que voce faz|pode fazer)/.test(q)) {
+      return sortearItem(FALAS.ajuda);
     }
 
     /* Busca dinâmica no acervo por palavra-chave */
@@ -403,16 +1197,14 @@ window.refreshSnoopyTips = null;
       const achados = buscarNoAcervo(palavrasSignificativas[i]);
       if (achados.length > 0) {
         const top = achados.slice(0, 3).map(b => b.title + (b.author ? " (" + b.author + ")" : "")).join(", ");
-        return "Achei " + achados.length + " " + pluralFn(achados.length, "obra", "obras") +
+        return sortearItem(FALAS.busca) + " Achei " + achados.length + " " +
+          pluralFn(achados.length, "obra", "obras") +
           " ligadas a '" + palavrasSignificativas[i] + "': " + top +
           ". Quer abrir a primeira? Escreve 'abrir " + achados[0].title + "'.";
       }
     }
 
-    return sortearItem([
-      "Esse assunto não tá no meu fichário ainda, camarada. Tenta perguntar sobre Lênin, O Capital, economia liberal, economia do proletário ou puxar algum livro da estante.",
-      "Passei batido nessa pergunta aqui. Se o papo for crítica ao liberalismo, revolucionários comunistas ou livros da coleção, manda ver."
-    ]);
+    return sortearItem(FALAS.naoEntendi);
   }
 
   function processarEnvio(texto) {
