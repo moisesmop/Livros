@@ -496,10 +496,11 @@ body.night .icon-moon { opacity: 0; }
 }
 .hero-media .media-fallback { background: var(--surface); }
 
+/* Subido para ficar acima do Snoopy sem ficar escondido atrás dele */
 .back-top {
   position: fixed;
   right: 20px;
-  bottom: 20px;
+  bottom: 142px;
   z-index: 60;
   width: 38px;
   height: 38px;
@@ -512,9 +513,10 @@ body.night .icon-moon { opacity: 0; }
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.2s ease, visibility 0.2s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: opacity 0.2s ease, visibility 0.2s ease, color 0.15s ease, border-color 0.15s ease, bottom 0.2s ease;
 }
 .back-top.show { opacity: 1; visibility: visible; }
+.back-top.snoopy-hidden-pos { bottom: 20px; }
 .back-top:hover { color: var(--accent); border-color: var(--accent); }
 .back-top svg { width: 16px; height: 16px; }
 
@@ -1983,7 +1985,7 @@ body.palette-open { overflow: hidden; }
 .admin-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 .admin-delete { color: var(--amber); }
 
-/* ---- Snoopy Assistente Retrô ---- */
+/* ---- Snoopy Assistente Retrô Conversacional ---- */
 .snoopy-assistente {
   position: fixed;
   right: 20px;
@@ -1999,6 +2001,26 @@ body.palette-open { overflow: hidden; }
 .snoopy-assistente.oculto .snoopy-personagem {
   display: none;
 }
+.snoopy-reabrir {
+  display: none;
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  padding: 7px 11px;
+  font: 600 10px var(--font-ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+}
+.snoopy-reabrir:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+.snoopy-assistente.oculto .snoopy-reabrir {
+  display: inline-block;
+}
 .snoopy-balao {
   background: var(--surface);
   color: var(--ink);
@@ -2006,22 +2028,116 @@ body.palette-open { overflow: hidden; }
   border-left: 3px solid var(--accent);
   border-radius: 4px;
   padding: 12px 14px;
-  max-width: 285px;
+  width: 315px;
+  max-width: calc(100vw - 28px);
   box-shadow: var(--shadow-lift);
   position: relative;
   font-family: var(--font-ui);
   font-size: 12.5px;
   line-height: 1.5;
+  user-select: text;
+}
+.snoopy-balao-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
 }
 .snoopy-balao-tag {
   font: 600 9.5px var(--font-ui);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 4px;
+}
+.snoopy-chat-log {
+  max-height: 185px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-right: 3px;
+}
+.snoopy-msg {
+  padding: 7px 9px;
+  border-radius: 3px;
+  font-size: 12.5px;
+  line-height: 1.48;
+  word-break: break-word;
+}
+.snoopy-msg--bot {
+  background: var(--accent-soft);
+  color: var(--ink);
+  border-left: 2px solid var(--accent);
+  align-self: stretch;
+}
+.snoopy-msg--user {
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px solid var(--line-strong);
+  align-self: flex-end;
+  max-width: 88%;
+  font-style: italic;
+}
+.snoopy-sugestoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.snoopy-chip {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font: 500 10.5px var(--font-ui);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.snoopy-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.snoopy-form {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.snoopy-input {
+  flex: 1;
+  min-width: 0;
+  font: 400 12px var(--font-ui);
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  padding: 6px 8px;
+}
+.snoopy-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.snoopy-send {
+  flex-shrink: 0;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border: 0;
+  border-radius: 3px;
+  padding: 6px 10px;
+  font: 600 10.5px var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.snoopy-send:hover {
+  background: var(--accent-strong);
 }
 .snoopy-balao-acoes {
-  margin-top: 10px;
+  margin-top: 9px;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -2038,6 +2154,7 @@ body.palette-open { overflow: hidden; }
   align-items: center;
   justify-content: center;
   animation: snoopyFlutuar 2.8s ease-in-out infinite;
+  border-radius: 8px;
 }
 .snoopy-personagem img {
   width: 100%;
@@ -2068,7 +2185,8 @@ body.palette-open { overflow: hidden; }
   .admin-picker,
   .admin-editing,
   .corridor-band,
-  .snoopy-balao {
+  .snoopy-balao,
+  .snoopy-reabrir {
     background: var(--glass);
     -webkit-backdrop-filter: blur(12px) saturate(135%);
     backdrop-filter: blur(12px) saturate(135%);
@@ -2093,6 +2211,8 @@ body.palette-open { overflow: hidden; }
 }
 
 @media (max-width: 640px) {
+  .back-top { right: 14px; bottom: 122px; }
+  .back-top.snoopy-hidden-pos { bottom: 14px; }
   .list-row { padding: 9px 10px; gap: 12px; }
   .list-cover { width: 52px; }
   .list-status { display: none; }
@@ -2100,7 +2220,7 @@ body.palette-open { overflow: hidden; }
   .corridor-cover { width: 68px; }
   .snoopy-assistente { right: 14px; bottom: 14px; }
   .snoopy-personagem { width: 88px; height: 88px; }
-  .snoopy-balao { max-width: 245px; }
+  .snoopy-balao { width: 280px; }
 }
 @media (max-width: 600px) {
   .wrap { padding: 0 18px; }
@@ -2228,9 +2348,9 @@ body.palette-open { overflow: hidden; }
     <div class="hero-vignette" id="hero-vignette" aria-hidden="true"></div>
     <div class="hero-overlay" id="hero-overlay">
       <div class="wrap hero-overlay-content">
-        <p class="kicker">Estante &amp; caderno de notas</p>
+        <p class="kicker">Estante e caderno de notas</p>
         <h1 class="hero-title">Biblioteca</h1>
-        <p class="hero-tagline">Acervo pessoal de leituras em política, economia e história — com anotações, trechos destacados e reviews de cada volume.</p>
+        <p class="hero-tagline">Acervo pessoal de leituras em política, economia e história, com anotações, trechos destacados e reviews de cada volume.</p>
         <div class="hero-meta">
           <span>Política · Economia · História</span>
           <span id="hero-stats"></span>
@@ -2332,8 +2452,8 @@ body.palette-open { overflow: hidden; }
                 <span>Exportar</span>
               </summary>
               <div class="export-pop">
-                <button type="button" class="export-opt" data-export="csv">CSV — planilha</button>
-                <button type="button" class="export-opt" data-export="json">JSON — dados</button>
+                <button type="button" class="export-opt" data-export="csv">CSV (planilha)</button>
+                <button type="button" class="export-opt" data-export="json">JSON (dados)</button>
                 <p class="export-hint">Exporta os livros com os filtros e a ordenação atuais.</p>
               </div>
             </details>
@@ -2439,7 +2559,7 @@ body.palette-open { overflow: hidden; }
       <div class="corridor-band">
         <div class="corridor">
           <div class="corridor-head">
-            <span class="corridor-label">O corredor — toda a coleção</span>
+            <span class="corridor-label">O corredor, toda a coleção</span>
             <span class="corridor-hint">arraste para explorar</span>
           </div>
           <div class="corridor-track" id="corridor-track"></div>
@@ -2457,7 +2577,7 @@ body.palette-open { overflow: hidden; }
         <label class="admin-picker-label" for="f-edit">Editar obra existente</label>
         <div class="admin-picker-row">
           <select class="input" id="f-edit" aria-label="Escolher obra para editar">
-            <option value="">— Escolher obra do acervo —</option>
+            <option value="">Escolher obra do acervo</option>
           </select>
         </div>
         <p class="admin-hint">
@@ -2497,7 +2617,7 @@ body.palette-open { overflow: hidden; }
         <textarea class="input" id="f-quote" rows="3" placeholder="Citação favorita (opcional)"></textarea>
 
         <details class="admin-extra">
-          <summary>Ficha bibliográfica — edição, editora, ISBN… (opcional)</summary>
+          <summary>Ficha bibliográfica: edição, editora, ISBN… (opcional)</summary>
           <div class="admin-extra-grid">
             <input class="input" id="f-originalTitle" placeholder="Título original">
             <input class="input" id="f-translator" placeholder="Tradutor(es)">
@@ -2559,18 +2679,35 @@ body.palette-open { overflow: hidden; }
   </footer>
 </div>
 
-<!-- Snoopy Assistente Retrô -->
+<!-- Snoopy Assistente Retrô Conversacional -->
 <div class="snoopy-assistente" id="snoopy-assistente" aria-label="Assistente da biblioteca">
+  <button type="button" class="snoopy-reabrir" id="snoopy-reabrir" aria-label="Mostrar assistente da biblioteca">
+    Mostrar camarada
+  </button>
   <div class="snoopy-balao" id="snoopy-balao">
-    <div class="snoopy-balao-tag">Caderno do acervo</div>
-    <div id="snoopy-fala">Carregando...</div>
+    <div class="snoopy-balao-topo">
+      <span class="snoopy-balao-tag">Caderno do camarada</span>
+      <button type="button" class="text-link" id="snoopy-limpar" title="Limpar conversa">Limpar</button>
+    </div>
+    <div class="snoopy-chat-log" id="snoopy-chat-log" role="log" aria-live="polite" aria-atomic="false"></div>
+    <div class="snoopy-sugestoes" id="snoopy-sugestoes" aria-label="Perguntas rápidas">
+      <button type="button" class="snoopy-chip" data-ask="o que voce acha do capitalismo?">Capitalismo</button>
+      <button type="button" class="snoopy-chip" data-ask="fale sobre karl marx">Karl Marx</button>
+      <button type="button" class="snoopy-chip" data-ask="o que estamos lendo?">Lendo</button>
+      <button type="button" class="snoopy-chip" data-ask="me indica um livro">Indicação</button>
+      <button type="button" class="snoopy-chip" data-ask="quais livros tem pdf?">PDFs</button>
+    </div>
+    <form class="snoopy-form" id="snoopy-form">
+      <input type="text" class="snoopy-input" id="snoopy-input" placeholder="Converse com o camarada..." aria-label="Mensagem para o Snoopy" autocomplete="off">
+      <button type="submit" class="snoopy-send">Enviar</button>
+    </form>
     <div class="snoopy-balao-acoes">
-      <button type="button" class="text-link" id="snoopy-proxima">Próxima dica</button>
+      <button type="button" class="text-link" id="snoopy-proxima">Nova frase</button>
       <button type="button" class="text-link" id="snoopy-ocultar">Ocultar</button>
     </div>
   </div>
-  <button type="button" class="snoopy-personagem" id="snoopy-avatar" title="Clique para ver outra dica do acervo" aria-label="Próxima dica do assistente">
-    <img src="https://i.imgur.com/Zxsdwoy.png" alt="Snoopy Assistente">
+  <button type="button" class="snoopy-personagem" id="snoopy-avatar" title="Clique para ouvir uma reflexão do camarada" aria-label="Nova reflexão do assistente">
+    <img src="https://i.imgur.com/Zxsdwoy.png" alt="Snoopy em ilustração retrô ao lado do caderno da biblioteca">
   </button>
 </div>
 
@@ -2653,7 +2790,7 @@ body.palette-open { overflow: hidden; }
         <input type="color" id="ap-custom-color" value="#9b2c23" aria-label="Escolher cor personalizada">
       </label>
     </div>
-    <p class="ap-hint">Muda links, botões, marcações e detalhes — no tema claro e no escuro.</p>
+    <p class="ap-hint">Muda links, botões, marcações e detalhes no tema claro e no escuro.</p>
   </div>
 
   <div class="ap-row ap-switchrow">
@@ -4385,41 +4522,336 @@ function renderHeroStats() {
   el.textContent = parts.join(" · ");
 }
 
-/* ============ Snoopy Assistente Retrô (Contexto do Acervo) ============ */
-(function initSnoopyAssistant() {
+/* ============ Snoopy Assistente Retrô Conversacional (100% Regras Locais) ============ */
+let refreshSnoopyTips = null;
+
+(function initSnoopyConversacional() {
   const wrap = document.getElementById("snoopy-assistente");
-  const falaEl = document.getElementById("snoopy-fala");
+  const chatLog = document.getElementById("snoopy-chat-log");
+  const form = document.getElementById("snoopy-form");
+  const input = document.getElementById("snoopy-input");
   const proxBtn = document.getElementById("snoopy-proxima");
   const ocultBtn = document.getElementById("snoopy-ocultar");
+  const reabrirBtn = document.getElementById("snoopy-reabrir");
+  const limparBtn = document.getElementById("snoopy-limpar");
   const avatarBtn = document.getElementById("snoopy-avatar");
-  if (!wrap || !falaEl) return;
+  const sugestoesBox = document.getElementById("snoopy-sugestoes");
 
-  const falasAcervo = [
-    "Bem-vindo à biblioteca do Moisés, camarada! Aqui política, economia e história circulam sem cercas — e os PDFs estão aí para dividir.",
-    "Olho na estante: filtre por área, situação ou tags no painel lateral para achar a leitura exata sem perder tempo.",
-    "Precisa citar um livro do acervo em trabalho ou nota? Na ficha de cada obra tem botão de citação ABNT e copiar trecho.",
-    "Não deixe o título escapar: aperte Ctrl/⌘ + K ou / para abrir a busca rápida por livro, autor ou seção.",
-    "Na aba Cronologia dá para enxergar as décadas de publicação e acompanhar o ritmo de leitura do caderno.",
-    "Passou pela aba Reviews? Ali ficam as impressões de leitura registradas conforme o avanço pelos volumes.",
-    "Na seção Sobre você confere o ritmo de leitura, a divisão por área e pode passear pelo corredor com todas as capas.",
-    "Se quiser exportar a seleção atual com os filtros ativos, o menu Exportar gera CSV ou JSON na hora.",
-    "Lendo de noite ou quer mudar o destaque? O ícone de aparência ajusta tema, cor, negrito e fonte sem serifa.",
-    "Se a História vai absolver, só saberemos depois de ler os volumes certos — comece pelo que estiver marcado como Lendo ou A ler."
-  ];
+  if (!wrap || !chatLog || !form || !input) return;
 
-  let idx = 0;
-  function mostrarProxima() {
-    falaEl.textContent = falasAcervo[idx % falasAcervo.length];
-    idx += 1;
+  function normalizar(texto) {
+    return String(texto || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^\w\s?]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
   }
 
-  proxBtn.addEventListener("click", mostrarProxima);
-  avatarBtn.addEventListener("click", mostrarProxima);
-  ocultBtn.addEventListener("click", () => {
-    wrap.classList.add("oculto");
+  function sortearItem(lista) {
+    if (!lista || !lista.length) return "";
+    return lista[Math.floor(Math.random() * lista.length)];
+  }
+
+  function adicionarMensagem(texto, autor) {
+    const div = document.createElement("div");
+    div.className = "snoopy-msg " + (autor === "user" ? "snoopy-msg--user" : "snoopy-msg--bot");
+    div.textContent = texto;
+    chatLog.appendChild(div);
+    while (chatLog.children.length > 24) {
+      chatLog.removeChild(chatLog.firstChild);
+    }
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  function gerarFrasesEspontaneas() {
+    const total = books.length;
+    const lidos = books.filter(b => b.status === "Lido").length;
+    const lendoList = books.filter(b => b.status === "Lendo");
+    const pdfList = books.filter(b => b.pdf && String(b.pdf).trim());
+
+    const frases = [
+      "Saudações, camarada. Enquanto a burguesia acumula capital, nós acumulamos consciência crítica e compartilhamos PDFs sem cobrar um centavo.",
+      "O capitalismo transforma até o conhecimento em mercadoria cercada por direitos autorais caros. Aqui a biblioteca é coletiva e aberta aos amigos.",
+      "Como já dizia o velho Karl Marx, os filósofos apenas interpretaram o mundo de diferentes maneiras, o que importa é transformá-lo.",
+      "O liberalismo jura que o mercado se autorregula, mas toda crise acaba socializando os prejuízos nas costas da classe trabalhadora.",
+      "Nada assusta mais o capital do que trabalhadores organizados que leem história, economia política e entendem de onde vem a mais-valia.",
+      "Enquanto o livre mercado prega competição individual, o comunismo lembra que a emancipação de cada um depende da emancipação de todos.",
+      "Propriedade privada dos meios de produção é só um nome elegante para poucos ficarem com o fruto do trabalho de milhões.",
+      "Quer conversar sobre Marx, criticar o liberalismo, pedir uma indicação de leitura ou procurar um PDF na estante? É só escrever aqui embaixo."
+    ];
+
+    if (total > 0) {
+      frases.push(
+        "Nossa trincheira literária já reúne " + total + " " + plural(total, "obra", "obras") +
+        ", com " + lidos + " " + plural(lidos, "livro lido", "livros lidos") + " até agora."
+      );
+    }
+
+    if (lendoList.length > 0) {
+      const atual = lendoList[0];
+      frases.push(
+        "No momento estamos mergulhados em " + atual.title +
+        (atual.author ? ", de " + atual.author : "") + ". Leitura firme contra a alienação."
+      );
+    }
+
+    if (pdfList.length > 0) {
+      const ex = sortearItem(pdfList);
+      frases.push(
+        "Socializar conhecimento na prática: temos " + pdfList.length + " " +
+        plural(pdfList.length, "obra com PDF liberado", "obras com PDF liberado") +
+        ", como " + ex.title + "."
+      );
+    }
+
+    return frases;
+  }
+
+  let indiceEspontaneo = 0;
+
+  function falarEspontaneo() {
+    const lista = gerarFrasesEspontaneas();
+    const fala = lista[indiceEspontaneo % lista.length];
+    indiceEspontaneo += 1;
+    adicionarMensagem(fala, "bot");
+  }
+
+  function buscarNoAcervo(termoNorm) {
+    if (!termoNorm || termoNorm.length < 2) return [];
+    return books.filter(b => {
+      const blob = normalizar(
+        (b.title || "") + " " +
+        (b.author || "") + " " +
+        (b.category || "") + " " +
+        (b.series || "") + " " +
+        getBookTags(b).join(" ")
+      );
+      return blob.includes(termoNorm);
+    });
+  }
+
+  function responderPergunta(perguntaOriginal) {
+    const q = normalizar(perguntaOriginal);
+    if (!q) {
+      return "Escreva alguma coisa, camarada. Pode perguntar sobre Marx, capitalismo, liberalismo, comunismo ou pedir livros do acervo.";
+    }
+
+    /* Comandos diretos de navegação no site */
+    if (q.startsWith("abrir ")) {
+      const alvo = q.slice(6).trim();
+      const encontrados = buscarNoAcervo(alvo);
+      if (encontrados.length > 0) {
+        const escolhido = encontrados[0];
+        openBook(escolhido);
+        return "Abri a ficha de " + escolhido.title +
+          (escolhido.author ? ", de " + escolhido.author : "") +
+          ". Boa leitura crítica, camarada.";
+      }
+      return "Não achei nenhuma obra parecida com '" + perguntaOriginal.slice(6).trim() + "' na estante para abrir.";
+    }
+
+    if (q.startsWith("filtrar ")) {
+      const termo = perguntaOriginal.slice(8).trim();
+      if (termo) {
+        showSection("acervo");
+        history.replaceState(null, "", "#acervo");
+        const searchBox = document.getElementById("search");
+        if (searchBox) {
+          searchBox.value = termo;
+          renderCatalog();
+          scrollToContent();
+        }
+        return "Filtrei o acervo por '" + termo + "' para você vasculhar a estante.";
+      }
+    }
+
+    /* Saudações */
+    if (/^(oi|ola|opa|e ai|salve|bom dia|boa tarde|boa noite|camarada|companheiro|fala)\b/.test(q)) {
+      return sortearItem([
+        "Salve, camarada! Pronto para trocar ideia sobre teoria crítica, detonar o liberalismo ou achar seu próximo livro aqui na estante.",
+        "Olá, companheiro de leitura! O que vamos estudar hoje para desmontar as ilusões do capital?",
+        "Fala, camarada! A biblioteca está aberta e livre de cercas. Quer discutir Marx ou procurar alguma obra?"
+      ]);
+    }
+
+    /* Ódio ao capitalismo */
+    if (/(capitalis|burgues|mais valia|maisvalia|exploracao|lucro|bilionari|patrao|patroes|neoliberal|livre mercado|mao invisivel)/.test(q)) {
+      return sortearItem([
+        "O capitalismo é um sistema baseado na exploração do trabalho alheio e na extração implacável de mais-valia. Ele produz crises cíclicas, desigualdade obscena e trata necessidades humanas básicas como mercadoria.",
+        "A tal mão invisível do mercado só existe para bater a carteira da classe trabalhadora enquanto concentra riqueza nas mãos de uma minoria parasitária.",
+        "No capitalismo, quem constrói tudo não fica com nada, e quem não produz nada manda em tudo. Não há reforma estética que conserte uma contradição estrutural dessas.",
+        "O capital transforma natureza, tempo, cultura e até o afeto em lucro. Por isso estudar economia política crítica é legítima defesa intelectual."
+      ]);
+    }
+
+    /* Ódio ao liberalismo */
+    if (/(liberal|meritocracia|estado minimo|privatiz|individualismo|hayek|mises|friedman|ancap)/.test(q)) {
+      return sortearItem([
+        "O liberalismo é a ideologia perfeita para justificar privilégios: chama herança de mérito, precarização de empreendedorismo e abandono social de liberdade individual.",
+        "Quando o liberal fala em Estado mínimo, ele quer Estado mínimo para saúde, educação e direitos sociais, mas Estado máximo para salvar bancos e garantir a propriedade privada da burguesia.",
+        "A meritocracia liberal ignora completamente a luta de classes e as condições materiais de partida. É uma fábula contada por quem já nasceu na linha de chegada.",
+        "O liberalismo promete igualdade formal na lei enquanto defende com unhas e dentes a desigualdade material na vida real."
+      ]);
+    }
+
+    /* Amor profundo por Karl Marx */
+    if (/(marx|karl|capital|manifesto|engels|materialismo|dialetica)/.test(q)) {
+      const marxBooks = buscarNoAcervo("marx");
+      const extra = marxBooks.length
+        ? " Inclusive temos " + marxBooks.length + " " +
+          plural(marxBooks.length, "obra relacionada", "obras relacionadas") +
+          " no acervo, como " + marxBooks[0].title + "."
+        : " Vale muito colocar O Manifesto Comunista e O Capital no topo da fila.";
+      return sortearItem([
+        "Karl Marx deu à classe trabalhadora a lente mais afiada para enxergar a anatomia da sociedade burguesa. Sem idealismo barato, só análise material e histórica rigorosa." + extra,
+        "Ler Marx é tirar o véu da mercadoria e enxergar as relações sociais de exploração escondidas por trás dos preços e do dinheiro." + extra,
+        "De O 18 de Brumário a O Capital, Marx continua indispensável porque o sistema que ele dissecou segue operando sob a mesma lógica de acumulação." + extra
+      ]);
+    }
+
+    /* Amor pelo comunismo e socialismo */
+    if (/(comunis|socialis|revolucao|proletariado|classe trabalhadora|lenin|gramsci|fidel|che|urss|soviet|luta de classes)/.test(q)) {
+      return sortearItem([
+        "O comunismo não é uma utopia abstrata, é o movimento real que supera o estado atual das coisas e devolve à humanidade o controle coletivo sobre o que ela própria produz.",
+        "De cada qual segundo sua capacidade, a cada qual segundo suas necessidades. Esse horizonte vale infinitamente mais do que qualquer promessa vazia do mercado.",
+        "Sem organização da classe trabalhadora e formação teórica sólida, a história anda em círculos. Por isso ler Lênin, Gramsci, Marx e Engels é tarefa cotidiana.",
+        "A história de todas as sociedades até hoje é a história das lutas de classes. Ficar neutro num conflito desigual é sempre ficar do lado do opressor."
+      ]);
+    }
+
+    /* Lendo no momento */
+    if (/(lendo|atual|agora|leitura atual|estudando)/.test(q)) {
+      const lendo = books.filter(b => b.status === "Lendo");
+      if (!lendo.length) {
+        return "Nenhum título está marcado como Lendo agora. Que tal escolher um clássico marxista ou histórico da estante para começar hoje?";
+      }
+      const lista = lendo.map(b => b.title + (b.author ? " (" + b.author + ")" : "")).join(", ");
+      return "No momento a leitura ativa é: " + lista + ". Se quiser abrir, digite 'abrir " + lendo[0].title + "'.";
+    }
+
+    /* Livros lidos e estatísticas */
+    if (/(quantos|estatistica|resumo|acervo|total|lidos|numeros)/.test(q)) {
+      const total = books.length;
+      const lidos = books.filter(b => b.status === "Lido").length;
+      const aLer = books.filter(b => b.status === "A ler").length;
+      const pdfs = books.filter(b => b.pdf && String(b.pdf).trim()).length;
+      return "Nosso acervo conta com " + total + " " + plural(total, "obra", "obras") +
+        ": " + lidos + " " + plural(lidos, "lido", "lidos") +
+        ", " + aLer + " a ler e " + pdfs + " com PDF pronto para compartilhar com os camaradas.";
+    }
+
+    /* PDFs disponíveis */
+    if (/(pdf|baixar|download|compartilhar|dropbox|arquivo)/.test(q)) {
+      const pdfs = books.filter(b => b.pdf && String(b.pdf).trim());
+      if (!pdfs.length) {
+        return "Ainda não há links de PDF cadastrados neste momento, mas você pode adicionar pelo painel Admin.";
+      }
+      const amostra = pdfs.slice(0, 4).map(b => b.title).join(", ");
+      return "Temos " + pdfs.length + " " + plural(pdfs.length, "obra com PDF disponível", "obras com PDF disponível") +
+        " para acesso livre: " + amostra + (pdfs.length > 4 ? " e outros na estante." : ".");
+    }
+
+    /* Indicação / sorteio */
+    if (/(indica|suger|recomenda|sorte|aleatori|que livro|qual livro|ler hoje)/.test(q)) {
+      if (!books.length) return "A estante ainda está vazia, camarada.";
+      const aLer = books.filter(b => b.status === "A ler");
+      const pool = aLer.length ? aLer : books;
+      const pick = sortearItem(pool);
+      return "Minha indicação para você agora é " + pick.title +
+        (pick.author ? ", de " + pick.author : "") +
+        (pick.category ? " (" + pick.category + ")" : "") +
+        ". Digite 'abrir " + pick.title + "' se quiser ir direto para a ficha.";
+    }
+
+    /* Citação ABNT / como usar o site */
+    if (/(abnt|citar|citacao|atalho|ajuda|como funciona|comandos|o que voce faz)/.test(q)) {
+      return "Você pode me perguntar sobre capitalismo, liberalismo, Marx e comunismo, pedir indicações, consultar o que está sendo lido, listar PDFs ou digitar 'abrir [nome do livro]' e 'filtrar [assunto]'. Na ficha de cada obra também há botão de citação ABNT pronta.";
+    }
+
+    /* Quem é você */
+    if (/(quem e voce|seu nome|snoopy|voce e uma ia|inteligencia artificial)/.test(q)) {
+      return "Sou o Snoopy camarada desta biblioteca, movido a código puro em JavaScript, zero rastreadores, zero IA corporativa e muito estudo da luta de classes.";
+    }
+
+    /* Busca dinâmica no acervo por qualquer palavra digitada */
+    const palavrasSignificativas = q
+      .split(" ")
+      .filter(p => p.length >= 3 && !["que", "com", "para", "sobre", "livro", "livros", "tem", "algum", "uma", "uns", "das", "dos", "por", "como", "voce", "acha"].includes(p));
+
+    for (let i = 0; i < palavrasSignificativas.length; i++) {
+      const achados = buscarNoAcervo(palavrasSignificativas[i]);
+      if (achados.length > 0) {
+        const top = achados.slice(0, 3).map(b => b.title + (b.author ? " (" + b.author + ")" : "")).join(", ");
+        return "Encontrei " + achados.length + " " + plural(achados.length, "obra ligada", "obras ligadas") +
+          " a '" + palavrasSignificativas[i] + "' no acervo: " + top +
+          ". Se quiser abrir a primeira, escreva 'abrir " + achados[0].title + "'.";
+      }
+    }
+
+    /* Fallback bem-humorado e combativo */
+    return sortearItem([
+      "Essa questão escapou do meu caderno de notas, camarada. Tente perguntar sobre Marx, capitalismo, liberalismo, comunismo, PDFs ou busque um autor do acervo.",
+      "Não tenho uma resposta pronta para isso no meu fichário, mas se o assunto for luta de classes, crítica ao capital ou livros da estante do Moisés, estou pronto.",
+      "Ainda não catalogamos esse tema por aqui. Experimente pedir uma indicação de leitura, perguntar o que está sendo lido ou digitar 'filtrar' seguido de um assunto."
+    ]);
+  }
+
+  function processarEnvio(texto) {
+    const limpo = String(texto || "").trim();
+    if (!limpo) return;
+    adicionarMensagem(limpo, "user");
+    const resposta = responderPergunta(limpo);
+    adicionarMensagem(resposta, "bot");
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const val = input.value;
+    input.value = "";
+    processarEnvio(val);
   });
 
-  mostrarProxima();
+  if (sugestoesBox) {
+    sugestoesBox.querySelectorAll(".snoopy-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const pergunta = chip.dataset.ask || chip.textContent;
+        processarEnvio(pergunta);
+      });
+    });
+  }
+
+  if (limparBtn) {
+    limparBtn.addEventListener("click", () => {
+      chatLog.innerHTML = "";
+      indiceEspontaneo = 0;
+      falarEspontaneo();
+    });
+  }
+
+  proxBtn.addEventListener("click", falarEspontaneo);
+  avatarBtn.addEventListener("click", falarEspontaneo);
+
+  ocultBtn.addEventListener("click", () => {
+    wrap.classList.add("oculto");
+    if (backTop) backTop.classList.add("snoopy-hidden-pos");
+    if (reabrirBtn) reabrirBtn.focus();
+  });
+
+  if (reabrirBtn) {
+    reabrirBtn.addEventListener("click", () => {
+      wrap.classList.remove("oculto");
+      if (backTop) backTop.classList.remove("snoopy-hidden-pos");
+      input.focus();
+    });
+  }
+
+  refreshSnoopyTips = function () {
+    indiceEspontaneo = 0;
+  };
+
+  falarEspontaneo();
 })();
 
 /* ============ Tema + Aparência (cor, negrito, fonte) ============ */
@@ -5150,6 +5582,7 @@ function rerenderAll() {
   renderAboutStats();
   renderHeroStats();
   populateEditSelect();
+  if (typeof refreshSnoopyTips === "function") refreshSnoopyTips();
 }
 
 function fieldVal(id) {
@@ -5248,7 +5681,7 @@ function populateEditSelect() {
   fEditSelect.innerHTML = "";
   const placeholder = document.createElement("option");
   placeholder.value = "";
-  placeholder.textContent = "— Escolher obra do acervo —";
+  placeholder.textContent = "Escolher obra do acervo";
   fEditSelect.appendChild(placeholder);
   editList.forEach((b, i) => {
     const o = document.createElement("option");
