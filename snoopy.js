@@ -1,7 +1,6 @@
 /* =====================================================================
    Snoopy Assistente Retrô — MODO CLIPPY (balão de dicas proativas)
-   O Snoopy fala por conta própria, reage ao que o visitante faz na
-   estante e não tem mais caixa de conversa. Só balão, dica e ação.
+   Usa as MESMAS classes do layout original (o visual vem do seu CSS).
    Carregar DEPOIS do books.js e do script principal do index.html.
    ===================================================================== */
 
@@ -1339,83 +1338,58 @@ window.refreshSnoopyTips = null;
 
   /* ----------------- CONFIGURAÇÃO RÁPIDA ----------------- */
   var SNP_CONFIG = {
-    primeiraDicaSeg: 20,     // segundos até a primeira dica espontânea
-    intervaloMin: 45,        // intervalo mínimo entre dicas espontâneas
-    intervaloMax: 120,       // intervalo máximo
-    autoFechaSeg: 12,        // segundos até o balão se fechar sozinho
-    pausaAposCliqueSeg: 5,   // silêncio depois de qualquer clique/scroll do usuário
-    cooldownGatilhoSeg: 30,  // intervalo mínimo entre dicas causadas por ações
-    digitandoMs: 14,         // velocidade do efeito máquina de escrever (0 desliga)
-    secoes: {                // hash da seção -> categoria de fala ao chegar nela
-      acervo: "leitura"
-      // adicione outras seções do seu site aqui, ex: lendo: "lendo"
-    }
+    primeiraDicaSeg: 20,
+    intervaloMin: 45,
+    intervaloMax: 120,
+    autoFechaSeg: 12,
+    pausaAposCliqueSeg: 5,
+    cooldownGatilhoSeg: 30,
+    digitandoMs: 14,
+    secoes: { acervo: "leitura" }
   };
 
-  /* =====================================================
-     FASE 1 — INTERFACE: balão de dica, chips e avatar
-     ===================================================== */
-
-  var SNP_CSS = `
-  .snp-root{position:fixed!important;right:18px!important;bottom:18px!important;z-index:9998!important;display:flex!important;flex-direction:column!important;align-items:flex-end!important;gap:10px!important;width:auto!important;height:auto!important;background:transparent!important;border:0!important;padding:0!important;margin:0!important;font-family:inherit}
-  .snp-balao{position:relative;max-width:320px;background:#f7f0df;color:#2b2320;border:2px solid #2b2320;border-radius:12px;box-shadow:5px 5px 0 rgba(43,35,32,.85);padding:10px 12px 8px;margin-right:22px}
-  .snp-balao[hidden]{display:none!important}
-  .snp-balao::after{content:"";position:absolute;bottom:-12px;right:26px;border-left:10px solid transparent;border-right:10px solid transparent;border-top:12px solid #2b2320}
-  .snp-topo{display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .snp-tag{font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
-  .snp-x{background:none;border:0;padding:0 4px;font-size:1rem;line-height:1;cursor:pointer;color:inherit;opacity:.6}
-  .snp-x:hover{opacity:1}
-  .snp-fala{margin:4px 0 8px;font-size:.9rem;line-height:1.5;white-space:pre-wrap}
-  .snp-acoes{display:flex;justify-content:flex-end;gap:14px}
-  .snp-acoes .text-link{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;border:0;background:none;cursor:pointer;opacity:.65;padding:0}
-  .snp-acoes .text-link:hover{opacity:1}
-  .snp-chips{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:310px}
-  .snp-chip{font-family:inherit;font-size:.72rem;padding:4px 11px;border:1.5px solid #2b2320;border-radius:999px;background:#f7f0df;color:#2b2320;cursor:pointer;box-shadow:2px 2px 0 rgba(43,35,32,.55);transition:transform .12s ease,background .12s ease,color .12s ease}
-  .snp-chip:hover{transform:translate(-1px,-1px);background:#2b2320;color:#f7f0df}
-  .snp-avatar{position:static!important;background:none!important;border:0!important;padding:0!important;cursor:pointer;filter:drop-shadow(3px 4px 0 rgba(43,35,32,.35))}
-  .snp-avatar img{width:78px;height:auto;display:block;transition:transform .15s ease}
-  .snp-avatar:hover img{transform:translateY(-3px) rotate(-2deg)}
-  .snp-avatar.snp-falando img{animation:snp-pulo .55s ease}
-  @keyframes snp-pulo{0%{transform:translateY(0)}35%{transform:translateY(-9px) rotate(-3deg)}65%{transform:translateY(-2px)}100%{transform:translateY(0)}}
-  .snp-reabrir{display:none;font-family:inherit;font-size:.72rem;padding:6px 12px;border:1.5px solid #2b2320;border-radius:999px;background:#f7f0df;color:#2b2320;cursor:pointer;box-shadow:2px 2px 0 rgba(43,35,32,.55)}
-  .snp-root.oculto .snp-avatar,.snp-root.oculto .snp-chips,.snp-root.oculto .snp-balao{display:none!important}
-  .snp-root.oculto .snp-reabrir{display:inline-block!important}
-  @media (max-width:560px){.snp-balao{max-width:calc(100vw - 100px)}.snp-chips{max-width:calc(100vw - 100px)}.snp-avatar img{width:64px}}
-  @media (prefers-reduced-motion: reduce){.snp-avatar img,.snp-chip{transition:none}.snp-avatar.snp-falando img{animation:none}}
-  `;
-
+  /* ---------- CSS mínimo (só comportamento; o visual vem do seu CSS) ---------- */
   function injetarCss() {
     if (document.getElementById("snp-css")) return;
     var s = document.createElement("style");
     s.id = "snp-css";
-    s.textContent = SNP_CSS;
+    s.textContent = [
+      "#snoopy-balao.snoopy-balao--fechado{display:none!important}",
+      ".snoopy-personagem.snp-falando img{animation:snp-pulo .55s ease}",
+      "@keyframes snp-pulo{0%{transform:translateY(0)}35%{transform:translateY(-9px) rotate(-3deg)}65%{transform:translateY(-2px)}100%{transform:translateY(0)}}",
+      "@media (prefers-reduced-motion:reduce){.snoopy-personagem.snp-falando img{animation:none}}"
+    ].join("\n");
     document.head.appendChild(s);
   }
 
+  /* ---------- MARKUP (classes originais do seu layout) ---------- */
   var SNP_MARKUP = `
-  <div class="snoopy-assistente snp-root" id="snoopy-assistente" aria-label="Dicas do camarada">
-    <button type="button" class="snoopy-reabrir snp-reabrir" id="snoopy-reabrir" aria-label="Mostrar o camarada">Mostrar camarada</button>
-    <div class="snp-balao" id="snp-balao" role="status" aria-live="polite" hidden>
-      <div class="snp-topo">
-        <span class="snp-tag">Caderno do camarada</span>
-        <button type="button" class="snp-x" id="snp-fechar" title="Fechar" aria-label="Fechar dica">&times;</button>
+  <div class="snoopy-assistente" id="snoopy-assistente" aria-label="Dicas da biblioteca">
+    <button type="button" class="snoopy-reabrir" id="snoopy-reabrir" aria-label="Mostrar assistente da biblioteca">
+      Mostrar camarada
+    </button>
+    <div class="snoopy-balao snoopy-balao--fechado" id="snoopy-balao">
+      <div class="snoopy-balao-topo">
+        <span class="snoopy-balao-tag">Caderno do camarada</span>
+        <button type="button" class="text-link" id="snoopy-fechar" title="Fechar dica">&times;</button>
       </div>
-      <p class="snp-fala" id="snp-fala"></p>
-      <div class="snp-acoes">
-        <button type="button" class="text-link" id="snp-outra">Outra dica</button>
-        <button type="button" class="text-link" id="snp-ocultar">Ocultar por hoje</button>
+      <div class="snoopy-chat-log" id="snoopy-chat-log" role="log" aria-live="polite" aria-atomic="false">
+        <div class="snoopy-msg snoopy-msg--bot" id="snoopy-fala"></div>
+      </div>
+      <div class="snoopy-sugestoes" id="snoopy-sugestoes" aria-label="Atalhos rápidos">
+        <button type="button" class="snoopy-chip" data-tema="lenin">Lênin</button>
+        <button type="button" class="snoopy-chip" data-tema="capital">O Capital</button>
+        <button type="button" class="snoopy-chip" data-tema="liberal">Economia liberal</button>
+        <button type="button" class="snoopy-chip" data-tema="proletaria">Proletariado</button>
+        <button type="button" class="snoopy-chip" data-tema="revolucionarios">Revolucionários</button>
+        <button type="button" class="snoopy-chip" data-tema="indicar">Indicação</button>
+      </div>
+      <div class="snoopy-balao-acoes">
+        <button type="button" class="text-link" id="snoopy-proxima">Solta outra</button>
+        <button type="button" class="text-link" id="snoopy-ocultar">Ocultar</button>
       </div>
     </div>
-    <div class="snp-chips" id="snp-chips" aria-label="Temas rápidos">
-      <button type="button" class="snp-chip" data-tema="lenin">Lênin</button>
-      <button type="button" class="snp-chip" data-tema="capital">O Capital</button>
-      <button type="button" class="snp-chip" data-tema="liberal">Economia liberal</button>
-      <button type="button" class="snp-chip" data-tema="proletaria">Proletariado</button>
-      <button type="button" class="snp-chip" data-tema="revolucionarios">Revolucionários</button>
-      <button type="button" class="snp-chip" data-tema="leitura">Dica de leitura</button>
-      <button type="button" class="snp-chip" data-tema="indicar">Indicação</button>
-    </div>
-    <button type="button" class="snoopy-personagem snp-avatar" id="snoopy-avatar" title="Clique para outra dica" aria-label="Nova dica do camarada">
+    <button type="button" class="snoopy-personagem" id="snoopy-avatar" title="Clique para outra dica" aria-label="Nova dica do assistente">
       <img src="https://i.imgur.com/Zxsdwoy.png" alt="Snoopy em ilustração retrô ao lado do caderno da biblioteca">
     </button>
   </div>`;
@@ -1431,16 +1405,15 @@ window.refreshSnoopyTips = null;
   injetarMarkup();
 
   var wrap = document.getElementById("snoopy-assistente");
-  var balao = document.getElementById("snp-balao");
-  var falaEl = document.getElementById("snp-fala");
+  var balao = document.getElementById("snoopy-balao");
+  var falaEl = document.getElementById("snoopy-fala");
   var avatarBtn = document.getElementById("snoopy-avatar");
   var reabrirBtn = document.getElementById("snoopy-reabrir");
-  var chipsBox = document.getElementById("snp-chips");
+  var chipsBox = document.getElementById("snoopy-sugestoes");
   if (!wrap || !balao || !falaEl) return;
 
   /* =====================================================
-     FASE 2 — RITMO: fila sem repetição, agendador, etiqueta
-     (memória da FASE 4 é declarada aqui porque a fila usa)
+     RITMO: fila sem repetição, agendador, etiqueta
      ===================================================== */
 
   var preferePoucoMovimento =
@@ -1470,7 +1443,7 @@ window.refreshSnoopyTips = null;
     return arr;
   }
 
-  /* ---- memória local (FASE 4) ---- */
+  /* ---- memória local ---- */
   var LS_VISITA = "snoopy_ultimaVisita";
   var LS_LENDO = "snoopy_ultimoLendo";
   var LS_OCULTO = "snoopy_ocultoAte";
@@ -1508,7 +1481,6 @@ window.refreshSnoopyTips = null;
     var fila = filas[categoria];
     if (!fila || !fila.length) {
       fila = embaralhar(banco);
-      /* prioriza falas que o visitante ainda não viu em visitas anteriores */
       var novas = fila.filter(function (t) { return usadas.indexOf(t) === -1; });
       var velhas = fila.filter(function (t) { return usadas.indexOf(t) !== -1; });
       fila = novas.concat(velhas);
@@ -1536,7 +1508,6 @@ window.refreshSnoopyTips = null;
   var contagemEspontanea = 0;
   var ultimaDinamica = "";
 
-  /* falas dinâmicas montadas com dados reais do acervo */
   function gerarFrasesEspontaneas() {
     var frases = (FALAS.espontaneas || []).slice();
     var total = acervo.length;
@@ -1573,7 +1544,6 @@ window.refreshSnoopyTips = null;
 
   function proximaEspontanea() {
     contagemEspontanea++;
-    /* a cada 3 dicas, 1 vem dos dados reais do acervo */
     if (contagemEspontanea % 3 === 1) {
       var din = falaDinamica();
       if (din) return din;
@@ -1598,6 +1568,10 @@ window.refreshSnoopyTips = null;
     if (digitandoTimer) { clearInterval(digitandoTimer); digitandoTimer = null; }
   }
 
+  function balaoAberto() {
+    return !balao.classList.contains("snoopy-balao--fechado");
+  }
+
   function digitando(texto) {
     falaEl.textContent = "";
     if (!SNP_CONFIG.digitandoMs || preferePoucoMovimento || texto.length > 240) {
@@ -1618,7 +1592,7 @@ window.refreshSnoopyTips = null;
   function pularAvatar() {
     if (!avatarBtn) return;
     avatarBtn.classList.remove("snp-falando");
-    void avatarBtn.offsetWidth; /* reinicia a animação */
+    void avatarBtn.offsetWidth;
     avatarBtn.classList.add("snp-falando");
     setTimeout(function () { avatarBtn.classList.remove("snp-falando"); }, 600);
   }
@@ -1627,16 +1601,16 @@ window.refreshSnoopyTips = null;
     opts = opts || {};
     if (!texto) return;
     if (usuarioOcultou) return;
-    if (document.visibilityState === "hidden") return; /* não fala com a aba escondida */
+    if (document.visibilityState === "hidden") return;
     limparTimers();
-    balao.hidden = false;
+    balao.classList.remove("snoopy-balao--fechado");
     digitando(texto);
     pularAvatar();
     fechaTimer = setTimeout(fecharBalao, (opts.tempo || SNP_CONFIG.autoFechaSeg) * 1000);
   }
 
   function fecharBalao() {
-    balao.hidden = true;
+    balao.classList.add("snoopy-balao--fechado");
   }
 
   function podeAgora(chave, segundos) {
@@ -1646,7 +1620,6 @@ window.refreshSnoopyTips = null;
     return true;
   }
 
-  /* etiqueta: clique/scroll/tecla = usuário ocupado, o agendador espera */
   ["click", "scroll", "keydown", "touchstart"].forEach(function (ev) {
     document.addEventListener(ev, function () { ultimaInteracaoEm = Date.now(); },
       { passive: true, capture: true });
@@ -1660,7 +1633,7 @@ window.refreshSnoopyTips = null;
     if (valor && reabrirBtn) reabrirBtn.focus();
   }
 
-  /* ---- agendador: o coração do modo Clippy ---- */
+  /* ---- agendador ---- */
   function intervaloAleatorio() {
     return SNP_CONFIG.intervaloMin +
       Math.floor(Math.random() * (SNP_CONFIG.intervaloMax - SNP_CONFIG.intervaloMin + 1));
@@ -1670,8 +1643,8 @@ window.refreshSnoopyTips = null;
 
   setInterval(function () {
     if (usuarioOcultou) return;
-    if (document.visibilityState === "hidden") return;   /* pausa com a aba escondida */
-    if (!balao.hidden) return;                           /* espera o balão atual fechar */
+    if (document.visibilityState === "hidden") return;
+    if (balaoAberto()) return;
     if (Date.now() - ultimaInteracaoEm < SNP_CONFIG.pausaAposCliqueSeg * 1000) return;
     segundosParaProxima--;
     if (segundosParaProxima <= 0) {
@@ -1681,7 +1654,7 @@ window.refreshSnoopyTips = null;
   }, 1000);
 
   /* =====================================================
-     FASE 3 — GATILHOS: o Snoopy reage ao que você faz
+     GATILHOS CONTEXTUAIS
      ===================================================== */
 
   function resolverLivro(arg) {
@@ -1690,7 +1663,6 @@ window.refreshSnoopyTips = null;
     return null;
   }
 
-  /* 1) Abriu a ficha de um livro: comenta e recomenda pelos tags */
   function falaSobreLivro(book) {
     var tags = [];
     try { tags = getBookTagsFn(book) || []; } catch (e) { tags = []; }
@@ -1716,8 +1688,6 @@ window.refreshSnoopyTips = null;
     return proximaFala("leitura");
   }
 
-  /* Embrulha a openBook do script principal: o site continua
-     funcionando igual, o Snoopy só entra na conversa depois. */
   if (typeof openBookFn === "function") {
     window.openBook = function (book) {
       try { openBookFn.apply(null, arguments); } catch (e) {}
@@ -1729,7 +1699,6 @@ window.refreshSnoopyTips = null;
     };
   }
 
-  /* 2) Digitou no campo de busca: comenta o resultado */
   var inputBusca = document.getElementById("search");
   if (inputBusca) {
     var timerBusca = null;
@@ -1762,7 +1731,6 @@ window.refreshSnoopyTips = null;
     });
   }
 
-  /* 3) Trocou de seção (configure SNP_CONFIG.secoes com os hash do seu site) */
   window.addEventListener("hashchange", function () {
     var id = location.hash.replace("#", "");
     var tema = SNP_CONFIG.secoes[id];
@@ -1771,7 +1739,6 @@ window.refreshSnoopyTips = null;
     setTimeout(function () { mostrarFala(proximaFala(tema)); }, 1500);
   });
 
-  /* 4) Clicou num link de PDF */
   document.addEventListener("click", function (e) {
     var alvo = e.target;
     var a = alvo && alvo.closest ? alvo.closest("a[href]") : null;
@@ -1785,7 +1752,7 @@ window.refreshSnoopyTips = null;
   }, true);
 
   /* =====================================================
-     CHIPS (botões de tema) E BOTÕES DO BALÃO
+     CHIPS E BOTÕES DO BALÃO
      ===================================================== */
 
   function indicarLivro() {
@@ -1802,7 +1769,7 @@ window.refreshSnoopyTips = null;
   }
 
   if (chipsBox) {
-    chipsBox.querySelectorAll(".snp-chip").forEach(function (chip) {
+    chipsBox.querySelectorAll(".snoopy-chip").forEach(function (chip) {
       chip.addEventListener("click", function () {
         var tema = chip.dataset.tema;
         if (tema === "indicar") { indicarLivro(); return; }
@@ -1813,15 +1780,15 @@ window.refreshSnoopyTips = null;
     });
   }
 
-  var fecharBtn = document.getElementById("snp-fechar");
+  var fecharBtn = document.getElementById("snoopy-fechar");
   if (fecharBtn) fecharBtn.addEventListener("click", fecharBalao);
 
-  var outraBtn = document.getElementById("snp-outra");
+  var outraBtn = document.getElementById("snoopy-proxima");
   if (outraBtn) outraBtn.addEventListener("click", function () {
     mostrarFala(proximaEspontanea(), { tempo: 16 });
   });
 
-  var ocultarBtn = document.getElementById("snp-ocultar");
+  var ocultarBtn = document.getElementById("snoopy-ocultar");
   if (ocultarBtn) ocultarBtn.addEventListener("click", function () {
     fecharBalao();
     lsSet(LS_OCULTO, dataHoje());
@@ -1839,7 +1806,7 @@ window.refreshSnoopyTips = null;
   });
 
   /* =====================================================
-     FASE 4 — MEMÓRIA: boas-vindas de volta + aviso de novidade
+     MEMÓRIA: boas-vindas de volta + aviso de novidade
      ===================================================== */
 
   function boasVindas() {
@@ -1864,21 +1831,19 @@ window.refreshSnoopyTips = null;
     } else if (diasFora >= 2 || diasFora === -1) {
       setTimeout(function () { mostrarFala(proximaFala("saudacoes"), { tempo: 14 }); }, 1200);
     } else {
-      /* voltou no mesmo dia: deixa o agendador falar na hora dele */
       segundosParaProxima = Math.min(segundosParaProxima, 25);
     }
 
-    /* aviso de novo comportamento, uma vez só na vida */
     if (!lsGet(LS_AVISO)) {
       lsSet(LS_AVISO, "1");
       setTimeout(function () {
-        mostrarFala("Novidade, camarada: agora eu apareço por conta própria, com dica, sugestão e comentário sobre o que você anda fazendo na estante. Os botões de tema continuam aí embaixo.", { tempo: 16 });
+        mostrarFala("Novidade, camarada: agora eu apareço por conta própria, com dica, sugestão e comentário sobre o que você anda fazendo na estante. Os botões de tema continuam aí.", { tempo: 16 });
       }, diasFora >= 2 ? 12000 : 9000);
     }
   }
 
   /* =====================================================
-     API PÚBLICA (mantém o contrato antigo + extensões)
+     API PÚBLICA
      ===================================================== */
 
   window.refreshSnoopyTips = function () {
@@ -1890,7 +1855,6 @@ window.refreshSnoopyTips = null;
     segundosParaProxima = SNP_CONFIG.primeiraDicaSeg;
   };
 
-  /* permite o script principal disparar dicas: snoopyDica("texto") */
   window.snoopyDica = function (texto, tempo) {
     mostrarFala(texto, { tempo: tempo || SNP_CONFIG.autoFechaSeg });
   };
