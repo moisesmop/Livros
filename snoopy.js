@@ -422,13 +422,13 @@ window.refreshSnoopyTips = null;
 
   /* ----------------- CONFIGURAÇÃO RÁPIDA ----------------- */
   var SNP_CONFIG = {
-    primeiraDicaSeg: 18,
-    intervaloMin: 40,
-    intervaloMax: 110,
-    autoFechaSeg: 13,
-    pausaAposCliqueSeg: 4,
-    cooldownGatilhoSeg: 20,
-    digitandoMs: 14,
+    primeiraDicaSeg: 8,
+    intervaloMin: 18,
+    intervaloMax: 38,
+    autoFechaSeg: 11,
+    pausaAposCliqueSeg: 3,
+    cooldownGatilhoSeg: 7,
+    digitandoMs: 12,
     secoes: { acervo: "leitura" }
   };
 
@@ -614,7 +614,7 @@ window.refreshSnoopyTips = null;
         pluralFn(pdfList.length, "obra com PDF disponível", "obras com PDF disponíveis") +
         ", tipo " + ex.title + ".");
     }
-    if (livrosAbertosNaSessao.length >= 4) {
+    if (livrosAbertosNaSessao.length >= 3) {
       frases.push("Você já abriu " + livrosAbertosNaSessao.length +
         " fichas nesta visita, passando por " + livrosAbertosNaSessao.slice(-2).join(" e ") + ".");
     }
@@ -633,7 +633,7 @@ window.refreshSnoopyTips = null;
 
   function proximaEspontanea() {
     contagemEspontanea++;
-    if (contagemEspontanea % 3 === 1) {
+    if (contagemEspontanea % 2 === 1) {
       var din = falaDinamica();
       if (din) return din;
     }
@@ -663,17 +663,12 @@ window.refreshSnoopyTips = null;
     if (digitandoTimer) { clearInterval(digitandoTimer); digitandoTimer = null; }
   }
 
-  function balaoAberto() {
-    return !balao.classList.contains("snoopy-balao--fechado");
-  }
-
   function renderizarConteudoFala(alvoEl, conteudo) {
     alvoEl.textContent = "";
     if (!conteudo || typeof conteudo === "string") {
       alvoEl.textContent = conteudo || "";
       return;
     }
-    /* Suporta { prefixo, livroLink, sufixo } para tornar um livro relacionado clicável */
     if (conteudo.prefixo) alvoEl.appendChild(document.createTextNode(conteudo.prefixo));
     if (conteudo.livroLink) {
       var btn = document.createElement("button");
@@ -766,7 +761,7 @@ window.refreshSnoopyTips = null;
     if (valor && reabrirBtn) reabrirBtn.focus();
   }
 
-  /* ---- agendador ---- */
+  /* ---- agendador automático ---- */
   function intervaloAleatorio() {
     return SNP_CONFIG.intervaloMin +
       Math.floor(Math.random() * (SNP_CONFIG.intervaloMax - SNP_CONFIG.intervaloMin + 1));
@@ -777,7 +772,6 @@ window.refreshSnoopyTips = null;
   setInterval(function () {
     if (usuarioOcultou) return;
     if (document.visibilityState === "hidden") return;
-    if (balaoAberto()) return;
     if (Date.now() - ultimaInteracaoEm < SNP_CONFIG.pausaAposCliqueSeg * 1000) return;
     segundosParaProxima--;
     if (segundosParaProxima <= 0) {
@@ -836,7 +830,10 @@ window.refreshSnoopyTips = null;
     if (typeof arg === "string" && arg.trim()) {
       var alvoNorm = normalizar(arg);
       for (var i = 0; i < acervo.length; i++) {
-        if (normalizar(acervo[i].title) === alvoNorm) return acervo[i];
+        var tNorm = normalizar(acervo[i].title);
+        if (tNorm === alvoNorm || (alvoNorm.length >= 6 && tNorm.indexOf(alvoNorm) !== -1)) {
+          return acervo[i];
+        }
       }
     }
     return null;
@@ -875,7 +872,6 @@ window.refreshSnoopyTips = null;
 
     var opcoes = [];
 
-    /* Campos opcionais no books.js: notaSnoopy, curiosidade, dica, proximo, sequencia */
     var notaExtra = book.notaSnoopy || book.curiosidade || book.dica;
     if (notaExtra) {
       opcoes.push(String(notaExtra));
@@ -945,15 +941,15 @@ window.refreshSnoopyTips = null;
       livrosAbertosNaSessao.push(book.title);
     }
     var minutosSessao = Math.floor((Date.now() - inicioSessaoEm) / 60000);
-    if (livrosAbertosNaSessao.length === 5 && podeAgora("sessao_5", 180)) {
+    if (livrosAbertosNaSessao.length === 4 && podeAgora("sessao_4", 120)) {
       setTimeout(function () {
         mostrarFala(
-          "Cinco livros abertos nesta sessão, passando por " +
+          "Quatro fichas abertas nesta visita, passando por " +
           livrosAbertosNaSessao.slice(-2).join(" e ") +
-          (minutosSessao >= 5 ? " em cerca de " + minutosSessao + " minutos." : "."),
-          { tempo: 14, estado: "snp-estado-leitura" }
+          (minutosSessao >= 3 ? " em uns " + minutosSessao + " minutos." : "."),
+          { tempo: 13, estado: "snp-estado-leitura" }
         );
-      }, 4200);
+      }, 3200);
     }
   }
 
@@ -961,8 +957,8 @@ window.refreshSnoopyTips = null;
     if (!alvo || !podeAgora("livro", SNP_CONFIG.cooldownGatilhoSeg)) return;
     registrarAberturaSessao(alvo);
     setTimeout(function () {
-      mostrarFala(falaSobreLivro(alvo), { tempo: 15, estado: "snp-estado-leitura" });
-    }, 1000);
+      mostrarFala(falaSobreLivro(alvo), { tempo: 14, estado: "snp-estado-leitura" });
+    }, 650);
   }
 
   if (typeof openBookFn === "function") {
@@ -999,8 +995,8 @@ window.refreshSnoopyTips = null;
           var st = atual[k];
           var catStatus = st === "Lido" ? "statusLido" : (st === "Lendo" ? "statusLendo" : "statusALer");
           var baseFala = FALAS[catStatus] ? proximaFala(catStatus) : ("Status atualizado para " + st + " em " + k + ".");
-          if (podeAgora("status_change", 12)) {
-            mostrarFala(k + ": " + baseFala, { tempo: 14, estado: "snp-estado-leitura" });
+          if (podeAgora("status_change", 8)) {
+            mostrarFala(k + ": " + baseFala, { tempo: 13, estado: "snp-estado-leitura" });
           }
           break;
         }
@@ -1029,7 +1025,7 @@ window.refreshSnoopyTips = null;
 
   if (typeof MutationObserver !== "undefined" && document.body) {
     var obsTela = new MutationObserver(function () {
-      if (podeAgora("mutacao_tela", 2)) inspecionarTelaVisivel();
+      if (podeAgora("mutacao_tela", 1)) inspecionarTelaVisivel();
     });
     obsTela.observe(document.body, {
       attributes: true,
@@ -1045,21 +1041,23 @@ window.refreshSnoopyTips = null;
 
   function configurarObservadorVisivel() {
     if (typeof IntersectionObserver === "undefined") return;
+    if (obsVisivel) obsVisivel.disconnect();
+
     obsVisivel = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         var el = entry.target;
         var anterior = timersVisibilidade.get(el);
         if (anterior) { clearTimeout(anterior); timersVisibilidade.delete(el); }
 
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.15) {
           var t = setTimeout(function () {
-            if (!podeAgora("visivel_item", 38)) return;
+            if (!podeAgora("visivel_item", 16)) return;
             var textoEl = String(
               el.getAttribute("data-title") ||
               el.getAttribute("data-category") ||
               el.getAttribute("data-tag") ||
               el.textContent || ""
-            ).trim().slice(0, 90);
+            ).trim().slice(0, 100);
             if (!textoEl) return;
 
             var livroMatch = resolverLivro(textoEl);
@@ -1067,19 +1065,21 @@ window.refreshSnoopyTips = null;
               var trilha = buscarTrilhaLeitura(livroMatch.title + " " + (livroMatch.author || "") + " " + (livroMatch.category || ""));
               var tema = detectarTemaDeTexto(livroMatch.title + " " + (livroMatch.author || "") + " " + (livroMatch.category || ""));
               var msg = trilha || (tema && FALAS[tema] ? proximaFala(tema) : falaSobreLivro(livroMatch));
-              mostrarFala(msg, { tempo: 14, estado: "snp-estado-leitura" });
+              mostrarFala(msg, { tempo: 12, estado: "snp-estado-leitura" });
               return;
             }
 
             var temaEl = detectarTemaDeTexto(textoEl);
             if (temaEl && FALAS[temaEl] && FALAS[temaEl].length) {
-              mostrarFala(proximaFala(temaEl), { tempo: 14, estado: "snp-estado-citacao" });
+              mostrarFala(proximaFala(temaEl), { tempo: 12, estado: "snp-estado-citacao" });
+            } else {
+              mostrarFala(proximaEspontanea(), { tempo: 11, estado: "snp-estado-citacao" });
             }
-          }, 2600);
+          }, 1200);
           timersVisibilidade.set(el, t);
         }
       });
-    }, { threshold: [0.5] });
+    }, { threshold: [0.15, 0.5] });
 
     document.querySelectorAll("article, .book-card, .card, [data-book-id], section").forEach(function (node) {
       if (wrap.contains(node)) return;
@@ -1094,7 +1094,7 @@ window.refreshSnoopyTips = null;
     inputBusca.addEventListener("input", function () {
       clearTimeout(timerBusca);
       var termo = String(inputBusca.value || "").trim();
-      if (termo.length < 3) return;
+      if (termo.length < 2) return;
       timerBusca = setTimeout(function () {
         if (!podeAgora("busca", SNP_CONFIG.cooldownGatilhoSeg)) return;
         var temaMatch = detectarTemaDeTexto(termo);
@@ -1105,11 +1105,11 @@ window.refreshSnoopyTips = null;
           }).join("; ");
           mostrarFala(sortearItem(FALAS.busca || ["Achei isso no catálogo:"]) + " " +
             achados.length + " " + pluralFn(achados.length, "obra", "obras") +
-            " com '" + termo + "': " + nomes + ".", { tempo: 14, estado: "snp-estado-leitura" });
+            " com '" + termo + "': " + nomes + ".", { tempo: 13, estado: "snp-estado-leitura" });
         } else if (temaMatch && FALAS[temaMatch] && FALAS[temaMatch].length) {
-          mostrarFala(proximaFala(temaMatch), { tempo: 14, estado: "snp-estado-citacao" });
+          mostrarFala(proximaFala(temaMatch), { tempo: 13, estado: "snp-estado-citacao" });
         }
-      }, 1300);
+      }, 800);
     });
   }
 
@@ -1127,34 +1127,50 @@ window.refreshSnoopyTips = null;
   /* Reage a mudança de hash / seção */
   window.addEventListener("hashchange", function () {
     var id = location.hash.replace("#", "");
-    var tema = SNP_CONFIG.secoes[id];
-    if (!tema || !FALAS[tema]) return;
+    var tema = SNP_CONFIG.secoes[id] || detectarTemaDeTexto(id);
     if (!podeAgora("secao", SNP_CONFIG.cooldownGatilhoSeg)) return;
-    setTimeout(function () { mostrarFala(proximaFala(tema), { estado: "snp-estado-citacao" }); }, 1000);
+    setTimeout(function () {
+      var falaSec = (tema && FALAS[tema]) ? proximaFala(tema) : proximaEspontanea();
+      mostrarFala(falaSec, { estado: "snp-estado-citacao" });
+    }, 600);
   });
 
-  /* Reage ao que você clica na página (filtros, tags, cards, links de PDF, status) */
+  /* Reage ao que você clica na página (cards, títulos de livro, filtros, tags, links) */
   document.addEventListener("click", function (e) {
     var alvo = e.target;
     if (!alvo || !alvo.closest) return;
     if (wrap.contains(alvo)) return;
 
-    setTimeout(verificarMudancaStatus, 250);
+    setTimeout(verificarMudancaStatus, 200);
 
     var linkPdf = alvo.closest("a[href]");
     if (linkPdf) {
       var href = linkPdf.getAttribute("href") || "";
       if (/\.pdf(\?|#|$)/i.test(href) || href.indexOf("dropbox") !== -1) {
-        if (!podeAgora("pdf", 60)) return;
+        if (!podeAgora("pdf", 25)) return;
         setTimeout(function () {
-          mostrarFala(proximaFala("pdf"), { tempo: 13, estado: "snp-estado-alerta" });
-        }, 1200);
+          mostrarFala(proximaFala("pdf"), { tempo: 12, estado: "snp-estado-alerta" });
+        }, 700);
+        return;
+      }
+    }
+
+    var cardLivro = alvo.closest("article, .book-card, .card, [data-book-id], [data-title]");
+    if (cardLivro) {
+      var tituloCard = String(
+        cardLivro.getAttribute("data-title") ||
+        (cardLivro.querySelector("h1, h2, h3, h4, .book-title, .title") || {}).textContent ||
+        ""
+      ).trim();
+      var objLivro = resolverLivro(tituloCard);
+      if (objLivro) {
+        acionarFalaLivro(objLivro);
         return;
       }
     }
 
     var elementoInterativo = alvo.closest(
-      "button, [role='tab'], [data-tag], [data-filter], [data-status], [data-category], .tag, .chip, .filtro, .filter-btn"
+      "button, a, [role='tab'], [data-tag], [data-filter], [data-status], [data-category], .tag, .chip, .filtro, .filter-btn"
     );
     if (!elementoInterativo) return;
 
@@ -1166,14 +1182,14 @@ window.refreshSnoopyTips = null;
       elementoInterativo.textContent || ""
     ).trim();
 
-    if (!rotulo || rotulo.length > 60) return;
-    if (!podeAgora("clique_ui", 24)) return;
+    if (!rotulo || rotulo.length > 70) return;
+    if (!podeAgora("clique_ui", 11)) return;
 
     var temaClicado = detectarTemaDeTexto(rotulo);
     if (temaClicado && FALAS[temaClicado] && FALAS[temaClicado].length) {
       setTimeout(function () {
-        mostrarFala(proximaFala(temaClicado), { tempo: 14, estado: "snp-estado-citacao" });
-      }, 900);
+        mostrarFala(proximaFala(temaClicado), { tempo: 13, estado: "snp-estado-citacao" });
+      }, 600);
       return;
     }
 
@@ -1183,23 +1199,28 @@ window.refreshSnoopyTips = null;
         mostrarFala(
           "Em '" + rotulo + "' aparecem " + achadosRotulo.length + " " +
           pluralFn(achadosRotulo.length, "obra", "obras") + ".",
-          { tempo: 13, estado: "snp-estado-leitura" }
+          { tempo: 12, estado: "snp-estado-leitura" }
         );
-      }, 900);
+      }, 600);
+      return;
     }
+
+    setTimeout(function () {
+      mostrarFala(proximaEspontanea(), { tempo: 11, estado: "snp-estado-citacao" });
+    }, 700);
   }, true);
 
-  /* Rolagem longa pelo acervo */
+  /* Rolagem pela página */
   var ultimaRolagemDica = 0;
   window.addEventListener("scroll", function () {
     var agora = Date.now();
-    if (agora - ultimaRolagemDica < 55000) return;
-    if (window.scrollY < 700) return;
-    if (!podeAgora("scroll_cat", 55)) return;
+    if (agora - ultimaRolagemDica < 24000) return;
+    if (window.scrollY < 250) return;
+    if (!podeAgora("scroll_cat", 24)) return;
     ultimaRolagemDica = agora;
     setTimeout(function () {
-      mostrarFala(proximaEspontanea(), { tempo: 13, estado: "snp-estado-citacao" });
-    }, 900);
+      mostrarFala(proximaEspontanea(), { tempo: 11, estado: "snp-estado-citacao" });
+    }, 650);
   }, { passive: true });
 
   /* =====================================================
@@ -1211,7 +1232,7 @@ window.refreshSnoopyTips = null;
 
   var outraBtn = document.getElementById("snoopy-proxima");
   if (outraBtn) outraBtn.addEventListener("click", function () {
-    mostrarFala(proximaEspontanea(), { tempo: 15, estado: "snp-estado-citacao" });
+    mostrarFala(proximaEspontanea(), { tempo: 14, estado: "snp-estado-citacao" });
   });
 
   var ocultarBtn = document.getElementById("snoopy-ocultar");
@@ -1224,11 +1245,11 @@ window.refreshSnoopyTips = null;
   if (reabrirBtn) reabrirBtn.addEventListener("click", function () {
     lsSet(LS_OCULTO, "");
     setOculto(false);
-    mostrarFala(proximaEspontanea(), { tempo: 14, estado: "snp-estado-citacao" });
+    mostrarFala(proximaEspontanea(), { tempo: 13, estado: "snp-estado-citacao" });
   });
 
   if (avatarBtn) avatarBtn.addEventListener("click", function () {
-    mostrarFala(proximaEspontanea(), { tempo: 14, estado: "snp-estado-citacao" });
+    mostrarFala(proximaEspontanea(), { tempo: 13, estado: "snp-estado-citacao" });
   });
 
   /* =====================================================
@@ -1255,12 +1276,12 @@ window.refreshSnoopyTips = null;
 
     if (diasFora >= 2 && lendoAnterior.length) {
       setTimeout(function () {
-        mostrarFala("Da última vez tava marcado como lendo: " + lendoAnterior[0] + ".", { tempo: 14, estado: "snp-estado-leitura" });
-      }, 1400);
+        mostrarFala("Da última vez tava marcado como lendo: " + lendoAnterior[0] + ".", { tempo: 13, estado: "snp-estado-leitura" });
+      }, 1200);
     } else if (diasFora >= 2 || diasFora === -1) {
-      setTimeout(function () { mostrarFala(proximaFala("saudacoes"), { tempo: 14, estado: "snp-estado-citacao" }); }, 1400);
+      setTimeout(function () { mostrarFala(proximaFala("saudacoes"), { tempo: 13, estado: "snp-estado-citacao" }); }, 1200);
     } else {
-      segundosParaProxima = Math.min(segundosParaProxima, 22);
+      segundosParaProxima = Math.min(segundosParaProxima, 8);
     }
   }
 
