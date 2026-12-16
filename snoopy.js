@@ -346,6 +346,21 @@ window.refreshSnoopyTips = null;
       "Angela Davis tem uma frase muito conhecida dizendo que já não aceita as coisas que não pode mudar, e sim que está mudando as coisas que não pode aceitar."
     ],
 
+    statusLido: [
+      "Mais um título marcado como lido na estante. Bom ritmo de leitura.",
+      "Marcado como lido. Guardar as ideias principais ajuda a não deixar o livro virar só título riscado."
+    ],
+
+    statusLendo: [
+      "Passou pra lendo. Esse é o momento bom pra ir marcando trechos e dúvidas.",
+      "Marcado como lendo na estante."
+    ],
+
+    statusALer: [
+      "Entrou na fila de a ler. A estante vai segurando a vez dele.",
+      "Marcado como a ler no catálogo."
+    ],
+
     indica: [
       "Um título que apareceu agora no catálogo:",
       "Uma opção que saiu do acervo:"
@@ -367,6 +382,30 @@ window.refreshSnoopyTips = null;
     ]
   };
 
+  /* Trilhas de leitura conectadas por assunto/título */
+  var TRILHAS_LEITURA = [
+    {
+      rx: /\b(manifesto|comunista)\b/,
+      sugestao: "Depois do Manifesto, costuma fazer sentido ir pra O Capital ou pra textos sobre a Comuna de Paris e a luta de classes."
+    },
+    {
+      rx: /\b(que fazer|tese de abril|estado e a revolucao|imperialismo)\b/,
+      sugestao: "Na linha de Lênin, ler O Estado e a revolução junto com O imperialismo ajuda a juntar organização e disputa global."
+    },
+    {
+      rx: /\b(capital|mais valia|mercadoria)\b/,
+      sugestao: "Em O Capital, ir devagar nos primeiros capítulos sobre mercadoria e jornada de trabalho já muda bastante a leitura do dia a dia."
+    },
+    {
+      rx: /\b(cadernos do carcere|hegemonia|intelectual)\b/,
+      sugestao: "As notas de Gramsci ganham força quando cruzadas com história da educação, imprensa e cultura popular."
+    },
+    {
+      rx: /\b(mulher|feminis|kollontai|zetkin|angela davis)\b/,
+      sugestao: "Cruzar gênero, raça e classe costuma abrir leituras que dão conta do trabalho real e da história social completa."
+    }
+  ];
+
   /* =========================================================
      PACOTES DE EXPANSÃO (futuras partes colam aqui)
      ========================================================= */
@@ -386,14 +425,14 @@ window.refreshSnoopyTips = null;
     primeiraDicaSeg: 18,
     intervaloMin: 40,
     intervaloMax: 110,
-    autoFechaSeg: 12,
+    autoFechaSeg: 13,
     pausaAposCliqueSeg: 4,
-    cooldownGatilhoSeg: 22,
+    cooldownGatilhoSeg: 20,
     digitandoMs: 14,
     secoes: { acervo: "leitura" }
   };
 
-  /* ---------- CSS mínimo (só comportamento; o visual vem do seu CSS) ---------- */
+  /* ---------- CSS mínimo + estados visuais do Snoopy ---------- */
   function injetarCss() {
     if (document.getElementById("snp-css")) return;
     var s = document.createElement("style");
@@ -401,6 +440,11 @@ window.refreshSnoopyTips = null;
     s.textContent = [
       "#snoopy-balao.snoopy-balao--fechado{display:none!important}",
       ".snoopy-personagem.snp-falando img{animation:snp-pulo .55s ease}",
+      ".snoopy-personagem.snp-estado-leitura img{filter:contrast(1.04)}",
+      ".snoopy-personagem.snp-estado-citacao img{transform:rotate(-1.5deg)}",
+      ".snoopy-personagem.snp-estado-alerta img{transform:scale(1.03)}",
+      ".snoopy-personagem.snp-estado-calmo img{opacity:.96}",
+      ".snp-link-livro{display:inline;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}",
       "@keyframes snp-pulo{0%{transform:translateY(0)}35%{transform:translateY(-9px) rotate(-3deg)}65%{transform:translateY(-2px)}100%{transform:translateY(0)}}",
       "@media (prefers-reduced-motion:reduce){.snoopy-personagem.snp-falando img{animation:none}}"
     ].join("\n");
@@ -426,7 +470,7 @@ window.refreshSnoopyTips = null;
         <button type="button" class="text-link" id="snoopy-ocultar">Ocultar</button>
       </div>
     </div>
-    <button type="button" class="snoopy-personagem" id="snoopy-avatar" title="Próxima nota" aria-label="Próxima nota do fichário">
+    <button type="button" class="snoopy-personagem snp-estado-calmo" id="snoopy-avatar" title="Próxima nota" aria-label="Próxima nota do fichário">
       <img src="https://i.imgur.com/Zxsdwoy.png" alt="Snoopy em ilustração retrô ao lado do fichário da biblioteca">
     </button>
   </div>`;
@@ -455,6 +499,9 @@ window.refreshSnoopyTips = null;
   var preferePoucoMovimento =
     (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || false;
 
+  var livrosAbertosNaSessao = [];
+  var inicioSessaoEm = Date.now();
+
   function normalizar(texto) {
     return String(texto || "")
       .toLowerCase()
@@ -482,6 +529,7 @@ window.refreshSnoopyTips = null;
   /* ---- memória local ---- */
   var LS_VISITA = "snoopy_ultimaVisita";
   var LS_LENDO = "snoopy_ultimoLendo";
+  var LS_STATUS = "snoopy_mapaStatus";
   var LS_OCULTO = "snoopy_ocultoAte";
   var LS_USADAS = "snoopy_usadas";
 
@@ -529,7 +577,8 @@ window.refreshSnoopyTips = null;
   /* ---- rotação entre categorias ---- */
   var EXCLUIDAS_DA_ROTACAO = [
     "naoEntendi", "defesa", "ajuda", "saudacoes", "despedida",
-    "agradecer", "elogio", "busca", "stats", "lendo", "pdf", "indica", "sobreMim"
+    "agradecer", "elogio", "busca", "stats", "lendo", "pdf", "indica", "sobreMim",
+    "statusLido", "statusLendo", "statusALer"
   ];
 
   function categoriasElegiveis() {
@@ -565,6 +614,10 @@ window.refreshSnoopyTips = null;
         pluralFn(pdfList.length, "obra com PDF disponível", "obras com PDF disponíveis") +
         ", tipo " + ex.title + ".");
     }
+    if (livrosAbertosNaSessao.length >= 4) {
+      frases.push("Você já abriu " + livrosAbertosNaSessao.length +
+        " fichas nesta visita, passando por " + livrosAbertosNaSessao.slice(-2).join(" e ") + ".");
+    }
     return frases;
   }
 
@@ -592,12 +645,18 @@ window.refreshSnoopyTips = null;
     return sortearItem(FALAS.espontaneas || ["Sem teoria revolucionária não dá pra ter movimento revolucionário, como dizia Lênin."]);
   }
 
-  /* ---- mostrar / fechar o balão ---- */
+  /* ---- mostrar / fechar o balão + estados visuais ---- */
   var fechaTimer = null;
   var digitandoTimer = null;
   var usuarioOcultou = false;
   var ultimaInteracaoEm = Date.now();
   var cooldowns = {};
+
+  function aplicarEstadoAvatar(estado) {
+    if (!avatarBtn) return;
+    avatarBtn.classList.remove("snp-estado-leitura", "snp-estado-citacao", "snp-estado-alerta", "snp-estado-calmo");
+    avatarBtn.classList.add(estado || "snp-estado-calmo");
+  }
 
   function limparTimers() {
     if (fechaTimer) { clearTimeout(fechaTimer); fechaTimer = null; }
@@ -608,17 +667,52 @@ window.refreshSnoopyTips = null;
     return !balao.classList.contains("snoopy-balao--fechado");
   }
 
-  function digitando(texto) {
+  function renderizarConteudoFala(alvoEl, conteudo) {
+    alvoEl.textContent = "";
+    if (!conteudo || typeof conteudo === "string") {
+      alvoEl.textContent = conteudo || "";
+      return;
+    }
+    /* Suporta { prefixo, livroLink, sufixo } para tornar um livro relacionado clicável */
+    if (conteudo.prefixo) alvoEl.appendChild(document.createTextNode(conteudo.prefixo));
+    if (conteudo.livroLink) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "snp-link-livro";
+      btn.textContent = conteudo.livroLink;
+      btn.addEventListener("click", function () {
+        var obj = resolverLivro(conteudo.livroLink);
+        if (obj && typeof openBookFn === "function") {
+          try { openBookFn(obj); } catch (e) {}
+        }
+      });
+      alvoEl.appendChild(btn);
+    }
+    if (conteudo.sufixo) alvoEl.appendChild(document.createTextNode(conteudo.sufixo));
+  }
+
+  function textoPlano(conteudo) {
+    if (!conteudo) return "";
+    if (typeof conteudo === "string") return conteudo;
+    return (conteudo.prefixo || "") + (conteudo.livroLink || "") + (conteudo.sufixo || "");
+  }
+
+  function digitando(conteudo) {
+    var cheio = textoPlano(conteudo);
+    if (typeof conteudo === "object" && conteudo && conteudo.livroLink) {
+      renderizarConteudoFala(falaEl, conteudo);
+      return;
+    }
     falaEl.textContent = "";
-    if (!SNP_CONFIG.digitandoMs || preferePoucoMovimento || texto.length > 240) {
-      falaEl.textContent = texto;
+    if (!SNP_CONFIG.digitandoMs || preferePoucoMovimento || cheio.length > 240) {
+      falaEl.textContent = cheio;
       return;
     }
     var i = 0;
     digitandoTimer = setInterval(function () {
       i += 2;
-      falaEl.textContent = texto.slice(0, i);
-      if (i >= texto.length && digitandoTimer) {
+      falaEl.textContent = cheio.slice(0, i);
+      if (i >= cheio.length && digitandoTimer) {
         clearInterval(digitandoTimer);
         digitandoTimer = null;
       }
@@ -633,20 +727,23 @@ window.refreshSnoopyTips = null;
     setTimeout(function () { avatarBtn.classList.remove("snp-falando"); }, 600);
   }
 
-  function mostrarFala(texto, opts) {
+  function mostrarFala(conteudo, opts) {
     opts = opts || {};
-    if (!texto) return;
+    var plain = textoPlano(conteudo);
+    if (!plain) return;
     if (usuarioOcultou) return;
     if (document.visibilityState === "hidden") return;
     limparTimers();
+    aplicarEstadoAvatar(opts.estado || "snp-estado-citacao");
     balao.classList.remove("snoopy-balao--fechado");
-    digitando(texto);
+    digitando(conteudo);
     pularAvatar();
     fechaTimer = setTimeout(fecharBalao, (opts.tempo || SNP_CONFIG.autoFechaSeg) * 1000);
   }
 
   function fecharBalao() {
     balao.classList.add("snoopy-balao--fechado");
+    aplicarEstadoAvatar("snp-estado-calmo");
   }
 
   function podeAgora(chave, segundos) {
@@ -685,12 +782,12 @@ window.refreshSnoopyTips = null;
     segundosParaProxima--;
     if (segundosParaProxima <= 0) {
       segundosParaProxima = intervaloAleatorio();
-      mostrarFala(proximaEspontanea());
+      mostrarFala(proximaEspontanea(), { estado: "snp-estado-citacao" });
     }
   }, 1000);
 
   /* =====================================================
-     GATILHOS CONTEXTUAIS (O QUE VOCÊ VÊ E CLICA)
+     GATILHOS CONTEXTUAIS (LIVROS, STATUS, TRILHAS, TELA)
      ===================================================== */
 
   var MAPA_ASSUNTO = [
@@ -745,13 +842,21 @@ window.refreshSnoopyTips = null;
     return null;
   }
 
+  function buscarTrilhaLeitura(textoCombinado) {
+    var n = normalizar(textoCombinado);
+    for (var i = 0; i < TRILHAS_LEITURA.length; i++) {
+      if (TRILHAS_LEITURA[i].rx.test(n)) return TRILHAS_LEITURA[i].sugestao;
+    }
+    return null;
+  }
+
   function falaSobreLivro(book) {
     var tags = [];
     try { tags = getBookTagsFn(book) || []; } catch (e) { tags = []; }
 
     var relacionados = [];
     if (tags.length) {
-      for (var i = 0; i < acervo.length && relacionados.length < 2; i++) {
+      for (var i = 0; i < acervo.length && relacionados.length < 3; i++) {
         var b = acervo[i];
         if (!b.title || b.title === book.title) continue;
         var tb = [];
@@ -762,11 +867,28 @@ window.refreshSnoopyTips = null;
       }
     }
 
-    var assuntoTema = detectarTemaDeTexto(
-      (book.title || "") + " " + (book.author || "") + " " + (book.category || "") + " " + tags.join(" ")
-    );
+    var textoCompleto =
+      (book.title || "") + " " + (book.author || "") + " " +
+      (book.category || "") + " " + tags.join(" ");
+    var assuntoTema = detectarTemaDeTexto(textoCompleto);
+    var trilha = buscarTrilhaLeitura(textoCompleto);
 
     var opcoes = [];
+
+    /* Campos opcionais no books.js: notaSnoopy, curiosidade, dica, proximo, sequencia */
+    var notaExtra = book.notaSnoopy || book.curiosidade || book.dica;
+    if (notaExtra) {
+      opcoes.push(String(notaExtra));
+    }
+
+    var proxExtra = book.proximo || book.sequencia;
+    if (proxExtra) {
+      opcoes.push("Na sequência de " + book.title + ", vale olhar " + String(proxExtra) + ".");
+    }
+
+    if (trilha) {
+      opcoes.push(trilha);
+    }
 
     if (book.author || book.category) {
       opcoes.push(
@@ -778,15 +900,24 @@ window.refreshSnoopyTips = null;
     }
 
     if (relacionados.length) {
-      opcoes.push(
-        "Esse livro puxa assunto parecido com " + relacionados.join(" e ") + " aqui no acervo."
-      );
+      var primeiroRel = relacionados[0];
+      if (relacionados.length === 1) {
+        opcoes.push({
+          prefixo: "Na mesma linha de assunto tem ",
+          livroLink: primeiroRel,
+          sufixo: " aqui no catálogo."
+        });
+      } else {
+        opcoes.push({
+          prefixo: "Esse livro puxa assunto parecido com ",
+          livroLink: primeiroRel,
+          sufixo: " e " + relacionados.slice(1).join(" e ") + " na estante."
+        });
+      }
     }
 
     if (book.pdf && String(book.pdf).trim()) {
-      opcoes.push(
-        "O PDF de " + book.title + " tá disponível na ficha."
-      );
+      opcoes.push("O PDF de " + book.title + " tá disponível na ficha.");
     }
 
     if (assuntoTema && FALAS[assuntoTema] && FALAS[assuntoTema].length) {
@@ -794,26 +925,44 @@ window.refreshSnoopyTips = null;
     }
 
     if (tags.length) {
-      opcoes.push(
-        "As tags ligadas a " + book.title + " batem com " + tags.slice(0, 4).join(", ") + "."
-      );
+      opcoes.push("As tags ligadas a " + book.title + " batem com " + tags.slice(0, 4).join(", ") + ".");
     }
 
     opcoes.push(proximaFala("leitura"));
 
-    var filtradas = opcoes.filter(Boolean);
-    var recentes = usadas.slice(-8);
-    var naoRepetidas = filtradas.filter(function (f) { return recentes.indexOf(f) === -1; });
-    var escolhida = sortearItem(naoRepetidas.length ? naoRepetidas : filtradas);
-    marcarUsada(escolhida);
+    var recentes = usadas.slice(-10);
+    var naoRepetidas = opcoes.filter(function (item) {
+      return item && recentes.indexOf(textoPlano(item)) === -1;
+    });
+    var escolhida = sortearItem(naoRepetidas.length ? naoRepetidas : opcoes.filter(Boolean));
+    marcarUsada(textoPlano(escolhida));
     return escolhida;
+  }
+
+  function registrarAberturaSessao(book) {
+    if (!book || !book.title) return;
+    if (livrosAbertosNaSessao.indexOf(book.title) === -1) {
+      livrosAbertosNaSessao.push(book.title);
+    }
+    var minutosSessao = Math.floor((Date.now() - inicioSessaoEm) / 60000);
+    if (livrosAbertosNaSessao.length === 5 && podeAgora("sessao_5", 180)) {
+      setTimeout(function () {
+        mostrarFala(
+          "Cinco livros abertos nesta sessão, passando por " +
+          livrosAbertosNaSessao.slice(-2).join(" e ") +
+          (minutosSessao >= 5 ? " em cerca de " + minutosSessao + " minutos." : "."),
+          { tempo: 14, estado: "snp-estado-leitura" }
+        );
+      }, 4200);
+    }
   }
 
   function acionarFalaLivro(alvo) {
     if (!alvo || !podeAgora("livro", SNP_CONFIG.cooldownGatilhoSeg)) return;
+    registrarAberturaSessao(alvo);
     setTimeout(function () {
-      mostrarFala(falaSobreLivro(alvo), { tempo: 15 });
-    }, 1100);
+      mostrarFala(falaSobreLivro(alvo), { tempo: 15, estado: "snp-estado-leitura" });
+    }, 1000);
   }
 
   if (typeof openBookFn === "function") {
@@ -823,9 +972,48 @@ window.refreshSnoopyTips = null;
     };
   }
 
+  /* Observa mudanças de status de leitura (Lido / Lendo / A ler) */
+  function mapaStatusAtual() {
+    var m = {};
+    acervo.forEach(function (b, idx) {
+      if (b && b.title) m[b.title] = b.status || "";
+      else if (b) m["#" + idx] = b.status || "";
+    });
+    return m;
+  }
+
+  var ultimoMapaStatus = null;
+  function verificarMudancaStatus() {
+    var atual = mapaStatusAtual();
+    if (!ultimoMapaStatus) {
+      try {
+        var salvo = JSON.parse(lsGet(LS_STATUS) || "null");
+        if (salvo && typeof salvo === "object") ultimoMapaStatus = salvo;
+      } catch (e) {}
+    }
+    if (ultimoMapaStatus) {
+      var chaves = Object.keys(atual);
+      for (var i = 0; i < chaves.length; i++) {
+        var k = chaves[i];
+        if (ultimoMapaStatus[k] !== undefined && ultimoMapaStatus[k] !== atual[k] && atual[k]) {
+          var st = atual[k];
+          var catStatus = st === "Lido" ? "statusLido" : (st === "Lendo" ? "statusLendo" : "statusALer");
+          var baseFala = FALAS[catStatus] ? proximaFala(catStatus) : ("Status atualizado para " + st + " em " + k + ".");
+          if (podeAgora("status_change", 12)) {
+            mostrarFala(k + ": " + baseFala, { tempo: 14, estado: "snp-estado-leitura" });
+          }
+          break;
+        }
+      }
+    }
+    ultimoMapaStatus = atual;
+    lsSet(LS_STATUS, JSON.stringify(atual));
+  }
+
   /* Observa abertura de modal/ficha no DOM mesmo se o livro foi aberto de outra forma */
   var ultimoTituloModal = "";
   function inspecionarTelaVisivel() {
+    verificarMudancaStatus();
     var modal = document.querySelector(".modal.open, .modal.is-open, .modal.active, [data-book-modal].open, #book-modal:not([hidden])");
     if (modal) {
       var h = modal.querySelector("h1, h2, h3, [data-book-title]");
@@ -847,7 +1035,55 @@ window.refreshSnoopyTips = null;
       attributes: true,
       childList: true,
       subtree: true,
-      attributeFilter: ["class", "hidden", "aria-hidden", "open"]
+      attributeFilter: ["class", "hidden", "aria-hidden", "open", "data-status"]
+    });
+  }
+
+  /* IntersectionObserver para cards e blocos que ficam visíveis na tela */
+  var timersVisibilidade = new WeakMap();
+  var obsVisivel = null;
+
+  function configurarObservadorVisivel() {
+    if (typeof IntersectionObserver === "undefined") return;
+    obsVisivel = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var el = entry.target;
+        var anterior = timersVisibilidade.get(el);
+        if (anterior) { clearTimeout(anterior); timersVisibilidade.delete(el); }
+
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+          var t = setTimeout(function () {
+            if (!podeAgora("visivel_item", 38)) return;
+            var textoEl = String(
+              el.getAttribute("data-title") ||
+              el.getAttribute("data-category") ||
+              el.getAttribute("data-tag") ||
+              el.textContent || ""
+            ).trim().slice(0, 90);
+            if (!textoEl) return;
+
+            var livroMatch = resolverLivro(textoEl);
+            if (livroMatch) {
+              var trilha = buscarTrilhaLeitura(livroMatch.title + " " + (livroMatch.author || "") + " " + (livroMatch.category || ""));
+              var tema = detectarTemaDeTexto(livroMatch.title + " " + (livroMatch.author || "") + " " + (livroMatch.category || ""));
+              var msg = trilha || (tema && FALAS[tema] ? proximaFala(tema) : falaSobreLivro(livroMatch));
+              mostrarFala(msg, { tempo: 14, estado: "snp-estado-leitura" });
+              return;
+            }
+
+            var temaEl = detectarTemaDeTexto(textoEl);
+            if (temaEl && FALAS[temaEl] && FALAS[temaEl].length) {
+              mostrarFala(proximaFala(temaEl), { tempo: 14, estado: "snp-estado-citacao" });
+            }
+          }, 2600);
+          timersVisibilidade.set(el, t);
+        }
+      });
+    }, { threshold: [0.5] });
+
+    document.querySelectorAll("article, .book-card, .card, [data-book-id], section").forEach(function (node) {
+      if (wrap.contains(node)) return;
+      obsVisivel.observe(node);
     });
   }
 
@@ -869,9 +1105,9 @@ window.refreshSnoopyTips = null;
           }).join("; ");
           mostrarFala(sortearItem(FALAS.busca || ["Achei isso no catálogo:"]) + " " +
             achados.length + " " + pluralFn(achados.length, "obra", "obras") +
-            " com '" + termo + "': " + nomes + ".", { tempo: 14 });
+            " com '" + termo + "': " + nomes + ".", { tempo: 14, estado: "snp-estado-leitura" });
         } else if (temaMatch && FALAS[temaMatch] && FALAS[temaMatch].length) {
-          mostrarFala(proximaFala(temaMatch), { tempo: 14 });
+          mostrarFala(proximaFala(temaMatch), { tempo: 14, estado: "snp-estado-citacao" });
         }
       }, 1300);
     });
@@ -894,14 +1130,16 @@ window.refreshSnoopyTips = null;
     var tema = SNP_CONFIG.secoes[id];
     if (!tema || !FALAS[tema]) return;
     if (!podeAgora("secao", SNP_CONFIG.cooldownGatilhoSeg)) return;
-    setTimeout(function () { mostrarFala(proximaFala(tema)); }, 1000);
+    setTimeout(function () { mostrarFala(proximaFala(tema), { estado: "snp-estado-citacao" }); }, 1000);
   });
 
-  /* Reage ao que você clica na página (filtros, tags, cards, links de PDF) */
+  /* Reage ao que você clica na página (filtros, tags, cards, links de PDF, status) */
   document.addEventListener("click", function (e) {
     var alvo = e.target;
     if (!alvo || !alvo.closest) return;
     if (wrap.contains(alvo)) return;
+
+    setTimeout(verificarMudancaStatus, 250);
 
     var linkPdf = alvo.closest("a[href]");
     if (linkPdf) {
@@ -909,7 +1147,7 @@ window.refreshSnoopyTips = null;
       if (/\.pdf(\?|#|$)/i.test(href) || href.indexOf("dropbox") !== -1) {
         if (!podeAgora("pdf", 60)) return;
         setTimeout(function () {
-          mostrarFala(proximaFala("pdf"), { tempo: 13 });
+          mostrarFala(proximaFala("pdf"), { tempo: 13, estado: "snp-estado-alerta" });
         }, 1200);
         return;
       }
@@ -929,12 +1167,12 @@ window.refreshSnoopyTips = null;
     ).trim();
 
     if (!rotulo || rotulo.length > 60) return;
-    if (!podeAgora("clique_ui", 26)) return;
+    if (!podeAgora("clique_ui", 24)) return;
 
     var temaClicado = detectarTemaDeTexto(rotulo);
     if (temaClicado && FALAS[temaClicado] && FALAS[temaClicado].length) {
       setTimeout(function () {
-        mostrarFala(proximaFala(temaClicado), { tempo: 14 });
+        mostrarFala(proximaFala(temaClicado), { tempo: 14, estado: "snp-estado-citacao" });
       }, 900);
       return;
     }
@@ -945,7 +1183,7 @@ window.refreshSnoopyTips = null;
         mostrarFala(
           "Em '" + rotulo + "' aparecem " + achadosRotulo.length + " " +
           pluralFn(achadosRotulo.length, "obra", "obras") + ".",
-          { tempo: 13 }
+          { tempo: 13, estado: "snp-estado-leitura" }
         );
       }, 900);
     }
@@ -960,7 +1198,7 @@ window.refreshSnoopyTips = null;
     if (!podeAgora("scroll_cat", 55)) return;
     ultimaRolagemDica = agora;
     setTimeout(function () {
-      mostrarFala(proximaEspontanea(), { tempo: 13 });
+      mostrarFala(proximaEspontanea(), { tempo: 13, estado: "snp-estado-citacao" });
     }, 900);
   }, { passive: true });
 
@@ -973,7 +1211,7 @@ window.refreshSnoopyTips = null;
 
   var outraBtn = document.getElementById("snoopy-proxima");
   if (outraBtn) outraBtn.addEventListener("click", function () {
-    mostrarFala(proximaEspontanea(), { tempo: 15 });
+    mostrarFala(proximaEspontanea(), { tempo: 15, estado: "snp-estado-citacao" });
   });
 
   var ocultarBtn = document.getElementById("snoopy-ocultar");
@@ -986,11 +1224,11 @@ window.refreshSnoopyTips = null;
   if (reabrirBtn) reabrirBtn.addEventListener("click", function () {
     lsSet(LS_OCULTO, "");
     setOculto(false);
-    mostrarFala(proximaEspontanea(), { tempo: 14 });
+    mostrarFala(proximaEspontanea(), { tempo: 14, estado: "snp-estado-citacao" });
   });
 
   if (avatarBtn) avatarBtn.addEventListener("click", function () {
-    mostrarFala(proximaEspontanea(), { tempo: 14 });
+    mostrarFala(proximaEspontanea(), { tempo: 14, estado: "snp-estado-citacao" });
   });
 
   /* =====================================================
@@ -998,6 +1236,10 @@ window.refreshSnoopyTips = null;
      ===================================================== */
 
   function boasVindas() {
+    ultimoMapaStatus = mapaStatusAtual();
+    lsSet(LS_STATUS, JSON.stringify(ultimoMapaStatus));
+    configurarObservadorVisivel();
+
     if (estaOcultoHoje()) { setOculto(true); return; }
 
     var agora = Date.now();
@@ -1013,10 +1255,10 @@ window.refreshSnoopyTips = null;
 
     if (diasFora >= 2 && lendoAnterior.length) {
       setTimeout(function () {
-        mostrarFala("Da última vez tava marcado como lendo: " + lendoAnterior[0] + ".", { tempo: 14 });
+        mostrarFala("Da última vez tava marcado como lendo: " + lendoAnterior[0] + ".", { tempo: 14, estado: "snp-estado-leitura" });
       }, 1400);
     } else if (diasFora >= 2 || diasFora === -1) {
-      setTimeout(function () { mostrarFala(proximaFala("saudacoes"), { tempo: 14 }); }, 1400);
+      setTimeout(function () { mostrarFala(proximaFala("saudacoes"), { tempo: 14, estado: "snp-estado-citacao" }); }, 1400);
     } else {
       segundosParaProxima = Math.min(segundosParaProxima, 22);
     }
@@ -1033,6 +1275,9 @@ window.refreshSnoopyTips = null;
     posCategoria = 0;
     contagemEspontanea = 0;
     segundosParaProxima = SNP_CONFIG.primeiraDicaSeg;
+    ultimoMapaStatus = mapaStatusAtual();
+    lsSet(LS_STATUS, JSON.stringify(ultimoMapaStatus));
+    configurarObservadorVisivel();
   };
 
   window.snoopyDica = function (texto, tempo) {
