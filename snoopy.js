@@ -1,11 +1,13 @@
 /* =====================================================================
-   Snoopy Assistente Retrô Conversacional
+   Snoopy Assistente Retrô — MODO CLIPPY (balão de dicas proativas)
+   O Snoopy fala por conta própria, reage ao que o visitante faz na
+   estante e não tem mais caixa de conversa. Só balão, dica e ação.
    Carregar DEPOIS do books.js e do script principal do index.html.
    ===================================================================== */
 
 window.refreshSnoopyTips = null;
 
-(function initSnoopyConversacional() {
+(function initSnoopyClippy() {
 
   /* ---------- Dependências do script principal ---------- */
   function pegaFn(nome) {
@@ -959,7 +961,7 @@ window.refreshSnoopyTips = null;
       "Ele nomeou mulheres pra postos militares e governamentais, coisa raríssima no continente na época.",
       "Ele pedia que os homens assumissem tarefas de casa e cozinha, e falava isso em discurso oficial. O feminismo entrou no rádio nacional.",
       "Ele pediu ao país que comesse o que plantava, em vez de importar luxo. Soberania alimentar no prato.",
-      "Ele plantou mais de dez milhões de árvores em poucos anos pra frear a desertificação do norte do país. Verde como política.",
+      "Ele plantou mais de dez milhões de árvores pra frear a desertificação do norte do país. Verde como política.",
       "Ele vacinou milhões de crianças em semanas, com brigada de porta em porta. Logística militar a serviço da vida.",
       "A fala dele mais repetida é sobre o imperialismo: o predador não perdoa a presa que se organiza.",
       "Ele criou comitês de defesa da revolução em vilarejo, com caderno de contas aberto na praça.",
@@ -1335,71 +1337,121 @@ window.refreshSnoopyTips = null;
     }
   });
 
-  /* ---------- Markup do assistente ---------- */
-  var MARKUP = `
-  <div class="snoopy-assistente" id="snoopy-assistente" aria-label="Assistente da biblioteca">
-    <button type="button" class="snoopy-reabrir" id="snoopy-reabrir" aria-label="Mostrar assistente da biblioteca">
-      Mostrar camarada
-    </button>
-    <div class="snoopy-balao" id="snoopy-balao">
-      <div class="snoopy-balao-topo">
-        <span class="snoopy-balao-tag">Caderno do camarada</span>
-        <button type="button" class="text-link" id="snoopy-limpar" title="Limpar conversa">Limpar</button>
+  /* ----------------- CONFIGURAÇÃO RÁPIDA ----------------- */
+  var SNP_CONFIG = {
+    primeiraDicaSeg: 20,     // segundos até a primeira dica espontânea
+    intervaloMin: 45,        // intervalo mínimo entre dicas espontâneas
+    intervaloMax: 120,       // intervalo máximo
+    autoFechaSeg: 12,        // segundos até o balão se fechar sozinho
+    pausaAposCliqueSeg: 5,   // silêncio depois de qualquer clique/scroll do usuário
+    cooldownGatilhoSeg: 30,  // intervalo mínimo entre dicas causadas por ações
+    digitandoMs: 14,         // velocidade do efeito máquina de escrever (0 desliga)
+    secoes: {                // hash da seção -> categoria de fala ao chegar nela
+      acervo: "leitura"
+      // adicione outras seções do seu site aqui, ex: lendo: "lendo"
+    }
+  };
+
+  /* =====================================================
+     FASE 1 — INTERFACE: balão de dica, chips e avatar
+     ===================================================== */
+
+  var SNP_CSS = `
+  .snp-root{position:fixed!important;right:18px!important;bottom:18px!important;z-index:9998!important;display:flex!important;flex-direction:column!important;align-items:flex-end!important;gap:10px!important;width:auto!important;height:auto!important;background:transparent!important;border:0!important;padding:0!important;margin:0!important;font-family:inherit}
+  .snp-balao{position:relative;max-width:320px;background:#f7f0df;color:#2b2320;border:2px solid #2b2320;border-radius:12px;box-shadow:5px 5px 0 rgba(43,35,32,.85);padding:10px 12px 8px;margin-right:22px}
+  .snp-balao[hidden]{display:none!important}
+  .snp-balao::after{content:"";position:absolute;bottom:-12px;right:26px;border-left:10px solid transparent;border-right:10px solid transparent;border-top:12px solid #2b2320}
+  .snp-topo{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .snp-tag{font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+  .snp-x{background:none;border:0;padding:0 4px;font-size:1rem;line-height:1;cursor:pointer;color:inherit;opacity:.6}
+  .snp-x:hover{opacity:1}
+  .snp-fala{margin:4px 0 8px;font-size:.9rem;line-height:1.5;white-space:pre-wrap}
+  .snp-acoes{display:flex;justify-content:flex-end;gap:14px}
+  .snp-acoes .text-link{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;border:0;background:none;cursor:pointer;opacity:.65;padding:0}
+  .snp-acoes .text-link:hover{opacity:1}
+  .snp-chips{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:310px}
+  .snp-chip{font-family:inherit;font-size:.72rem;padding:4px 11px;border:1.5px solid #2b2320;border-radius:999px;background:#f7f0df;color:#2b2320;cursor:pointer;box-shadow:2px 2px 0 rgba(43,35,32,.55);transition:transform .12s ease,background .12s ease,color .12s ease}
+  .snp-chip:hover{transform:translate(-1px,-1px);background:#2b2320;color:#f7f0df}
+  .snp-avatar{position:static!important;background:none!important;border:0!important;padding:0!important;cursor:pointer;filter:drop-shadow(3px 4px 0 rgba(43,35,32,.35))}
+  .snp-avatar img{width:78px;height:auto;display:block;transition:transform .15s ease}
+  .snp-avatar:hover img{transform:translateY(-3px) rotate(-2deg)}
+  .snp-avatar.snp-falando img{animation:snp-pulo .55s ease}
+  @keyframes snp-pulo{0%{transform:translateY(0)}35%{transform:translateY(-9px) rotate(-3deg)}65%{transform:translateY(-2px)}100%{transform:translateY(0)}}
+  .snp-reabrir{display:none;font-family:inherit;font-size:.72rem;padding:6px 12px;border:1.5px solid #2b2320;border-radius:999px;background:#f7f0df;color:#2b2320;cursor:pointer;box-shadow:2px 2px 0 rgba(43,35,32,.55)}
+  .snp-root.oculto .snp-avatar,.snp-root.oculto .snp-chips,.snp-root.oculto .snp-balao{display:none!important}
+  .snp-root.oculto .snp-reabrir{display:inline-block!important}
+  @media (max-width:560px){.snp-balao{max-width:calc(100vw - 100px)}.snp-chips{max-width:calc(100vw - 100px)}.snp-avatar img{width:64px}}
+  @media (prefers-reduced-motion: reduce){.snp-avatar img,.snp-chip{transition:none}.snp-avatar.snp-falando img{animation:none}}
+  `;
+
+  function injetarCss() {
+    if (document.getElementById("snp-css")) return;
+    var s = document.createElement("style");
+    s.id = "snp-css";
+    s.textContent = SNP_CSS;
+    document.head.appendChild(s);
+  }
+
+  var SNP_MARKUP = `
+  <div class="snoopy-assistente snp-root" id="snoopy-assistente" aria-label="Dicas do camarada">
+    <button type="button" class="snoopy-reabrir snp-reabrir" id="snoopy-reabrir" aria-label="Mostrar o camarada">Mostrar camarada</button>
+    <div class="snp-balao" id="snp-balao" role="status" aria-live="polite" hidden>
+      <div class="snp-topo">
+        <span class="snp-tag">Caderno do camarada</span>
+        <button type="button" class="snp-x" id="snp-fechar" title="Fechar" aria-label="Fechar dica">&times;</button>
       </div>
-      <div class="snoopy-chat-log" id="snoopy-chat-log" role="log" aria-live="polite" aria-atomic="false"></div>
-      <div class="snoopy-sugestoes" id="snoopy-sugestoes" aria-label="Perguntas rápidas">
-        <button type="button" class="snoopy-chip" data-ask="quem foi lenin?">Lênin</button>
-        <button type="button" class="snoopy-chip" data-ask="o que e o capital de marx?">O Capital</button>
-        <button type="button" class="snoopy-chip" data-ask="critique a economia liberal">Economia liberal</button>
-        <button type="button" class="snoopy-chip" data-ask="fale da economia do proletario">Proletariado</button>
-        <button type="button" class="snoopy-chip" data-ask="quem sao os revolucionarios comunistas?">Revolucionários</button>
-        <button type="button" class="snoopy-chip" data-ask="me indica um livro">Indicação</button>
-      </div>
-      <form class="snoopy-form" id="snoopy-form">
-        <input type="text" class="snoopy-input" id="snoopy-input" placeholder="Puxa assunto com o camarada..." aria-label="Mensagem para o Snoopy" autocomplete="off">
-        <button type="submit" class="snoopy-send">Mandar</button>
-      </form>
-      <div class="snoopy-balao-acoes">
-        <button type="button" class="text-link" id="snoopy-proxima">Solta outra</button>
-        <button type="button" class="text-link" id="snoopy-ocultar">Ocultar</button>
+      <p class="snp-fala" id="snp-fala"></p>
+      <div class="snp-acoes">
+        <button type="button" class="text-link" id="snp-outra">Outra dica</button>
+        <button type="button" class="text-link" id="snp-ocultar">Ocultar por hoje</button>
       </div>
     </div>
-    <button type="button" class="snoopy-personagem" id="snoopy-avatar" title="Clique para puxar outra fala" aria-label="Nova fala do assistente">
+    <div class="snp-chips" id="snp-chips" aria-label="Temas rápidos">
+      <button type="button" class="snp-chip" data-tema="lenin">Lênin</button>
+      <button type="button" class="snp-chip" data-tema="capital">O Capital</button>
+      <button type="button" class="snp-chip" data-tema="liberal">Economia liberal</button>
+      <button type="button" class="snp-chip" data-tema="proletaria">Proletariado</button>
+      <button type="button" class="snp-chip" data-tema="revolucionarios">Revolucionários</button>
+      <button type="button" class="snp-chip" data-tema="leitura">Dica de leitura</button>
+      <button type="button" class="snp-chip" data-tema="indicar">Indicação</button>
+    </div>
+    <button type="button" class="snoopy-personagem snp-avatar" id="snoopy-avatar" title="Clique para outra dica" aria-label="Nova dica do camarada">
       <img src="https://i.imgur.com/Zxsdwoy.png" alt="Snoopy em ilustração retrô ao lado do caderno da biblioteca">
     </button>
   </div>`;
 
   function injetarMarkup() {
     if (document.getElementById("snoopy-assistente")) return;
-    var backTopEl = document.getElementById("back-top");
-    if (backTopEl && backTopEl.insertAdjacentHTML) {
-      backTopEl.insertAdjacentHTML("beforebegin", MARKUP);
-    } else {
-      document.body.insertAdjacentHTML("beforeend", MARKUP);
-    }
+    var bt = document.getElementById("back-top");
+    if (bt && bt.insertAdjacentHTML) bt.insertAdjacentHTML("beforebegin", SNP_MARKUP);
+    else document.body.insertAdjacentHTML("beforeend", SNP_MARKUP);
   }
 
+  injetarCss();
   injetarMarkup();
 
-  const wrap = document.getElementById("snoopy-assistente");
-  const chatLog = document.getElementById("snoopy-chat-log");
-  const form = document.getElementById("snoopy-form");
-  const input = document.getElementById("snoopy-input");
-  const proxBtn = document.getElementById("snoopy-proxima");
-  const ocultBtn = document.getElementById("snoopy-ocultar");
-  const reabrirBtn = document.getElementById("snoopy-reabrir");
-  const limparBtn = document.getElementById("snoopy-limpar");
-  const avatarBtn = document.getElementById("snoopy-avatar");
-  const sugestoesBox = document.getElementById("snoopy-sugestoes");
+  var wrap = document.getElementById("snoopy-assistente");
+  var balao = document.getElementById("snp-balao");
+  var falaEl = document.getElementById("snp-fala");
+  var avatarBtn = document.getElementById("snoopy-avatar");
+  var reabrirBtn = document.getElementById("snoopy-reabrir");
+  var chipsBox = document.getElementById("snp-chips");
+  if (!wrap || !balao || !falaEl) return;
 
-  if (!wrap || !chatLog || !form || !input) return;
+  /* =====================================================
+     FASE 2 — RITMO: fila sem repetição, agendador, etiqueta
+     (memória da FASE 4 é declarada aqui porque a fila usa)
+     ===================================================== */
+
+  var preferePoucoMovimento =
+    (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || false;
 
   function normalizar(texto) {
     return String(texto || "")
       .toLowerCase()
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^\w\s?]/g, " ")
+      .replace(/[^\w\s]/g, " ")
       .replace(/\s+/g, " ")
       .trim();
   }
@@ -1409,401 +1461,440 @@ window.refreshSnoopyTips = null;
     return lista[Math.floor(Math.random() * lista.length)];
   }
 
-  function adicionarMensagem(texto, autor) {
-    const div = document.createElement("div");
-    div.className = "snoopy-msg " + (autor === "user" ? "snoopy-msg--user" : "snoopy-msg--bot");
-    div.textContent = texto;
-    chatLog.appendChild(div);
-    while (chatLog.children.length > 26) {
-      chatLog.removeChild(chatLog.firstChild);
+  function embaralhar(lista) {
+    var arr = lista.slice();
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
     }
-    chatLog.scrollTop = chatLog.scrollHeight;
+    return arr;
   }
 
-  function gerarFrasesEspontaneas() {
-    const frases = FALAS.espontaneas.slice();
+  /* ---- memória local (FASE 4) ---- */
+  var LS_VISITA = "snoopy_ultimaVisita";
+  var LS_LENDO = "snoopy_ultimoLendo";
+  var LS_OCULTO = "snoopy_ocultoAte";
+  var LS_USADAS = "snoopy_usadas";
+  var LS_AVISO = "snoopy_avisoNovoModo";
 
-    const total = acervo.length;
-    const lidos = acervo.filter(b => b.status === "Lido").length;
-    const lendoList = acervo.filter(b => b.status === "Lendo");
-    const pdfList = acervo.filter(b => b.pdf && String(b.pdf).trim());
+  function lsGet(chave) { try { return localStorage.getItem(chave); } catch (e) { return null; } }
+  function lsSet(chave, valor) { try { localStorage.setItem(chave, valor); } catch (e) {} }
+
+  function carregarUsadas() {
+    try {
+      var arr = JSON.parse(lsGet(LS_USADAS) || "[]");
+      return Array.isArray(arr) ? arr.slice(-160) : [];
+    } catch (e) { return []; }
+  }
+
+  var usadas = carregarUsadas();
+
+  function marcarUsada(texto) {
+    if (!texto) return;
+    usadas.push(texto);
+    if (usadas.length > 160) usadas.splice(0, usadas.length - 160);
+    lsSet(LS_USADAS, JSON.stringify(usadas));
+  }
+
+  function dataHoje() { return new Date().toDateString(); }
+  function estaOcultoHoje() { return lsGet(LS_OCULTO) === dataHoje(); }
+
+  /* ---- fila sem repetição por categoria ---- */
+  var filas = {};
+
+  function proximaFala(categoria) {
+    var banco = FALAS[categoria];
+    if (!banco || !banco.length) return "";
+    var fila = filas[categoria];
+    if (!fila || !fila.length) {
+      fila = embaralhar(banco);
+      /* prioriza falas que o visitante ainda não viu em visitas anteriores */
+      var novas = fila.filter(function (t) { return usadas.indexOf(t) === -1; });
+      var velhas = fila.filter(function (t) { return usadas.indexOf(t) !== -1; });
+      fila = novas.concat(velhas);
+      filas[categoria] = fila;
+    }
+    var fala = fila.shift();
+    marcarUsada(fala);
+    return fala;
+  }
+
+  /* ---- rotação entre categorias ---- */
+  var EXCLUIDAS_DA_ROTACAO = [
+    "naoEntendi", "defesa", "ajuda", "saudacoes", "despedida",
+    "agradecer", "elogio", "busca", "stats", "lendo", "pdf", "indica", "sobreMim"
+  ];
+
+  function categoriasElegiveis() {
+    return embaralhar(Object.keys(FALAS).filter(function (k) {
+      return EXCLUIDAS_DA_ROTACAO.indexOf(k) === -1 && FALAS[k] && FALAS[k].length;
+    }));
+  }
+
+  var categoriasRotacao = categoriasElegiveis();
+  var posCategoria = 0;
+  var contagemEspontanea = 0;
+  var ultimaDinamica = "";
+
+  /* falas dinâmicas montadas com dados reais do acervo */
+  function gerarFrasesEspontaneas() {
+    var frases = (FALAS.espontaneas || []).slice();
+    var total = acervo.length;
+    var lidos = acervo.filter(function (b) { return b.status === "Lido"; }).length;
+    var lendoList = acervo.filter(function (b) { return b.status === "Lendo"; });
+    var pdfList = acervo.filter(function (b) { return b.pdf && String(b.pdf).trim(); });
 
     if (total > 0) {
-      frases.push(
-        "Já passamos de " + total + " " + pluralFn(total, "obra", "obras") +
-        " na estante, com " + lidos + " " + pluralFn(lidos, "lida", "lidas") + ". Estudo não tira férias."
-      );
+      frases.push("Já passamos de " + total + " " + pluralFn(total, "obra", "obras") +
+        " na estante, com " + lidos + " " + pluralFn(lidos, "lida", "lidas") + ". Estudo não tira férias.");
     }
-
     if (lendoList.length > 0) {
-      const atual = lendoList[0];
-      frases.push(
-        "Na bancada agora tá " + atual.title +
-        (atual.author ? " (" + atual.author + ")" : "") + ". Leitura afiada pra não deixar passar nada."
-      );
+      var atual = lendoList[0];
+      frases.push("Na bancada agora tá " + atual.title +
+        (atual.author ? " (" + atual.author + ")" : "") + ". Leitura afiada pra não deixar passar nada.");
     }
-
     if (pdfList.length > 0) {
-      const ex = sortearItem(pdfList);
-      frases.push(
-        "Conhecimento trancado é privilégio burguês. Tem " + pdfList.length + " " +
-        pluralFn(pdfList.length, "obra com PDF", "obras com PDF") + " na mão, tipo " + ex.title + "."
-      );
+      var ex = sortearItem(pdfList);
+      frases.push("Conhecimento trancado é privilégio burguês. Tem " + pdfList.length + " " +
+        pluralFn(pdfList.length, "obra com PDF", "obras com PDF") + " na mão, tipo " + ex.title + ".");
     }
-
     return frases;
   }
 
-  let indiceEspontaneo = 0;
+  function falaDinamica() {
+    var frases = gerarFrasesEspontaneas();
+    if (!frases.length) return "";
+    for (var t = 0; t < 4; t++) {
+      var f = sortearItem(frases);
+      if (f !== ultimaDinamica) { ultimaDinamica = f; return f; }
+    }
+    return frases[0];
+  }
 
-  function falarEspontaneo() {
-    const lista = gerarFrasesEspontaneas();
-    const fala = lista[indiceEspontaneo % lista.length];
-    indiceEspontaneo += 1;
-    adicionarMensagem(fala, "bot");
+  function proximaEspontanea() {
+    contagemEspontanea++;
+    /* a cada 3 dicas, 1 vem dos dados reais do acervo */
+    if (contagemEspontanea % 3 === 1) {
+      var din = falaDinamica();
+      if (din) return din;
+    }
+    for (var t = 0; t < categoriasRotacao.length; t++) {
+      var cat = categoriasRotacao[posCategoria % categoriasRotacao.length];
+      posCategoria++;
+      if (FALAS[cat] && FALAS[cat].length) return proximaFala(cat);
+    }
+    return sortearItem(FALAS.espontaneas || ["Bora ler, camarada."]);
+  }
+
+  /* ---- mostrar / fechar o balão ---- */
+  var fechaTimer = null;
+  var digitandoTimer = null;
+  var usuarioOcultou = false;
+  var ultimaInteracaoEm = Date.now();
+  var cooldowns = {};
+
+  function limparTimers() {
+    if (fechaTimer) { clearTimeout(fechaTimer); fechaTimer = null; }
+    if (digitandoTimer) { clearInterval(digitandoTimer); digitandoTimer = null; }
+  }
+
+  function digitando(texto) {
+    falaEl.textContent = "";
+    if (!SNP_CONFIG.digitandoMs || preferePoucoMovimento || texto.length > 240) {
+      falaEl.textContent = texto;
+      return;
+    }
+    var i = 0;
+    digitandoTimer = setInterval(function () {
+      i += 2;
+      falaEl.textContent = texto.slice(0, i);
+      if (i >= texto.length && digitandoTimer) {
+        clearInterval(digitandoTimer);
+        digitandoTimer = null;
+      }
+    }, SNP_CONFIG.digitandoMs);
+  }
+
+  function pularAvatar() {
+    if (!avatarBtn) return;
+    avatarBtn.classList.remove("snp-falando");
+    void avatarBtn.offsetWidth; /* reinicia a animação */
+    avatarBtn.classList.add("snp-falando");
+    setTimeout(function () { avatarBtn.classList.remove("snp-falando"); }, 600);
+  }
+
+  function mostrarFala(texto, opts) {
+    opts = opts || {};
+    if (!texto) return;
+    if (usuarioOcultou) return;
+    if (document.visibilityState === "hidden") return; /* não fala com a aba escondida */
+    limparTimers();
+    balao.hidden = false;
+    digitando(texto);
+    pularAvatar();
+    fechaTimer = setTimeout(fecharBalao, (opts.tempo || SNP_CONFIG.autoFechaSeg) * 1000);
+  }
+
+  function fecharBalao() {
+    balao.hidden = true;
+  }
+
+  function podeAgora(chave, segundos) {
+    var agora = Date.now();
+    if (cooldowns[chave] && (agora - cooldowns[chave]) < segundos * 1000) return false;
+    cooldowns[chave] = agora;
+    return true;
+  }
+
+  /* etiqueta: clique/scroll/tecla = usuário ocupado, o agendador espera */
+  ["click", "scroll", "keydown", "touchstart"].forEach(function (ev) {
+    document.addEventListener(ev, function () { ultimaInteracaoEm = Date.now(); },
+      { passive: true, capture: true });
+  });
+
+  function setOculto(valor) {
+    usuarioOcultou = valor;
+    wrap.classList.toggle("oculto", valor);
+    var bt = document.getElementById("back-top");
+    if (bt) bt.classList.toggle("snoopy-hidden-pos", valor);
+    if (valor && reabrirBtn) reabrirBtn.focus();
+  }
+
+  /* ---- agendador: o coração do modo Clippy ---- */
+  function intervaloAleatorio() {
+    return SNP_CONFIG.intervaloMin +
+      Math.floor(Math.random() * (SNP_CONFIG.intervaloMax - SNP_CONFIG.intervaloMin + 1));
+  }
+
+  var segundosParaProxima = SNP_CONFIG.primeiraDicaSeg;
+
+  setInterval(function () {
+    if (usuarioOcultou) return;
+    if (document.visibilityState === "hidden") return;   /* pausa com a aba escondida */
+    if (!balao.hidden) return;                           /* espera o balão atual fechar */
+    if (Date.now() - ultimaInteracaoEm < SNP_CONFIG.pausaAposCliqueSeg * 1000) return;
+    segundosParaProxima--;
+    if (segundosParaProxima <= 0) {
+      segundosParaProxima = intervaloAleatorio();
+      mostrarFala(proximaEspontanea());
+    }
+  }, 1000);
+
+  /* =====================================================
+     FASE 3 — GATILHOS: o Snoopy reage ao que você faz
+     ===================================================== */
+
+  function resolverLivro(arg) {
+    if (arg && typeof arg === "object" && arg.title) return arg;
+    if (typeof arg === "number" && acervo[arg]) return acervo[arg];
+    return null;
+  }
+
+  /* 1) Abriu a ficha de um livro: comenta e recomenda pelos tags */
+  function falaSobreLivro(book) {
+    var tags = [];
+    try { tags = getBookTagsFn(book) || []; } catch (e) { tags = []; }
+
+    if (tags.length) {
+      var relacionados = [];
+      for (var i = 0; i < acervo.length && relacionados.length < 2; i++) {
+        var b = acervo[i];
+        if (!b.title || b.title === book.title) continue;
+        var tb = [];
+        try { tb = getBookTagsFn(b) || []; } catch (e2) {}
+        var temComum = tb.some(function (t) { return tags.indexOf(t) !== -1; });
+        if (temComum) relacionados.push(b.title);
+      }
+      if (relacionados.length && Math.random() < 0.65) {
+        return "Repara: " + book.title + " conversa direto com " + relacionados.join(" e ") +
+          ". A estante gosta quando os livros se encontram.";
+      }
+    }
+    if (book.pdf && String(book.pdf).trim()) {
+      return "Essa aí tem PDF liberado na ficha, camarada. Conhecimento circulando de graça, como deve ser.";
+    }
+    return proximaFala("leitura");
+  }
+
+  /* Embrulha a openBook do script principal: o site continua
+     funcionando igual, o Snoopy só entra na conversa depois. */
+  if (typeof openBookFn === "function") {
+    window.openBook = function (book) {
+      try { openBookFn.apply(null, arguments); } catch (e) {}
+      var alvo = resolverLivro(book);
+      if (!alvo || !podeAgora("livro", SNP_CONFIG.cooldownGatilhoSeg)) return;
+      setTimeout(function () {
+        mostrarFala(falaSobreLivro(alvo), { tempo: 16 });
+      }, 1800);
+    };
+  }
+
+  /* 2) Digitou no campo de busca: comenta o resultado */
+  var inputBusca = document.getElementById("search");
+  if (inputBusca) {
+    var timerBusca = null;
+    inputBusca.addEventListener("input", function () {
+      clearTimeout(timerBusca);
+      var termo = String(inputBusca.value || "").trim();
+      if (termo.length < 3) return;
+      timerBusca = setTimeout(function () {
+        if (!podeAgora("busca", SNP_CONFIG.cooldownGatilhoSeg)) return;
+        var achados = buscarNoAcervo(normalizar(termo));
+        if (!achados.length) return;
+        var nomes = achados.slice(0, 3).map(function (b) {
+          return b.title + (b.author ? " (" + b.author + ")" : "");
+        }).join("; ");
+        mostrarFala(sortearItem(FALAS.busca || ["Achei isto na estante:"]) +
+          " Achei " + achados.length + " " + pluralFn(achados.length, "obra", "obras") +
+          " com '" + termo + "': " + nomes + ".", { tempo: 15 });
+      }, 1600);
+    });
   }
 
   function buscarNoAcervo(termoNorm) {
     if (!termoNorm || termoNorm.length < 2) return [];
-    return acervo.filter(b => {
-      const blob = normalizar(
-        (b.title || "") + " " +
-        (b.author || "") + " " +
-        (b.category || "") + " " +
-        (b.series || "") + " " +
-        getBookTagsFn(b).join(" ")
+    return acervo.filter(function (b) {
+      var blob = normalizar(
+        (b.title || "") + " " + (b.author || "") + " " + (b.category || "") + " " +
+        (b.series || "") + " " + (getBookTagsFn(b) || []).join(" ")
       );
-      return blob.includes(termoNorm);
+      return blob.indexOf(termoNorm) !== -1;
     });
   }
 
-  function responderPergunta(perguntaOriginal) {
-    const q = normalizar(perguntaOriginal);
-    if (!q) {
-      return sortearItem(FALAS.naoEntendi);
-    }
-
-    /* Comandos diretos */
-    if (q.startsWith("abrir ")) {
-      const alvo = q.slice(6).trim();
-      const encontrados = buscarNoAcervo(alvo);
-      if (encontrados.length > 0) {
-        const escolhido = encontrados[0];
-        if (openBookFn) openBookFn(escolhido);
-        return "Já abri a ficha de " + escolhido.title +
-          (escolhido.author ? ", de " + escolhido.author : "") + ". Dá uma olhada nas notas e trechos.";
-      }
-      return "Não achei nada com '" + perguntaOriginal.slice(6).trim() + "' na estante pra abrir.";
-    }
-
-    if (q.startsWith("filtrar ")) {
-      const termo = perguntaOriginal.slice(8).trim();
-      if (termo) {
-        if (showSectionFn) showSectionFn("acervo");
-        try { history.replaceState(null, "", "#acervo"); } catch (e) {}
-        const searchBox = document.getElementById("search");
-        if (searchBox) {
-          searchBox.value = termo;
-          if (renderCatalogFn) renderCatalogFn();
-          if (scrollToContentFn) scrollToContentFn();
-        }
-        return "Filtrei o acervo por '" + termo + "'. Veja o que apareceu na estante.";
-      }
-    }
-
-    if (q.startsWith("autor ")) {
-      const nomeAutor = perguntaOriginal.slice(6).trim();
-      const achados = buscarNoAcervo(normalizar(nomeAutor));
-      if (achados.length > 0) {
-        const titulos = achados.slice(0, 4).map(b => b.title).join("; ");
-        return "Do autor '" + nomeAutor + "' achei " + achados.length + " " +
-          pluralFn(achados.length, "obra", "obras") + " aqui: " + titulos + ".";
-      }
-      return "Não encontrei obras de '" + nomeAutor + "' no acervo por enquanto.";
-    }
-
-    if (q.includes("sortear pdf") || q === "pdf aleatorio") {
-      const pdfs = acervo.filter(b => b.pdf && String(b.pdf).trim());
-      if (!pdfs.length) return "Não há nenhum PDF cadastrado agora, camarada.";
-      const escolhido = sortearItem(pdfs);
-      return "Sorteei o PDF de " + escolhido.title +
-        (escolhido.author ? " (" + escolhido.author + ")" : "") +
-        ". Escreve 'abrir " + escolhido.title + "' pra ir direto à ficha.";
-    }
-
-    /* Papo pessoal */
-    if (/^(oi|ola|opa|e ai|salve|bom dia|boa tarde|boa noite|camarada|companheiro|fala)\b/.test(q)) {
-      return sortearItem(FALAS.saudacoes);
-    }
-    if (/(tchau|ate logo|ate mais|falou|ate depois|vou sair)/.test(q)) {
-      return sortearItem(FALAS.despedida);
-    }
-    if (/(obrigad|valeu|vlw|brigad|agradec|gratidao)/.test(q)) {
-      return sortearItem(FALAS.agradecer);
-    }
-    if (/(gostei|adorei|voce e legal|voce e demais|adoro voce|amo voce)/.test(q)) {
-      return sortearItem(FALAS.elogio);
-    }
-    if (/(burro|idiota|imbecil|bobo|burrice|sai fora|porcaria|resposta ruim)/.test(q)) {
-      return sortearItem(FALAS.defesa);
-    }
-    if (/(quem e voce|seu nome|snoopy|voce e uma ia|inteligencia artificial|voce e um robo|como voce funciona)/.test(q)) {
-      return sortearItem(FALAS.sobreMim);
-    }
-
-    /* Grandes nomes e temas */
-    if (/(lenin|vladimir|ilitch|que fazer|estado e a revolucao|bolchevique|outubro de 1917|pravda)/.test(q)) {
-      return sortearItem(FALAS.lenin);
-    }
-    if (/(o capital|das kapital|mais valia|maisvalia|fetichismo|mercadoria|valor de troca|acumulacao primitiva)/.test(q)) {
-      return sortearItem(FALAS.capital);
-    }
-    if (/(manifesto)/.test(q)) {
-      return sortearItem(FALAS.manifesto);
-    }
-    if (/(comuna|1871|semana sangrenta)/.test(q)) {
-      return sortearItem(FALAS.comuna);
-    }
-    if (/(marx|karl|materialismo|dialetica)/.test(q)) {
-      return sortearItem(FALAS.marx);
-    }
-    if (/(engels|friedrich)/.test(q)) {
-      return sortearItem(FALAS.engels);
-    }
-    if (/(rosa|luxemburgo)/.test(q)) {
-      return sortearItem(FALAS.rosa);
-    }
-    if (/(gramsci|cadernos do carcere|hegemonia)/.test(q)) {
-      return sortearItem(FALAS.gramsci);
-    }
-    if (/(trotsky|trotski|revolucao permanente)/.test(q)) {
-      return sortearItem(FALAS.trotsky);
-    }
-    if (/(kollontai|alexandra)/.test(q)) {
-      return sortearItem(FALAS.kollontai);
-    }
-    if (/(stalin)/.test(q)) {
-      return sortearItem(FALAS.stalin);
-    }
-    if (/(urss|uniao sovietica|soviet|revolucao russa|1917)/.test(q)) {
-      return sortearItem(FALAS.urss);
-    }
-    if (/(fidel|cuba|castro)/.test(q)) {
-      return sortearItem(FALAS.fidel);
-    }
-    if (/\bche\b|guevara|ernesto/.test(q)) {
-      return sortearItem(FALAS.che);
-    }
-    if (/(sankara|burkina|alto volta)/.test(q)) {
-      return sortearItem(FALAS.sankara);
-    }
-    if (/(ho chi minh|vietna|nguyen)/.test(q)) {
-      return sortearItem(FALAS.ho);
-    }
-    if (/\bmao\b|china|longa marcha|pequeno livro/.test(q)) {
-      return sortearItem(FALAS.mao);
-    }
-    if (/(allende|chile|moneda|pinochet)/.test(q)) {
-      return sortearItem(FALAS.allende);
-    }
-    if (/(mst|sem terra|movimento popular|movimento social|ocupacao|autogestao|cooperativa)/.test(q)) {
-      return sortearItem(FALAS.movimentos);
-    }
-    if (/(liebknecht)/.test(q)) {
-      return sortearItem(FALAS.liebknecht);
-    }
-    if (/(zetkin|clara zetkin)/.test(q)) {
-      return sortearItem(FALAS.zetkin);
-    }
-    if (/(connolly)/.test(q)) {
-      return sortearItem(FALAS.connolly);
-    }
-    if (/(mariategui|amauta)/.test(q)) {
-      return sortearItem(FALAS.mariategui);
-    }
-    if (/(prestes)/.test(q)) {
-      return sortearItem(FALAS.prestes);
-    }
-    if (/(marighella)/.test(q)) {
-      return sortearItem(FALAS.marighella);
-    }
-    if (/(olga benario|olga)/.test(q)) {
-      return sortearItem(FALAS.olga);
-    }
-    if (/(cabral|amilcar)/.test(q)) {
-      return sortearItem(FALAS.cabral);
-    }
-    if (/(louise michel)/.test(q)) {
-      return sortearItem(FALAS.michel);
-    }
-    if (/(angela davis|davis)/.test(q)) {
-      return sortearItem(FALAS.davis);
-    }
-    if (/(revolucionari|panafrican|espartaquista)/.test(q)) {
-      return sortearItem(FALAS.revolucionarios);
-    }
-    if (/(imperialismo|colonialis|neocolonial|embargo|bloqueio)/.test(q)) {
-      return sortearItem(FALAS.imperialismo);
-    }
-    if (/(economia liberal|liberalismo|neoliberal|laissez|estado minimo|privatiz|austeridade|desregulament|mercado livre|livre mercado|hayek|mises|friedman|thatcher|monopolio|especulacao|capital financeiro|trickle)/.test(q)) {
-      return sortearItem(FALAS.liberal);
-    }
-    if (/(economia do proletario|economia proletaria|economia socialista|planejamento economico|coletiviz|socializacao)/.test(q)) {
-      return sortearItem(FALAS.proletaria);
-    }
-    if (/(aliena|estranhamento)/.test(q)) {
-      return sortearItem(FALAS.alienacao);
-    }
-    if (/(trabalho|emprego|jornada|precar|salario|uber|entregador|demitid|desempreg|carteira assinada|home office)/.test(q)) {
-      return sortearItem(FALAS.trabalho);
-    }
-    if (/(desigual|pobreza|fome|bilionario|ricos|pobres|meritocra|heranca)/.test(q)) {
-      return sortearItem(FALAS.desigualdade);
-    }
-    if (/(educac|escola|universidade|professor|ensino|estudar|faculdade)/.test(q)) {
-      return sortearItem(FALAS.educacao);
-    }
-    if (/\bsus\b|saude|hospital|vacina|remedio|operadora|plano de saude/.test(q)) {
-      return sortearItem(FALAS.saude);
-    }
-    if (/(moradia|aluguel|casa propria|despejo|imobiliaria|minha casa)/.test(q)) {
-      return sortearItem(FALAS.moradia);
-    }
-    if (/(sindicat|greve|convencao coletiva|pauta salarial)/.test(q)) {
-      return sortearItem(FALAS.sindicato);
-    }
-    if (/(mulher|feminis|machismo|patriarcado|8 de marco)/.test(q)) {
-      return sortearItem(FALAS.feminismo);
-    }
-    if (/(racismo|racista|negro|negros|quilombo|escravidao)/.test(q)) {
-      return sortearItem(FALAS.racismo);
-    }
-    if (/(ambient|clima|ecolog|planeta|desmatam|floresta|energia limpa|transicao)/.test(q)) {
-      return sortearItem(FALAS.ambiente);
-    }
-    if (/(comunis|socialis|luta de classes|burgues|capitalis|patrao|lucro|explora|elite|classe media)/.test(q)) {
-      return sortearItem(FALAS.lutaDeClasses);
-    }
-    if (/(pdf|baixar|download|compartilhar|dropbox|arquivo)/.test(q)) {
-      const pdfs = acervo.filter(b => b.pdf && String(b.pdf).trim());
-      const intro = sortearItem(FALAS.pdf);
-      if (!pdfs.length) {
-        return "Ainda não há PDFs cadastrados por aqui. Mas fica a ideia: " + intro;
-      }
-      const amostra = pdfs.slice(0, 4).map(b => b.title).join(", ");
-      return intro + " Temos " + pdfs.length + " " +
-        pluralFn(pdfs.length, "obra com PDF", "obras com PDF") +
-        " liberados: " + amostra + (pdfs.length > 4 ? " e outros títulos." : ".");
-    }
-    if (/(indica|suger|recomenda|sorte|aleatori|que livro|qual livro|ler hoje|o que ler)/.test(q)) {
-      if (!acervo.length) return "A estante tá vazia ainda, camarada.";
-      const aLer = acervo.filter(b => b.status === "A ler");
-      const pool = aLer.length ? aLer : acervo;
-      const escolhido = sortearItem(pool);
-      return sortearItem(FALAS.indica) + " Vai de " + escolhido.title +
-        (escolhido.author ? ", de " + escolhido.author : "") +
-        (escolhido.category ? " (" + escolhido.category + ")" : "") +
-        ". Se quiser já abrir a ficha, manda 'abrir " + escolhido.title + "'.";
-    }
-    if (/(lendo|estudando|leitura atual|livro atual|o que voce esta lendo)/.test(q)) {
-      const lendo = acervo.filter(b => b.status === "Lendo");
-      if (!lendo.length) {
-        return "Não tem nenhum livro marcado como Lendo agora. Escolhe um da estante e manda ver.";
-      }
-      const lista = lendo.map(b => b.title + (b.author ? " (" + b.author + ")" : "")).join(", ");
-      return sortearItem(FALAS.lendo) + " " + lista +
-        ". Se quiser abrir, digita 'abrir " + lendo[0].title + "'.";
-    }
-    if (/(quantos|estatistica|resumo|acervo|total|lidos|numeros|colecao)/.test(q)) {
-      const total = acervo.length;
-      const lidos = acervo.filter(b => b.status === "Lido").length;
-      const aLer = acervo.filter(b => b.status === "A ler").length;
-      const pdfs = acervo.filter(b => b.pdf && String(b.pdf).trim()).length;
-      return sortearItem(FALAS.stats) + " O acervo tem " + total + " " +
-        pluralFn(total, "obra", "obras") + ": " + lidos + " " +
-        pluralFn(lidos, "lida", "lidas") + ", " + aLer + " a ler e " + pdfs +
-        " com PDF disponível.";
-    }
-    if (/(ler|leitura|livro|estante|biblioteca|caderno)/.test(q)) {
-      return sortearItem(FALAS.leitura);
-    }
-    if (/(abnt|citar|citacao|atalho|ajuda|como funciona|comandos|o que voce faz|pode fazer)/.test(q)) {
-      return sortearItem(FALAS.ajuda);
-    }
-
-    /* Busca dinâmica no acervo */
-    const palavrasSignificativas = q
-      .split(" ")
-      .filter(p => p.length >= 3 && !["que", "com", "para", "sobre", "livro", "livros", "tem", "algum", "uma", "uns", "das", "dos", "por", "como", "voce", "acha", "fale", "quem", "foi", "sao"].includes(p));
-
-    for (let i = 0; i < palavrasSignificativas.length; i++) {
-      const achados = buscarNoAcervo(palavrasSignificativas[i]);
-      if (achados.length > 0) {
-        const top = achados.slice(0, 3).map(b => b.title + (b.author ? " (" + b.author + ")" : "")).join(", ");
-        return sortearItem(FALAS.busca) + " Achei " + achados.length + " " +
-          pluralFn(achados.length, "obra", "obras") +
-          " ligadas a '" + palavrasSignificativas[i] + "': " + top +
-          ". Quer abrir a primeira? Escreve 'abrir " + achados[0].title + "'.";
-      }
-    }
-
-    return sortearItem(FALAS.naoEntendi);
-  }
-
-  function processarEnvio(texto) {
-    const limpo = String(texto || "").trim();
-    if (!limpo) return;
-    adicionarMensagem(limpo, "user");
-    const resposta = responderPergunta(limpo);
-    adicionarMensagem(resposta, "bot");
-  }
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const val = input.value;
-    input.value = "";
-    processarEnvio(val);
+  /* 3) Trocou de seção (configure SNP_CONFIG.secoes com os hash do seu site) */
+  window.addEventListener("hashchange", function () {
+    var id = location.hash.replace("#", "");
+    var tema = SNP_CONFIG.secoes[id];
+    if (!tema || !FALAS[tema]) return;
+    if (!podeAgora("secao", SNP_CONFIG.cooldownGatilhoSeg)) return;
+    setTimeout(function () { mostrarFala(proximaFala(tema)); }, 1500);
   });
 
-  if (sugestoesBox) {
-    sugestoesBox.querySelectorAll(".snoopy-chip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        const pergunta = chip.dataset.ask || chip.textContent;
-        processarEnvio(pergunta);
+  /* 4) Clicou num link de PDF */
+  document.addEventListener("click", function (e) {
+    var alvo = e.target;
+    var a = alvo && alvo.closest ? alvo.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (!/\.pdf(\?|#|$)/i.test(href) && href.indexOf("dropbox") === -1) return;
+    if (!podeAgora("pdf", 90)) return;
+    setTimeout(function () {
+      mostrarFala("Baixou um PDF? Espalha pra um camarada depois. Baixar, ler e passar adiante é o ciclo que mantém a estante viva.", { tempo: 14 });
+    }, 2500);
+  }, true);
+
+  /* =====================================================
+     CHIPS (botões de tema) E BOTÕES DO BALÃO
+     ===================================================== */
+
+  function indicarLivro() {
+    var aLer = acervo.filter(function (b) { return b.status === "A ler"; });
+    var pool = aLer.length ? aLer : acervo;
+    if (!pool.length) { mostrarFala("A estante tá vazia ainda, camarada."); return; }
+    var escolhido = sortearItem(pool);
+    mostrarFala("Indicação na mão, camarada: " + escolhido.title +
+      (escolhido.author ? ", de " + escolhido.author : "") +
+      ". Ficha aberta pra você conferir.", { tempo: 16 });
+    if (typeof openBookFn === "function") {
+      try { openBookFn(escolhido); } catch (e) {}
+    }
+  }
+
+  if (chipsBox) {
+    chipsBox.querySelectorAll(".snp-chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var tema = chip.dataset.tema;
+        if (tema === "indicar") { indicarLivro(); return; }
+        if (FALAS[tema] && FALAS[tema].length) {
+          mostrarFala(proximaFala(tema), { tempo: 16 });
+        }
       });
     });
   }
 
-  if (limparBtn) {
-    limparBtn.addEventListener("click", () => {
-      chatLog.innerHTML = "";
-      indiceEspontaneo = 0;
-      falarEspontaneo();
-    });
-  }
+  var fecharBtn = document.getElementById("snp-fechar");
+  if (fecharBtn) fecharBtn.addEventListener("click", fecharBalao);
 
-  proxBtn.addEventListener("click", falarEspontaneo);
-  avatarBtn.addEventListener("click", falarEspontaneo);
-
-  ocultBtn.addEventListener("click", () => {
-    wrap.classList.add("oculto");
-    const bt = document.getElementById("back-top");
-    if (bt) bt.classList.add("snoopy-hidden-pos");
-    if (reabrirBtn) reabrirBtn.focus();
+  var outraBtn = document.getElementById("snp-outra");
+  if (outraBtn) outraBtn.addEventListener("click", function () {
+    mostrarFala(proximaEspontanea(), { tempo: 16 });
   });
 
-  if (reabrirBtn) {
-    reabrirBtn.addEventListener("click", () => {
-      wrap.classList.remove("oculto");
-      const bt = document.getElementById("back-top");
-      if (bt) bt.classList.remove("snoopy-hidden-pos");
-      input.focus();
-    });
+  var ocultarBtn = document.getElementById("snp-ocultar");
+  if (ocultarBtn) ocultarBtn.addEventListener("click", function () {
+    fecharBalao();
+    lsSet(LS_OCULTO, dataHoje());
+    setOculto(true);
+  });
+
+  if (reabrirBtn) reabrirBtn.addEventListener("click", function () {
+    lsSet(LS_OCULTO, "");
+    setOculto(false);
+    mostrarFala(proximaEspontanea(), { tempo: 14 });
+  });
+
+  if (avatarBtn) avatarBtn.addEventListener("click", function () {
+    mostrarFala(proximaEspontanea(), { tempo: 14 });
+  });
+
+  /* =====================================================
+     FASE 4 — MEMÓRIA: boas-vindas de volta + aviso de novidade
+     ===================================================== */
+
+  function boasVindas() {
+    if (estaOcultoHoje()) { setOculto(true); return; }
+
+    var agora = Date.now();
+    var ultima = Number(lsGet(LS_VISITA) || 0);
+    var lendoAnterior = (lsGet(LS_LENDO) || "").split("|").filter(Boolean);
+
+    lsSet(LS_VISITA, String(agora));
+    var lendoAgora = acervo.filter(function (b) { return b.status === "Lendo"; })
+      .map(function (b) { return b.title; });
+    lsSet(LS_LENDO, lendoAgora.join("|"));
+
+    var diasFora = ultima ? (agora - ultima) / 86400000 : -1;
+
+    if (diasFora >= 2 && lendoAnterior.length) {
+      setTimeout(function () {
+        mostrarFala("Camarada de volta! Da última visita a bancada tinha: " + lendoAnterior[0] +
+          ". Leitura esfriada não: continua de onde parou.", { tempo: 16 });
+      }, 1400);
+    } else if (diasFora >= 2 || diasFora === -1) {
+      setTimeout(function () { mostrarFala(proximaFala("saudacoes"), { tempo: 14 }); }, 1200);
+    } else {
+      /* voltou no mesmo dia: deixa o agendador falar na hora dele */
+      segundosParaProxima = Math.min(segundosParaProxima, 25);
+    }
+
+    /* aviso de novo comportamento, uma vez só na vida */
+    if (!lsGet(LS_AVISO)) {
+      lsSet(LS_AVISO, "1");
+      setTimeout(function () {
+        mostrarFala("Novidade, camarada: agora eu apareço por conta própria, com dica, sugestão e comentário sobre o que você anda fazendo na estante. Os botões de tema continuam aí embaixo.", { tempo: 16 });
+      }, diasFora >= 2 ? 12000 : 9000);
+    }
   }
 
+  /* =====================================================
+     API PÚBLICA (mantém o contrato antigo + extensões)
+     ===================================================== */
+
   window.refreshSnoopyTips = function () {
-    indiceEspontaneo = 0;
+    filas = {};
+    usadas = carregarUsadas();
+    categoriasRotacao = categoriasElegiveis();
+    posCategoria = 0;
+    contagemEspontanea = 0;
+    segundosParaProxima = SNP_CONFIG.primeiraDicaSeg;
   };
 
-  falarEspontaneo();
+  /* permite o script principal disparar dicas: snoopyDica("texto") */
+  window.snoopyDica = function (texto, tempo) {
+    mostrarFala(texto, { tempo: tempo || SNP_CONFIG.autoFechaSeg });
+  };
+
+  /* ---------- LIGA O TUDO ---------- */
+  boasVindas();
 })();
