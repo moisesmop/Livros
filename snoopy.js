@@ -108,8 +108,7 @@ window.refreshSnoopyTips = null;
     ],
 
     ajuda: [
-      "Você pode buscar por título, autor ou tag, ou filtrar por status e categoria na estante.",
-      "Os botões de tema aqui embaixo puxam falas e informações de cada assunto."
+      "Você pode buscar por título, autor ou tag, ou filtrar por status e categoria na estante."
     ],
 
     naoEntendi: [
@@ -422,14 +421,6 @@ window.refreshSnoopyTips = null;
       <div class="snoopy-chat-log" id="snoopy-chat-log" role="log" aria-live="polite" aria-atomic="false">
         <div class="snoopy-msg snoopy-msg--bot" id="snoopy-fala"></div>
       </div>
-      <div class="snoopy-sugestoes" id="snoopy-sugestoes" aria-label="Temas">
-        <button type="button" class="snoopy-chip" data-tema="lenin">Lênin</button>
-        <button type="button" class="snoopy-chip" data-tema="capital">O Capital</button>
-        <button type="button" class="snoopy-chip" data-tema="liberal">Economia liberal</button>
-        <button type="button" class="snoopy-chip" data-tema="proletaria">Proletariado</button>
-        <button type="button" class="snoopy-chip" data-tema="revolucionarios">Revolucionários</button>
-        <button type="button" class="snoopy-chip" data-tema="indicar">Indicação</button>
-      </div>
       <div class="snoopy-balao-acoes">
         <button type="button" class="text-link" id="snoopy-proxima">Outra nota</button>
         <button type="button" class="text-link" id="snoopy-ocultar">Ocultar</button>
@@ -455,7 +446,6 @@ window.refreshSnoopyTips = null;
   var falaEl = document.getElementById("snoopy-fala");
   var avatarBtn = document.getElementById("snoopy-avatar");
   var reabrirBtn = document.getElementById("snoopy-reabrir");
-  var chipsBox = document.getElementById("snoopy-sugestoes");
   if (!wrap || !balao || !falaEl) return;
 
   /* =====================================================
@@ -975,38 +965,8 @@ window.refreshSnoopyTips = null;
   }, { passive: true });
 
   /* =====================================================
-     CHIPS E BOTÕES DO BALÃO
+     BOTÕES DO BALÃO
      ===================================================== */
-
-  function indicarLivro() {
-    var aLer = acervo.filter(function (b) { return b.status === "A ler"; });
-    var pool = aLer.length ? aLer : acervo;
-    if (!pool.length) {
-      mostrarFala(proximaEspontanea(), { tempo: 13 });
-      return;
-    }
-    var escolhido = sortearItem(pool);
-    mostrarFala(
-      sortearItem(FALAS.indica || ["Uma opção do acervo:"]) + " " + escolhido.title +
-      (escolhido.author ? ", de " + escolhido.author : "") + ".",
-      { tempo: 15 }
-    );
-    if (typeof openBookFn === "function") {
-      try { openBookFn(escolhido); } catch (e) {}
-    }
-  }
-
-  if (chipsBox) {
-    chipsBox.querySelectorAll(".snoopy-chip").forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        var tema = chip.dataset.tema;
-        if (tema === "indicar") { indicarLivro(); return; }
-        if (FALAS[tema] && FALAS[tema].length) {
-          mostrarFala(proximaFala(tema), { tempo: 15 });
-        }
-      });
-    });
-  }
 
   var fecharBtn = document.getElementById("snoopy-fechar");
   if (fecharBtn) fecharBtn.addEventListener("click", fecharBalao);
