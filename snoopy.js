@@ -39,13 +39,8 @@ window.refreshSnoopyTips = null;
       "No Manifesto Comunista, Marx e Engels resumem que a história até aqui é a história das lutas de classes.",
       "Rosa Luxemburgo falava que a liberdade é sempre a liberdade de quem pensa diferente.",
       "Gramsci tinha aquela ideia de juntar o pessimismo da inteligência com o otimismo da vontade.",
-      "A frase de pedir o impossível sendo realista virou marca do Maio de 68 e de muita gente na esquerda.",
-      "A ideia de que solidariedade é a ternura dos povos aparece muito nas lutas da América Latina.",
-      "Fidel falava que o dever de todo revolucionário é fazer a revolução na prática.",
-      "Che Guevara dizia que é preciso endurecer sem perder a ternura jamais.",
       "Em 1916, Lênin escreveu que o imperialismo é a fase superior do capitalismo.",
-      "Na Primeira Internacional ficou a ideia de que a libertação dos trabalhadores tem que ser feita pelos próprios trabalhadores.",
-      "Uma boa teoria costuma ser a coisa mais prática que existe na hora de entender o que tá acontecendo."
+      "Na Primeira Internacional ficou a ideia de que a libertação dos trabalhadores tem que ser feita pelos próprios trabalhadores."
     ],
 
     espontaneas: [
@@ -53,38 +48,24 @@ window.refreshSnoopyTips = null;
       "Marx e Engels escreveram que tudo que é sólido se desmancha no ar, falando de como o mercado mexe com tudo.",
       "Marx dizia que a história se repete, primeiro como tragédia e depois como farsa.",
       "Em O Capital, Marx compara o capital a trabalho morto que só ganha vida sugando trabalho vivo.",
-      "Marx chamava a religião de suspiro da criatura oprimida, o coração de um mundo sem coração.",
-      "No Manifesto, quem não tem nada a perder a não ser as cadeias tem um mundo inteiro pra ganhar.",
       "Lênin insistia em olhar a realidade como ela é de verdade, não como a gente gostaria que fosse.",
-      "A escola e a educação podem ajudar a libertar ou só ensinar a obedecer, dependendo de quem organiza.",
       "Amílcar Cabral dizia que a luta de libertação é, antes de mais nada, um ato de cultura.",
-      "Cabral lembrava que o povo luta por comida, terra, vida melhor e paz, não por ideia solta no ar.",
-      "Frantz Fanon apontava que o colonialismo não manda só no presente, ele mexe até no jeito como o povo vê o próprio passado.",
       "Rosa Luxemburgo defendia a democracia junto com o socialismo, sem separar os dois.",
       "Che Guevara escreveu que a revolução verdadeira é guiada por grandes sentimentos de amor.",
-      "Che também falava que se o presente é de luta, o futuro pertence a quem luta.",
-      "Coragem na militância quase nunca é não sentir medo, é seguir mesmo sentindo medo porque a causa importa.",
-      "No feminismo socialista aparece muito a ideia de que quem é oprimido não ganha liberdade de presente, conquista.",
       "A Comuna de Paris, em 1871, durou pouco mais de dois meses e teve mandatos revogáveis, salário de operário e separação entre Igreja e Estado.",
-      "Em 1917, os bolcheviques resumiram o momento com paz, terra e pão, e todo o poder pros sovietes.",
       "Thomas Sankara mudou o nome do país de Alto Volta pra Burkina Faso, terra das pessoas íntegras, e fez campanhas fortes de vacina, árvores e alfabetização.",
       "José Carlos Mariátegui publicou em 1928 os Sete ensaios sobre o Peru, juntando marxismo, terra e povos indígenas.",
       "Alexandra Kollontai entrou no primeiro governo soviético em 1917 e defendia creches e cozinhas coletivas pra aliviar o trabalho doméstico.",
       "Clara Zetkin propôs em 1910, em Copenhague, um dia internacional de luta das mulheres trabalhadoras.",
-      "Em 1945, Ho Chi Minh escreveu a Declaração de Independência do Vietnã puxando ideias de igualdade e liberdade pra cobrar os países coloniais.",
       "Salvador Allende foi eleito presidente do Chile em 1970 pela Unidade Popular e encampou o cobre junto com programas de leite pras crianças.",
       "Mais-valia é a diferença entre o valor que o trabalhador produz e o salário que ele recebe, que é de onde sai o lucro.",
       "Fetiche da mercadoria é quando a gente olha um produto pronto e esquece as pessoas e o trabalho que fizeram aquilo existir.",
-      "Acumulação primitiva é o processo histórico violento, com cercamentos e pilhagem, que jogou gente sem terra no mercado de trabalho.",
-      "Gramsci usava hegemonia pra explicar que quem manda também molda ideias, escola, mídia e senso comum.",
-      "Guerra de posição, em Gramsci, é o trabalho paciente de construir base, cultura e organização no dia a dia.",
-      "Internacionalismo é entender que o trabalhador de um país tem mais em comum com o de outro do que com o patrão."
+      "Gramsci usava hegemonia pra explicar que quem manda também molda ideias, escola, mídia e senso comum."
     ],
 
     sobreMim: [
       "Aqui é só um fichário local da estante que vai soltando citações, dados e notas conforme você mexe na página.",
-      "Tudo isso roda direto no navegador, sem mandar dado teu pra lugar nenhum.",
-      "Os assuntos daqui giram em torno de teoria comunista, história operária, anti-imperialismo e os livros do catálogo."
+      "Tudo isso roda direto no navegador, sem mandar dado teu pra lugar nenhum."
     ],
 
     despedida: [
@@ -112,8 +93,7 @@ window.refreshSnoopyTips = null;
     ],
 
     naoEntendi: [
-      "Não achei nada disso nesse trecho. Tenta buscar por Marx, Lênin, Rosa, Gramsci, imperialismo, mais-valia ou algum autor.",
-      "O foco daqui é teoria comunista, movimentos revolucionários, crítica ao liberalismo e os livros da estante."
+      "Não achei nada disso nesse trecho. Tenta buscar por Marx, Lênin, Rosa, Gramsci, imperialismo, mais-valia ou algum autor."
     ],
 
     lenin: [
@@ -347,17 +327,17 @@ window.refreshSnoopyTips = null;
     ],
 
     statusLido: [
-      "Mais um título marcado como lido na estante. Bom ritmo de leitura.",
-      "Marcado como lido. Guardar as ideias principais ajuda a não deixar o livro virar só título riscado."
+      "Mais um título marcado como lido na estante.",
+      "Marcado como lido."
     ],
 
     statusLendo: [
-      "Passou pra lendo. Esse é o momento bom pra ir marcando trechos e dúvidas.",
+      "Passou pra lendo.",
       "Marcado como lendo na estante."
     ],
 
     statusALer: [
-      "Entrou na fila de a ler. A estante vai segurando a vez dele.",
+      "Entrou na fila de a ler.",
       "Marcado como a ler no catálogo."
     ],
 
@@ -422,13 +402,13 @@ window.refreshSnoopyTips = null;
 
   /* ----------------- CONFIGURAÇÃO RÁPIDA ----------------- */
   var SNP_CONFIG = {
-    primeiraDicaSeg: 8,
-    intervaloMin: 18,
-    intervaloMax: 38,
-    autoFechaSeg: 11,
-    pausaAposCliqueSeg: 3,
-    cooldownGatilhoSeg: 7,
-    digitandoMs: 12,
+    primeiraDicaSeg: 45,
+    intervaloMin: 90,
+    intervaloMax: 180,
+    autoFechaSeg: 12,
+    pausaAposCliqueSeg: 8,
+    cooldownGatilhoSeg: 35,
+    digitandoMs: 14,
     secoes: { acervo: "leitura" }
   };
 
@@ -614,7 +594,7 @@ window.refreshSnoopyTips = null;
         pluralFn(pdfList.length, "obra com PDF disponível", "obras com PDF disponíveis") +
         ", tipo " + ex.title + ".");
     }
-    if (livrosAbertosNaSessao.length >= 3) {
+    if (livrosAbertosNaSessao.length >= 4) {
       frases.push("Você já abriu " + livrosAbertosNaSessao.length +
         " fichas nesta visita, passando por " + livrosAbertosNaSessao.slice(-2).join(" e ") + ".");
     }
@@ -633,7 +613,7 @@ window.refreshSnoopyTips = null;
 
   function proximaEspontanea() {
     contagemEspontanea++;
-    if (contagemEspontanea % 2 === 1) {
+    if (contagemEspontanea % 3 === 1) {
       var din = falaDinamica();
       if (din) return din;
     }
@@ -661,6 +641,10 @@ window.refreshSnoopyTips = null;
   function limparTimers() {
     if (fechaTimer) { clearTimeout(fechaTimer); fechaTimer = null; }
     if (digitandoTimer) { clearInterval(digitandoTimer); digitandoTimer = null; }
+  }
+
+  function balaoAberto() {
+    return !balao.classList.contains("snoopy-balao--fechado");
   }
 
   function renderizarConteudoFala(alvoEl, conteudo) {
@@ -761,7 +745,7 @@ window.refreshSnoopyTips = null;
     if (valor && reabrirBtn) reabrirBtn.focus();
   }
 
-  /* ---- agendador automático ---- */
+  /* ---- agendador automático moderado ---- */
   function intervaloAleatorio() {
     return SNP_CONFIG.intervaloMin +
       Math.floor(Math.random() * (SNP_CONFIG.intervaloMax - SNP_CONFIG.intervaloMin + 1));
@@ -772,6 +756,7 @@ window.refreshSnoopyTips = null;
   setInterval(function () {
     if (usuarioOcultou) return;
     if (document.visibilityState === "hidden") return;
+    if (balaoAberto()) return;
     if (Date.now() - ultimaInteracaoEm < SNP_CONFIG.pausaAposCliqueSeg * 1000) return;
     segundosParaProxima--;
     if (segundosParaProxima <= 0) {
@@ -781,7 +766,7 @@ window.refreshSnoopyTips = null;
   }, 1000);
 
   /* =====================================================
-     GATILHOS CONTEXTUAIS (LIVROS, STATUS, TRILHAS, TELA)
+     GATILHOS CONTEXTUAIS (SÓ QUANDO HÁ RELAÇÃO COM A TELA)
      ===================================================== */
 
   var MAPA_ASSUNTO = [
@@ -924,8 +909,6 @@ window.refreshSnoopyTips = null;
       opcoes.push("As tags ligadas a " + book.title + " batem com " + tags.slice(0, 4).join(", ") + ".");
     }
 
-    opcoes.push(proximaFala("leitura"));
-
     var recentes = usadas.slice(-10);
     var naoRepetidas = opcoes.filter(function (item) {
       return item && recentes.indexOf(textoPlano(item)) === -1;
@@ -941,15 +924,15 @@ window.refreshSnoopyTips = null;
       livrosAbertosNaSessao.push(book.title);
     }
     var minutosSessao = Math.floor((Date.now() - inicioSessaoEm) / 60000);
-    if (livrosAbertosNaSessao.length === 4 && podeAgora("sessao_4", 120)) {
+    if (livrosAbertosNaSessao.length === 5 && podeAgora("sessao_5", 240)) {
       setTimeout(function () {
         mostrarFala(
-          "Quatro fichas abertas nesta visita, passando por " +
+          "Cinco fichas abertas nesta visita, passando por " +
           livrosAbertosNaSessao.slice(-2).join(" e ") +
-          (minutosSessao >= 3 ? " em uns " + minutosSessao + " minutos." : "."),
+          (minutosSessao >= 4 ? " em uns " + minutosSessao + " minutos." : "."),
           { tempo: 13, estado: "snp-estado-leitura" }
         );
-      }, 3200);
+      }, 3500);
     }
   }
 
@@ -958,7 +941,7 @@ window.refreshSnoopyTips = null;
     registrarAberturaSessao(alvo);
     setTimeout(function () {
       mostrarFala(falaSobreLivro(alvo), { tempo: 14, estado: "snp-estado-leitura" });
-    }, 650);
+    }, 850);
   }
 
   if (typeof openBookFn === "function") {
@@ -995,7 +978,7 @@ window.refreshSnoopyTips = null;
           var st = atual[k];
           var catStatus = st === "Lido" ? "statusLido" : (st === "Lendo" ? "statusLendo" : "statusALer");
           var baseFala = FALAS[catStatus] ? proximaFala(catStatus) : ("Status atualizado para " + st + " em " + k + ".");
-          if (podeAgora("status_change", 8)) {
+          if (podeAgora("status_change", 15)) {
             mostrarFala(k + ": " + baseFala, { tempo: 13, estado: "snp-estado-leitura" });
           }
           break;
@@ -1025,7 +1008,7 @@ window.refreshSnoopyTips = null;
 
   if (typeof MutationObserver !== "undefined" && document.body) {
     var obsTela = new MutationObserver(function () {
-      if (podeAgora("mutacao_tela", 1)) inspecionarTelaVisivel();
+      if (podeAgora("mutacao_tela", 2)) inspecionarTelaVisivel();
     });
     obsTela.observe(document.body, {
       attributes: true,
@@ -1035,7 +1018,7 @@ window.refreshSnoopyTips = null;
     });
   }
 
-  /* IntersectionObserver para cards e blocos que ficam visíveis na tela */
+  /* IntersectionObserver: só reage quando o item/bloco tem relação direta com um tema ou livro */
   var timersVisibilidade = new WeakMap();
   var obsVisivel = null;
 
@@ -1049,39 +1032,38 @@ window.refreshSnoopyTips = null;
         var anterior = timersVisibilidade.get(el);
         if (anterior) { clearTimeout(anterior); timersVisibilidade.delete(el); }
 
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.15) {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
           var t = setTimeout(function () {
-            if (!podeAgora("visivel_item", 16)) return;
+            if (!podeAgora("visivel_item", 45)) return;
             var textoEl = String(
               el.getAttribute("data-title") ||
               el.getAttribute("data-category") ||
               el.getAttribute("data-tag") ||
-              el.textContent || ""
-            ).trim().slice(0, 100);
+              (el.querySelector("h2, h3, .book-title, .title") || {}).textContent ||
+              ""
+            ).trim().slice(0, 90);
             if (!textoEl) return;
 
             var livroMatch = resolverLivro(textoEl);
             if (livroMatch) {
               var trilha = buscarTrilhaLeitura(livroMatch.title + " " + (livroMatch.author || "") + " " + (livroMatch.category || ""));
               var tema = detectarTemaDeTexto(livroMatch.title + " " + (livroMatch.author || "") + " " + (livroMatch.category || ""));
-              var msg = trilha || (tema && FALAS[tema] ? proximaFala(tema) : falaSobreLivro(livroMatch));
-              mostrarFala(msg, { tempo: 12, estado: "snp-estado-leitura" });
+              var msg = trilha || (tema && FALAS[tema] ? proximaFala(tema) : null);
+              if (msg) mostrarFala(msg, { tempo: 12, estado: "snp-estado-leitura" });
               return;
             }
 
             var temaEl = detectarTemaDeTexto(textoEl);
             if (temaEl && FALAS[temaEl] && FALAS[temaEl].length) {
               mostrarFala(proximaFala(temaEl), { tempo: 12, estado: "snp-estado-citacao" });
-            } else {
-              mostrarFala(proximaEspontanea(), { tempo: 11, estado: "snp-estado-citacao" });
             }
-          }, 1200);
+          }, 2600);
           timersVisibilidade.set(el, t);
         }
       });
-    }, { threshold: [0.15, 0.5] });
+    }, { threshold: [0.45] });
 
-    document.querySelectorAll("article, .book-card, .card, [data-book-id], section").forEach(function (node) {
+    document.querySelectorAll("article, .book-card, .card, [data-book-id]").forEach(function (node) {
       if (wrap.contains(node)) return;
       obsVisivel.observe(node);
     });
@@ -1109,7 +1091,7 @@ window.refreshSnoopyTips = null;
         } else if (temaMatch && FALAS[temaMatch] && FALAS[temaMatch].length) {
           mostrarFala(proximaFala(temaMatch), { tempo: 13, estado: "snp-estado-citacao" });
         }
-      }, 800);
+      }, 1000);
     });
   }
 
@@ -1124,33 +1106,33 @@ window.refreshSnoopyTips = null;
     });
   }
 
-  /* Reage a mudança de hash / seção */
+  /* Reage a mudança de hash / seção mapeada */
   window.addEventListener("hashchange", function () {
     var id = location.hash.replace("#", "");
     var tema = SNP_CONFIG.secoes[id] || detectarTemaDeTexto(id);
+    if (!tema || !FALAS[tema]) return;
     if (!podeAgora("secao", SNP_CONFIG.cooldownGatilhoSeg)) return;
     setTimeout(function () {
-      var falaSec = (tema && FALAS[tema]) ? proximaFala(tema) : proximaEspontanea();
-      mostrarFala(falaSec, { estado: "snp-estado-citacao" });
-    }, 600);
+      mostrarFala(proximaFala(tema), { estado: "snp-estado-citacao" });
+    }, 900);
   });
 
-  /* Reage ao que você clica na página (cards, títulos de livro, filtros, tags, links) */
+  /* Reage ao que você clica quando há livro, tema, filtro ou PDF envolvido */
   document.addEventListener("click", function (e) {
     var alvo = e.target;
     if (!alvo || !alvo.closest) return;
     if (wrap.contains(alvo)) return;
 
-    setTimeout(verificarMudancaStatus, 200);
+    setTimeout(verificarMudancaStatus, 250);
 
     var linkPdf = alvo.closest("a[href]");
     if (linkPdf) {
       var href = linkPdf.getAttribute("href") || "";
       if (/\.pdf(\?|#|$)/i.test(href) || href.indexOf("dropbox") !== -1) {
-        if (!podeAgora("pdf", 25)) return;
+        if (!podeAgora("pdf", 45)) return;
         setTimeout(function () {
           mostrarFala(proximaFala("pdf"), { tempo: 12, estado: "snp-estado-alerta" });
-        }, 700);
+        }, 900);
         return;
       }
     }
@@ -1183,13 +1165,13 @@ window.refreshSnoopyTips = null;
     ).trim();
 
     if (!rotulo || rotulo.length > 70) return;
-    if (!podeAgora("clique_ui", 11)) return;
+    if (!podeAgora("clique_ui", 28)) return;
 
     var temaClicado = detectarTemaDeTexto(rotulo);
     if (temaClicado && FALAS[temaClicado] && FALAS[temaClicado].length) {
       setTimeout(function () {
         mostrarFala(proximaFala(temaClicado), { tempo: 13, estado: "snp-estado-citacao" });
-      }, 600);
+      }, 800);
       return;
     }
 
@@ -1201,27 +1183,9 @@ window.refreshSnoopyTips = null;
           pluralFn(achadosRotulo.length, "obra", "obras") + ".",
           { tempo: 12, estado: "snp-estado-leitura" }
         );
-      }, 600);
-      return;
+      }, 800);
     }
-
-    setTimeout(function () {
-      mostrarFala(proximaEspontanea(), { tempo: 11, estado: "snp-estado-citacao" });
-    }, 700);
   }, true);
-
-  /* Rolagem pela página */
-  var ultimaRolagemDica = 0;
-  window.addEventListener("scroll", function () {
-    var agora = Date.now();
-    if (agora - ultimaRolagemDica < 24000) return;
-    if (window.scrollY < 250) return;
-    if (!podeAgora("scroll_cat", 24)) return;
-    ultimaRolagemDica = agora;
-    setTimeout(function () {
-      mostrarFala(proximaEspontanea(), { tempo: 11, estado: "snp-estado-citacao" });
-    }, 650);
-  }, { passive: true });
 
   /* =====================================================
      BOTÕES DO BALÃO
@@ -1277,11 +1241,9 @@ window.refreshSnoopyTips = null;
     if (diasFora >= 2 && lendoAnterior.length) {
       setTimeout(function () {
         mostrarFala("Da última vez tava marcado como lendo: " + lendoAnterior[0] + ".", { tempo: 13, estado: "snp-estado-leitura" });
-      }, 1200);
+      }, 1400);
     } else if (diasFora >= 2 || diasFora === -1) {
-      setTimeout(function () { mostrarFala(proximaFala("saudacoes"), { tempo: 13, estado: "snp-estado-citacao" }); }, 1200);
-    } else {
-      segundosParaProxima = Math.min(segundosParaProxima, 8);
+      setTimeout(function () { mostrarFala(proximaFala("saudacoes"), { tempo: 13, estado: "snp-estado-citacao" }); }, 1400);
     }
   }
 
