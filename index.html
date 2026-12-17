@@ -496,11 +496,10 @@ body.night .icon-moon { opacity: 0; }
 }
 .hero-media .media-fallback { background: var(--surface); }
 
-/* Subido para ficar acima do Snoopy sem ficar escondido atrás dele */
 .back-top {
   position: fixed;
   right: 20px;
-  bottom: 142px;
+  bottom: 20px;
   z-index: 60;
   width: 38px;
   height: 38px;
@@ -513,10 +512,9 @@ body.night .icon-moon { opacity: 0; }
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.2s ease, visibility 0.2s ease, color 0.15s ease, border-color 0.15s ease, bottom 0.2s ease;
+  transition: opacity 0.2s ease, visibility 0.2s ease, color 0.15s ease, border-color 0.15s ease;
 }
 .back-top.show { opacity: 1; visibility: visible; }
-.back-top.snoopy-hidden-pos { bottom: 20px; }
 .back-top:hover { color: var(--accent); border-color: var(--accent); }
 .back-top svg { width: 16px; height: 16px; }
 
@@ -1985,189 +1983,6 @@ body.palette-open { overflow: hidden; }
 .admin-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 .admin-delete { color: var(--amber); }
 
-/* ---- Snoopy Assistente Retrô Conversacional ---- */
-.snoopy-assistente {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 75;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
-  user-select: none;
-}
-.snoopy-assistente.oculto .snoopy-balao,
-.snoopy-assistente.oculto .snoopy-personagem {
-  display: none;
-}
-.snoopy-reabrir {
-  display: none;
-  background: var(--surface);
-  color: var(--accent);
-  border: 1px solid var(--line-strong);
-  border-radius: 3px;
-  padding: 7px 11px;
-  font: 600 10px var(--font-ui);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-  box-shadow: var(--shadow-card);
-}
-.snoopy-reabrir:hover {
-  border-color: var(--accent);
-  color: var(--accent-strong);
-}
-.snoopy-assistente.oculto .snoopy-reabrir {
-  display: inline-block;
-}
-.snoopy-balao {
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--line-strong);
-  border-left: 3px solid var(--accent);
-  border-radius: 4px;
-  padding: 12px 14px;
-  width: 325px;
-  max-width: calc(100vw - 28px);
-  box-shadow: var(--shadow-lift);
-  position: relative;
-  font-family: var(--font-ui);
-  font-size: 12.5px;
-  line-height: 1.5;
-  user-select: text;
-}
-.snoopy-balao-topo {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-.snoopy-balao-tag {
-  font: 600 9.5px var(--font-ui);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-.snoopy-chat-log {
-  max-height: 195px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  padding-right: 3px;
-}
-.snoopy-msg {
-  padding: 7px 9px;
-  border-radius: 3px;
-  font-size: 12.5px;
-  line-height: 1.5;
-  word-break: break-word;
-}
-.snoopy-msg--bot {
-  background: var(--accent-soft);
-  color: var(--ink);
-  border-left: 2px solid var(--accent);
-  align-self: stretch;
-}
-.snoopy-msg--user {
-  background: var(--bg);
-  color: var(--muted);
-  border: 1px solid var(--line-strong);
-  align-self: flex-end;
-  max-width: 88%;
-  font-style: italic;
-}
-.snoopy-sugestoes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 8px;
-}
-.snoopy-chip {
-  background: var(--bg);
-  color: var(--ink);
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  padding: 3px 8px;
-  font: 500 10px var(--font-ui);
-  cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
-}
-.snoopy-chip:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-soft);
-}
-.snoopy-form {
-  display: flex;
-  gap: 6px;
-  margin-top: 8px;
-}
-.snoopy-input {
-  flex: 1;
-  min-width: 0;
-  font: 400 12px var(--font-ui);
-  color: var(--ink);
-  background: var(--bg);
-  border: 1px solid var(--line-strong);
-  border-radius: 3px;
-  padding: 6px 8px;
-}
-.snoopy-input:focus {
-  outline: none;
-  border-color: var(--accent);
-}
-.snoopy-send {
-  flex-shrink: 0;
-  background: var(--accent);
-  color: var(--accent-contrast);
-  border: 0;
-  border-radius: 3px;
-  padding: 6px 10px;
-  font: 600 10.5px var(--font-ui);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.snoopy-send:hover {
-  background: var(--accent-strong);
-}
-.snoopy-balao-acoes {
-  margin-top: 9px;
-  padding-top: 7px;
-  border-top: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-.snoopy-personagem {
-  width: 106px;
-  height: 106px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: snoopyFlutuar 2.8s ease-in-out infinite;
-  border-radius: 8px;
-}
-.snoopy-personagem img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
-}
-@keyframes snoopyFlutuar {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-}
-
 @supports ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
   .section-bar,
   .navbar,
@@ -2184,9 +1999,7 @@ body.palette-open { overflow: hidden; }
   .appearance-pop,
   .admin-picker,
   .admin-editing,
-  .corridor-band,
-  .snoopy-balao,
-  .snoopy-reabrir {
+  .corridor-band {
     background: var(--glass);
     -webkit-backdrop-filter: blur(12px) saturate(135%);
     backdrop-filter: blur(12px) saturate(135%);
@@ -2204,23 +2017,18 @@ body.palette-open { overflow: hidden; }
   .export-pop,
   .appearance-pop,
   .admin-picker,
-  .admin-editing,
-  .snoopy-balao {
+  .admin-editing {
     box-shadow: var(--glass-shadow);
   }
 }
 
 @media (max-width: 640px) {
-  .back-top { right: 14px; bottom: 122px; }
-  .back-top.snoopy-hidden-pos { bottom: 14px; }
+  .back-top { right: 14px; bottom: 14px; }
   .list-row { padding: 9px 10px; gap: 12px; }
   .list-cover { width: 52px; }
   .list-status { display: none; }
   .corridor { padding: 0 28px; }
   .corridor-cover { width: 68px; }
-  .snoopy-assistente { right: 14px; bottom: 14px; }
-  .snoopy-personagem { width: 88px; height: 88px; }
-  .snoopy-balao { width: 286px; }
 }
 @media (max-width: 600px) {
   .wrap { padding: 0 18px; }
@@ -2245,8 +2053,7 @@ body.palette-open { overflow: hidden; }
   .bg-detail, .paper-grain, .scroll-progress, .navbar, .masthead,
   .back-top, .site-footer, .palette-overlay, .appearance-pop, .skip-link,
   .back-link, .detail-links, .toolbar, .facet-panel, .filters-toggle,
-  .export-menu, .theme-toggle, .palette-trigger, .pull-quote-refresh, .segmented,
-  .snoopy-assistente {
+  .export-menu, .theme-toggle, .palette-trigger, .pull-quote-refresh, .segmented {
     display: none !important;
   }
   .page-section { display: none !important; }
@@ -5218,7 +5025,6 @@ function rerenderAll() {
   renderAboutStats();
   renderHeroStats();
   populateEditSelect();
-  if (typeof refreshSnoopyTips === "function") refreshSnoopyTips();
 }
 
 function fieldVal(id) {
@@ -5480,6 +5286,5 @@ deleteBtn.addEventListener("click", async () => {
 
 populateEditSelect();
 </script>
-<script src="snoopy.js"></script>
 </body>
 </html>
