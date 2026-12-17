@@ -1570,7 +1570,7 @@ const books = [
     "pages": 200,
     "readDate": "",
     "status": "A ler",
-    "cover": "",
+    "cover": "https://editoraunesp.com.br/catalogo/9788571399044,a-revolucao-venezuelana/capa",
     "pdf": "https://www.dropbox.com/scl/fi/3qp6h7vuv4ehw86p0r56c/A-revolu-o-venezuelana.pdf?rlkey=5lh5p4xu5hgldpg6bo658ithj&st=vyy19uyg&dl=0",
     "review": "",
     "quote": "",
