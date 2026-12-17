@@ -1531,5 +1531,28 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "title": "Manifesto comunista",
+    "originalTitle": "Manifest der Kommunistischen Partei",
+    "author": "Karl Marx",
+    "category": "Política",
+    "year": 1848,
+    "series": "",
+    "volume": "",
+    "edition": "2° Edição",
+    "editionYear": 1998,
+    "publisher": "Boitempo",
+    "city": "",
+    "translator": "Álvaro Pina",
+    "isbn": "978-85-85934-23-1",
+    "pages": 405,
+    "readDate": "",
+    "status": "Lido",
+    "cover": "https://m.media-amazon.com/images/I/91XuU5G09ZL._UF1000,1000_QL80_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/hb6k0kefjku8ph74278jk/Manifesto-comunista-Cole-o-Marx-e-Engels-Karl-Marx-Friedrich-Engels-2015-Boitempo-Editorial-562d1a9835609655732805f7e2f1dbfa-Anna-s-Archive.pdf?rlkey=j6hscvpp1r104nidg89cj7tty&st=u6lw8bjt&dl=0",
+    "review": "",
+    "quote": "Nada é mais fácil que recobrir o ascetismo cristão com um verniz socialista. O cristianismo também não se ergueu contra a propriedade privada, o matrimônio, o Estado? E em seu lugar não pregou a caridade e a pobreza, o celibato e a mortificação da carne, a vida monástica e a Igreja? O socialismo cristão não passa da água-benta com que o padre abençoa o despeito da aristocracia",
+    "fullReview": ""
   }
 ];
