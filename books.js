@@ -1880,5 +1880,29 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "universe": "politica",
+    "title": "A maldição do titã",
+    "originalTitle": "",
+    "author": "Rick Riordan",
+    "category": "Fantasia",
+    "year": 2009,
+    "series": "",
+    "volume": "",
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "Lido",
+    "cover": "https://m.media-amazon.com/images/I/61s1FVTeVpL.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/15nold6ynyp3b6cjfpekn/A-Maldi-o-do-Tit-3.pdf?rlkey=ref6ymcy351xx4asy1oobgq0f&st=ztnaa8wb&dl=0",
+    "review": "",
+    "quote": "Os defeitos mais perigosos são aqueles bons com moderação",
+    "fullReview": ""
   }
 ];
