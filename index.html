@@ -31,7 +31,7 @@
       blocks.forEach(function (blk) {
         if (added >= 3) return;
         if (!/Fraunces/i.test(blk)) return;
-        if (!/U\+0000-00FF/i.test(blk)) return; /* apenas subset latino */
+        if (!/U\+0000-00FF/i.test(blk)) return;
         var m = blk.match(/url\((https:[^)]+?\.woff2)\)/);
         if (!m || seen[m[1]]) return;
         seen[m[1]] = 1;
@@ -68,12 +68,18 @@
   --muted: #695e4f;
   --line: #e3dac7;
   --line-strong: #cbbd9f;
-  --accent: var(--user-accent, #9b2c23);
-  --accent-strong: var(--user-accent-strong, #781e17);
-  --accent-2: var(--user-accent-2, #9c7228);
-  --accent-soft: var(--user-accent-soft, rgba(155, 44, 35, 0.08));
-  --wash-soft: var(--user-wash, rgba(156, 114, 40, 0.08));
-  --accent-contrast: var(--user-accent-contrast, #fcf9f2);
+  --universe-accent: #9b2c23;
+  --universe-accent-strong: #781e17;
+  --universe-accent-2: #9c7228;
+  --universe-accent-soft: rgba(155, 44, 35, 0.08);
+  --universe-wash: rgba(156, 114, 40, 0.08);
+  --universe-accent-contrast: #fcf9f2;
+  --accent: var(--user-accent, var(--universe-accent));
+  --accent-strong: var(--user-accent-strong, var(--universe-accent-strong));
+  --accent-2: var(--user-accent-2, var(--universe-accent-2));
+  --accent-soft: var(--user-accent-soft, var(--universe-accent-soft));
+  --wash-soft: var(--user-wash, var(--universe-wash));
+  --accent-contrast: var(--user-accent-contrast, var(--universe-accent-contrast));
   --green: #2c6e49;
   --amber: #8f621e;
   --shadow-card: 0 2px 6px rgba(34, 29, 21, 0.08), inset 3px 0 0 rgba(34, 29, 21, 0.06);
@@ -86,6 +92,25 @@
   --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 }
 
+/* Identidade visual por acervo (3 em 1) */
+body[data-universe="hqs"] {
+  --universe-accent: #b45309;
+  --universe-accent-strong: #92400e;
+  --universe-accent-2: #d97706;
+  --universe-accent-soft: rgba(180, 83, 9, 0.10);
+  --universe-wash: rgba(217, 119, 6, 0.09);
+  --universe-accent-contrast: #fffbeb;
+}
+
+body[data-universe="diversos"] {
+  --universe-accent: #0f766e;
+  --universe-accent-strong: #115e59;
+  --universe-accent-2: #4f6d7a;
+  --universe-accent-soft: rgba(15, 118, 110, 0.09);
+  --universe-wash: rgba(79, 109, 122, 0.08);
+  --universe-accent-contrast: #f0fdfa;
+}
+
 body.night {
   color-scheme: dark;
   --bg: #141111;
@@ -94,12 +119,18 @@ body.night {
   --muted: #a69592;
   --line: #2e2524;
   --line-strong: #473938;
-  --accent: var(--user-accent-night, #cf463b);
-  --accent-strong: var(--user-accent-night-strong, #e35c50);
-  --accent-2: var(--user-accent-2-night, #c4928c);
-  --accent-soft: var(--user-accent-night-soft, rgba(207, 70, 59, 0.14));
-  --wash-soft: var(--user-wash-night, rgba(207, 70, 59, 0.07));
-  --accent-contrast: var(--user-accent-contrast-night, #fff7f6);
+  --universe-accent: #cf463b;
+  --universe-accent-strong: #e35c50;
+  --universe-accent-2: #c4928c;
+  --universe-accent-soft: rgba(207, 70, 59, 0.14);
+  --universe-wash: rgba(207, 70, 59, 0.07);
+  --universe-accent-contrast: #fff7f6;
+  --accent: var(--user-accent-night, var(--universe-accent));
+  --accent-strong: var(--user-accent-night-strong, var(--universe-accent-strong));
+  --accent-2: var(--user-accent-2-night, var(--universe-accent-2));
+  --accent-soft: var(--user-accent-night-soft, var(--universe-accent-soft));
+  --wash-soft: var(--user-wash-night, var(--universe-wash));
+  --accent-contrast: var(--user-accent-contrast-night, var(--universe-accent-contrast));
   --green: #78b391;
   --amber: #cfa059;
   --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.45), inset 3px 0 0 rgba(255, 255, 255, 0.04);
@@ -107,6 +138,24 @@ body.night {
   --glass: rgba(29, 24, 24, 0.55);
   --glass-strong: rgba(29, 24, 24, 0.82);
   --glass-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+body.night[data-universe="hqs"] {
+  --universe-accent: #f59e0b;
+  --universe-accent-strong: #fbbf24;
+  --universe-accent-2: #d6b478;
+  --universe-accent-soft: rgba(245, 158, 11, 0.16);
+  --universe-wash: rgba(245, 158, 11, 0.08);
+  --universe-accent-contrast: #1f1608;
+}
+
+body.night[data-universe="diversos"] {
+  --universe-accent: #2dd4bf;
+  --universe-accent-strong: #5eead4;
+  --universe-accent-2: #8ab4b8;
+  --universe-accent-soft: rgba(45, 212, 191, 0.14);
+  --universe-wash: rgba(45, 212, 191, 0.07);
+  --universe-accent-contrast: #06211f;
 }
 
 * { box-sizing: border-box; }
@@ -123,6 +172,60 @@ body {
   line-height: 1.68;
   transition: background-color 0.25s ease, color 0.25s ease;
   -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Transição entre os 3 acervos ---- */
+main.is-switching {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+main {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.26s ease, transform 0.26s ease;
+}
+
+.universe-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  flex-shrink: 0;
+}
+.universe-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font: 600 10.5px var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.universe-btn:hover:not([aria-pressed="true"]) {
+  color: var(--ink);
+  background: var(--wash-soft);
+}
+.universe-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+.universe-switcher--bar {
+  margin: 14px 0 0;
+  display: inline-flex;
+}
+.universe-switcher--sticky {
+  margin-left: auto;
+}
+@media (max-width: 780px) {
+  .universe-switcher--sticky { display: none; }
 }
 
 /* ---- Preferências de texto (negrito / sem serifa) ---- */
@@ -183,7 +286,6 @@ body.night .paper-grain { opacity: 0.07; }
 
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
-/* ---- Skip to content ---- */
 .skip-link {
   position: fixed;
   top: 10px;
@@ -291,7 +393,7 @@ body.night .paper-grain { opacity: 0.07; }
 .navbar-inner {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
   min-height: 48px;
 }
 .navbar-brand {
@@ -303,7 +405,7 @@ body.night .paper-grain { opacity: 0.07; }
   white-space: nowrap;
 }
 .navbar-brand:hover { color: var(--accent); }
-.navbar .section-tabs { gap: 2px; }
+.navbar .section-tabs { gap: 2px; flex: 0 1 auto; }
 .navbar .nav-link { padding: 14px 10px; }
 
 .theme-toggle {
@@ -870,6 +972,7 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   box-shadow: var(--shadow-card);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+body[data-universe="hqs"] .cover { border-radius: 6px; border-width: 1.5px; }
 @media (hover: hover) {
   .book-card:hover .cover {
     transform: translateY(-4px);
@@ -1439,7 +1542,6 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   font-weight: 500;
 }
 
-/* ---- Heatmap de leituras ---- */
 .heatmap {
   margin-top: 24px;
   padding-top: 18px;
@@ -2004,12 +2106,8 @@ body.palette-open { overflow: hidden; }
     -webkit-backdrop-filter: blur(12px) saturate(135%);
     backdrop-filter: blur(12px) saturate(135%);
   }
-  .navbar {
-    background: var(--glass-strong);
-  }
-  .list-row:hover {
-    background: var(--glass-strong);
-  }
+  .navbar { background: var(--glass-strong); }
+  .list-row:hover { background: var(--glass-strong); }
   .list-row,
   .note-card,
   .pull-quote,
@@ -2042,14 +2140,9 @@ body.palette-open { overflow: hidden; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-/* ---- Print stylesheet: ficha de livro limpa ---- */
 @media print {
   @page { margin: 1.5cm; }
-  body {
-    background: #fff !important;
-    color: #000;
-    font-size: 11.5pt;
-  }
+  body { background: #fff !important; color: #000; font-size: 11.5pt; }
   .bg-detail, .paper-grain, .scroll-progress, .navbar, .masthead,
   .back-top, .site-footer, .palette-overlay, .appearance-pop, .skip-link,
   .back-link, .detail-links, .toolbar, .facet-panel, .filters-toggle,
@@ -2075,31 +2168,30 @@ body.palette-open { overflow: hidden; }
 }
 </style>
 </head>
-<body>
+<body data-universe="politica">
 
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
 <script>
-/* Tema antecipado: respeita preferência salva (painel Aparência) ou usa prefers-color-scheme */
+/* Tema e acervo antecipados */
 (function () {
   var theme = null;
   try {
+    var savedUniverse = localStorage.getItem("biblioteca-universe");
+    if (savedUniverse === "politica" || savedUniverse === "hqs" || savedUniverse === "diversos") {
+      document.body.setAttribute("data-universe", savedUniverse);
+    }
     var raw = localStorage.getItem("biblioteca-appearance");
     if (raw) {
       var p = JSON.parse(raw);
       if (p && (p.theme === "light" || p.theme === "dark")) theme = p.theme;
+      if (p && p.bold) document.body.classList.add("text-bold");
+      if (p && p.sans) document.body.classList.add("font-sans");
     }
     if (theme === null) {
       var legacy = localStorage.getItem("biblioteca-night");
       if (legacy === "1") theme = "dark";
       else if (legacy === "0") theme = "light";
-    }
-    if (raw) {
-      var p2 = JSON.parse(raw);
-      if (p2) {
-        if (p2.bold) document.body.classList.add("text-bold");
-        if (p2.sans) document.body.classList.add("font-sans");
-      }
     }
   } catch (e) {}
   var dark = theme === "dark" ||
@@ -2115,7 +2207,6 @@ body.palette-open { overflow: hidden; }
 
 <div class="bg-detail" id="bg-detail" aria-hidden="true" hidden></div>
 <div class="paper-grain" aria-hidden="true"></div>
-
 <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
 <div class="navbar" id="navbar">
@@ -2129,6 +2220,11 @@ body.palette-open { overflow: hidden; }
       <a href="#sobre" class="nav-link" data-section="sobre">Sobre</a>
       <a href="#admin" class="nav-link" data-section="admin">Admin</a>
     </nav>
+    <div class="universe-switcher universe-switcher--sticky" role="group" aria-label="Escolher acervo">
+      <button type="button" class="universe-btn" data-universe="politica" aria-pressed="true">Política</button>
+      <button type="button" class="universe-btn" data-universe="hqs" aria-pressed="false">HQs</button>
+      <button type="button" class="universe-btn" data-universe="diversos" aria-pressed="false">Diversos</button>
+    </div>
     <button type="button" class="palette-trigger palette-trigger--sticky" aria-label="Busca rápida (Ctrl+K)" title="Busca rápida (Ctrl+K)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
@@ -2155,11 +2251,16 @@ body.palette-open { overflow: hidden; }
     <div class="hero-vignette" id="hero-vignette" aria-hidden="true"></div>
     <div class="hero-overlay" id="hero-overlay">
       <div class="wrap hero-overlay-content">
-        <p class="kicker">Estante e caderno de notas</p>
-        <h1 class="hero-title">Biblioteca</h1>
-        <p class="hero-tagline">Acervo pessoal de leituras em política, economia e história, com anotações, trechos destacados e reviews de cada volume.</p>
+        <p class="kicker" id="hero-kicker">Estante e caderno de notas · Acervo Político</p>
+        <h1 class="hero-title" id="hero-title">Biblioteca</h1>
+        <p class="hero-tagline" id="hero-tagline">Acervo pessoal de leituras em política, economia e história, com anotações, trechos destacados e reviews de cada volume.</p>
+        <div class="universe-switcher universe-switcher--bar" role="group" aria-label="Alternar entre os três acervos">
+          <button type="button" class="universe-btn" data-universe="politica" aria-pressed="true">Livros Políticos</button>
+          <button type="button" class="universe-btn" data-universe="hqs" aria-pressed="false">HQs</button>
+          <button type="button" class="universe-btn" data-universe="diversos" aria-pressed="false">Livros Diversos</button>
+        </div>
         <div class="hero-meta">
-          <span>Política · Economia · História</span>
+          <span id="hero-areas">Política · Economia · História</span>
           <span id="hero-stats"></span>
         </div>
       </div>
@@ -2203,7 +2304,7 @@ body.palette-open { overflow: hidden; }
 
     <section class="page-section active" id="acervo">
       <div class="section-head">
-        <h2>Acervo</h2>
+        <h2 id="acervo-heading">Acervo</h2>
         <span class="count" id="count"></span>
       </div>
 
@@ -2282,7 +2383,7 @@ body.palette-open { overflow: hidden; }
         <span class="count" id="chrono-count"></span>
       </div>
       <p class="section-intro">
-        Os livros reunidos aqui ordenados pela década de publicação.
+        Os livros reunidos neste acervo ordenados pela década de publicação.
         Clique em qualquer título para abrir a ficha com notas e dados da edição.
       </p>
       <div id="timeline" style="max-width: 740px;"></div>
@@ -2366,7 +2467,7 @@ body.palette-open { overflow: hidden; }
       <div class="corridor-band">
         <div class="corridor">
           <div class="corridor-head">
-            <span class="corridor-label">O corredor, toda a coleção</span>
+            <span class="corridor-label">O corredor, este acervo</span>
             <span class="corridor-hint">arraste para explorar</span>
           </div>
           <div class="corridor-track" id="corridor-track"></div>
@@ -2381,14 +2482,14 @@ body.palette-open { overflow: hidden; }
       </div>
 
       <div class="admin-picker">
-        <label class="admin-picker-label" for="f-edit">Editar obra existente</label>
+        <label class="admin-picker-label" for="f-edit">Editar obra existente (todos os acervos)</label>
         <div class="admin-picker-row">
           <select class="input" id="f-edit" aria-label="Escolher obra para editar">
             <option value="">Escolher obra do acervo</option>
           </select>
         </div>
         <p class="admin-hint">
-          Selecione um livro para carregar os campos e atualizar ou remover do repositório.
+          Selecione um livro ou HQ para carregar os campos e atualizar ou remover do repositório.
         </p>
       </div>
 
@@ -2399,10 +2500,15 @@ body.palette-open { overflow: hidden; }
       </div>
 
       <form id="admin-form">
-        <input class="input" id="f-title" placeholder="Título do livro *" required>
-        <input class="input" id="f-author" placeholder="Autor">
+        <input class="input" id="f-title" placeholder="Título do livro / HQ *" required>
+        <input class="input" id="f-author" placeholder="Autor / Roteirista">
         <div class="admin-row">
-          <input class="input" id="f-category" placeholder="Área (Política, Economia, História…)">
+          <select class="input" id="f-universe" aria-label="Acervo">
+            <option value="politica">Acervo: Política</option>
+            <option value="hqs">Acervo: HQs</option>
+            <option value="diversos">Acervo: Diversos</option>
+          </select>
+          <input class="input" id="f-category" placeholder="Área (Política, Mangá, Ficção…)">
           <input class="input" id="f-year" type="number" placeholder="Ano" min="0">
           <select class="input" id="f-status" aria-label="Situação">
             <option>Lido</option>
@@ -2411,7 +2517,7 @@ body.palette-open { overflow: hidden; }
             <option>Em pausa</option>
           </select>
         </div>
-        <input class="input" id="f-tags" placeholder="Tags separadas por vírgula (ex.: marxismo, filosofia política, século XIX)">
+        <input class="input" id="f-tags" placeholder="Tags separadas por vírgula (ex.: marxismo, graphic novel, ficção)">
         <div class="admin-row">
           <input class="input" id="f-series" placeholder="Série (ex.: O Capital)">
           <input class="input" id="f-volume" placeholder="Volume na série (ex.: 2)">
@@ -2488,7 +2594,7 @@ body.palette-open { overflow: hidden; }
 
 <button type="button" class="back-top" id="back-top" aria-label="Voltar ao topo">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M12 19V5m-7 7 7-7 7 7"/>
+    <path d="M12 19V5m-7 7 7 7 7 7"/>
   </svg>
 </button>
 
@@ -2498,7 +2604,7 @@ body.palette-open { overflow: hidden; }
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
       </svg>
-      <input id="palette-input" type="text" placeholder="Buscar livros, seções e ações…" aria-label="Buscar no site" autocomplete="off" spellcheck="false">
+      <input id="palette-input" type="text" placeholder="Buscar livros, acervos, seções e ações…" aria-label="Buscar no site" autocomplete="off" spellcheck="false">
       <kbd>esc</kbd>
     </div>
     <div class="palette-results" id="palette-results" role="listbox" aria-label="Resultados"></div>
@@ -2524,26 +2630,9 @@ body.palette-open { overflow: hidden; }
   <div class="ap-row">
     <span class="ap-label">Tema</span>
     <div class="ap-seg" role="group" aria-label="Escolher tema">
-      <button type="button" data-theme="light" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
-        </svg>
-        Claro
-      </button>
-      <button type="button" data-theme="dark" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
-        </svg>
-        Escuro
-      </button>
-      <button type="button" data-theme="system" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2" y="3" width="20" height="14" rx="2"/>
-          <path d="M8 21h8M12 17v4"/>
-        </svg>
-        Sistema
-      </button>
+      <button type="button" data-theme="light" aria-pressed="false">Claro</button>
+      <button type="button" data-theme="dark" aria-pressed="false">Escuro</button>
+      <button type="button" data-theme="system" aria-pressed="false">Sistema</button>
     </div>
   </div>
 
@@ -2555,7 +2644,7 @@ body.palette-open { overflow: hidden; }
       <button type="button" class="swatch" data-color="#8f621e" style="--sw:#8f621e" title="Âmbar" aria-label="Âmbar"></button>
       <button type="button" class="swatch" data-color="#4a6b3a" style="--sw:#4a6b3a" title="Oliva" aria-label="Oliva"></button>
       <button type="button" class="swatch" data-color="#2c6e49" style="--sw:#2c6e49" title="Verde" aria-label="Verde"></button>
-      <button type="button" class="swatch" data-color="#2c5d6e" style="--sw:#2c5d6e" title="Petróleo" aria-label="Petróleo"></button>
+      <button type="button" class="swatch" data-color="#0f766e" style="--sw:#0f766e" title="Petróleo" aria-label="Petróleo"></button>
       <button type="button" class="swatch" data-color="#5d3a6e" style="--sw:#5d3a6e" title="Roxo" aria-label="Roxo"></button>
       <button type="button" class="swatch" data-color="#37342e" style="--sw:#37342e" title="Carvão" aria-label="Carvão"></button>
       <label class="swatch swatch-custom" id="ap-custom-swatch" title="Cor personalizada">
@@ -2565,7 +2654,7 @@ body.palette-open { overflow: hidden; }
         <input type="color" id="ap-custom-color" value="#9b2c23" aria-label="Escolher cor personalizada">
       </label>
     </div>
-    <p class="ap-hint">Muda links, botões, marcações e detalhes no tema claro e no escuro.</p>
+    <p class="ap-hint">Sobrepõe a cor padrão do acervo atual em links, botões e detalhes.</p>
   </div>
 
   <div class="ap-row ap-switchrow">
@@ -2582,25 +2671,93 @@ body.palette-open { overflow: hidden; }
     </button>
   </div>
 
-  <button type="button" class="ap-reset" id="ap-reset" title="Volta tudo ao padrão: tema do sistema, cor vinho, peso e fonte originais">
-    Restaurar padrão
-  </button>
+  <button type="button" class="ap-reset" id="ap-reset">Restaurar padrão</button>
 </div>
 
 <script src="books.js"></script>
 <script>
+const UNIVERSES = {
+  politica: {
+    id: "politica",
+    label: "Acervo Político",
+    kicker: "Estante e caderno de notas · Acervo Político",
+    tagline: "Acervo pessoal de leituras em política, economia e história, com anotações, trechos destacados e reviews de cada volume.",
+    areas: "Política · Economia · História · Filosofia · Psicanálise",
+    defaultColor: "#9b2c23",
+    heroImage: {
+      src: "https://c1.wallpaperflare.com/preview/529/930/421/karl-marx-marx-anniversary-trier-communism-marxism-capitalism.jpg",
+      alt: "Karl Marx — Acervo Político",
+      placeholder: "Imagem do acervo",
+      eager: true
+    },
+    aboutPhoto: {
+      src: "https://cdn.britannica.com/75/44175-050-3A072862/Fidel-Castro-1964.jpg",
+      alt: "Fidel Castro — Sobre",
+      placeholder: "Retrato"
+    }
+  },
+  hqs: {
+    id: "hqs",
+    label: "Acervo de HQs",
+    kicker: "Estante e caderno de notas · Acervo de HQs",
+    tagline: "Quadrinhos, graphic novels, mangás e edições especiais com notas de roteiro, arte e arcos.",
+    areas: "Graphic Novels · Quadrinhos · Mangás · Séries",
+    defaultColor: "#b45309",
+    heroImage: {
+      src: "https://i.imgur.com/2c9qmpD.jpeg",
+      alt: "Spider-Punk — Acervo de HQs",
+      placeholder: "Spider-Punk",
+      eager: true
+    },
+    aboutPhoto: {
+      src: "https://i0.wp.com/segredosdomundo.r7.com/wp-content/uploads/2020/06/tocha-humana-origem-traje-poderes-e-curiosidades-3.jpg",
+      alt: "Tocha Humana — Sobre",
+      placeholder: "Tocha Humana"
+    }
+  },
+  diversos: {
+    id: "diversos",
+    label: "Livros Diversos",
+    kicker: "Estante e caderno de notas · Livros Diversos",
+    tagline: "Ficção, ciência, biografias e leituras fora da curva reunidas no mesmo caderno.",
+    areas: "Ficção · Ciência · Biografias · Ensaios",
+    defaultColor: "#0f766e",
+    heroImage: {
+      src: "https://static.wikia.nocookie.net/acampamentomeiosangue/images/c/c0/Grover_Underwood_%28Viria%29.png/revision/latest/scale-to-width-down/985?cb=20251106214724&path-prefix=pt",
+      alt: "Percy Jackson — Livros Diversos",
+      placeholder: "Percy Jackson",
+      eager: true
+    },
+    aboutPhoto: {
+      src: "https://i.imgur.com/dbPKqKF.jpeg",
+      alt: "Rodrick Heffley — Sobre",
+      placeholder: "Rodrick"
+    }
+  }
+};
+
+function inferUniverse(book) {
+  const explicit = (book && book.universe ? String(book.universe) : "").trim().toLowerCase();
+  if (explicit === "politica" || explicit === "hqs" || explicit === "diversos") return explicit;
+  const cat = (book && book.category ? String(book.category) : "").toLowerCase();
+  if (/\b(hq|hqs|quadrinho|quadrinhos|mangá|manga|graphic|comic|comics)\b/.test(cat)) return "hqs";
+  if (/\b(pol[ií]tica|hist[oó]ria|economia|filosofia|psican[aá]lise|marx|revolu[cç][aã]o)\b/.test(cat)) return "politica";
+  return "diversos";
+}
+
+if (typeof books === "undefined" || !Array.isArray(books)) {
+  window.books = [];
+}
+books.forEach(b => { b.universe = inferUniverse(b); });
+
+let currentUniverse = document.body.getAttribute("data-universe") || "politica";
+if (!UNIVERSES[currentUniverse]) currentUniverse = "politica";
+
+function universeBooks() {
+  return books.filter(b => (b.universe || inferUniverse(b)) === currentUniverse);
+}
+
 const siteImages = {
-  heroImage: {
-    src: "https://c1.wallpaperflare.com/preview/529/930/421/karl-marx-marx-anniversary-trier-communism-marxism-capitalism.jpg",
-    alt: "Imagem de destaque com Karl Marx",
-    placeholder: "Imagem do acervo",
-    eager: true
-  },
-  aboutPhoto: {
-    src: "https://cdn.britannica.com/75/44175-050-3A072862/Fidel-Castro-1964.jpg",
-    alt: "Retrato exibido na seção Sobre",
-    placeholder: "Retrato"
-  },
   backgroundImage: {
     src: "https://i.imgur.com/jPOE773.jpeg",
     opacity: 0.12
@@ -2638,9 +2795,7 @@ function setSiteBackground(config) {
   if (!src) return;
   const probe = new Image();
   probe.onload = () => {
-    if (config && typeof config.opacity === "number") {
-      el.style.opacity = String(config.opacity);
-    }
+    if (config && typeof config.opacity === "number") el.style.opacity = String(config.opacity);
     el.style.backgroundImage = 'url("' + src.replace(/"/g, "%22") + '")';
     el.hidden = false;
   };
@@ -2648,8 +2803,6 @@ function setSiteBackground(config) {
   probe.src = src;
 }
 
-setMediaImage("hero-image", siteImages.heroImage);
-setMediaImage("about-photo", siteImages.aboutPhoto);
 setSiteBackground(siteImages.backgroundImage);
 
 const BASE_TITLE = "Biblioteca — Arquivo de Leituras";
@@ -2674,6 +2827,8 @@ function registerBookSlug(book) {
 books.forEach(registerBookSlug);
 
 function openBook(book) {
+  const u = book.universe || inferUniverse(book);
+  if (u !== currentUniverse) switchUniverse(u, { skipRender: true });
   window.location.hash = "livro=" + book.slug;
 }
 
@@ -2682,21 +2837,16 @@ function plural(n, singular, pluralForm) {
 }
 
 const MAX_QUOTE_LEN = 320;
-
 function truncate(text, max = MAX_QUOTE_LEN) {
   const t = (text || "").trim();
   return t.length > max ? t.slice(0, max).trimEnd() + " […]" : t;
 }
-
 function formatMeta(book) {
   return [book.category, book.year].filter(Boolean).join(" · ");
 }
-
 function getReviewText(book) {
-  return (book.fullReview && book.fullReview.trim()) ||
-    (book.review && book.review.trim()) || "";
+  return (book.fullReview && book.fullReview.trim()) || (book.review && book.review.trim()) || "";
 }
-
 function statusClass(status) {
   switch (status) {
     case "Lido": return "status status--lido";
@@ -2705,7 +2855,6 @@ function statusClass(status) {
     default: return "status";
   }
 }
-
 function listAccentClass(status) {
   switch (status) {
     case "Lido": return "is-lido";
@@ -2715,13 +2864,11 @@ function listAccentClass(status) {
     default: return "";
   }
 }
-
 function invertName(name) {
   const parts = (name || "").trim().split(/\s+/);
   if (parts.length < 2) return (name || "").trim();
   return parts[parts.length - 1] + ", " + parts.slice(0, -1).join(" ");
 }
-
 function makeCoverFallback(title) {
   const el = document.createElement("div");
   el.className = "cover-fallback";
@@ -2729,22 +2876,14 @@ function makeCoverFallback(title) {
   return el;
 }
 
-/* ============ Tags ============ */
 function getBookTags(book) {
-  if (!book) return [];
-  const raw = book.tags;
-  if (Array.isArray(raw)) return raw.map(t => String(t).trim()).filter(Boolean);
-  if (typeof raw === "string") {
-    return raw.split(/[,;]+/).map(t => t.trim()).filter(Boolean);
-  }
+  if (!book || !book.tags) return [];
+  if (Array.isArray(book.tags)) return book.tags.map(t => String(t).trim()).filter(Boolean);
+  if (typeof book.tags === "string") return book.tags.split(/[,;]+/).map(t => t.trim()).filter(Boolean);
   return [];
 }
 
-/* ============ Séries ============ */
-function seriesKey(s) {
-  return (s || "").trim().toLowerCase();
-}
-
+function seriesKey(s) { return (s || "").trim().toLowerCase(); }
 function getSeriesGroup(book) {
   const k = seriesKey(book && book.series);
   if (!k) return [];
@@ -2753,17 +2892,13 @@ function getSeriesGroup(book) {
     .sort((a, b) => {
       const va = parseFloat(a.volume), vb = parseFloat(b.volume);
       const na = isNaN(va), nb = isNaN(vb);
-      if (na && nb) {
-        return ((Number(a.year) || 0) - (Number(b.year) || 0)) ||
-          (a.title || "").localeCompare(b.title || "", "pt-BR");
-      }
+      if (na && nb) return ((Number(a.year) || 0) - (Number(b.year) || 0)) || (a.title || "").localeCompare(b.title || "", "pt-BR");
       if (na) return 1;
       if (nb) return -1;
       return va - vb;
     });
 }
 
-/* ============ Recomendações cruzadas ============ */
 function recommendBooks(book, limit = 4) {
   const ownSet = new Set(getBookTags(book).map(t => t.toLowerCase()));
   const scored = [];
@@ -2771,22 +2906,17 @@ function recommendBooks(book, limit = 4) {
     if (b === book) return;
     const shared = getBookTags(b).filter(t => ownSet.has(t.toLowerCase()));
     let score = shared.length * 3;
-    if (book.category && b.category &&
-        book.category.trim().toLowerCase() === b.category.trim().toLowerCase()) score += 1;
-    if (book.author && b.author &&
-        book.author.trim().toLowerCase() === b.author.trim().toLowerCase()) score += 2;
+    if (book.category && b.category && book.category.trim().toLowerCase() === b.category.trim().toLowerCase()) score += 1;
+    if (book.author && b.author && book.author.trim().toLowerCase() === b.author.trim().toLowerCase()) score += 2;
     if (score >= 3) scored.push({ b, score, shared });
   });
-  scored.sort((x, y) =>
-    y.score - x.score || (x.b.title || "").localeCompare(y.b.title || "", "pt-BR"));
+  scored.sort((x, y) => y.score - x.score || (x.b.title || "").localeCompare(y.b.title || "", "pt-BR"));
   const result = scored.slice(0, limit).map(x => ({ b: x.b, shared: x.shared }));
   if (result.length < limit) {
     const chosen = new Set(result.map(r => r.b));
     books.forEach(b => {
-      if (result.length >= limit) return;
-      if (b === book || chosen.has(b)) return;
-      if (book.category && b.category &&
-          book.category.trim().toLowerCase() === b.category.trim().toLowerCase()) {
+      if (result.length >= limit || b === book || chosen.has(b)) return;
+      if (book.category && b.category && book.category.trim().toLowerCase() === b.category.trim().toLowerCase()) {
         result.push({ b, shared: [] });
         chosen.add(b);
       }
@@ -2795,67 +2925,25 @@ function recommendBooks(book, limit = 4) {
   return result;
 }
 
-/* ============ Heatmap: parser de data de leitura ============ */
 const MONTHS_PT = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
-
 function parseReadMonth(rawInput) {
-  const raw = String(rawInput || "").toLowerCase()
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  const raw = String(rawInput || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
   if (!raw) return null;
-
   let m = raw.match(/(\d{4})-(\d{1,2})(?:-\d{1,2})?/);
-  if (m) {
-    const mo = Number(m[2]);
-    if (mo >= 1 && mo <= 12) return { y: Number(m[1]), mo: mo - 1 };
-  }
-
+  if (m) { const mo = Number(m[2]); if (mo >= 1 && mo <= 12) return { y: Number(m[1]), mo: mo - 1 }; }
   m = raw.match(/(\d{1,2})\/(\d{2,4})/);
-  if (m) {
-    let y = Number(m[2]);
-    if (y < 100) y += 2000;
-    const mo = Number(m[1]);
-    if (mo >= 1 && mo <= 12) return { y, mo: mo - 1 };
-  }
-
+  if (m) { let y = Number(m[2]); if (y < 100) y += 2000; const mo = Number(m[1]); if (mo >= 1 && mo <= 12) return { y, mo: mo - 1 }; }
   m = raw.match(/([a-z]{3,9})[^0-9a-z]*(\d{2,4})/);
-  if (m) {
-    const idx = MONTHS_PT.indexOf(m[1].slice(0, 3));
-    if (idx !== -1) {
-      let y = Number(m[2]);
-      if (y < 100) y += 2000;
-      return { y, mo: idx };
-    }
-  }
+  if (m) { const idx = MONTHS_PT.indexOf(m[1].slice(0, 3)); if (idx !== -1) { let y = Number(m[2]); if (y < 100) y += 2000; return { y, mo: idx }; } }
   return null;
 }
 
-/* ============ Capas: srcset + sizes ============ */
 function coverSrcSet(url) {
   if (!url) return "";
-  const parts = [];
-  const seen = new Set();
-  const add = (w, u) => {
-    if (!u || seen.has(u)) return;
-    seen.add(u);
-    parts.push(u + " " + w + "w");
-  };
-
+  const parts = [], seen = new Set();
+  const add = (w, u) => { if (!u || seen.has(u)) return; seen.add(u); parts.push(u + " " + w + "w"); };
   const ol = url.match(/^(https?:\/\/covers\.openlibrary\.org\/.+?)-(S|M|L)\.(jpg|jpeg|png)$/i);
-  if (ol) {
-    const base = ol[1], ext = ol[3];
-    add(180, base + "-S." + ext);
-    add(430, base + "-M." + ext);
-    add(1000, base + "-L." + ext);
-    return parts.join(", ");
-  }
-
-  if (/books\.google\./i.test(url) || /gbs_api/.test(url)) {
-    if (/zoom=\d+/.test(url)) {
-      add(300, url.replace(/zoom=\d+/, "zoom=1"));
-      add(600, url.replace(/zoom=\d+/, "zoom=2"));
-    }
-  }
-
+  if (ol) { add(180, ol[1] + "-S." + ol[3]); add(430, ol[1] + "-M." + ol[3]); add(1000, ol[1] + "-L." + ol[3]); return parts.join(", "); }
   add(600, url);
   return parts.join(", ");
 }
@@ -2874,25 +2962,9 @@ function makeCoverImg(book, opts) {
 
 function copyToClipboard(text, btn) {
   const original = btn.textContent;
-  function done() {
-    btn.textContent = "Copiado";
-    setTimeout(() => { btn.textContent = original; }, 1600);
-  }
-  function fallback() {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand("copy"); } catch (e) {}
-    document.body.removeChild(ta);
-    done();
-  }
+  const done = () => { btn.textContent = "Copiado"; setTimeout(() => { btn.textContent = original; }, 1600); };
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(done).catch(fallback);
-  } else {
-    fallback();
+    navigator.clipboard.writeText(text).then(done).catch(() => {});
   }
 }
 
@@ -2900,18 +2972,12 @@ function buildCopyButton(book) {
   const quote = (book.quote || "").trim();
   const note = getReviewText(book);
   if (!quote && !note) return null;
-
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "text-link";
   btn.textContent = quote ? "Copiar citação" : "Copiar nota";
-  const text = quote
-    ? "\u201C" + quote + "\u201D — " + (book.author || "") + (book.title ? ", " + book.title : "")
-    : note;
-  btn.addEventListener("click", (event) => {
-    event.stopPropagation();
-    copyToClipboard(text, btn);
-  });
+  const text = quote ? "\u201C" + quote + "\u201D — " + (book.author || "") + (book.title ? ", " + book.title : "") : note;
+  btn.addEventListener("click", (e) => { e.stopPropagation(); copyToClipboard(text, btn); });
   return btn;
 }
 
@@ -2920,11 +2986,10 @@ function buildPdfLink(book) {
   const link = document.createElement("a");
   link.className = "text-link";
   link.textContent = "Abrir PDF";
-  link.title = "Abrir o PDF em uma nova aba";
   link.href = book.pdf;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
-  link.addEventListener("click", (event) => event.stopPropagation());
+  link.addEventListener("click", (e) => e.stopPropagation());
   return link;
 }
 
@@ -2948,42 +3013,24 @@ function buildAbntButton(book) {
   btn.type = "button";
   btn.className = "text-link";
   btn.textContent = "Citação ABNT";
-  btn.addEventListener("click", (event) => {
-    event.stopPropagation();
-    copyToClipboard(cite, btn);
-  });
+  btn.addEventListener("click", (e) => { e.stopPropagation(); copyToClipboard(cite, btn); });
   return btn;
 }
 
-/* ============ Dados estruturados (schema.org/Book) ============ */
 const BOOK_SCHEMA_ID = "book-ld-json";
-
 function setBookSchema(book) {
   let el = document.getElementById(BOOK_SCHEMA_ID);
-  if (!book) {
-    if (el) el.remove();
-    return;
-  }
-  if (!el) {
-    el = document.createElement("script");
-    el.type = "application/ld+json";
-    el.id = BOOK_SCHEMA_ID;
-    document.head.appendChild(el);
-  }
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "Book",
-    name: book.title || "",
-    author: book.author ? { "@type": "Person", name: book.author } : undefined,
-    isbn: book.isbn || undefined,
-    genre: book.category || undefined,
+  if (!book) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement("script"); el.type = "application/ld+json"; el.id = BOOK_SCHEMA_ID; document.head.appendChild(el); }
+  el.textContent = JSON.stringify({
+    "@context": "https://schema.org", "@type": "Book",
+    name: book.title || "", author: book.author ? { "@type": "Person", name: book.author } : undefined,
+    isbn: book.isbn || undefined, genre: book.category || undefined,
     numberOfPages: book.pages ? (Number(book.pages) || undefined) : undefined,
     datePublished: book.year ? String(book.year) : undefined,
     publisher: book.publisher ? { "@type": "Organization", name: book.publisher } : undefined,
-    inLanguage: "pt-BR",
-    url: "https://moisesmop.github.io/Livros/#livro=" + book.slug
-  };
-  el.textContent = JSON.stringify(data);
+    inLanguage: "pt-BR", url: "https://moisesmop.github.io/Livros/#livro=" + book.slug
+  });
 }
 
 const navLinks = document.querySelectorAll(".nav-link");
@@ -2997,25 +3044,18 @@ let lastSection = "acervo";
 function showSection(sectionId) {
   currentSection = sectionId;
   document.title = BASE_TITLE;
-  navLinks.forEach(link => {
-    link.classList.toggle("active", link.dataset.section === sectionId);
-  });
-  pageSections.forEach(section => {
-    section.classList.toggle("active", section.id === sectionId);
-  });
+  navLinks.forEach(link => link.classList.toggle("active", link.dataset.section === sectionId));
+  pageSections.forEach(section => section.classList.toggle("active", section.id === sectionId));
   if (sectionId !== "livro") setBookSchema(null);
 }
 
 function scrollToContent() {
   const top = mainEl.offsetTop - 52;
-  if (window.scrollY > top) {
-    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-  }
+  if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
 }
 
 function applyRoute(scroll) {
   const raw = decodeURIComponent(window.location.hash.replace(/^#/, ""));
-
   if (raw.startsWith("livro=")) {
     const book = bookBySlug.get(raw.slice(6));
     renderBookDetail(book);
@@ -3026,23 +3066,82 @@ function applyRoute(scroll) {
     if (scroll) scrollToContent();
     return;
   }
-
   const id = validSections.includes(raw) ? raw : "acervo";
   showSection(id);
   if (scroll || raw) scrollToContent();
 }
 
 window.addEventListener("hashchange", () => applyRoute(true));
-
 navLinks.forEach(link => {
-  link.addEventListener("click", (event) => {
-    event.preventDefault();
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
     showSection(link.dataset.section);
     scrollToContent();
     history.replaceState(null, "", "#" + link.dataset.section);
   });
 });
 
+/* ---- Troca entre os 3 acervos com transição ---- */
+const universeBtns = [...document.querySelectorAll(".universe-btn")];
+
+function syncUniverseChrome() {
+  const meta = UNIVERSES[currentUniverse] || UNIVERSES.politica;
+  document.body.setAttribute("data-universe", currentUniverse);
+  universeBtns.forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.universe === currentUniverse)));
+
+  const kicker = document.getElementById("hero-kicker");
+  const tagline = document.getElementById("hero-tagline");
+  const areas = document.getElementById("hero-areas");
+  const heading = document.getElementById("acervo-heading");
+  if (kicker) kicker.textContent = meta.kicker;
+  if (tagline) tagline.textContent = meta.tagline;
+  if (areas) areas.textContent = meta.areas;
+  if (heading) heading.textContent = meta.label;
+
+  if (meta.heroImage) setMediaImage("hero-image", meta.heroImage);
+  if (meta.aboutPhoto) setMediaImage("about-photo", meta.aboutPhoto);
+}
+
+function rerenderUniverseViews() {
+  selectedAreas.clear();
+  selectedStatuses.clear();
+  selectedTags.clear();
+  renderCatalog();
+  try { renderCorridor(); } catch (e) {}
+  renderTimeline();
+  renderAuthorsIndex();
+  renderNotesSection();
+  renderAboutStats();
+  renderHeroStats();
+  initDailyQuote();
+}
+
+function switchUniverse(target, opts) {
+  if (!UNIVERSES[target]) return;
+  if (target === currentUniverse && !(opts && opts.force)) return;
+
+  const apply = () => {
+    currentUniverse = target;
+    try { localStorage.setItem("biblioteca-universe", target); } catch (e) {}
+    syncUniverseChrome();
+    if (!(opts && opts.skipRender)) rerenderUniverseViews();
+  };
+
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && typeof document.startViewTransition === "function") {
+    document.startViewTransition(apply);
+    return;
+  }
+  mainEl.classList.add("is-switching");
+  setTimeout(() => {
+    apply();
+    requestAnimationFrame(() => mainEl.classList.remove("is-switching"));
+  }, 160);
+}
+
+universeBtns.forEach(btn => btn.addEventListener("click", () => switchUniverse(btn.dataset.universe)));
+
+/* ---- Scroll / Navbar / Hero ---- */
 const navbarEl = document.getElementById("navbar");
 const topBarEl = document.getElementById("top-section-bar");
 const scrollProgress = document.getElementById("scroll-progress");
@@ -3051,83 +3150,46 @@ const heroStage = document.getElementById("hero-stage");
 const heroVisual = document.getElementById("hero-visual");
 const heroOverlay = document.getElementById("hero-overlay");
 const heroVignette = document.getElementById("hero-vignette");
-const reduceMotion = window.matchMedia &&
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-let navThreshold = 0;
-let maxScroll = 1;
-let heroFadeRange = 1;
-
+let navThreshold = 0, maxScroll = 1, heroFadeRange = 1;
 function refreshScrollMetrics() {
   navThreshold = topBarEl.offsetTop + topBarEl.offsetHeight;
   maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
   if (heroStage) heroFadeRange = Math.max(heroStage.offsetHeight, 1);
 }
-
-function updateNavbar() {
-  navbarEl.classList.toggle("is-scrolled", window.scrollY > navThreshold);
-}
-
+function updateNavbar() { navbarEl.classList.toggle("is-scrolled", window.scrollY > navThreshold); }
 function updateHero() {
   if (!heroStage) return;
-  const y = window.scrollY;
-  const fade = Math.min(y / heroFadeRange, 1);
-
+  const y = window.scrollY, fade = Math.min(y / heroFadeRange, 1);
   if (fade >= 1) {
-    heroVisual.style.opacity = "0";
-    heroOverlay.style.opacity = "0";
+    heroVisual.style.opacity = "0"; heroOverlay.style.opacity = "0";
     if (heroVignette) heroVignette.style.opacity = "0";
-    heroStage.classList.add("is-gone");
-    return;
+    heroStage.classList.add("is-gone"); return;
   }
-
   heroStage.classList.remove("is-gone");
   heroVisual.style.opacity = (1 - fade).toFixed(3);
-  heroOverlay.style.opacity =
-    (1 - Math.min(y / (heroFadeRange * 0.55), 1)).toFixed(3);
+  heroOverlay.style.opacity = (1 - Math.min(y / (heroFadeRange * 0.55), 1)).toFixed(3);
   if (heroVignette) heroVignette.style.opacity = (1 - fade).toFixed(3);
-
   if (!reduceMotion) {
-    heroVisual.style.transform =
-      "translate3d(0," + (y * 0.25).toFixed(1) + "px,0) scale(" +
-      (1 + fade * 0.06).toFixed(4) + ")";
-    heroOverlay.style.transform =
-      "translate3d(0," + (y * 0.15).toFixed(1) + "px,0)";
+    heroVisual.style.transform = "translate3d(0," + (y * 0.25).toFixed(1) + "px,0) scale(" + (1 + fade * 0.06).toFixed(4) + ")";
+    heroOverlay.style.transform = "translate3d(0," + (y * 0.15).toFixed(1) + "px,0)";
   }
 }
-
 let scrollTick = false;
 function onScrollFrame() {
   scrollTick = false;
-  updateNavbar();
-  updateHero();
-  if (scrollProgress) {
-    const p = Math.min(window.scrollY / maxScroll, 1);
-    scrollProgress.style.transform = "scaleX(" + p.toFixed(4) + ")";
-  }
-  if (backTop) {
-    backTop.classList.toggle("show", window.scrollY > navThreshold);
-  }
+  updateNavbar(); updateHero();
+  if (scrollProgress) scrollProgress.style.transform = "scaleX(" + Math.min(window.scrollY / maxScroll, 1).toFixed(4) + ")";
+  if (backTop) backTop.classList.toggle("show", window.scrollY > navThreshold);
 }
-window.addEventListener("scroll", () => {
-  if (!scrollTick) {
-    scrollTick = true;
-    requestAnimationFrame(onScrollFrame);
-  }
-}, { passive: true });
-
-if ("ResizeObserver" in window) {
-  new ResizeObserver(refreshScrollMetrics).observe(document.body);
-}
+window.addEventListener("scroll", () => { if (!scrollTick) { scrollTick = true; requestAnimationFrame(onScrollFrame); } }, { passive: true });
+if ("ResizeObserver" in window) new ResizeObserver(refreshScrollMetrics).observe(document.body);
 window.addEventListener("resize", refreshScrollMetrics);
 window.addEventListener("load", refreshScrollMetrics);
+if (backTop) backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-if (backTop) {
-  backTop.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-}
-
+/* ---- Facetas e catálogo (escopados ao acervo ativo) ---- */
 const facetPanel = document.getElementById("facet-panel");
 const facetAreasEl = document.getElementById("facet-areas");
 const facetStatusesEl = document.getElementById("facet-statuses");
@@ -3141,130 +3203,78 @@ const selectedAreas = new Set();
 const selectedStatuses = new Set();
 const selectedTags = new Set();
 const tagLabels = new Map();
-
-const areaValues = [...new Set(books.map(b => b.category).filter(Boolean))]
-  .sort((a, b) => a.localeCompare(b, "pt-BR"));
-if (books.some(b => !b.category)) areaValues.push("");
-
 const canonicalStatus = ["Lido", "Lendo", "A ler", "Em pausa"];
-const statusValues = [...new Set(books.map(b => b.status).filter(Boolean))].sort((a, b) => {
-  const ia = canonicalStatus.indexOf(a), ib = canonicalStatus.indexOf(b);
-  if (ia !== -1 && ib !== -1) return ia - ib;
-  if (ia !== -1) return -1;
-  if (ib !== -1) return 1;
-  return a.localeCompare(b, "pt-BR");
-});
-if (books.some(b => !b.status)) statusValues.push("");
 
-function facetLabel(value, groupEl) {
-  if (value) return value;
-  return groupEl === facetAreasEl ? "Sem área" : "Sem situação";
-}
-
-function getQuery() {
-  return document.getElementById("search").value.toLowerCase().trim();
-}
-
+function getQuery() { return document.getElementById("search").value.toLowerCase().trim(); }
 function matchesSearch(book, q) {
   if (!q) return true;
-  const content = (
-    (book.title || "") + " " +
-    (book.author || "") + " " +
-    (book.category || "") + " " +
-    (book.status || "") + " " +
-    (book.series || "") + " " +
-    getBookTags(book).join(" ") + " " +
-    (book.review || "") + " " +
-    (book.fullReview || "")
-  ).toLowerCase();
+  const content = ((book.title || "") + " " + (book.author || "") + " " + (book.category || "") + " " + (book.status || "") + " " + (book.series || "") + " " + getBookTags(book).join(" ") + " " + (book.review || "") + " " + (book.fullReview || "")).toLowerCase();
   return content.includes(q);
 }
-
 function passesFacets(book) {
-  const areaOk = !selectedAreas.size || selectedAreas.has(book.category || "");
-  const statusOk = !selectedStatuses.size || selectedStatuses.has(book.status || "");
-  const tagsOk = !selectedTags.size ||
-    getBookTags(book).some(t => selectedTags.has(t.toLowerCase()));
-  return areaOk && statusOk && tagsOk;
+  return (!selectedAreas.size || selectedAreas.has(book.category || "")) &&
+    (!selectedStatuses.size || selectedStatuses.has(book.status || "")) &&
+    (!selectedTags.size || getBookTags(book).some(t => selectedTags.has(t.toLowerCase())));
 }
 
 function renderFacetGroup(container, values, selectedSet, counts, labelFn) {
   container.innerHTML = "";
   values.forEach(value => {
-    const n = counts[value] || 0;
-    const isSel = selectedSet.has(value);
-
+    const n = counts[value] || 0, isSel = selectedSet.has(value);
     const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "facet-option";
+    btn.type = "button"; btn.className = "facet-option";
     btn.setAttribute("aria-pressed", String(isSel));
     btn.disabled = n === 0 && !isSel;
-
     const check = document.createElement("span");
     check.className = "facet-check";
-    check.innerHTML =
-      '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true">' +
-      '<path d="M2.5 6.5 5 9l4.5-6" stroke="currentColor" stroke-width="2" ' +
-      'stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
+    check.innerHTML = '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.5 5 9l4.5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const label = document.createElement("span");
     label.className = "facet-label";
-    label.textContent = labelFn ? labelFn(value) : facetLabel(value, container);
-
+    label.textContent = labelFn ? labelFn(value) : (value || (container === facetAreasEl ? "Sem área" : "Sem situação"));
     const nEl = document.createElement("span");
-    nEl.className = "facet-n";
-    nEl.textContent = n;
-
+    nEl.className = "facet-n"; nEl.textContent = n;
     btn.append(check, label, nEl);
-    btn.addEventListener("click", () => {
-      if (isSel) selectedSet.delete(value);
-      else selectedSet.add(value);
-      renderCatalog();
-    });
+    btn.addEventListener("click", () => { if (isSel) selectedSet.delete(value); else selectedSet.add(value); renderCatalog(); });
     container.appendChild(btn);
   });
 }
 
 function renderFacets() {
-  const q = getQuery();
-  const base = books.filter(b => matchesSearch(b, q));
-  const passArea = b => !selectedAreas.size || selectedAreas.has(b.category || "");
-  const passStatus = b => !selectedStatuses.size || selectedStatuses.has(b.status || "");
-  const passTags = b => !selectedTags.size ||
-    getBookTags(b).some(t => selectedTags.has(t.toLowerCase()));
+  const pool = universeBooks();
+  const areaValues = [...new Set(pool.map(b => b.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  if (pool.some(b => !b.category)) areaValues.push("");
+  const statusValues = [...new Set(pool.map(b => b.status).filter(Boolean))].sort((a, b) => {
+    const ia = canonicalStatus.indexOf(a), ib = canonicalStatus.indexOf(b);
+    if (ia !== -1 && ib !== -1) return ia - ib;
+    if (ia !== -1) return -1; if (ib !== -1) return 1;
+    return a.localeCompare(b, "pt-BR");
+  });
+  if (pool.some(b => !b.status)) statusValues.push("");
 
-  const areaCounts = {};
-  const statusCounts = {};
-  const tagCounts = {};
+  const q = getQuery();
+  const base = pool.filter(b => matchesSearch(b, q));
+  const areaCounts = {}, statusCounts = {}, tagCounts = {};
 
   base.forEach(book => {
-    if (passStatus(book) && passTags(book)) {
-      const c = book.category || "";
-      areaCounts[c] = (areaCounts[c] || 0) + 1;
+    if ((!selectedStatuses.size || selectedStatuses.has(book.status || "")) && (!selectedTags.size || getBookTags(book).some(t => selectedTags.has(t.toLowerCase())))) {
+      const c = book.category || ""; areaCounts[c] = (areaCounts[c] || 0) + 1;
     }
-    if (passArea(book) && passTags(book)) {
-      const s = book.status || "";
-      statusCounts[s] = (statusCounts[s] || 0) + 1;
+    if ((!selectedAreas.size || selectedAreas.has(book.category || "")) && (!selectedTags.size || getBookTags(book).some(t => selectedTags.has(t.toLowerCase())))) {
+      const s = book.status || ""; statusCounts[s] = (statusCounts[s] || 0) + 1;
     }
-    if (passArea(book) && passStatus(book)) {
-      getBookTags(book).forEach(t => {
-        const k = t.toLowerCase();
-        if (!tagLabels.has(k)) tagLabels.set(k, t);
-        tagCounts[k] = (tagCounts[k] || 0) + 1;
-      });
+    if ((!selectedAreas.size || selectedAreas.has(book.category || "")) && (!selectedStatuses.size || selectedStatuses.has(book.status || ""))) {
+      getBookTags(book).forEach(t => { const k = t.toLowerCase(); if (!tagLabels.has(k)) tagLabels.set(k, t); tagCounts[k] = (tagCounts[k] || 0) + 1; });
     }
   });
 
   const allTagKeys = new Set();
-  books.forEach(b => getBookTags(b).forEach(t => allTagKeys.add(t.toLowerCase())));
-  const tagValues = [...allTagKeys].sort((a, b) =>
-    ((tagCounts[b] || 0) - (tagCounts[a] || 0)) || a.localeCompare(b, "pt-BR"));
+  pool.forEach(b => getBookTags(b).forEach(t => allTagKeys.add(t.toLowerCase())));
+  const tagValues = [...allTagKeys].sort((a, b) => ((tagCounts[b] || 0) - (tagCounts[a] || 0)) || a.localeCompare(b, "pt-BR"));
 
   renderFacetGroup(facetAreasEl, areaValues, selectedAreas, areaCounts);
   renderFacetGroup(facetStatusesEl, statusValues, selectedStatuses, statusCounts);
   facetTagsGroup.hidden = tagValues.length === 0;
-  renderFacetGroup(facetTagsEl, tagValues, selectedTags, tagCounts,
-    k => tagLabels.get(k) || k);
+  renderFacetGroup(facetTagsEl, tagValues, selectedTags, tagCounts, k => tagLabels.get(k) || k);
 
   const active = selectedAreas.size + selectedStatuses.size + selectedTags.size;
   facetClear.hidden = active === 0;
@@ -3272,27 +3282,14 @@ function renderFacets() {
   if (active) ftBadge.textContent = active;
 }
 
-facetClear.addEventListener("click", () => {
-  selectedAreas.clear();
-  selectedStatuses.clear();
-  selectedTags.clear();
-  renderCatalog();
-});
-
-filtersToggle.addEventListener("click", () => {
-  const open = facetPanel.classList.toggle("open");
-  filtersToggle.setAttribute("aria-expanded", String(open));
-});
+facetClear.addEventListener("click", () => { selectedAreas.clear(); selectedStatuses.clear(); selectedTags.clear(); renderCatalog(); });
+filtersToggle.addEventListener("click", () => { const open = facetPanel.classList.toggle("open"); filtersToggle.setAttribute("aria-expanded", String(open)); });
 
 function filterByTag(tag) {
-  selectedAreas.clear();
-  selectedStatuses.clear();
-  selectedTags.clear();
+  selectedAreas.clear(); selectedStatuses.clear(); selectedTags.clear();
   selectedTags.add(String(tag).toLowerCase());
-  showSection("acervo");
-  history.replaceState(null, "", "#acervo");
-  renderCatalog();
-  scrollToContent();
+  showSection("acervo"); history.replaceState(null, "", "#acervo");
+  renderCatalog(); scrollToContent();
 }
 
 const grid = document.getElementById("grid");
@@ -3300,22 +3297,15 @@ const bookList = document.getElementById("book-list");
 const count = document.getElementById("count");
 const acervoSummary = document.getElementById("acervo-summary");
 const sort = document.getElementById("sort");
-
 let lastFiltered = [];
 
 function sortFiltered(list) {
   const mode = sort.value;
   const byTitle = (a, b) => (a.title || "").localeCompare(b.title || "", "pt-BR");
   list.sort((a, b) => {
-    if (mode === "author") {
-      return (a.author || "").localeCompare(b.author || "", "pt-BR") || byTitle(a, b);
-    }
-    if (mode === "year-asc") {
-      return ((Number(a.year) || 9999) - (Number(b.year) || 9999)) || byTitle(a, b);
-    }
-    if (mode === "year-desc") {
-      return ((Number(b.year) || 0) - (Number(a.year) || 0)) || byTitle(a, b);
-    }
+    if (mode === "author") return (a.author || "").localeCompare(b.author || "", "pt-BR") || byTitle(a, b);
+    if (mode === "year-asc") return ((Number(a.year) || 9999) - (Number(b.year) || 9999)) || byTitle(a, b);
+    if (mode === "year-desc") return ((Number(b.year) || 0) - (Number(a.year) || 0)) || byTitle(a, b);
     return byTitle(a, b);
   });
 }
@@ -3323,246 +3313,114 @@ function sortFiltered(list) {
 function renderSummary(filtered) {
   const by = { "Lido": 0, "Lendo": 0, "A ler": 0, "Em pausa": 0 };
   filtered.forEach(b => { if (by[b.status] !== undefined) by[b.status]++; });
-
   const parts = [];
   if (by["Lido"]) parts.push(by["Lido"] + " " + plural(by["Lido"], "lido", "lidos"));
   if (by["Lendo"]) parts.push(by["Lendo"] + " lendo");
   if (by["A ler"]) parts.push(by["A ler"] + " a ler");
   if (by["Em pausa"]) parts.push(by["Em pausa"] + " em pausa");
-
-  if (parts.length && filtered.length) {
-    acervoSummary.textContent = parts.join(" · ");
-    acervoSummary.hidden = false;
-  } else {
-    acervoSummary.hidden = true;
-  }
+  acervoSummary.textContent = parts.join(" · ");
+  acervoSummary.hidden = !(parts.length && filtered.length);
 }
 
 function buildBookCard(book) {
-  const card = document.createElement("article");
-  card.className = "book-card";
-  card.setAttribute("role", "button");
-  card.tabIndex = 0;
+  const card = document.createElement("article"); card.className = "book-card"; card.tabIndex = 0;
   const open = () => openBook(book);
   card.addEventListener("click", open);
-  card.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      open();
-    }
-  });
-
-  const cover = document.createElement("div");
-  cover.className = "cover";
+  card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  const cover = document.createElement("div"); cover.className = "cover";
   if (book.cover) {
-    const img = makeCoverImg(book, {
-      sizes: "(max-width: 600px) 45vw, (max-width: 959px) 30vw, 200px"
-    });
-    img.addEventListener("error", () => {
-      cover.innerHTML = "";
-      cover.appendChild(makeCoverFallback(book.title));
-    });
+    const img = makeCoverImg(book, { sizes: "(max-width: 600px) 45vw, (max-width: 959px) 30vw, 200px" });
+    img.addEventListener("error", () => { cover.innerHTML = ""; cover.appendChild(makeCoverFallback(book.title)); });
     cover.appendChild(img);
-  } else {
-    cover.appendChild(makeCoverFallback(book.title));
-  }
-
-  const title = document.createElement("h3");
-  title.className = "card-title";
-  title.textContent = book.title;
-
-  const author = document.createElement("p");
-  author.className = "card-author";
-  author.textContent = book.author || "";
-
-  const meta = document.createElement("div");
-  meta.className = "card-meta";
-  const cat = document.createElement("span");
-  cat.className = "meta-caps";
-  cat.textContent = formatMeta(book);
+  } else cover.appendChild(makeCoverFallback(book.title));
+  const title = document.createElement("h3"); title.className = "card-title"; title.textContent = book.title;
+  const author = document.createElement("p"); author.className = "card-author"; author.textContent = book.author || "";
+  const meta = document.createElement("div"); meta.className = "card-meta";
+  const cat = document.createElement("span"); cat.className = "meta-caps"; cat.textContent = formatMeta(book);
   meta.appendChild(cat);
-  if (book.status) {
-    const st = document.createElement("span");
-    st.className = statusClass(book.status);
-    st.textContent = book.status;
-    meta.appendChild(st);
-  }
-
+  if (book.status) { const st = document.createElement("span"); st.className = statusClass(book.status); st.textContent = book.status; meta.appendChild(st); }
   card.append(cover, title, author, meta);
   return card;
 }
 
 function buildListRow(book) {
-  const row = document.createElement("button");
-  row.type = "button";
-  row.className = "list-row";
-  const accent = listAccentClass(book.status);
-  if (accent) row.classList.add(accent);
-
-  const cover = document.createElement("span");
-  cover.className = "list-cover";
+  const row = document.createElement("button"); row.type = "button"; row.className = "list-row";
+  const accent = listAccentClass(book.status); if (accent) row.classList.add(accent);
+  const cover = document.createElement("span"); cover.className = "list-cover";
   if (book.cover) {
     const img = makeCoverImg(book, { sizes: "62px" });
-    img.addEventListener("error", () => {
-      cover.innerHTML = "";
-      cover.appendChild(makeCoverFallback(book.title));
-    });
+    img.addEventListener("error", () => { cover.innerHTML = ""; cover.appendChild(makeCoverFallback(book.title)); });
     cover.appendChild(img);
-  } else {
-    cover.appendChild(makeCoverFallback(book.title));
-  }
-
-  const main = document.createElement("span");
-  main.className = "list-main";
-
-  const t = document.createElement("strong");
-  t.textContent = book.title;
-  main.appendChild(t);
-
-  if (book.author) {
-    const a = document.createElement("em");
-    a.textContent = book.author;
-    main.appendChild(a);
-  }
-
+  } else cover.appendChild(makeCoverFallback(book.title));
+  const main = document.createElement("span"); main.className = "list-main";
+  const t = document.createElement("strong"); t.textContent = book.title; main.appendChild(t);
+  if (book.author) { const a = document.createElement("em"); a.textContent = book.author; main.appendChild(a); }
   const metaLine = [book.category, book.year].filter(Boolean).join(" · ");
-  if (metaLine) {
-    const m = document.createElement("span");
-    m.className = "meta-caps";
-    m.textContent = metaLine;
-    main.appendChild(m);
-  }
-
+  if (metaLine) { const m = document.createElement("span"); m.className = "meta-caps"; m.textContent = metaLine; main.appendChild(m); }
   const note = getReviewText(book);
-  if (note) {
-    const n = document.createElement("span");
-    n.className = "list-note";
-    n.textContent = note;
-    main.appendChild(n);
-  }
-
+  if (note) { const n = document.createElement("span"); n.className = "list-note"; n.textContent = note; main.appendChild(n); }
   row.append(cover, main);
-
-  if (book.status) {
-    const st = document.createElement("span");
-    st.className = statusClass(book.status) + " list-status";
-    st.textContent = book.status;
-    row.appendChild(st);
-  }
-
+  if (book.status) { const st = document.createElement("span"); st.className = statusClass(book.status) + " list-status"; st.textContent = book.status; row.appendChild(st); }
   row.addEventListener("click", () => openBook(book));
   return row;
 }
 
 function renderBooks(filtered) {
-  grid.innerHTML = "";
-  bookList.innerHTML = "";
-
-  if (filtered.length === 0) {
-    grid.innerHTML = '<p class="empty">Nenhum livro encontrado com esses filtros.</p>';
-    bookList.innerHTML = '<p class="empty">Nenhum livro encontrado com esses filtros.</p>';
+  grid.innerHTML = ""; bookList.innerHTML = "";
+  if (!filtered.length) {
+    grid.innerHTML = '<p class="empty">Nenhum título encontrado neste acervo com esses filtros.</p>';
+    bookList.innerHTML = '<p class="empty">Nenhum título encontrado neste acervo com esses filtros.</p>';
     return;
   }
-
-  const gridFrag = document.createDocumentFragment();
-  const listFrag = document.createDocumentFragment();
-  filtered.forEach(book => {
-    gridFrag.appendChild(buildBookCard(book));
-    listFrag.appendChild(buildListRow(book));
-  });
-  grid.appendChild(gridFrag);
-  bookList.appendChild(listFrag);
+  const gFrag = document.createDocumentFragment(), lFrag = document.createDocumentFragment();
+  filtered.forEach(b => { gFrag.appendChild(buildBookCard(b)); lFrag.appendChild(buildListRow(b)); });
+  grid.appendChild(gFrag); bookList.appendChild(lFrag);
 }
 
 function renderCatalog() {
   renderFacets();
-  const filtered = books.filter(b =>
-    matchesSearch(b, getQuery()) && passesFacets(b)
-  );
+  const q = getQuery();
+  const filtered = universeBooks().filter(b => matchesSearch(b, q) && passesFacets(b));
   sortFiltered(filtered);
   lastFiltered = filtered;
-
-  count.textContent = filtered.length + " " +
-    plural(filtered.length, "título", "títulos");
+  count.textContent = filtered.length + " " + plural(filtered.length, "título", "títulos");
   renderSummary(filtered);
   renderBooks(filtered);
 }
 
-/* ============ Exportar lista (CSV / JSON) ============ */
 function downloadBlob(filename, mime, content) {
   const blob = new Blob([content], { type: mime });
   const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  const a = document.createElement("a"); a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-
-function csvCell(v) {
-  const s = v === undefined || v === null ? "" : String(v);
-  return '"' + s.replace(/"/g, '""') + '"';
-}
-
-function exportStamp() {
-  return new Date().toISOString().slice(0, 10);
-}
-
+function csvCell(v) { return '"' + (v == null ? "" : String(v)).replace(/"/g, '""') + '"'; }
+function exportStamp() { return new Date().toISOString().slice(0, 10); }
 function exportCSV() {
-  const header = ["Título", "Autor", "Área", "Ano", "Situação", "Tags", "Série", "Volume",
-    "Editora", "Cidade", "Páginas", "ISBN", "Leitura", "Review", "Citação", "PDF"];
+  const header = ["Acervo", "Título", "Autor", "Área", "Ano", "Situação", "Tags", "Série", "Volume", "Editora", "Cidade", "Páginas", "ISBN", "Leitura", "Review", "Citação", "PDF"];
   const lines = [header.map(csvCell).join(";")];
-  lastFiltered.forEach(b => {
-    lines.push([
-      b.title, b.author, b.category, b.year, b.status,
-      getBookTags(b).join("; "),
-      b.series, b.volume, b.publisher, b.city,
-      b.pages, b.isbn, b.readDate,
-      getReviewText(b), b.quote, b.pdf
-    ].map(csvCell).join(";"));
-  });
-  downloadBlob("biblioteca-" + exportStamp() + ".csv",
-    "text/csv;charset=utf-8", "\uFEFF" + lines.join("\r\n"));
+  lastFiltered.forEach(b => lines.push([b.universe, b.title, b.author, b.category, b.year, b.status, getBookTags(b).join("; "), b.series, b.volume, b.publisher, b.city, b.pages, b.isbn, b.readDate, getReviewText(b), b.quote, b.pdf].map(csvCell).join(";")));
+  downloadBlob("biblioteca-" + currentUniverse + "-" + exportStamp() + ".csv", "text/csv;charset=utf-8", "\uFEFF" + lines.join("\r\n"));
 }
-
 function exportJSON() {
-  const data = lastFiltered.map(b => {
-    const copy = Object.assign({}, b);
-    delete copy.slug;
-    return copy;
-  });
-  downloadBlob("biblioteca-" + exportStamp() + ".json",
-    "application/json;charset=utf-8", JSON.stringify(data, null, 2));
+  const data = lastFiltered.map(b => { const c = Object.assign({}, b); delete c.slug; return c; });
+  downloadBlob("biblioteca-" + currentUniverse + "-" + exportStamp() + ".json", "application/json;charset=utf-8", JSON.stringify(data, null, 2));
 }
-
 const exportMenu = document.getElementById("export-menu");
-exportMenu.querySelectorAll(".export-opt").forEach(btn => {
-  btn.addEventListener("click", () => {
-    exportMenu.open = false;
-    if (btn.dataset.export === "csv") exportCSV();
-    else exportJSON();
-  });
-});
-document.addEventListener("click", (e) => {
-  if (exportMenu.open && !exportMenu.contains(e.target)) exportMenu.open = false;
-});
+exportMenu.querySelectorAll(".export-opt").forEach(btn => btn.addEventListener("click", () => { exportMenu.open = false; btn.dataset.export === "csv" ? exportCSV() : exportJSON(); }));
+document.addEventListener("click", (e) => { if (exportMenu.open && !exportMenu.contains(e.target)) exportMenu.open = false; });
 
 const viewBtns = document.querySelectorAll(".view-btn");
-
 function applyView(mode) {
   const view = mode === "list" ? "list" : "grid";
   viewBtns.forEach(btn => btn.classList.toggle("active", btn.dataset.view === view));
-  grid.hidden = view !== "grid";
-  bookList.hidden = view !== "list";
+  grid.hidden = view !== "grid"; bookList.hidden = view !== "list";
   try { localStorage.setItem("biblioteca-view2", view); } catch (e) {}
 }
+viewBtns.forEach(btn => btn.addEventListener("click", () => applyView(btn.dataset.view)));
 
-viewBtns.forEach(btn => {
-  btn.addEventListener("click", () => applyView(btn.dataset.view));
-});
-
+/* ---- Detalhe, Cronologia, Autores, Reviews, Sobre ---- */
 const detailCover = document.getElementById("detail-cover");
 const detailTitle = document.getElementById("detail-title");
 const detailAuthor = document.getElementById("detail-author");
@@ -3581,957 +3439,324 @@ const detailRecsLabel = document.getElementById("detail-recs-label");
 const detailRecsList = document.getElementById("detail-recs-list");
 
 function goToAuthorEntry(author) {
-  showSection("autores");
-  history.replaceState(null, "", "#autores");
-  scrollToContent();
+  showSection("autores"); history.replaceState(null, "", "#autores"); scrollToContent();
   requestAnimationFrame(() => {
-    const target = [...document.querySelectorAll(".index-group")].find(g => {
-      return g.dataset.author === (author || "").trim();
-    });
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "center" });
-      target.classList.add("is-flash");
-      setTimeout(() => target.classList.remove("is-flash"), 1100);
-    }
+    const target = [...document.querySelectorAll(".index-group")].find(g => g.dataset.author === (author || "").trim());
+    if (target) { target.scrollIntoView({ behavior: "smooth", block: "center" }); target.classList.add("is-flash"); setTimeout(() => target.classList.remove("is-flash"), 1100); }
   });
 }
 
 function renderBookDetail(book) {
-  detailCover.innerHTML = "";
-  detailLinks.innerHTML = "";
-  detailMore.hidden = true;
-  detailWorks.innerHTML = "";
-  detailTagsEl.innerHTML = "";
-  detailTagsEl.hidden = true;
-  detailSeriesBox.hidden = true;
-  detailSeriesList.innerHTML = "";
-  detailSeriesLabel.textContent = "";
-  detailRecsBox.hidden = true;
-  detailRecsList.innerHTML = "";
-  detailRecsLabel.textContent = "";
-
+  detailCover.innerHTML = ""; detailLinks.innerHTML = ""; detailMore.hidden = true; detailWorks.innerHTML = "";
+  detailTagsEl.innerHTML = ""; detailTagsEl.hidden = true; detailSeriesBox.hidden = true; detailSeriesList.innerHTML = "";
+  detailRecsBox.hidden = true; detailRecsList.innerHTML = "";
   if (!book) {
-    detailTitle.textContent = "Obra não encontrada";
-    detailAuthor.hidden = true;
-    detailMeta.innerHTML = "";
-    detailQuote.hidden = true;
-    detailReview.textContent = "Este link aponta para um título que não está neste acervo.";
-    return;
+    detailTitle.textContent = "Obra não encontrada"; detailAuthor.hidden = true; detailMeta.innerHTML = "";
+    detailQuote.hidden = true; detailReview.textContent = "Este link aponta para um título que não está neste acervo."; return;
   }
-
   detailTitle.textContent = book.title || "";
-  detailAuthor.hidden = !book.author;
-  detailAuthor.textContent = book.author || "";
+  detailAuthor.hidden = !book.author; detailAuthor.textContent = book.author || "";
   detailAuthor.onclick = () => goToAuthorEntry(book.author);
-
   detailMeta.innerHTML = "";
-  const cat = document.createElement("span");
-  cat.className = "meta-caps";
-  cat.textContent = formatMeta(book) || "—";
-  detailMeta.appendChild(cat);
-
-  if (book.series) {
-    const se = document.createElement("span");
-    se.className = "meta-caps meta-caps--accent";
-    se.textContent = book.series + (book.volume ? " · vol. " + book.volume : "");
-    detailMeta.appendChild(se);
-  }
-
-  [
-    book.edition && book.edition + " ed.",
-    book.editionYear && "ed. " + book.editionYear,
-    book.publisher && ((book.city ? book.city + ": " : "") + book.publisher),
-    book.pages && book.pages + " p.",
-    book.isbn && "ISBN " + book.isbn,
-    book.readDate && "Leitura: " + book.readDate
-  ].filter(Boolean).forEach(txt => {
-    const s = document.createElement("span");
-    s.className = "meta-caps";
-    s.textContent = txt;
-    detailMeta.appendChild(s);
-  });
-
-  if (book.status) {
-    const st = document.createElement("span");
-    st.className = statusClass(book.status);
-    st.textContent = book.status;
-    detailMeta.appendChild(st);
-  }
-
+  const uMeta = UNIVERSES[book.universe || inferUniverse(book)];
+  if (uMeta) { const ub = document.createElement("span"); ub.className = "meta-caps meta-caps--accent"; ub.textContent = uMeta.label; detailMeta.appendChild(ub); }
+  const cat = document.createElement("span"); cat.className = "meta-caps"; cat.textContent = formatMeta(book) || "—"; detailMeta.appendChild(cat);
+  if (book.series) { const se = document.createElement("span"); se.className = "meta-caps meta-caps--accent"; se.textContent = book.series + (book.volume ? " · vol. " + book.volume : ""); detailMeta.appendChild(se); }
+  [book.edition && book.edition + " ed.", book.editionYear && "ed. " + book.editionYear, book.publisher && ((book.city ? book.city + ": " : "") + book.publisher), book.pages && book.pages + " p.", book.isbn && "ISBN " + book.isbn, book.readDate && "Leitura: " + book.readDate].filter(Boolean).forEach(txt => { const s = document.createElement("span"); s.className = "meta-caps"; s.textContent = txt; detailMeta.appendChild(s); });
+  if (book.status) { const st = document.createElement("span"); st.className = statusClass(book.status); st.textContent = book.status; detailMeta.appendChild(st); }
   const tags = getBookTags(book);
   if (tags.length) {
-    tags.forEach(t => {
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "tag-chip";
-      chip.textContent = "#" + t;
-      chip.title = "Filtrar o acervo pela tag “" + t + "”";
-      chip.addEventListener("click", () => filterByTag(t));
-      detailTagsEl.appendChild(chip);
-    });
+    tags.forEach(t => { const chip = document.createElement("button"); chip.type = "button"; chip.className = "tag-chip"; chip.textContent = "#" + t; chip.addEventListener("click", () => filterByTag(t)); detailTagsEl.appendChild(chip); });
     detailTagsEl.hidden = false;
   }
-
   const quote = (book.quote || "").trim();
-  if (quote) {
-    detailQuote.textContent = "\u201C" + quote + "\u201D";
-    detailQuote.hidden = false;
-  } else {
-    detailQuote.hidden = true;
-  }
-
-  detailReview.textContent =
-    getReviewText(book) || "Sem anotações registradas para este título.";
-
+  if (quote) { detailQuote.textContent = "\u201C" + quote + "\u201D"; detailQuote.hidden = false; } else detailQuote.hidden = true;
+  detailReview.textContent = getReviewText(book) || "Sem anotações registradas para este título.";
   if (book.pdf) detailLinks.appendChild(buildPdfLink(book));
-  const copyBtn = buildCopyButton(book);
-  if (copyBtn) detailLinks.appendChild(copyBtn);
-  const abntBtn = buildAbntButton(book);
-  if (abntBtn) detailLinks.appendChild(abntBtn);
-  if (book.author) {
-    const authorLink = document.createElement("button");
-    authorLink.type = "button";
-    authorLink.className = "text-link";
-    authorLink.textContent = "Ver no índice de autores";
-    authorLink.addEventListener("click", () => goToAuthorEntry(book.author));
-    detailLinks.appendChild(authorLink);
-  }
-
-  const others = book.author
-    ? books.filter(b => b !== book && (b.author || "").trim() === book.author.trim())
-    : [];
-  if (others.length) {
-    detailMore.hidden = false;
-    others.forEach(ob => {
-      const li = document.createElement("li");
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.textContent = ob.title;
-      btn.addEventListener("click", () => openBook(ob));
-      const y = document.createElement("span");
-      y.className = "iw-year";
-      y.textContent = ob.year || "";
-      li.append(btn, y);
-      detailWorks.appendChild(li);
-    });
-  }
-
+  const copyBtn = buildCopyButton(book); if (copyBtn) detailLinks.appendChild(copyBtn);
+  const abntBtn = buildAbntButton(book); if (abntBtn) detailLinks.appendChild(abntBtn);
+  if (book.author) { const authorLink = document.createElement("button"); authorLink.type = "button"; authorLink.className = "text-link"; authorLink.textContent = "Ver no índice de autores"; authorLink.addEventListener("click", () => goToAuthorEntry(book.author)); detailLinks.appendChild(authorLink); }
+  const others = book.author ? books.filter(b => b !== book && (b.author || "").trim() === book.author.trim()) : [];
+  if (others.length) { detailMore.hidden = false; others.forEach(ob => { const li = document.createElement("li"); const btn = document.createElement("button"); btn.type = "button"; btn.textContent = ob.title; btn.addEventListener("click", () => openBook(ob)); const y = document.createElement("span"); y.className = "iw-year"; y.textContent = ob.year || ""; li.append(btn, y); detailWorks.appendChild(li); }); }
   if (book.series) {
     const siblings = getSeriesGroup(book);
     if (siblings.length > 1) {
-      detailSeriesLabel.textContent =
-        "Série: " + book.series + " — " + siblings.length + " volumes";
+      detailSeriesLabel.textContent = "Série: " + book.series + " — " + siblings.length + " volumes";
       siblings.forEach(sb => {
         const li = document.createElement("li");
         const volLabel = (sb.volume ? "vol. " + sb.volume + " — " : "") + sb.title;
-        if (sb === book) {
-          const cur = document.createElement("span");
-          cur.textContent = volLabel;
-          cur.style.color = "var(--accent)";
-          cur.style.fontWeight = "500";
-          li.appendChild(cur);
-        } else {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.textContent = volLabel;
-          btn.addEventListener("click", () => openBook(sb));
-          li.appendChild(btn);
-        }
-        const y = document.createElement("span");
-        y.className = "iw-year";
-        y.textContent = sb.year || "";
-        li.appendChild(y);
-        detailSeriesList.appendChild(li);
+        if (sb === book) { const cur = document.createElement("span"); cur.textContent = volLabel; cur.style.color = "var(--accent)"; cur.style.fontWeight = "500"; li.appendChild(cur); }
+        else { const btn = document.createElement("button"); btn.type = "button"; btn.textContent = volLabel; btn.addEventListener("click", () => openBook(sb)); li.appendChild(btn); }
+        const y = document.createElement("span"); y.className = "iw-year"; y.textContent = sb.year || ""; li.appendChild(y); detailSeriesList.appendChild(li);
       });
       detailSeriesBox.hidden = false;
     }
   }
-
   const recs = recommendBooks(book);
   if (recs.length) {
-    detailRecsLabel.textContent =
-      "Se você leu “" + book.title + "”, leia também";
+    detailRecsLabel.textContent = "Se você leu “" + book.title + "”, leia também";
     recs.forEach(({ b, shared }) => {
-      const li = document.createElement("li");
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.textContent = b.title;
-      btn.addEventListener("click", () => openBook(b));
-      const y = document.createElement("span");
-      y.className = "iw-year";
-      y.textContent = b.year || "";
-      li.append(btn, y);
-      if (shared.length) {
-        const why = document.createElement("div");
-        why.className = "rec-why";
-        why.textContent = "Em comum: " + shared.slice(0, 3).join(", ");
-        li.appendChild(why);
-      }
+      const li = document.createElement("li"); const btn = document.createElement("button"); btn.type = "button"; btn.textContent = b.title; btn.addEventListener("click", () => openBook(b));
+      const y = document.createElement("span"); y.className = "iw-year"; y.textContent = b.year || ""; li.append(btn, y);
+      if (shared.length) { const why = document.createElement("div"); why.className = "rec-why"; why.textContent = "Em comum: " + shared.slice(0, 3).join(", "); li.appendChild(why); }
       detailRecsList.appendChild(li);
     });
     detailRecsBox.hidden = false;
   }
-
   if (book.cover) {
     const img = makeCoverImg(book, { sizes: "210px", eager: true });
-    img.addEventListener("error", () => {
-      detailCover.innerHTML = "";
-      detailCover.appendChild(makeCoverFallback(book.title));
-    });
+    img.addEventListener("error", () => { detailCover.innerHTML = ""; detailCover.appendChild(makeCoverFallback(book.title)); });
     detailCover.appendChild(img);
-  } else {
-    detailCover.appendChild(makeCoverFallback(book.title));
-  }
+  } else detailCover.appendChild(makeCoverFallback(book.title));
 }
-
-document.getElementById("back-link").addEventListener("click", () => {
-  window.location.hash = lastSection || "acervo";
-});
+document.getElementById("back-link").addEventListener("click", () => { window.location.hash = lastSection || "acervo"; });
 
 const timelineEl = document.getElementById("timeline");
 const chronoCount = document.getElementById("chrono-count");
-
 function renderTimeline() {
-  const withYear = books.filter(b => Number(b.year))
-    .sort((a, b) => Number(a.year) - Number(b.year));
-  const noYear = books.filter(b => !Number(b.year));
-
+  const pool = universeBooks();
+  const withYear = pool.filter(b => Number(b.year)).sort((a, b) => Number(a.year) - Number(b.year));
+  const noYear = pool.filter(b => !Number(b.year));
   const eras = new Map();
-  withYear.forEach(book => {
-    const dec = Math.floor(Number(book.year) / 10) * 10;
-    if (!eras.has(dec)) eras.set(dec, []);
-    eras.get(dec).push(book);
-  });
-
-  chronoCount.textContent = books.length + " " + plural(books.length, "obra", "obras");
+  withYear.forEach(book => { const dec = Math.floor(Number(book.year) / 10) * 10; if (!eras.has(dec)) eras.set(dec, []); eras.get(dec).push(book); });
+  chronoCount.textContent = pool.length + " " + plural(pool.length, "obra", "obras");
   timelineEl.innerHTML = "";
-
-  function buildEra(label, caption, list) {
-    const era = document.createElement("div");
-    era.className = "era";
-
-    const labelBox = document.createElement("div");
-    labelBox.className = "era-label";
-    const y = document.createElement("span");
-    y.className = "era-year";
-    y.textContent = label;
-    const c = document.createElement("span");
-    c.className = "era-caption";
-    c.textContent = caption;
-    labelBox.append(y, c);
-
-    const items = document.createElement("div");
-    items.className = "era-items";
-
+  const buildEra = (label, caption, list) => {
+    const era = document.createElement("div"); era.className = "era";
+    const labelBox = document.createElement("div"); labelBox.className = "era-label";
+    labelBox.innerHTML = '<span class="era-year">' + label + '</span><span class="era-caption">' + caption + '</span>';
+    const items = document.createElement("div"); items.className = "era-items";
     list.forEach(book => {
-      const item = document.createElement("div");
-      item.className = "timeline-item";
-
-      const year = document.createElement("div");
-      year.className = "timeline-year";
-      year.textContent = book.year;
-
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "timeline-card";
+      const item = document.createElement("div"); item.className = "timeline-item";
+      const year = document.createElement("div"); year.className = "timeline-year"; year.textContent = book.year;
+      const card = document.createElement("button"); card.type = "button"; card.className = "timeline-card";
       card.addEventListener("click", () => openBook(book));
-
-      const title = document.createElement("h3");
-      title.textContent = book.title;
-
-      const author = document.createElement("div");
-      author.className = "card-author";
-      author.textContent = book.author || "";
-
-      const meta = document.createElement("span");
-      meta.className = "meta-caps meta-caps--accent";
-      meta.textContent = [book.category, book.status].filter(Boolean).join(" · ");
-
-      card.append(title, author, meta);
-
+      card.innerHTML = '<h3></h3><div class="card-author"></div><span class="meta-caps meta-caps--accent"></span>';
+      card.querySelector("h3").textContent = book.title;
+      card.querySelector(".card-author").textContent = book.author || "";
+      card.querySelector(".meta-caps").textContent = [book.category, book.status].filter(Boolean).join(" · ");
       const note = getReviewText(book);
-      if (note) {
-        const noteEl = document.createElement("div");
-        noteEl.className = "timeline-note";
-        noteEl.textContent = note.length > 170 ? note.slice(0, 167) + "…" : note;
-        card.appendChild(noteEl);
-      }
-
-      item.append(year, card);
-      items.appendChild(item);
+      if (note) { const n = document.createElement("div"); n.className = "timeline-note"; n.textContent = note.length > 170 ? note.slice(0, 167) + "…" : note; card.appendChild(n); }
+      item.append(year, card); items.appendChild(item);
     });
-
-    era.append(labelBox, items);
-    return era;
-  }
-
+    era.append(labelBox, items); return era;
+  };
   const frag = document.createDocumentFragment();
-  eras.forEach((list, dec) => {
-    frag.appendChild(buildEra(String(dec), "década", list));
-  });
-  if (noYear.length) {
-    frag.appendChild(buildEra("—", "sem data", noYear));
-  }
+  eras.forEach((list, dec) => frag.appendChild(buildEra(String(dec), "década", list)));
+  if (noYear.length) frag.appendChild(buildEra("—", "sem data", noYear));
   timelineEl.appendChild(frag);
 }
 
 const authorsIndex = document.getElementById("authors-index");
 const authorsCount = document.getElementById("authors-count");
-
 function renderAuthorsIndex() {
+  const pool = universeBooks();
   const groups = new Map();
-  books.forEach(book => {
-    const key = (book.author || "").trim() || "Autor não identificado";
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(book);
-  });
-
-  const entries = [...groups.entries()].sort((a, b) =>
-    invertName(a[0]).localeCompare(invertName(b[0]), "pt-BR")
-  );
+  pool.forEach(book => { const key = (book.author || "").trim() || "Autor não identificado"; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(book); });
+  const entries = [...groups.entries()].sort((a, b) => invertName(a[0]).localeCompare(invertName(b[0]), "pt-BR"));
   authorsCount.textContent = entries.length + " " + plural(entries.length, "autor", "autores");
   authorsIndex.innerHTML = "";
-
+  if (!entries.length) { authorsIndex.innerHTML = '<p class="empty">Nenhum autor neste acervo ainda.</p>'; return; }
   const frag = document.createDocumentFragment();
   let lastLetter = null;
-
   entries.forEach(([author, works]) => {
-    const inverted = invertName(author);
-    const letter = inverted.charAt(0).toLocaleUpperCase("pt-BR");
-
-    if (letter !== lastLetter) {
-      const h = document.createElement("h3");
-      h.className = "index-letter";
-      h.textContent = letter;
-      frag.appendChild(h);
-      lastLetter = letter;
-    }
-
-    const group = document.createElement("div");
-    group.className = "index-group";
-    group.dataset.author = author;
-
-    const entry = document.createElement("div");
-    entry.className = "index-entry";
-
-    const name = document.createElement("span");
-    name.className = "index-name";
-    name.textContent = inverted;
-
-    const leader = document.createElement("span");
-    leader.className = "index-leader";
-
-    const n = document.createElement("span");
-    n.className = "index-count";
-    n.textContent = works.length + " " + plural(works.length, "obra", "obras");
-
-    entry.append(name, leader, n);
-
-    const ul = document.createElement("ul");
-    ul.className = "index-works";
-    [...works].sort((a, b) => (Number(a.year) || 9999) - (Number(b.year) || 9999))
-      .forEach(book => {
-        const li = document.createElement("li");
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = book.title;
-        btn.addEventListener("click", () => openBook(book));
-        const y = document.createElement("span");
-        y.className = "iw-year";
-        y.textContent = book.year || "";
-        li.append(btn, y);
-        ul.appendChild(li);
-      });
-
-    group.append(entry, ul);
-    frag.appendChild(group);
+    const inverted = invertName(author), letter = inverted.charAt(0).toLocaleUpperCase("pt-BR");
+    if (letter !== lastLetter) { const h = document.createElement("h3"); h.className = "index-letter"; h.textContent = letter; frag.appendChild(h); lastLetter = letter; }
+    const group = document.createElement("div"); group.className = "index-group"; group.dataset.author = author;
+    const entry = document.createElement("div"); entry.className = "index-entry";
+    entry.innerHTML = '<span class="index-name"></span><span class="index-leader"></span><span class="index-count"></span>';
+    entry.querySelector(".index-name").textContent = inverted;
+    entry.querySelector(".index-count").textContent = works.length + " " + plural(works.length, "obra", "obras");
+    const ul = document.createElement("ul"); ul.className = "index-works";
+    [...works].sort((a, b) => (Number(a.year) || 9999) - (Number(b.year) || 9999)).forEach(book => {
+      const li = document.createElement("li"); const btn = document.createElement("button"); btn.type = "button"; btn.textContent = book.title; btn.addEventListener("click", () => openBook(book));
+      const y = document.createElement("span"); y.className = "iw-year"; y.textContent = book.year || ""; li.append(btn, y); ul.appendChild(li);
+    });
+    group.append(entry, ul); frag.appendChild(group);
   });
-
   authorsIndex.appendChild(frag);
 }
 
 const notesList = document.getElementById("notes-list");
 const reviewsCount = document.getElementById("reviews-count");
-
 function makeChevron() {
-  const span = document.createElement("span");
-  span.className = "note-chevron";
-  span.setAttribute("aria-hidden", "true");
-  span.innerHTML =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
-    'stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+  const span = document.createElement("span"); span.className = "note-chevron"; span.setAttribute("aria-hidden", "true");
+  span.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
   return span;
 }
-
 function renderNotesSection() {
-  const reviewed = books.filter(book => Boolean(getReviewText(book)));
+  const reviewed = universeBooks().filter(book => Boolean(getReviewText(book)));
   reviewsCount.textContent = reviewed.length + " " + plural(reviewed.length, "review", "reviews");
   notesList.innerHTML = "";
-
-  if (reviewed.length === 0) {
-    notesList.innerHTML = '<p class="empty">Nenhuma review cadastrada ainda.</p>';
-    return;
-  }
-
+  if (!reviewed.length) { notesList.innerHTML = '<p class="empty">Nenhuma review cadastrada neste acervo ainda.</p>'; return; }
   const frag = document.createDocumentFragment();
   reviewed.forEach(book => {
-    const card = document.createElement("article");
-    card.className = "note-card";
-
-    const summary = document.createElement("button");
-    summary.type = "button";
-    summary.className = "note-summary";
-    summary.setAttribute("aria-expanded", "false");
-    summary.addEventListener("click", () => {
-      const open = card.classList.toggle("is-open");
-      summary.setAttribute("aria-expanded", String(open));
-    });
-
+    const card = document.createElement("article"); card.className = "note-card";
+    const summary = document.createElement("button"); summary.type = "button"; summary.className = "note-summary"; summary.setAttribute("aria-expanded", "false");
+    summary.addEventListener("click", () => { const open = card.classList.toggle("is-open"); summary.setAttribute("aria-expanded", String(open)); });
     const left = document.createElement("div");
-    const cat = document.createElement("div");
-    cat.className = "meta-caps meta-caps--accent";
-    cat.textContent = [formatMeta(book), book.status].filter(Boolean).join(" · ");
-    const title = document.createElement("h3");
-    title.className = "note-title";
-    title.textContent = book.title;
-    const author = document.createElement("div");
-    author.className = "note-author";
-    author.textContent = book.author || "";
-    left.append(cat, title, author);
-
+    left.innerHTML = '<div class="meta-caps meta-caps--accent"></div><h3 class="note-title"></h3><div class="note-author"></div>';
+    left.querySelector(".meta-caps").textContent = [formatMeta(book), book.status].filter(Boolean).join(" · ");
+    left.querySelector(".note-title").textContent = book.title;
+    left.querySelector(".note-author").textContent = book.author || "";
     summary.append(left, makeChevron());
-
-    const body = document.createElement("div");
-    body.className = "note-body";
-    const content = document.createElement("div");
-    content.className = "note-content";
-
-    const text = document.createElement("div");
-    text.className = "note-text";
-    text.textContent = getReviewText(book);
-    content.appendChild(text);
-
+    const body = document.createElement("div"); body.className = "note-body";
+    const content = document.createElement("div"); content.className = "note-content";
+    const text = document.createElement("div"); text.className = "note-text"; text.textContent = getReviewText(book); content.appendChild(text);
     const quote = (book.quote || "").trim();
-    if (quote) {
-      const q = document.createElement("blockquote");
-      q.className = "note-quote";
-      q.textContent = "\u201C" + truncate(quote) + "\u201D";
-      content.appendChild(q);
-    }
-
-    const links = document.createElement("div");
-    links.className = "note-links";
+    if (quote) { const q = document.createElement("blockquote"); q.className = "note-quote"; q.textContent = "\u201C" + truncate(quote) + "\u201D"; content.appendChild(q); }
+    const links = document.createElement("div"); links.className = "note-links";
     if (book.pdf) links.appendChild(buildPdfLink(book));
-    const copyBtn = buildCopyButton(book);
-    if (copyBtn) links.appendChild(copyBtn);
-    const abntBtn = buildAbntButton(book);
-    if (abntBtn) links.appendChild(abntBtn);
-
-    const openBtn = document.createElement("button");
-    openBtn.type = "button";
-    openBtn.className = "text-link";
-    openBtn.textContent = "Abrir ficha";
-    openBtn.addEventListener("click", () => openBook(book));
-    links.appendChild(openBtn);
-
-    content.appendChild(links);
-    body.appendChild(content);
-    card.append(summary, body);
-    frag.appendChild(card);
+    const copyBtn = buildCopyButton(book); if (copyBtn) links.appendChild(copyBtn);
+    const abntBtn = buildAbntButton(book); if (abntBtn) links.appendChild(abntBtn);
+    const openBtn = document.createElement("button"); openBtn.type = "button"; openBtn.className = "text-link"; openBtn.textContent = "Abrir ficha"; openBtn.addEventListener("click", () => openBook(book)); links.appendChild(openBtn);
+    content.appendChild(links); body.appendChild(content); card.append(summary, body); frag.appendChild(card);
   });
   notesList.appendChild(frag);
 }
 
 const aboutStats = document.getElementById("about-stats");
-
-/* ============ Heatmap de leituras ============ */
 function renderHeatmap() {
-  const hm = document.getElementById("heatmap");
-  if (!hm) return;
-
+  const hm = document.getElementById("heatmap"); if (!hm) return;
+  const poolAll = universeBooks();
   const counts = new Map();
-  const withDate = books.filter(b => (b.readDate || "").trim());
+  const withDate = poolAll.filter(b => (b.readDate || "").trim());
   const source = withDate.filter(b => b.status === "Lido");
   const pool = source.length ? source : withDate;
-
-  pool.forEach(b => {
-    const d = parseReadMonth(b.readDate);
-    if (!d) return;
-    const k = d.y + "-" + d.mo;
-    if (!counts.has(k)) counts.set(k, []);
-    counts.get(k).push(b.title);
-  });
-
-  if (!counts.size) {
-    hm.hidden = true;
-    return;
-  }
-
+  pool.forEach(b => { const d = parseReadMonth(b.readDate); if (!d) return; const k = d.y + "-" + d.mo; if (!counts.has(k)) counts.set(k, []); counts.get(k).push(b.title); });
+  if (!counts.size) { hm.hidden = true; return; }
   const yearsFound = [...counts.keys()].map(k => Number(k.split("-")[0]));
-  const yMin = Math.min(...yearsFound);
-  const yMax = Math.max(...yearsFound);
-
-  let max = 1;
-  counts.forEach(v => { max = Math.max(max, v.length); });
-
-  hm.hidden = false;
-  hm.innerHTML = "";
-
-  const title = document.createElement("div");
-  title.className = "heatmap-title";
-  title.textContent = "Ritmo de leitura";
-  hm.appendChild(title);
-
-  const monthRow = document.createElement("div");
-  monthRow.className = "heatmap-row heatmap-months";
-  monthRow.appendChild(document.createElement("span"));
-  ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"].forEach(l => {
-    const s = document.createElement("span");
-    s.textContent = l;
-    monthRow.appendChild(s);
-  });
+  const yMin = Math.min(...yearsFound), yMax = Math.max(...yearsFound);
+  let max = 1; counts.forEach(v => { max = Math.max(max, v.length); });
+  hm.hidden = false; hm.innerHTML = '<div class="heatmap-title">Ritmo de leitura</div>';
+  const monthRow = document.createElement("div"); monthRow.className = "heatmap-row heatmap-months"; monthRow.appendChild(document.createElement("span"));
+  ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"].forEach(l => { const s = document.createElement("span"); s.textContent = l; monthRow.appendChild(s); });
   hm.appendChild(monthRow);
-
   for (let y = yMax; y >= yMin; y--) {
-    const row = document.createElement("div");
-    row.className = "heatmap-row";
-
-    const label = document.createElement("span");
-    label.className = "heatmap-year";
-    label.textContent = y;
-    row.appendChild(label);
-
+    const row = document.createElement("div"); row.className = "heatmap-row";
+    row.innerHTML = '<span class="heatmap-year">' + y + '</span>';
     for (let mo = 0; mo < 12; mo++) {
-      const cell = document.createElement("span");
-      cell.className = "heatmap-cell";
+      const cell = document.createElement("span"); cell.className = "heatmap-cell";
       const arr = counts.get(y + "-" + mo);
-      if (arr && arr.length) {
-        const lvl = Math.max(1, Math.ceil((arr.length / max) * 4));
-        cell.classList.add("hm-" + lvl);
-        cell.title = arr.length + " " + plural(arr.length, "leitura", "leituras") +
-          " em " + MONTHS_PT[mo] + "/" + y + " — " + arr.join(", ");
-      } else {
-        cell.title = "Sem leituras registradas em " + MONTHS_PT[mo] + "/" + y;
-      }
+      if (arr && arr.length) { cell.classList.add("hm-" + Math.max(1, Math.ceil((arr.length / max) * 4))); cell.title = arr.length + " leitura(s) em " + MONTHS_PT[mo] + "/" + y; }
       row.appendChild(cell);
     }
     hm.appendChild(row);
   }
-
-  const legend = document.createElement("div");
-  legend.className = "heatmap-legend";
-  legend.innerHTML = "<span>menos</span>" +
-    '<span class="heatmap-cell hm-1"></span>' +
-    '<span class="heatmap-cell hm-2"></span>' +
-    '<span class="heatmap-cell hm-3"></span>' +
-    '<span class="heatmap-cell hm-4"></span>' +
-    "<span>mais</span>";
-  hm.appendChild(legend);
 }
 
 function renderAboutStats() {
-  const readCount = books.filter(b => b.status === "Lido").length;
-  const readingCount = books.filter(b => b.status === "Lendo").length;
-  const toReadCount = books.filter(b => b.status === "A ler").length;
-  const pausedCount = books.filter(b => b.status === "Em pausa").length;
-  const totalReviews = books.filter(b => Boolean(getReviewText(b))).length;
-
+  const pool = universeBooks();
+  const readCount = pool.filter(b => b.status === "Lido").length;
+  const readingCount = pool.filter(b => b.status === "Lendo").length;
+  const toReadCount = pool.filter(b => b.status === "A ler").length;
+  const pausedCount = pool.filter(b => b.status === "Em pausa").length;
+  const totalReviews = pool.filter(b => Boolean(getReviewText(b))).length;
   const items = [
-    { label: "obras", value: books.length },
-    { label: "lidos", value: readCount },
-    { label: "lendo", value: readingCount },
-    { label: "a ler", value: toReadCount },
-    { label: "em pausa", value: pausedCount },
-    { label: plural(totalReviews, "review", "reviews"), value: totalReviews }
+    { label: "obras", value: pool.length }, { label: "lidos", value: readCount },
+    { label: "lendo", value: readingCount }, { label: "a ler", value: toReadCount },
+    { label: "em pausa", value: pausedCount }, { label: plural(totalReviews, "review", "reviews"), value: totalReviews }
   ];
-
-  const years = books.map(b => Number(b.year)).filter(Boolean);
-  if (years.length) {
-    items.push({ label: "período", value: Math.min(...years) + "–" + Math.max(...years) });
-  }
-
+  const years = pool.map(b => Number(b.year)).filter(Boolean);
+  if (years.length) items.push({ label: "período", value: Math.min(...years) + "–" + Math.max(...years) });
   aboutStats.innerHTML = "";
-  items.forEach(item => {
-    const span = document.createElement("span");
-    span.className = "stat";
-    span.innerHTML = "<strong>" + item.value + "</strong> " + item.label;
-    aboutStats.appendChild(span);
-  });
+  items.forEach(item => { const span = document.createElement("span"); span.className = "stat"; span.innerHTML = "<strong>" + item.value + "</strong> " + item.label; aboutStats.appendChild(span); });
 
   const chartEl = document.getElementById("cat-chart");
   const counts = {};
-  books.forEach(book => {
-    if (book.category) counts[book.category] = (counts[book.category] || 0) + 1;
-  });
+  pool.forEach(book => { if (book.category) counts[book.category] = (counts[book.category] || 0) + 1; });
   const cats = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
-
   if (cats.length) {
-    chartEl.hidden = false;
-    chartEl.innerHTML = "";
-
-    const title = document.createElement("div");
-    title.className = "cat-chart-title";
-    title.textContent = "Por área";
-    chartEl.appendChild(title);
-
+    chartEl.hidden = false; chartEl.innerHTML = '<div class="cat-chart-title">Por área neste acervo</div>';
     const max = Math.max(...Object.values(counts));
     cats.forEach(cat => {
-      const row = document.createElement("div");
-      row.className = "cat-chart-row";
-
-      const name = document.createElement("span");
-      name.textContent = cat;
-
-      const bar = document.createElement("div");
-      bar.className = "cat-chart-bar";
-      const fill = document.createElement("div");
-      fill.className = "cat-chart-fill";
-      fill.style.width = Math.round((counts[cat] / max) * 100) + "%";
-      bar.appendChild(fill);
-
-      const num = document.createElement("span");
-      num.className = "cat-chart-count";
-      num.textContent = counts[cat];
-
-      row.append(name, bar, num);
+      const row = document.createElement("div"); row.className = "cat-chart-row";
+      row.innerHTML = '<span></span><div class="cat-chart-bar"><div class="cat-chart-fill"></div></div><span class="cat-chart-count"></span>';
+      row.querySelector("span").textContent = cat;
+      row.querySelector(".cat-chart-fill").style.width = Math.round((counts[cat] / max) * 100) + "%";
+      row.querySelector(".cat-chart-count").textContent = counts[cat];
       chartEl.appendChild(row);
     });
-  }
-
+  } else chartEl.hidden = true;
   renderHeatmap();
 }
 
-/* ============ Corredor de capas (Sobre) ============ */
 const corridorTrack = document.getElementById("corridor-track");
-
-function corridorHash(str) {
-  let h = 0;
-  for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
-  return h;
-}
-
+function corridorHash(str) { let h = 0; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0; return h; }
 function buildCorridorCover(book) {
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "corridor-cover";
-
+  const btn = document.createElement("button"); btn.type = "button"; btn.className = "corridor-cover";
   const hsh = corridorHash((book.title || "") + (book.author || ""));
   btn.style.height = (132 + ((hsh % 5) * 6) - 12) + "px";
   btn.style.setProperty("--tilt", (((hsh % 5) - 2) * 0.9).toFixed(2) + "deg");
   btn.title = book.title + (book.author ? " — " + book.author : "");
-  btn.setAttribute("aria-label", btn.title);
-
-  if (book.cover) {
-    const img = makeCoverImg(book, { sizes: "84px" });
-    img.addEventListener("error", () => {
-      btn.innerHTML = "";
-      btn.appendChild(makeCoverFallback(book.title));
-    });
-    btn.appendChild(img);
-  } else {
-    btn.appendChild(makeCoverFallback(book.title));
-  }
-
+  if (book.cover) { const img = makeCoverImg(book, { sizes: "84px" }); img.addEventListener("error", () => { btn.innerHTML = ""; btn.appendChild(makeCoverFallback(book.title)); }); btn.appendChild(img); }
+  else btn.appendChild(makeCoverFallback(book.title));
   btn.addEventListener("click", () => openBook(book));
   return btn;
 }
-
 function renderCorridor() {
   if (!corridorTrack) return;
-  try {
-    corridorTrack.innerHTML = "";
-
-    if (!books.length) {
-      corridorTrack.innerHTML = '<p class="empty">A coleção está vazia por enquanto.</p>';
-      return;
-    }
-
-    const frag = document.createDocumentFragment();
-    books.forEach(book => frag.appendChild(buildCorridorCover(book)));
-    corridorTrack.appendChild(frag);
-  } catch (e) {
-    corridorTrack.hidden = true;
-  }
+  corridorTrack.innerHTML = "";
+  const pool = universeBooks();
+  if (!pool.length) { corridorTrack.innerHTML = '<p class="empty">Nenhum título neste acervo ainda.</p>'; return; }
+  const frag = document.createDocumentFragment();
+  pool.forEach(book => frag.appendChild(buildCorridorCover(book)));
+  corridorTrack.appendChild(frag);
 }
 
-(function enableCorridorDrag() {
-  if (!corridorTrack) return;
-  try {
-    let down = false, startX = 0, startScroll = 0, moved = 0;
-
-    corridorTrack.addEventListener("pointerdown", (e) => {
-      if (e.pointerType !== "mouse" || e.button !== 0) return;
-      down = true;
-      moved = 0;
-      startX = e.clientX;
-      startScroll = corridorTrack.scrollLeft;
-      corridorTrack.classList.add("is-dragging");
-    });
-    window.addEventListener("pointermove", (e) => {
-      if (!down) return;
-      const dx = e.clientX - startX;
-      moved = Math.abs(dx);
-      corridorTrack.scrollLeft = startScroll - dx;
-    });
-    window.addEventListener("pointerup", () => {
-      if (!down) return;
-      down = false;
-      corridorTrack.classList.remove("is-dragging");
-    });
-    corridorTrack.addEventListener("click", (e) => {
-      if (moved > 6) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-      moved = 0;
-    }, true);
-  } catch (e) {}
-})();
-
 function renderHeroStats() {
-  const el = document.getElementById("hero-stats");
-  if (!el) return;
-  const lidos = books.filter(b => b.status === "Lido").length;
-  const parts = [books.length + " " + plural(books.length, "obra", "obras")];
+  const el = document.getElementById("hero-stats"); if (!el) return;
+  const pool = universeBooks();
+  const lidos = pool.filter(b => b.status === "Lido").length;
+  const parts = [pool.length + " " + plural(pool.length, "obra", "obras")];
   if (lidos) parts.push(lidos + " " + plural(lidos, "lido", "lidos"));
   el.textContent = parts.join(" · ");
 }
 
-/* ============ Tema + Aparência (cor, negrito, fonte) ============ */
+/* ---- Tema + Aparência ---- */
 const themeBtns = document.querySelectorAll(".theme-toggle");
 const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-
 function applyNight(on) {
   document.body.classList.toggle("night", on);
-  themeBtns.forEach(btn => {
-    btn.setAttribute("aria-label",
-      on ? "Aparência (tema escuro ativo)" : "Aparência (tema claro ativo)");
-  });
-  if (themeColorMeta) {
-    themeColorMeta.setAttribute("content", on ? "#141111" : "#f5f0e6");
-  }
+  if (themeColorMeta) themeColorMeta.setAttribute("content", on ? "#141111" : "#f5f0e6");
 }
-
-function applyNightReveal(on, originX, originY) {
-  if (reduceMotion || typeof document.startViewTransition !== "function") {
-    applyNight(on);
-    return;
-  }
-  try {
-    const endRadius = Math.hypot(
-      Math.max(originX, window.innerWidth - originX),
-      Math.max(originY, window.innerHeight - originY)
-    );
-    const transition = document.startViewTransition(() => {
-      document.body.style.transition = "none";
-      applyNight(on);
-    });
-    transition.ready.then(() => {
-      document.documentElement.animate(
-        {
-          clipPath: [
-            "circle(0px at " + originX.toFixed(1) + "px " + originY.toFixed(1) + "px)",
-            "circle(" + endRadius.toFixed(1) + "px at " + originX.toFixed(1) + "px " + originY.toFixed(1) + "px)"
-          ]
-        },
-        {
-          duration: 650,
-          easing: "ease-in-out",
-          pseudoElement: "::view-transition-new(root)"
-        }
-      );
-    }).catch(() => {});
-    transition.finished.finally(() => {
-      document.body.style.transition = "";
-    });
-  } catch (e) {
-    applyNight(on);
-  }
-}
-
-/* ---- Estado de aparência (persistido) ---- */
 const appearance = { theme: null, accent: null, bold: false, sans: false };
-
 (function loadAppearance() {
   try {
     const raw = localStorage.getItem("biblioteca-appearance");
-    if (raw) {
-      const p = JSON.parse(raw);
-      if (p && typeof p === "object") {
-        if (p.theme === "light" || p.theme === "dark") appearance.theme = p.theme;
-        if (typeof p.accent === "string" && /^#[0-9a-fA-F]{6}$/.test(p.accent)) {
-          appearance.accent = p.accent;
-        }
-        appearance.bold = !!p.bold;
-        appearance.sans = !!p.sans;
-        return;
-      }
-    }
+    if (raw) { const p = JSON.parse(raw); if (p) { if (p.theme === "light" || p.theme === "dark") appearance.theme = p.theme; if (/^#[0-9a-fA-F]{6}$/.test(p.accent)) appearance.accent = p.accent; appearance.bold = !!p.bold; appearance.sans = !!p.sans; return; } }
     const legacy = localStorage.getItem("biblioteca-night");
-    if (legacy === "1") appearance.theme = "dark";
-    else if (legacy === "0") appearance.theme = "light";
+    if (legacy === "1") appearance.theme = "dark"; else if (legacy === "0") appearance.theme = "light";
   } catch (e) {}
 })();
-
 function saveAppearance() {
-  try {
-    localStorage.setItem("biblioteca-appearance", JSON.stringify(appearance));
-    if (appearance.theme === "dark") localStorage.setItem("biblioteca-night", "1");
-    else if (appearance.theme === "light") localStorage.setItem("biblioteca-night", "0");
-    else localStorage.removeItem("biblioteca-night");
-  } catch (e) {}
+  try { localStorage.setItem("biblioteca-appearance", JSON.stringify(appearance)); } catch (e) {}
 }
-
-/* ---- Matemática de cores ---- */
-function hexToRgb(hex) {
-  let h = String(hex || "").replace("#", "").trim();
-  if (h.length === 3) h = h.split("").map(c => c + c).join("");
-  const n = parseInt(h, 16);
-  if (isNaN(n)) return { r: 0, g: 0, b: 0 };
-  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
-}
-
-function rgbToHex(r, g, b) {
-  const to2 = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0");
-  return "#" + to2(r) + to2(g) + to2(b);
-}
-
-function rgbToHsl(r, g, b) {
-  r /= 255; g /= 255; b /= 255;
-  const max = Math.max(r, g, b), min = Math.min(r, g, b);
-  let h = 0, s = 0;
-  const l = (max + min) / 2;
-  if (max !== min) {
-    const d = max - min;
-    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-    switch (max) {
-      case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-      case g: h = (b - r) / d + 2; break;
-      default: h = (r - g) / d + 4;
-    }
-    h /= 6;
-  }
-  return { h, s, l };
-}
-
-function hslToRgb(h, s, l) {
-  if (s === 0) {
-    const v = l * 255;
-    return { r: v, g: v, b: v };
-  }
-  const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-  const p = 2 * l - q;
-  const hue2rgb = (t) => {
-    if (t < 0) t += 1;
-    if (t > 1) t -= 1;
-    if (t < 1 / 6) return p + (q - p) * 6 * t;
-    if (t < 1 / 2) return q;
-    if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
-    return p;
-  };
-  return {
-    r: hue2rgb(h + 1 / 3) * 255,
-    g: hue2rgb(h) * 255,
-    b: hue2rgb(h - 1 / 3) * 255
-  };
-}
-
-function shiftColor(hex, dL, sMul) {
-  const { r, g, b } = hexToRgb(hex);
-  const { h, s, l } = rgbToHsl(r, g, b);
-  const out = hslToRgb(h, Math.min(1, Math.max(0, s * sMul)), Math.min(1, Math.max(0, l + dL)));
-  return rgbToHex(out.r, out.g, out.b);
-}
-
-function rgbaOf(hex, a) {
-  const { r, g, b } = hexToRgb(hex);
-  return "rgba(" + Math.round(r) + ", " + Math.round(g) + ", " + Math.round(b) + ", " + a + ")";
-}
-
-function luminanceOf(hex) {
-  const { r, g, b } = hexToRgb(hex);
-  return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-}
-
+function hexToRgb(hex) { let h = String(hex || "").replace("#", "").trim(); if (h.length === 3) h = h.split("").map(c => c + c).join(""); const n = parseInt(h, 16); return isNaN(n) ? { r: 0, g: 0, b: 0 } : { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 }; }
+function rgbToHex(r, g, b) { const t = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0"); return "#" + t(r) + t(g) + t(b); }
+function rgbToHsl(r, g, b) { r /= 255; g /= 255; b /= 255; const max = Math.max(r, g, b), min = Math.min(r, g, b); let h = 0, s = 0; const l = (max + min) / 2; if (max !== min) { const d = max - min; s = l > 0.5 ? d / (2 - max - min) : d / (max + min); switch (max) { case r: h = (g - b) / d + (g < b ? 6 : 0); break; case g: h = (b - r) / d + 2; break; default: h = (r - g) / d + 4; } h /= 6; } return { h, s, l }; }
+function hslToRgb(h, s, l) { if (s === 0) return { r: l * 255, g: l * 255, b: l * 255 }; const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q; const f = t => { if (t < 0) t += 1; if (t > 1) t -= 1; if (t < 1/6) return p + (q - p) * 6 * t; if (t < 1/2) return q; if (t < 2/3) return p + (q - p) * (2/3 - t) * 6; return p; }; return { r: f(h + 1/3) * 255, g: f(h) * 255, b: f(h - 1/3) * 255 }; }
+function shiftColor(hex, dL, sMul) { const { r, g, b } = hexToRgb(hex), { h, s, l } = rgbToHsl(r, g, b), o = hslToRgb(h, Math.min(1, Math.max(0, s * sMul)), Math.min(1, Math.max(0, l + dL))); return rgbToHex(o.r, o.g, o.b); }
+function rgbaOf(hex, a) { const { r, g, b } = hexToRgb(hex); return "rgba(" + Math.round(r) + "," + Math.round(g) + "," + Math.round(b) + "," + a + ")"; }
+function luminanceOf(hex) { const { r, g, b } = hexToRgb(hex); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; }
 function applyAccent(hex) {
   const root = document.documentElement;
-  const vars = [
-    "--user-accent", "--user-accent-strong", "--user-accent-soft",
-    "--user-accent-2", "--user-wash", "--user-accent-contrast",
-    "--user-accent-night", "--user-accent-night-strong", "--user-accent-night-soft",
-    "--user-accent-2-night", "--user-wash-night", "--user-accent-contrast-night"
-  ];
-  if (!hex) {
-    vars.forEach(v => root.style.removeProperty(v));
-    return;
-  }
-
-  /* Derivados do tema claro */
-  const strong = shiftColor(hex, -0.07, 1.05);
-  const a2 = shiftColor(hex, 0.10, 0.62);
-  const contrast = luminanceOf(hex) > 0.62 ? "#221d15" : "#fcf9f2";
-
-  /* Derivados do tema escuro (mais claro, para contrastar no fundo noturno) */
-  const nBase = shiftColor(hex, luminanceOf(hex) < 0.35 ? 0.20 : 0.10, 0.95);
-  const nStrong = shiftColor(nBase, 0.07, 1);
-  const nA2 = shiftColor(nBase, 0.10, 0.55);
-  const nContrast = luminanceOf(nBase) > 0.62 ? "#221d15" : "#fff7f6";
-
-  root.style.setProperty("--user-accent", hex);
-  root.style.setProperty("--user-accent-strong", strong);
-  root.style.setProperty("--user-accent-soft", rgbaOf(hex, 0.08));
-  root.style.setProperty("--user-accent-2", a2);
-  root.style.setProperty("--user-wash", rgbaOf(a2, 0.08));
-  root.style.setProperty("--user-accent-contrast", contrast);
-
-  root.style.setProperty("--user-accent-night", nBase);
-  root.style.setProperty("--user-accent-night-strong", nStrong);
-  root.style.setProperty("--user-accent-night-soft", rgbaOf(nBase, 0.14));
-  root.style.setProperty("--user-accent-2-night", nA2);
-  root.style.setProperty("--user-wash-night", rgbaOf(nA2, 0.07));
-  root.style.setProperty("--user-accent-contrast-night", nContrast);
+  const vars = ["--user-accent","--user-accent-strong","--user-accent-soft","--user-accent-2","--user-wash","--user-accent-contrast","--user-accent-night","--user-accent-night-strong","--user-accent-night-soft","--user-accent-2-night","--user-wash-night","--user-accent-contrast-night"];
+  if (!hex) { vars.forEach(v => root.style.removeProperty(v)); return; }
+  const strong = shiftColor(hex, -0.07, 1.05), a2 = shiftColor(hex, 0.10, 0.62), contrast = luminanceOf(hex) > 0.62 ? "#221d15" : "#fcf9f2";
+  const nBase = shiftColor(hex, luminanceOf(hex) < 0.35 ? 0.20 : 0.10, 0.95), nStrong = shiftColor(nBase, 0.07, 1), nA2 = shiftColor(nBase, 0.10, 0.55), nContrast = luminanceOf(nBase) > 0.62 ? "#221d15" : "#fff7f6";
+  root.style.setProperty("--user-accent", hex); root.style.setProperty("--user-accent-strong", strong); root.style.setProperty("--user-accent-soft", rgbaOf(hex, 0.08));
+  root.style.setProperty("--user-accent-2", a2); root.style.setProperty("--user-wash", rgbaOf(a2, 0.08)); root.style.setProperty("--user-accent-contrast", contrast);
+  root.style.setProperty("--user-accent-night", nBase); root.style.setProperty("--user-accent-night-strong", nStrong); root.style.setProperty("--user-accent-night-soft", rgbaOf(nBase, 0.14));
+  root.style.setProperty("--user-accent-2-night", nA2); root.style.setProperty("--user-wash-night", rgbaOf(nA2, 0.07)); root.style.setProperty("--user-accent-contrast-night", nContrast);
 }
-
-const systemDark = window.matchMedia
-  ? window.matchMedia("(prefers-color-scheme: dark)")
-  : null;
-
-function resolvedDark() {
-  if (appearance.theme === "dark") return true;
-  if (appearance.theme === "light") return false;
-  return !!(systemDark && systemDark.matches);
-}
-
-function syncTheme(withReveal) {
-  const on = resolvedDark();
-  if (withReveal) {
-    const btn = appearanceAnchor ||
-      document.getElementById("theme-toggle") || themeBtns[0];
-    if (btn && !reduceMotion && typeof document.startViewTransition === "function") {
-      const rect = btn.getBoundingClientRect();
-      applyNightReveal(on, rect.left + rect.width / 2, rect.top + rect.height / 2);
-      return;
-    }
-  }
-  applyNight(on);
-}
-
+const systemDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+function resolvedDark() { return appearance.theme === "dark" ? true : appearance.theme === "light" ? false : !!(systemDark && systemDark.matches); }
 applyNight(resolvedDark());
-
-if (systemDark) {
-  const onSystemTheme = (e) => {
-    if (appearance.theme !== null) return;
-    applyNight(e.matches);
-  };
-  if (systemDark.addEventListener) systemDark.addEventListener("change", onSystemTheme);
-  else if (systemDark.addListener) systemDark.addListener(onSystemTheme);
-}
-
 applyAccent(appearance.accent);
 if (appearance.bold) document.body.classList.add("text-bold");
 if (appearance.sans) document.body.classList.add("font-sans");
 
-/* ---- Painel de aparência ---- */
 const apPop = document.getElementById("appearance-pop");
 const apSegBtns = [...apPop.querySelectorAll("[data-theme]")];
 const apSwatches = [...apPop.querySelectorAll(".swatch[data-color]")];
@@ -4540,748 +3765,249 @@ const apCustom = document.getElementById("ap-custom-color");
 const apBold = document.getElementById("ap-bold");
 const apSans = document.getElementById("ap-sans");
 const apReset = document.getElementById("ap-reset");
-
-let appearanceAnchor = null;
-let appearanceOpen = false;
-
+let appearanceAnchor = null, appearanceOpen = false;
 function syncPanel() {
-  apSegBtns.forEach(b => {
-    const t = b.dataset.theme;
-    const isActive =
-      (t === "system" && appearance.theme === null) || appearance.theme === t;
-    b.classList.toggle("active", isActive);
-    b.setAttribute("aria-pressed", String(isActive));
-  });
-
-  apSwatches.forEach(s => {
-    const isActive =
-      (appearance.accent && s.dataset.color.toLowerCase() === appearance.accent.toLowerCase()) ||
-      (!appearance.accent && s.dataset.color === "#9b2c23");
-    s.classList.toggle("active", isActive);
-    s.setAttribute("aria-pressed", String(isActive));
-  });
-
-  const presetMatch = appearance.accent && apSwatches.some(s =>
-    s.dataset.color.toLowerCase() === appearance.accent.toLowerCase());
-  apCustomLabel.classList.toggle("active", Boolean(appearance.accent && !presetMatch));
-  apCustom.value = appearance.accent || "#9b2c23";
-
-  apBold.setAttribute("aria-checked", String(appearance.bold));
-  apSans.setAttribute("aria-checked", String(appearance.sans));
+  apSegBtns.forEach(b => { const t = b.dataset.theme, act = (t === "system" && appearance.theme === null) || appearance.theme === t; b.classList.toggle("active", act); b.setAttribute("aria-pressed", String(act)); });
+  apSwatches.forEach(s => { const act = appearance.accent && s.dataset.color.toLowerCase() === appearance.accent.toLowerCase(); s.classList.toggle("active", act); s.setAttribute("aria-pressed", String(act)); });
+  apCustomLabel.classList.toggle("active", Boolean(appearance.accent && !apSwatches.some(s => s.dataset.color.toLowerCase() === appearance.accent.toLowerCase())));
+  apCustom.value = appearance.accent || UNIVERSES[currentUniverse].defaultColor;
+  apBold.setAttribute("aria-checked", String(appearance.bold)); apSans.setAttribute("aria-checked", String(appearance.sans));
 }
-
 function openAppearance(btn) {
-  appearanceAnchor = btn || null;
-  appearanceOpen = true;
-  syncPanel();
-  apPop.hidden = false;
-
-  const rect = btn ? btn.getBoundingClientRect()
-    : { left: window.innerWidth / 2, top: 10, bottom: 60, width: 0 };
-  const w = apPop.offsetWidth;
-  const h = apPop.offsetHeight;
-  let left = rect.left + rect.width / 2 - w / 2;
-  left = Math.max(10, Math.min(left, window.innerWidth - w - 10));
-  let top = rect.bottom + 8;
-  if (top + h > window.innerHeight - 10) {
-    top = Math.max(10, rect.top - h - 8);
-  }
-  apPop.style.left = Math.round(left) + "px";
-  apPop.style.top = Math.round(top) + "px";
-
-  themeBtns.forEach(b => b.setAttribute("aria-expanded", String(b === btn)));
-  apPop.focus({ preventScroll: true });
+  appearanceAnchor = btn || null; appearanceOpen = true; syncPanel(); apPop.hidden = false;
+  const r = btn ? btn.getBoundingClientRect() : { left: window.innerWidth / 2, top: 10, bottom: 60, width: 0 };
+  const left = Math.max(10, Math.min(r.left + r.width / 2 - apPop.offsetWidth / 2, window.innerWidth - apPop.offsetWidth - 10));
+  let top = r.bottom + 8; if (top + apPop.offsetHeight > window.innerHeight - 10) top = Math.max(10, r.top - apPop.offsetHeight - 8);
+  apPop.style.left = Math.round(left) + "px"; apPop.style.top = Math.round(top) + "px"; apPop.focus({ preventScroll: true });
 }
+function closeAppearance() { if (!appearanceOpen) return; appearanceOpen = false; apPop.hidden = true; }
+themeBtns.forEach(btn => btn.addEventListener("click", () => (appearanceOpen && appearanceAnchor === btn) ? closeAppearance() : openAppearance(btn)));
+document.getElementById("ap-close").addEventListener("click", closeAppearance);
+document.addEventListener("click", (e) => { if (appearanceOpen && !apPop.contains(e.target) && !(appearanceAnchor && appearanceAnchor.contains(e.target))) closeAppearance(); });
+apSegBtns.forEach(b => b.addEventListener("click", () => { appearance.theme = b.dataset.theme === "system" ? null : b.dataset.theme; saveAppearance(); applyNight(resolvedDark()); syncPanel(); }));
+apSwatches.forEach(s => s.addEventListener("click", () => { appearance.accent = s.dataset.color; applyAccent(appearance.accent); saveAppearance(); syncPanel(); }));
+apCustom.addEventListener("input", () => { if (/^#[0-9a-fA-F]{6}$/.test(apCustom.value)) { appearance.accent = apCustom.value; applyAccent(appearance.accent); saveAppearance(); syncPanel(); } });
+apBold.addEventListener("click", () => { appearance.bold = !appearance.bold; document.body.classList.toggle("text-bold", appearance.bold); saveAppearance(); syncPanel(); });
+apSans.addEventListener("click", () => { appearance.sans = !appearance.sans; document.body.classList.toggle("font-sans", appearance.sans); saveAppearance(); syncPanel(); });
+apReset.addEventListener("click", () => { appearance.theme = null; appearance.accent = null; appearance.bold = false; appearance.sans = false; document.body.classList.remove("text-bold", "font-sans"); applyAccent(null); saveAppearance(); applyNight(resolvedDark()); syncPanel(); });
 
-function closeAppearance() {
-  if (!appearanceOpen) return;
-  appearanceOpen = false;
-  apPop.hidden = true;
-  themeBtns.forEach(b => b.setAttribute("aria-expanded", "false"));
-}
-
-themeBtns.forEach(btn => {
-  btn.setAttribute("aria-haspopup", "dialog");
-  btn.addEventListener("click", () => {
-    if (appearanceOpen && appearanceAnchor === btn) closeAppearance();
-    else openAppearance(btn);
-  });
-});
-
-apPop.querySelectorAll(".ap-close, #ap-close").forEach(b =>
-  b.addEventListener("click", closeAppearance));
-
-document.addEventListener("click", (e) => {
-  if (!appearanceOpen) return;
-  if (apPop.contains(e.target)) return;
-  if (appearanceAnchor && appearanceAnchor.contains(e.target)) return;
-  closeAppearance();
-});
-window.addEventListener("scroll", closeAppearance, { passive: true });
-window.addEventListener("resize", closeAppearance);
-
-apSegBtns.forEach(b => {
-  b.addEventListener("click", () => {
-    const t = b.dataset.theme;
-    appearance.theme = (t === "system") ? null : t;
-    saveAppearance();
-    syncTheme(true);
-    syncPanel();
-  });
-});
-
-apSwatches.forEach(s => {
-  s.addEventListener("click", () => {
-    appearance.accent = s.dataset.color;
-    applyAccent(appearance.accent);
-    saveAppearance();
-    syncPanel();
-  });
-});
-
-apCustom.addEventListener("input", () => {
-  const v = apCustom.value;
-  if (!/^#[0-9a-fA-F]{6}$/.test(v)) return;
-  appearance.accent = v;
-  applyAccent(v);
-  saveAppearance();
-  syncPanel();
-});
-
-apBold.addEventListener("click", () => {
-  appearance.bold = !appearance.bold;
-  document.body.classList.toggle("text-bold", appearance.bold);
-  saveAppearance();
-  syncPanel();
-});
-
-apSans.addEventListener("click", () => {
-  appearance.sans = !appearance.sans;
-  document.body.classList.toggle("font-sans", appearance.sans);
-  saveAppearance();
-  syncPanel();
-});
-
-apReset.addEventListener("click", () => {
-  appearance.theme = null;
-  appearance.accent = null;
-  appearance.bold = false;
-  appearance.sans = false;
-  document.body.classList.remove("text-bold", "font-sans");
-  applyAccent(null);
-  saveAppearance();
-  syncTheme(false);
-  syncPanel();
-});
-
+/* ---- Trecho anotado (por acervo) ---- */
 const dailyQuoteBox = document.getElementById("daily-quote");
-
-if (dailyQuoteBox) {
-  const quotesPool = books
-    .filter(book => book.quote && book.quote.trim())
-    .map(book => ({
-      text: truncate(book.quote.trim()),
-      author: book.author || "",
-      title: book.title || ""
-    }));
-
-  if (quotesPool.length) {
-    dailyQuoteBox.hidden = false;
-    const quoteText = document.getElementById("daily-quote-text");
-    const quoteSource = document.getElementById("daily-quote-source");
-    let lastIdx = -1;
-
-    function sortearFrase() {
-      let idx = Math.floor(Math.random() * quotesPool.length);
-      if (quotesPool.length > 1 && idx === lastIdx) {
-        idx = (idx + 1) % quotesPool.length;
-      }
-      lastIdx = idx;
-      const pick = quotesPool[idx];
-      quoteText.textContent = "\u201C" + pick.text + "\u201D";
-      quoteSource.textContent = [pick.author, pick.title].filter(Boolean).join(" — ");
-    }
-
-    sortearFrase();
-    document.getElementById("daily-quote-refresh")
-      .addEventListener("click", sortearFrase);
-  }
+let quoteRefreshBound = false;
+function initDailyQuote() {
+  if (!dailyQuoteBox) return;
+  const pool = universeBooks().filter(b => b.quote && b.quote.trim()).map(b => ({ text: truncate(b.quote.trim()), author: b.author || "", title: b.title || "" }));
+  if (!pool.length) { dailyQuoteBox.hidden = true; return; }
+  dailyQuoteBox.hidden = false;
+  const quoteText = document.getElementById("daily-quote-text");
+  const quoteSource = document.getElementById("daily-quote-source");
+  let lastIdx = -1;
+  const sortear = () => {
+    let idx = Math.floor(Math.random() * pool.length);
+    if (pool.length > 1 && idx === lastIdx) idx = (idx + 1) % pool.length;
+    lastIdx = idx;
+    quoteText.textContent = "\u201C" + pool[idx].text + "\u201D";
+    quoteSource.textContent = [pool[idx].author, pool[idx].title].filter(Boolean).join(" — ");
+  };
+  sortear();
+  const btn = document.getElementById("daily-quote-refresh");
+  if (!quoteRefreshBound) { btn.addEventListener("click", sortear); quoteRefreshBound = true; }
 }
 
-/* ============ Command palette ============ */
+/* ---- Command palette ---- */
 const paletteOverlay = document.getElementById("palette-overlay");
 const paletteInput = document.getElementById("palette-input");
 const paletteResults = document.getElementById("palette-results");
-const paletteTriggers = document.querySelectorAll(".palette-trigger");
-
-let paletteItems = [];
-let paletteActive = 0;
-let paletteLastFocus = null;
-
-const SECTION_LABELS = {
-  acervo: "Acervo",
-  cronologia: "Cronologia",
-  autores: "Autores",
-  resenhas: "Reviews",
-  sobre: "Sobre",
-  admin: "Admin"
-};
-
-function paletteRunSection(id) {
-  closePalette();
-  showSection(id);
-  history.replaceState(null, "", "#" + id);
-  scrollToContent();
-}
-
-function buildPaletteActions() {
-  return [
-    {
-      label: "Alternar tema claro/escuro",
-      run: () => {
-        closePalette();
-        appearance.theme = resolvedDark() ? "light" : "dark";
-        saveAppearance();
-        syncTheme(true);
-        syncPanel();
-      }
-    },
-    {
-      label: "Personalizar aparência (cores, negrito)",
-      run: () => {
-        closePalette();
-        openAppearance(document.getElementById("theme-toggle"));
-      }
-    },
-    {
-      label: "Exportar acervo filtrado (CSV)",
-      run: () => { closePalette(); exportCSV(); }
-    },
-    {
-      label: "Exportar acervo filtrado (JSON)",
-      run: () => { closePalette(); exportJSON(); }
-    },
-    {
-      label: "Limpar filtros do acervo",
-      run: () => {
-        closePalette();
-        selectedAreas.clear();
-        selectedStatuses.clear();
-        selectedTags.clear();
-        showSection("acervo");
-        history.replaceState(null, "", "#acervo");
-        renderCatalog();
-        scrollToContent();
-      }
-    }
-  ];
-}
-
+let paletteItems = [], paletteActive = 0;
+const SECTION_LABELS = { acervo: "Acervo", cronologia: "Cronologia", autores: "Autores", resenhas: "Reviews", sobre: "Sobre", admin: "Admin" };
 function renderPalette() {
   const q = paletteInput.value.toLowerCase().trim();
   paletteItems = [];
-
+  Object.keys(UNIVERSES).forEach(uKey => {
+    const u = UNIVERSES[uKey];
+    if (!q || u.label.toLowerCase().includes(q) || uKey.includes(q)) {
+      paletteItems.push({ group: "Acervos (3 em 1)", label: "Ir para " + u.label, hint: uKey === currentUniverse ? "ativo" : "", run: () => { closePalette(); switchUniverse(uKey); } });
+    }
+  });
   Object.keys(SECTION_LABELS).forEach(id => {
-    const label = SECTION_LABELS[id];
-    if (!q || label.toLowerCase().includes(q)) {
-      paletteItems.push({
-        group: "Seções",
-        label: label,
-        hint: "#" + id,
-        run: () => paletteRunSection(id)
-      });
+    if (!q || SECTION_LABELS[id].toLowerCase().includes(q)) {
+      paletteItems.push({ group: "Seções", label: SECTION_LABELS[id], hint: "#" + id, run: () => { closePalette(); showSection(id); history.replaceState(null, "", "#" + id); scrollToContent(); } });
     }
   });
-
-  buildPaletteActions().forEach(a => {
-    if (!q || a.label.toLowerCase().includes(q)) {
-      paletteItems.push({ group: "Ações", label: a.label, hint: "", run: a.run });
-    }
+  books.filter(b => ((b.title || "") + " " + (b.author || "") + " " + (b.category || "")).toLowerCase().includes(q)).slice(0, 7).forEach(b => {
+    paletteItems.push({ group: "Livros", label: b.title || "Sem título", hint: (UNIVERSES[b.universe || inferUniverse(b)] || {}).label || "", run: () => { closePalette(); openBook(b); } });
   });
-
-  const matchedBooks = books
-    .filter(b => (
-      (b.title || "") + " " + (b.author || "") + " " + (b.category || "") + " " +
-      getBookTags(b).join(" ")
-    ).toLowerCase().includes(q))
-    .slice(0, 7);
-
-  matchedBooks.forEach(b => {
-    paletteItems.push({
-      group: "Livros",
-      label: b.title || "Sem título",
-      hint: b.author || "",
-      run: () => { closePalette(); openBook(b); }
-    });
-  });
-
   paletteActive = Math.min(paletteActive, Math.max(paletteItems.length - 1, 0));
-
   paletteResults.innerHTML = "";
-  if (!paletteItems.length) {
-    const p = document.createElement("p");
-    p.className = "palette-empty";
-    p.textContent = "Nada encontrado para “" + paletteInput.value.trim() + "”.";
-    paletteResults.appendChild(p);
-    return;
-  }
-
   let lastGroup = null;
   paletteItems.forEach((item, i) => {
-    if (item.group !== lastGroup) {
-      const g = document.createElement("div");
-      g.className = "palette-group";
-      g.textContent = item.group;
-      paletteResults.appendChild(g);
-      lastGroup = item.group;
-    }
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "palette-item" + (i === paletteActive ? " active" : "");
-    btn.id = "palette-item-" + i;
-    btn.setAttribute("role", "option");
-    btn.setAttribute("aria-selected", String(i === paletteActive));
-
-    const l = document.createElement("span");
-    l.className = "pi-label";
-    l.textContent = item.label;
-    btn.appendChild(l);
-
-    if (item.hint) {
-      const h = document.createElement("span");
-      h.className = "pi-hint";
-      h.textContent = item.hint;
-      btn.appendChild(h);
-    }
-
+    if (item.group !== lastGroup) { const g = document.createElement("div"); g.className = "palette-group"; g.textContent = item.group; paletteResults.appendChild(g); lastGroup = item.group; }
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "palette-item" + (i === paletteActive ? " active" : "");
+    btn.innerHTML = '<span class="pi-label"></span>' + (item.hint ? '<span class="pi-hint"></span>' : "");
+    btn.querySelector(".pi-label").textContent = item.label;
+    if (item.hint) btn.querySelector(".pi-hint").textContent = item.hint;
     btn.addEventListener("click", item.run);
-    btn.addEventListener("mousemove", () => setPaletteActive(i));
     paletteResults.appendChild(btn);
   });
 }
-
-function setPaletteActive(i) {
-  if (!paletteItems.length) return;
-  paletteActive = (i + paletteItems.length) % paletteItems.length;
-  [...paletteResults.querySelectorAll(".palette-item")].forEach((el, idx) => {
-    el.classList.toggle("active", idx === paletteActive);
-    el.setAttribute("aria-selected", String(idx === paletteActive));
-  });
-  const active = paletteResults.querySelector(".palette-item.active");
-  if (active) active.scrollIntoView({ block: "nearest" });
-}
-
-function openPalette() {
-  if (!paletteOverlay.hidden) return;
-  paletteLastFocus = document.activeElement;
-  paletteOverlay.hidden = false;
-  document.body.classList.add("palette-open");
-  paletteInput.value = "";
-  paletteActive = 0;
-  renderPalette();
-  requestAnimationFrame(() => paletteInput.focus());
-}
-
-function closePalette() {
-  if (paletteOverlay.hidden) return;
-  paletteOverlay.hidden = true;
-  document.body.classList.remove("palette-open");
-  if (paletteLastFocus && document.contains(paletteLastFocus) &&
-      typeof paletteLastFocus.focus === "function") {
-    paletteLastFocus.focus();
-  }
-  paletteLastFocus = null;
-}
-
-paletteTriggers.forEach(btn => btn.addEventListener("click", openPalette));
-paletteInput.addEventListener("input", () => {
-  paletteActive = 0;
-  renderPalette();
-});
+function openPalette() { paletteOverlay.hidden = false; document.body.classList.add("palette-open"); paletteInput.value = ""; paletteActive = 0; renderPalette(); requestAnimationFrame(() => paletteInput.focus()); }
+function closePalette() { paletteOverlay.hidden = true; document.body.classList.remove("palette-open"); }
+document.querySelectorAll(".palette-trigger").forEach(btn => btn.addEventListener("click", openPalette));
+paletteInput.addEventListener("input", () => { paletteActive = 0; renderPalette(); });
 paletteInput.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowDown") {
-    e.preventDefault();
-    setPaletteActive(paletteActive + 1);
-  } else if (e.key === "ArrowUp") {
-    e.preventDefault();
-    setPaletteActive(paletteActive - 1);
-  } else if (e.key === "Enter") {
-    e.preventDefault();
-    const item = paletteItems[paletteActive];
-    if (item) item.run();
-  } else if (e.key === "Escape") {
-    e.preventDefault();
-    closePalette();
-  }
+  if (e.key === "ArrowDown") { e.preventDefault(); paletteActive = (paletteActive + 1) % Math.max(paletteItems.length, 1); renderPalette(); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); paletteActive = (paletteActive - 1 + Math.max(paletteItems.length, 1)) % Math.max(paletteItems.length, 1); renderPalette(); }
+  else if (e.key === "Enter") { e.preventDefault(); if (paletteItems[paletteActive]) paletteItems[paletteActive].run(); }
+  else if (e.key === "Escape") { e.preventDefault(); closePalette(); }
 });
-paletteOverlay.addEventListener("mousedown", (e) => {
-  if (e.target === paletteOverlay) closePalette();
-});
-
+paletteOverlay.addEventListener("mousedown", (e) => { if (e.target === paletteOverlay) closePalette(); });
 document.addEventListener("keydown", (e) => {
-  if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === "k") {
-    e.preventDefault();
-    if (paletteOverlay.hidden) openPalette();
-    else closePalette();
-    return;
-  }
-  if (e.key === "Escape" && appearanceOpen) {
-    closeAppearance();
-    return;
-  }
-  if (e.key === "Escape" && !paletteOverlay.hidden) {
-    closePalette();
-    return;
-  }
-  if (e.key !== "/") return;
-  const tag = (document.activeElement && document.activeElement.tagName) || "";
-  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-  e.preventDefault();
-  showSection("acervo");
-  document.getElementById("search").focus();
+  if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === "k") { e.preventDefault(); paletteOverlay.hidden ? openPalette() : closePalette(); }
+  else if (e.key === "Escape") { closeAppearance(); closePalette(); }
 });
 
+/* ---- Inicialização ---- */
 let savedView = "list";
-try {
-  const stored = localStorage.getItem("biblioteca-view2");
-  if (stored === "list" || stored === "grid") savedView = stored;
-} catch (e) {}
-
+try { const stored = localStorage.getItem("biblioteca-view2"); if (stored === "list" || stored === "grid") savedView = stored; } catch (e) {}
 document.getElementById("footer-year").textContent = new Date().getFullYear();
-
-(function renderLastUpdated() {
+(function () {
   const d = new Date(document.lastModified);
   if (!isNaN(d) && d.getFullYear() >= 2000) {
-    const text = d.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
-    document.getElementById("last-updated").textContent =
-      text.charAt(0).toLocaleUpperCase("pt-BR") + text.slice(1);
+    const t = d.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+    document.getElementById("last-updated").textContent = t.charAt(0).toLocaleUpperCase("pt-BR") + t.slice(1);
   }
 })();
-
 const searchInput = document.getElementById("search");
-let lastQuery = null;
-searchInput.addEventListener("input", () => {
-  const value = searchInput.value;
-  if (value === lastQuery) return;
-  lastQuery = value;
-  clearTimeout(window.__searchTimer);
-  window.__searchTimer = setTimeout(renderCatalog, 120);
-});
+searchInput.addEventListener("input", () => { clearTimeout(window.__searchTimer); window.__searchTimer = setTimeout(renderCatalog, 120); });
 sort.addEventListener("change", renderCatalog);
 
-renderCatalog();
-try { renderCorridor(); } catch (e) {}
-renderTimeline();
-renderAuthorsIndex();
-renderNotesSection();
-renderAboutStats();
-renderHeroStats();
+syncUniverseChrome();
+rerenderUniverseViews();
 applyView(savedView);
 applyRoute(false);
 
-const REPO_OWNER = "moisesmop";
-const REPO_NAME  = "Livros";
-const BRANCH     = "main";
-const DATA_PATH  = "books.js";
+/* ---- Admin (GitHub Commit) ---- */
+const REPO_OWNER = "moisesmop", REPO_NAME = "Livros", BRANCH = "main", DATA_PATH = "books.js";
+const adminForm = document.getElementById("admin-form"), adminMsg = document.getElementById("admin-msg");
+const tokenInput = document.getElementById("f-token"), rememberEl = document.getElementById("f-remember");
+const fEditSelect = document.getElementById("f-edit"), adminEditingBox = document.getElementById("admin-editing");
+const adminEditingTxt = document.getElementById("admin-editing-title"), adminCancelBtn = document.getElementById("admin-cancel");
+const submitBtn = document.getElementById("f-submit"), deleteBtn = document.getElementById("f-delete");
 
-const adminForm  = document.getElementById("admin-form");
-const adminMsg   = document.getElementById("admin-msg");
-const tokenInput = document.getElementById("f-token");
-const rememberEl = document.getElementById("f-remember");
+try { const t = localStorage.getItem("biblioteca-token"); if (t) { tokenInput.value = t; rememberEl.checked = true; } } catch (e) {}
 
-const fEditSelect     = document.getElementById("f-edit");
-const adminEditingBox = document.getElementById("admin-editing");
-const adminEditingTxt = document.getElementById("admin-editing-title");
-const adminCancelBtn  = document.getElementById("admin-cancel");
-const submitBtn       = document.getElementById("f-submit");
-const deleteBtn       = document.getElementById("f-delete");
-
-try {
-  const savedToken = localStorage.getItem("biblioteca-token");
-  if (savedToken) {
-    tokenInput.value = savedToken;
-    rememberEl.checked = true;
-  }
-} catch (e) {}
-
-function utf8ToBase64(str) {
-  const bytes = new TextEncoder().encode(str);
-  let bin = "";
-  bytes.forEach(b => bin += String.fromCharCode(b));
-  return btoa(bin);
-}
-function base64ToUtf8(b64) {
-  return new TextDecoder().decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
-}
-function parseBooksJs(text) {
-  return JSON.parse(text.slice(text.indexOf("["), text.lastIndexOf("]") + 1));
-}
-function rerenderAll() {
-  renderCatalog();
-  try { renderCorridor(); } catch (e) {}
-  renderTimeline();
-  renderAuthorsIndex();
-  renderNotesSection();
-  renderAboutStats();
-  renderHeroStats();
-  populateEditSelect();
-}
-
-function fieldVal(id) {
-  const el = document.getElementById(id);
-  return el ? el.value.trim() : "";
-}
-function fieldNum(id) {
-  const raw = fieldVal(id);
-  if (!raw) return "";
-  const n = Number(raw);
-  return isNaN(n) ? raw : n;
-}
+function utf8ToBase64(str) { const b = new TextEncoder().encode(str); let bin = ""; b.forEach(x => bin += String.fromCharCode(x)); return btoa(bin); }
+function base64ToUtf8(b64) { return new TextDecoder().decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0))); }
+function parseBooksJs(text) { return JSON.parse(text.slice(text.indexOf("["), text.lastIndexOf("]") + 1)); }
+function fieldVal(id) { const el = document.getElementById(id); return el ? el.value.trim() : ""; }
+function fieldNum(id) { const r = fieldVal(id); if (!r) return ""; const n = Number(r); return isNaN(n) ? r : n; }
 
 function collectForm() {
   const tagsRaw = fieldVal("f-tags");
-  const tagList = tagsRaw
-    ? tagsRaw.split(/[,;]+/).map(s => s.trim()).filter(Boolean)
-    : [];
-
+  const tagList = tagsRaw ? tagsRaw.split(/[,;]+/).map(s => s.trim()).filter(Boolean) : [];
   const book = {
-    title:         fieldVal("f-title"),
-    originalTitle: fieldVal("f-originalTitle"),
-    author:        fieldVal("f-author"),
-    category:      fieldVal("f-category"),
-    year:          fieldNum("f-year"),
-    series:        fieldVal("f-series"),
-    volume:        fieldVal("f-volume"),
-    edition:       fieldNum("f-edition"),
-    editionYear:   fieldNum("f-editionYear"),
-    publisher:     fieldVal("f-publisher"),
-    city:          fieldVal("f-city"),
-    translator:    fieldVal("f-translator"),
-    isbn:          fieldVal("f-isbn"),
-    pages:         fieldNum("f-pages"),
-    readDate:      fieldVal("f-readDate"),
-    status:        document.getElementById("f-status").value,
-    cover:         fieldVal("f-cover"),
-    pdf:           fieldVal("f-pdf"),
-    review:        fieldVal("f-review"),
-    quote:         fieldVal("f-quote"),
-    fullReview:    fieldVal("f-full"),
-    tags:          tagList
+    universe: document.getElementById("f-universe").value || "politica",
+    title: fieldVal("f-title"), originalTitle: fieldVal("f-originalTitle"), author: fieldVal("f-author"),
+    category: fieldVal("f-category"), year: fieldNum("f-year"), series: fieldVal("f-series"), volume: fieldVal("f-volume"),
+    edition: fieldNum("f-edition"), editionYear: fieldNum("f-editionYear"), publisher: fieldVal("f-publisher"), city: fieldVal("f-city"),
+    translator: fieldVal("f-translator"), isbn: fieldVal("f-isbn"), pages: fieldNum("f-pages"), readDate: fieldVal("f-readDate"),
+    status: document.getElementById("f-status").value, cover: fieldVal("f-cover"), pdf: fieldVal("f-pdf"),
+    review: fieldVal("f-review"), quote: fieldVal("f-quote"), fullReview: fieldVal("f-full"), tags: tagList
   };
   if (!book.tags.length) delete book.tags;
-  ["cover", "pdf"].forEach(k => {
-    if (book[k] && !/^https?:\/\//i.test(book[k])) book[k] = "https://" + book[k];
-  });
+  ["cover", "pdf"].forEach(k => { if (book[k] && !/^https?:\/\//i.test(book[k])) book[k] = "https://" + book[k]; });
   return book;
 }
 
 async function commitBooks(token, message, newBook, oldBook) {
   const api = "https://api.github.com/repos/" + REPO_OWNER + "/" + REPO_NAME + "/contents/" + DATA_PATH;
   const headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" };
-
   let sha, remote = [];
   const res = await fetch(api + "?ref=" + BRANCH, { headers });
-  if (res.ok) {
-    const data = await res.json();
-    sha = data.sha;
-    try { remote = parseBooksJs(base64ToUtf8(data.content)); } catch (e) {}
-  }
-
+  if (res.ok) { const data = await res.json(); sha = data.sha; try { remote = parseBooksJs(base64ToUtf8(data.content)); } catch (e) {} }
   const keyOf = b => ((b.title || "") + "|" + (b.author || "")).toLowerCase();
   const map = new Map();
   remote.forEach(b => map.set(keyOf(b), b));
   if (oldBook) map.delete(keyOf(oldBook));
-  books.forEach(b => {
-    const copy = Object.assign({}, b);
-    delete copy.slug;
-    map.set(keyOf(copy), copy);
-  });
+  books.forEach(b => { const copy = Object.assign({}, b); delete copy.slug; map.set(keyOf(copy), copy); });
   if (newBook) map.set(keyOf(newBook), newBook);
-
-  const payload = {
-    message: message,
-    branch: BRANCH,
-    content: utf8ToBase64("const books = " + JSON.stringify([...map.values()], null, 2) + ";")
-  };
+  const payload = { message, branch: BRANCH, content: utf8ToBase64("const books = " + JSON.stringify([...map.values()], null, 2) + ";") };
   if (sha) payload.sha = sha;
-
   const put = await fetch(api, { method: "PUT", headers, body: JSON.stringify(payload) });
-  if (!put.ok) {
-    const err = await put.json().catch(() => ({}));
-    throw new Error(err.message || ("HTTP " + put.status));
-  }
+  if (!put.ok) { const err = await put.json().catch(() => ({})); throw new Error(err.message || ("HTTP " + put.status)); }
 }
 
-let editingBook = null;
-let editList = [];
-
+let editingBook = null, editList = [];
 function populateEditSelect() {
-  editList = [...books].sort((a, b) =>
-    (a.title || "").localeCompare(b.title || "", "pt-BR")
-  );
-  const current = editingBook;
-  fEditSelect.innerHTML = "";
-  const placeholder = document.createElement("option");
-  placeholder.value = "";
-  placeholder.textContent = "Escolher obra do acervo";
-  fEditSelect.appendChild(placeholder);
+  editList = [...books].sort((a, b) => (a.title || "").localeCompare(b.title || "", "pt-BR"));
+  fEditSelect.innerHTML = '<option value="">Escolher obra do acervo</option>';
   editList.forEach((b, i) => {
-    const o = document.createElement("option");
-    o.value = String(i);
-    o.textContent = b.title + (b.author ? " — " + b.author : "");
+    const o = document.createElement("option"); o.value = String(i);
+    const u = (UNIVERSES[b.universe || inferUniverse(b)] || {}).label || "";
+    o.textContent = "[" + u + "] " + b.title + (b.author ? " — " + b.author : "");
     fEditSelect.appendChild(o);
   });
-  if (current) {
-    const idx = editList.indexOf(current);
-    fEditSelect.value = idx === -1 ? "" : String(idx);
-  }
 }
-
 function fillForm(book) {
-  [
-    ["f-title", "title"], ["f-originalTitle", "originalTitle"],
-    ["f-author", "author"], ["f-category", "category"],
-    ["f-year", "year"], ["f-series", "series"], ["f-volume", "volume"],
-    ["f-edition", "edition"], ["f-editionYear", "editionYear"],
-    ["f-publisher", "publisher"], ["f-city", "city"],
-    ["f-translator", "translator"], ["f-isbn", "isbn"], ["f-pages", "pages"],
-    ["f-readDate", "readDate"], ["f-cover", "cover"], ["f-pdf", "pdf"],
-    ["f-review", "review"], ["f-full", "fullReview"], ["f-quote", "quote"],
-    ["f-tags", "tags"]
-  ].forEach(([id, prop]) => {
-    const el = document.getElementById(id);
-    if (!el) return;
+  document.getElementById("f-universe").value = book.universe || inferUniverse(book);
+  [["f-title","title"],["f-originalTitle","originalTitle"],["f-author","author"],["f-category","category"],["f-year","year"],["f-series","series"],["f-volume","volume"],["f-edition","edition"],["f-editionYear","editionYear"],["f-publisher","publisher"],["f-city","city"],["f-translator","translator"],["f-isbn","isbn"],["f-pages","pages"],["f-readDate","readDate"],["f-cover","cover"],["f-pdf","pdf"],["f-review","review"],["f-full","fullReview"],["f-quote","quote"],["f-tags","tags"]].forEach(([id, prop]) => {
+    const el = document.getElementById(id); if (!el) return;
     const v = book[prop];
-    el.value = (v === undefined || v === null) ? "" :
-      (Array.isArray(v) ? v.join(", ") : String(v));
+    el.value = (v == null) ? "" : (Array.isArray(v) ? v.join(", ") : String(v));
   });
   document.getElementById("f-status").value = book.status || "Lido";
 }
-
 function startEdit(book) {
-  editingBook = book;
-  fillForm(book);
-  adminEditingBox.hidden = false;
+  editingBook = book; fillForm(book); adminEditingBox.hidden = false;
   adminEditingTxt.textContent = book.title + (book.author ? " — " + book.author : "");
-  submitBtn.textContent = "Salvar alterações";
-  deleteBtn.hidden = false;
-  adminMsg.textContent = "";
-  adminForm.scrollIntoView({ behavior: "smooth", block: "start" });
+  submitBtn.textContent = "Salvar alterações"; deleteBtn.hidden = false; adminMsg.textContent = "";
 }
-
 function exitEdit() {
-  editingBook = null;
-  adminEditingBox.hidden = true;
-  submitBtn.textContent = "Publicar no site";
-  deleteBtn.hidden = true;
-  fEditSelect.value = "";
-  const tok = tokenInput.value;
-  const rem = rememberEl.checked;
-  adminForm.reset();
-  tokenInput.value = tok;
-  rememberEl.checked = rem;
+  editingBook = null; adminEditingBox.hidden = true; submitBtn.textContent = "Publicar no site"; deleteBtn.hidden = true; fEditSelect.value = "";
+  const tok = tokenInput.value, rem = rememberEl.checked; adminForm.reset(); tokenInput.value = tok; rememberEl.checked = rem;
+  document.getElementById("f-universe").value = currentUniverse;
 }
+fEditSelect.addEventListener("change", () => { const idx = Number(fEditSelect.value); if (fEditSelect.value === "" || isNaN(idx) || !editList[idx]) { exitEdit(); return; } startEdit(editList[idx]); });
+adminCancelBtn.addEventListener("click", () => { exitEdit(); adminMsg.textContent = ""; });
+function saveTokenPreference(token) { try { if (rememberEl.checked) localStorage.setItem("biblioteca-token", token); else localStorage.removeItem("biblioteca-token"); } catch (e) {} }
 
-fEditSelect.addEventListener("change", () => {
-  const idx = Number(fEditSelect.value);
-  if (fEditSelect.value === "" || isNaN(idx) || !editList[idx]) {
-    exitEdit();
-    return;
-  }
-  startEdit(editList[idx]);
-});
-
-adminCancelBtn.addEventListener("click", () => {
-  exitEdit();
-  adminMsg.textContent = "";
-});
-
-function saveTokenPreference(token) {
-  try {
-    if (rememberEl.checked) localStorage.setItem("biblioteca-token", token);
-    else localStorage.removeItem("biblioteca-token");
-  } catch (e) {}
-}
-
-adminForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
+adminForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
   const token = tokenInput.value.trim();
-  if (!token) {
-    adminMsg.textContent = "Cole o seu token do GitHub para publicar.";
-    adminMsg.className = "admin-msg err";
-    return;
-  }
+  if (!token) { adminMsg.textContent = "Cole o seu token do GitHub para publicar."; adminMsg.className = "admin-msg err"; return; }
   saveTokenPreference(token);
-
-  const rememberWas = rememberEl.checked;
   const data = collectForm();
-  let before = null;
-
-  adminMsg.textContent = "Publicando no GitHub…";
-  adminMsg.className = "admin-msg";
-
+  adminMsg.textContent = "Publicando no GitHub…"; adminMsg.className = "admin-msg";
   try {
     if (editingBook) {
-      before = Object.assign({}, editingBook);
-      delete before.slug;
+      const before = Object.assign({}, editingBook); delete before.slug;
       await commitBooks(token, "Atualiza obra: " + data.title, data, before);
       Object.assign(editingBook, data);
-      books.forEach(b => { if (b !== editingBook && b.slug === editingBook.slug) b.slug = ""; });
-      bookBySlug.clear();
-      books.forEach(registerBookSlug);
-      rerenderAll();
-      exitEdit();
-      adminMsg.textContent = "Atualizado no GitHub. O site atualiza em instantes.";
     } else {
       await commitBooks(token, "Adiciona obra: " + data.title, data, null);
       books.push(data);
-      registerBookSlug(data);
-      rerenderAll();
-      adminForm.reset();
-      if (rememberWas) {
-        tokenInput.value = token;
-        rememberEl.checked = true;
-      }
-      adminMsg.textContent = "Publicado no GitHub. O site atualiza em instantes.";
     }
-    adminMsg.className = "admin-msg ok";
-  } catch (err) {
-    adminMsg.textContent = "Erro ao publicar: " + err.message;
-    adminMsg.className = "admin-msg err";
-  }
+    bookBySlug.clear(); books.forEach(registerBookSlug);
+    rerenderUniverseViews(); populateEditSelect(); exitEdit();
+    adminMsg.textContent = "Publicado no GitHub. O site atualiza em instantes."; adminMsg.className = "admin-msg ok";
+  } catch (err) { adminMsg.textContent = "Erro ao publicar: " + err.message; adminMsg.className = "admin-msg err"; }
 });
 
 deleteBtn.addEventListener("click", async () => {
   if (!editingBook) return;
   const target = editingBook;
   if (!window.confirm("Remover \u201C" + target.title + "\u201D do acervo?")) return;
-
   const token = tokenInput.value.trim();
-  if (!token) {
-    adminMsg.textContent = "Cole o seu token do GitHub para excluir.";
-    adminMsg.className = "admin-msg err";
-    return;
-  }
+  if (!token) { adminMsg.textContent = "Cole o seu token do GitHub para excluir."; adminMsg.className = "admin-msg err"; return; }
   saveTokenPreference(token);
-
-  adminMsg.textContent = "Removendo do GitHub…";
-  adminMsg.className = "admin-msg";
-
   try {
-    const oldSnapshot = Object.assign({}, target);
-    delete oldSnapshot.slug;
+    const oldSnapshot = Object.assign({}, target); delete oldSnapshot.slug;
     await commitBooks(token, "Remove obra: " + target.title, null, oldSnapshot);
-    const idx = books.indexOf(target);
-    if (idx !== -1) books.splice(idx, 1);
+    const idx = books.indexOf(target); if (idx !== -1) books.splice(idx, 1);
     bookBySlug.delete(target.slug);
-    rerenderAll();
-    exitEdit();
-    adminMsg.textContent = "Obra removida do GitHub.";
-    adminMsg.className = "admin-msg ok";
-  } catch (err) {
-    adminMsg.textContent = "Erro ao excluir: " + err.message;
-    adminMsg.className = "admin-msg err";
-  }
+    rerenderUniverseViews(); populateEditSelect(); exitEdit();
+    adminMsg.textContent = "Obra removida do GitHub."; adminMsg.className = "admin-msg ok";
+  } catch (err) { adminMsg.textContent = "Erro ao excluir: " + err.message; adminMsg.className = "admin-msg err"; }
 });
 
 populateEditSelect();
