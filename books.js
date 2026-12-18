@@ -2024,5 +2024,29 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "universe": "diversos",
+    "title": "O estreito caminho entre desejos",
+    "originalTitle": "",
+    "author": "Patrick Rothfuss",
+    "category": "Fantasia",
+    "year": 2024,
+    "series": "",
+    "volume": "",
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBJTJb29fY_crzSJDLX3EBQtIBqmB0vXqScjTRhVGM9iJo6Yi__kpmMB8&s=10",
+    "pdf": "https://www.dropbox.com/scl/fi/oxo1fxa26jb5sbidkdmrg/O-estreito-caminho-entre-desejos-Patrick-Rothfuss-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=bc1zqgo238t9h6kh4w0z7x5pj&st=x8m57zr4&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
