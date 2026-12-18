@@ -1904,5 +1904,29 @@ const books = [
     "review": "",
     "quote": "Os defeitos mais perigosos são aqueles bons com moderação",
     "fullReview": ""
+  },
+  {
+    "universe": "diversos",
+    "title": "A batalha do labirinto",
+    "originalTitle": "",
+    "author": "Rick Riordan",
+    "category": "Fantasia",
+    "year": 2010,
+    "series": "",
+    "volume": "",
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "Lido",
+    "cover": "https://m.media-amazon.com/images/I/718W1i4RGyL.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/pcrtcyomy3b6bedx80wv8/A-Batalha-no-labirinto-4.pdf?rlkey=ustxwthgxu7n6sk8utbipeurk&st=kt0gofvm&dl=0",
+    "review": "",
+    "quote": "Annabeth me olhou, furiosa, como se fosse me dar um soco. E então fez algo que me surpreendeu ainda mais. Ela me beijou.",
+    "fullReview": ""
   }
 ];
