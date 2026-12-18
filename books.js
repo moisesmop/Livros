@@ -1952,5 +1952,29 @@ const books = [
     "review": "",
     "quote": "Os defeitos mais perigosos são aqueles bons com moderação",
     "fullReview": ""
+  },
+  {
+    "universe": "diversos",
+    "title": "O nome do vento",
+    "originalTitle": "",
+    "author": "Patrick Rothfuss",
+    "category": "Fantasia",
+    "year": 2009,
+    "series": "",
+    "volume": "",
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/81CGmkRG9GL.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/9v9c98xi2nu2oufhm6c8o/O-nome-do-vento-Rothfuss-Patrick-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=l5qtq8z4wf2z7o3lmanryt74y&st=19r8hg81&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
