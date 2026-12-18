@@ -1976,5 +1976,29 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "universe": "diversos",
+    "title": "O temor do sábio",
+    "originalTitle": "",
+    "author": "Patrick Rothfuss",
+    "category": "Fantasia",
+    "year": 2011,
+    "series": "",
+    "volume": "",
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/91rGGj7JBhL.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/3a5a0llzr73419ypnvk73/O-temor-do-s-bio-A-Cr-nica-do-Matador-do-Rei-Livro-2-Patrick-Rothfuss-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=8f2ec7ilgdmy75dyvsk5huj7z&st=39b9zwwa&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
