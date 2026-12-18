@@ -18,7 +18,8 @@ const books = [
     "pdf": "https://www.marxists.org/portugues/lenin/1917/08/estado-revolucao.pdf",
     "review": "Uma maneira abrangente sobre o Estado.",
     "quote": "",
-    "fullReview": "Um livro que mudou completamente a minha visão sobre a vida e sobre o Estado."
+    "fullReview": "Um livro que mudou completamente a minha visão sobre a vida e sobre o Estado.",
+    "universe": "politica"
   },
   {
     "title": "Do socialismo utópico ao socialismo científico",
@@ -39,7 +40,8 @@ const books = [
     "pdf": "https://www.marxists.org/portugues/tematica/livros/por/pdf/50.pdf",
     "review": "Introdução ao pensamento científico socialista.",
     "quote": "O modo capitalista de produção, ao converter mais e mais em proletários a imensa maioria dos indivíduos de cada país, cria a força que, se não quiser perecer, está obrigada a fazer essa revolução.",
-    "fullReview": "Pensamento científico que nada contra o pensamento utópico, passando por vertentes de todos os pensadores socialistas que acreditavam em uma utopia."
+    "fullReview": "Pensamento científico que nada contra o pensamento utópico, passando por vertentes de todos os pensadores socialistas que acreditavam em uma utopia.",
+    "universe": "politica"
   },
   {
     "title": "Crítica ao Programa de Gotha",
@@ -60,7 +62,8 @@ const books = [
     "pdf": "https://www.marxists.org/portugues/marx/escolhidas/40.pdf",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "My People Shall Live: The Autobiography of a Revolutionary",
@@ -81,7 +84,8 @@ const books = [
     "pdf": "https://ia601800.us.archive.org/27/items/MyPeopleShallLive/My%20People%20Shall%20Live%20by%20Leila%20Khaled.pdf",
     "review": "Biografia de uma das maiores vozes palestinas.",
     "quote": "Historiadores e a mídia ocidental complacente tentam nos convencer de que o povo de Haifa abandonou a cidade enquanto o prefeito judeu clamava por coexistência e cooperação. Mesmo que presumamos que o apelo do prefeito tenha sido genuíno, isso teria impedido o derramamento de sangue e a expulsão sistemática do meu povo? Teria feito os sionistas mudarem repentinamente seu programa de conquista e subjugação dos árabes? Se o prefeito fosse sincero, por que não ordenou que suas hordas sionistas cessassem fogo? Por que não impediu o assassinato dos meus irmãos e o estupro das minhas irmãs? Se os sionistas desejavam a coexistência, por que eles e os inocentes britânicos prepararam centenas de barquinhos para transportar o povo de Haifa para Sour, Saida e Acre? Os atos sionistas foram mais eloquentes do que suas palavras. Os sionistas queriam que saíssemos de Haifa e da Palestina, e conseguiram nos forçar a partir, enquanto faziam o mundo acreditar que partimos voluntariamente. Não saímos por vontade própria, e se fizéssemos isso, que lei ou moral dava aos sionistas o direito de ocupar nossas casas e tomar nossos bens? Essa é a pergunta que o historiador realista deve responder e o fato com o qual todo judeu que se preze deve conviver",
-    "fullReview": "Toda a minha ira contra esse estado genocida de Israel, cada página lida me fez conceber mais revolta contra esse, suposto, país que invade e causa a morte de centenas de inocentes. Esse livro me fez ter uma noção maior do quanto a política desse país é detestável, o quão nojenta é."
+    "fullReview": "Toda a minha ira contra esse estado genocida de Israel, cada página lida me fez conceber mais revolta contra esse, suposto, país que invade e causa a morte de centenas de inocentes. Esse livro me fez ter uma noção maior do quanto a política desse país é detestável, o quão nojenta é.",
+    "universe": "politica"
   },
   {
     "title": "Fidel Castro: Biografia a duas vozes",
@@ -102,7 +106,8 @@ const books = [
     "pdf": "https://osirredentosblog.wordpress.com/wp-content/uploads/2015/12/fidel-castro-biografia-a-dos-voces-ignacio-ramonet.pdf",
     "review": "A vida do maior comandante da história do socialismo.",
     "quote": "Há pessoas que, para alguns, não morrem.",
-    "fullReview": "Entro nessa leitura com a certeza que acabaria com uma visão diferente sobre Fidel, e aconteceu. Vejo um humano incrível, é como ver um herói sem superpoderes que existe."
+    "fullReview": "Entro nessa leitura com a certeza que acabaria com uma visão diferente sobre Fidel, e aconteceu. Vejo um humano incrível, é como ver um herói sem superpoderes que existe.",
+    "universe": "politica"
   },
   {
     "title": "Ghassan Kanafani: Anticolonialismo e alternativa socialista na Palestina",
@@ -123,7 +128,8 @@ const books = [
     "pdf": "https://anovademocracia.com.br/wp-content/uploads/2025/02/Ghassan-Kanafani-Anticolonialismo-e-alternativa-socialista-na-Palestina-Yasser-Jamil-Fayad-1.pdf",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Sobre o suicídio",
@@ -144,7 +150,8 @@ const books = [
     "pdf": "https://fredericolambertucci.wordpress.com/wp-content/uploads/2017/05/marx-karl-sobre-o-suicc3addio-boitempo.pdf",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "A origem do capitalismo",
@@ -165,7 +172,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/uyf66m5j49r99t07hluds/09_Wood-El-M-A-origem-do-capitalismo.pdf?rlkey=ja3p6co8s8xfgar5euy62dhxi&st=8mqkh7fs&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "A ordem do capital: Como economistas inventaram a austeridade e abriram caminho para o fascismo",
@@ -186,7 +194,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/9j69w7ggqyq6a6ss28kiv/A-ordem-do-capital.pdf?rlkey=5450dxdkbdqfq1djeey01srqv&st=k8imb0uq&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O Capital: Crítica da economia política — Livro II",
@@ -207,7 +216,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/rdpayqbcuxd8hbkqpi5t9/O-capital-Livro-2-Karl-Marx-Bookwire-Brasil-S-o-Paulo-2015-Boitempo-Editorial-isbn13-9788575593622-0b44cc3be9528ad2d8e60c2a03c24e96-Anna-s-Archive.pdf?rlkey=exi5c46gcxe15pwf2v9g1hqti&st=pxidudl3&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O Capital: Crítica da economia política — Livro III",
@@ -228,7 +238,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/camzca8tu7jytoufmw7u1/Marx-O-capital-Boitempo-Livro-3.pdf?rlkey=8qi9khl999jpipy615859i87v&st=o9c4jdhr&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Citações do presidente Mao Tsé-Tung",
@@ -249,7 +260,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/nfzc7b7yk92r64n7ujp2t/citas.pdf?rlkey=3ep9u1jubko1u4kj2opdt3sqm&st=eu3vcng9&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Guerrilheiras do Araguaia: os caminhos de quatro jovens militantes",
@@ -270,7 +282,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/b31msbhnobzb74ndefetn/document.pdf?rlkey=n4evmis6h75rj45tysmkp54ys&st=vaak79ag&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "A transição do feudalismo para o capitalismo",
@@ -291,7 +304,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/dn8r1khvf2kwbauy16xf1/A-transi-o-do-feudalismo-para-o-capitalismo.pdf?rlkey=13b06vfbqhz00vn8xqo4t6zd7&st=lszur4a4&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "ABC do comunismo",
@@ -312,7 +326,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/frlyuwj1g55onhz9qfhrf/abc-do-comunismo.pdf?rlkey=0jppvlcl3kymvchvia69dyteu&st=8hhube12&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "As lutas de classes na França (1848–1850)",
@@ -333,7 +348,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/o8hmef5z4hfwsu072rvio/As-lutas-de-classes-na-Fran-a.pdf?rlkey=joyei6y3lzxa2arshyzbjxkpl&st=usxw9pna&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Da Monarquia à República: momentos decisivos",
@@ -354,7 +370,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/5y06e3abnifqe2kjczw7x/Da-Monarquia-a-Republica-Mome-Emilia-Viotti-da-Costa.pdf?rlkey=8tpljctrleyaztjxyyc2c563f&st=v51o0jh9&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "A Revolução Cubana",
@@ -375,7 +392,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/qnjnlmfrf1ygj7iymr0m6/A-Revolu-o-Cubana.pdf?rlkey=ggs7rogwopfpsyf17uvphfzm3&st=dyp7h1dp&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "China: o socialismo do século XXI",
@@ -396,7 +414,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/lgkb27kopfz6z01vxc1cp/China_-O-socialismo-do-s-culo-XXI-Elias-Jabbour-Alberto-Gabriele-2021-Boitempo-Editorial-c757c5a370dfd4c467814f5010c173b9-Anna-s-Archive.pdf?rlkey=987jovuclr1g2a3kqyv6teynm&st=uamqio9e&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Como se coloca a direita no poder",
@@ -417,7 +436,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/ngdkk4nt778udxynaq3po/Como-se-coloca-a-direita-no-poder.pdf?rlkey=pwpfpcypoketmxm14bpjus4l1&st=1d0fpiy6&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O 18 de Brumário de Luís Bonaparte",
@@ -438,7 +458,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/hdujgjw9dxweabjmddjcz/brumario.pdf?rlkey=80mvzccndf2ww080i8aafww9m&st=31y88ijk&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Alienação e liberdade: escritos psiquiátricos",
@@ -459,7 +480,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/y0bzigtcivq50yq9995og/FANON-Frantz-Aliena-o-e-liberdade.pdf?rlkey=rrxgmmcs0i12j8jqr9m5375sf&st=n4b4oufv&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Ho Chi Minh: Vida e obra do líder da libertação nacional do Vietnã",
@@ -480,7 +502,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/y5v20ayf6rn6f7y78tdq9/Ho-Chi-Minh-Vida-e-Obra-do-L-der-da-Liberta-o-Nacional-do-Vietn-Ho-Chi-Minh-Pedro-de-Oliveira-organizador.pdf?rlkey=l23vb38uxo3fqnoro0i1mvigd&st=hapcq1c2&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Democracia e luta de classes",
@@ -501,7 +524,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/a4p8xne1fihrypbpfqyh8/Democracia-e-luta-de-classes-Arsenal-L-nin-L-nin-Vladimir-Ilitch-Ulianov-2019-Boitempo-Editorial-97ef300aaaf8ab7b81c5aea6594ac131-Anna-s-Archive.pdf?rlkey=qxkc0o1ugb9p944o0vo91fay6&st=xrkjabpl&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Imperialismo, estágio superior do capitalismo",
@@ -522,7 +546,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/xx9a72yb730imwommtrz3/Imperialismo_-est-gio-superior-do-capitalismo-_Arsenal-Vlad-mir-Ilitch-L-nin-Arsenal-L-nin_-1_-2021.pdf?rlkey=dhserpbhebz5dla1q3wkzw8j1&st=t2d02437&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Dialética da natureza",
@@ -543,7 +568,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/bnlim4l7jpo9losx8jvly/Dial-tica-da-natureza-Friedrich-Engels-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=2r66nslykt6763e2oel2dgxjf&st=928ygz36&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Odeio os indiferentes",
@@ -564,7 +590,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/fz0zfakrmfprendcyillj/Odeio-os-indiferentes-Escritos-gramscianos-Antonio-Gramsci-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=hfzu2mf4gfce7cjxwbkce2jar&st=yagru2no&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "A origem da família, da propriedade privada e do Estado",
@@ -585,7 +612,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/1m924ed5lba8r1f14a1a7/A-origem-da-fam-lia-do-Estado-e-da-propriedade-privada-Engels-Friedrich-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=cgmfx8kyysyitv0ouqppsf079&st=ugzuaxu6&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Marx: uma introdução",
@@ -606,7 +634,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/p8qt2wva34hixs5vwa3no/Marx-Uma-introducao-Em-Portugues-do-Brasil-Jorge-Grespan-1st-US-2021-Boitempo-Editorial-isbn13-9786557170694-6e67ed17e15b4c39776b641a01ab21e6-An.pdf?rlkey=7mvlcerbkiu4yz89x09fnvi67&st=193l73tk&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Cadernos do cárcere",
@@ -627,7 +656,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/9k8k632rphh7wqqyg3uo8/Livro-Cole-o.pdf?rlkey=vxms4etncttl791uzdytbjufn&st=ywfnywq1&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Bolchevismo e stalinismo: sobre a questão das raízes teóricas e históricas da IV Internacional",
@@ -648,7 +678,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/ntv9i6tyyil0bfpwortni/100-anos-da-revolu-o-russa.pdf?rlkey=zqt4dcgrvn16cu7phhgvsngrt&st=b3c2dbss&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O que fazer? Questões candentes de nosso movimento",
@@ -669,7 +700,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/mloba482veh1kbo3bje9a/O-que-fazer_-Quest-es-candentes-de-nosso-movimento-Vlad-mir-Ilitch-L-nin-1-2020-Boitempo-Editorial-isbn13-9788575597651-90cfb1322b98b170e110684e2d486dcd.pdf?rlkey=nmuamx2a3rshny7txhizj9fxe&st=gvs146b3&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Esquerdismo, doença infantil do comunismo",
@@ -690,7 +722,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/fr7ncm9msxiv0ti3ddhdp/Esquerdismo_-Doen-a-Infantil-do-Comunismo-Vladimir-Ilitch-Ulianov-L-nin-2012-a9bce2a2eba6a402427ca95d61c36c6e-Anna-s-Archive.pdf?rlkey=jty3tricxmrsvgy9xdlc2cphm&st=5fd23ivi&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Duas táticas da social-democracia na revolução democrática",
@@ -711,7 +744,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/bksao6pte2d4vtfhv60w6/Duas-t-ticas-da-social-democracia-na-revolu-o-democr-tica.pdf?rlkey=qfxwdunmao238jx35lohl25xy&st=pkq4avqr&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Escritos",
@@ -732,7 +766,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/cbwpxa59clpgm7rhok3aa/Escritos-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=p8x1q6mpaihx0a73ugqpze3tr&st=a6wxmyud&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Da psicose paranoica em suas relações com a personalidade",
@@ -753,7 +788,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/pnoh3rqx4s83gfxzyhw2r/Da-psicose-paranoica-em-suas-rela-es-com-a-personalidade-seguido-de-Primeiros-escritos-sobre-a-paranoia.-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=wof4ucqmbr1ra4y27ne44smt8&st=vzj2t737&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Outros escritos",
@@ -774,7 +810,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/rj0j3it727y2fism2e5cf/Outros-Escritos-Jacques-Lacan-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=qcbk2c85a5zwu3jvt3u2u4bt4&st=db0r90w4&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Meu ensino",
@@ -795,7 +832,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/0ze7nucrmhtrukwask0u6/Meu-ensino-Jacques-Lacan-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=7nhuxzi4lvyil5xjjszhhom22&st=z0t22pb0&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 1: os escritos técnicos de Freud",
@@ -816,7 +854,8 @@ const books = [
     "pdf": "https://m.media-amazon.com/images/I/61vuFYRQ4RL._AC_UF1000,1000_QL80_.jpg",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 3: as psicoses",
@@ -837,7 +876,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/c0duk5qcongk87t597sg8/3.-O-semin-rio-Livro-3-As-psicoses-Jacques-Lacan-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=buitxpdkar95uzwjqpu6hhcjx&st=r14gkfav&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 4: a relação de objeto",
@@ -858,7 +898,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/e1eiajd8m7ab5ru65hkv9/documentlacan.pdf?rlkey=zl8tuqfy6534fd5t9d70kan3d&st=3iar2rpf&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 5: as formações do inconsciente",
@@ -879,7 +920,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/1psxvrcb867b77rhpmh9m/5.-O-Semin-rio-Livro-5-As-forma-es-do-inconsciente-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=t55gw08sl5zch5ey6r3o62j8i&st=xuspypuk&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 6: o desejo e sua interpretação",
@@ -900,7 +942,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/2uf7h8f6hb9zofo0r84h6/6.-O-semin-rio-livro-06-O-desejo-e-sua-interpreta-o-LACAN-J-LACAN-J-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=i9pfrstvedl4lc6txtkdw7gdn&st=03jf3otl&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 7: a ética da psicanálise",
@@ -921,7 +964,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/0yq0obkr4066d76j8wdil/7.-O-semin-rio-livro-7-A-tica-da-psican-lise-1959-60-LACAN-Jacques-LACAN-Jacques-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=thy07qda6e3j71azhuxpz3t6v&st=zmgpl75q&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 8: a transferência",
@@ -942,7 +986,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/hr1rx0kw0upmmqb01dd15/8.-O-semin-rio-Livro-8-A-transfer-ncia-LACAN-Jacques-LACAN-Jacques-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=mt97ylzzju3bu9mimn4jqklbu&st=mc9ykc8s&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 9: a identificação",
@@ -963,7 +1008,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/rrbaybz2igibshcuxa6xa/9.-O-semin-rio-Livro-9-A-identifica-o-LACAN-Jacques-LACAN-Jacques-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=54rafph8axsffflkv3cgjd4vj&st=4kewi3vh&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 10: a angústia",
@@ -984,7 +1030,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/epubsr9d0bieuglkobnkf/10.-O-Semin-rio-Livro-10-A-angustia-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=vrnvrlw291u7xg5jn2x3rcruu&st=bl481w4k&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 11: os quatro conceitos fundamentais da psicanálise",
@@ -1005,7 +1052,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/2fupkvdrkepy8p0jxvwkk/11.-O-Semin-rio-livro-11-os-quatro-conceitos-fundamentais-da-psican-lise-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=o73yjteod8ds64us59ory0n4m&st=0x4nptsx&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 12: problemas cruciais para a psicanálise",
@@ -1026,7 +1074,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/4hq3m9vt94k4usv7ogdvh/12.-O-Semin-rio-Livro-12-Problemas-cruciais-para-a-psican-lise-1964-65-LACAN-Jacques-LACAN-Jacques-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=oebwfnnzjma65yocxgkz7zoc8&st=0tukuz31&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 13: o objeto da psicanálise",
@@ -1047,7 +1096,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/tormx3juq2sa1oil7de0e/document-1.pdf?rlkey=d5vvbu4625x15710d5sidn7yc&st=f8pa4rsz&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 14: a lógica do fantasma",
@@ -1068,7 +1118,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/tewahe4w1utq4k71butdr/14.-O-seminario-Livro-14-A-l-gica-do-fantasma-Jaques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=hjxzgvfijrv5v5ft5g54arwzq&st=ymxevp2p&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 15: o ato psicanalítico",
@@ -1089,7 +1140,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/sry57sai709eibwnw028p/15.-O-Semin-rio-15-Jacques-Lacan-O-Ato-Psicanal-tico-libgen.li.pdf?rlkey=e82wyyeh49fl8fsv4n70o1xgv&st=15cpkpns&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 16: de um Outro ao outro",
@@ -1110,7 +1162,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/d5bg13ebuyu9whxua3j5b/16.-O-Semin-rio.-Livro-16.-De-Um-Outro-Ao-Outro-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=oa0hn3dm5vhpguscsf3xxeqg3&st=d0gwvjsm&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 17: o avesso da psicanálise",
@@ -1131,7 +1184,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/fok95dxl0nbqbs8kecwkd/17.-O-semin-rio-livro-17-o-avesso-da-psican-lise-Jacques-Lacan-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=h332rrgs4i48m6mf2m2hyyw4f&st=ga30bknc&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 18: de um discurso que não fosse semblante",
@@ -1152,7 +1206,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/iogu3mxo0hulnv0g1mle2/18.-O-Semin-rio-Livro-18-De-Um-Discurso-Que-N-o-Fosse-Semblante-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=s514oiodbvx9qvzxse12y97v3&st=3gswduvv&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 19: ...ou pior",
@@ -1173,7 +1228,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/363hx174fbsi0luaufber/19.-O-Semin-rio.-Livro-19.-.Ou-Pior-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=1olyw386o1gd1yvyd0htk4nue&st=6w2xkix5&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 20: mais, ainda",
@@ -1194,7 +1250,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/6ohk0vlzpzwt8gl70lnbb/20.-O-semin-rio-livro-20-Mais-ainda-Jacques-Lacan-Jacques-Alain-Miller-Jacques-Lacan-Jacques-Alain-Miller-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=ga4jfh8yjrl4cct29t67wjlxd&st=2z9vx3m5&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 21: os não tolos erram",
@@ -1215,7 +1272,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/7r8yideqlv7nra293puzw/21.-O-semin-rio-livro-21-Os-n-o-tolos-erram-os-nomes-do-pai-1973-1974-Jacques-Lacan-etc.-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=z57ytno22uhhi7allgoqh608s&st=43fbnkzo&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 22: R.S.I.",
@@ -1236,7 +1294,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/a2hz8zirxd8xagl96w6oi/22.-Jacques-lacan-o-seminario-livro-22-rsipdf-pdf-free.pdf?rlkey=c9p6f9nhtww0ft47jd5l8lbus&st=18r180il&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 23: o sinthoma",
@@ -1257,7 +1316,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/uvrs09ce5c47qstmjtks6/23.-O-Semin-rio-Livro-23-O-Sinthoma-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=9j9ab59g9gwhoj5oi04vpteo1&st=g5wshtlz&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 24: o insucesso do um que se fala é o que voa",
@@ -1278,7 +1338,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/hb04fu22j5f876g3lpgad/24.-O-semin-rio-livro-24-Jacques-Lacan-1-2021-dbe389ac24e6d757af8365c9375dec35-Anna-s-Archive.pdf?rlkey=tehhuskmk78jecorn1fyhs08l&st=ya58siyz&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 26: a topologia e o tempo",
@@ -1299,7 +1360,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/ythgczg96pch8haf6ip1x/26.-A-Topologia-e-o-Tempo-Livro-26-Lacan.pdf?rlkey=pb1ohwb4sb4lrii2i1a607qge&st=cb4b8xlj&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "A história da revolução russa — Vol. 1: A queda do tzarismo",
@@ -1320,7 +1382,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/ps4ocls2x4ll1kr2xcdno/vol01.pdf?rlkey=ghl4650rsx9ur8yboz3g89sfd&st=vkmt61b4&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "A história da revolução russa — Vol. 2: Tentativa de contrarrevolução",
@@ -1341,7 +1404,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/xum0jpm424vj0k9yn71dn/vol02.pdf?rlkey=u4um5v1emipk88ia1e4p7ea3i&st=e2wadoyb&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "A história da revolução russa — Vol. 3: O triunfo dos sovietes",
@@ -1362,7 +1426,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/jc7sizvnoioz4h3kkj03r/vol03.pdf?rlkey=hl95r72py6jm71icen50kqojm&st=3vrcyolk&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "A revolução chinesa",
@@ -1383,7 +1448,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/n91ifdtf9rhm8by6gybu7/A-revolu-o-chinesa.pdf?rlkey=5phb8qtf2clx33uooqe7g3vrn&st=h7lmab3e&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "A miséria da filosofia",
@@ -1404,7 +1470,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/yem51tlmq8rwp2ekk1hfv/A-mis-ria-da-Filosofia.pdf?rlkey=zh8zayhvxaiu803gw0wnd4xcb&st=yuv7y169&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "A ideologia alemã",
@@ -1425,7 +1492,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/uityqtr76nxfyj5kgsd4f/A-ideologia-alem.pdf?rlkey=2kzobmcpfe7fr3lumxb13sp7m&st=z0e6ezhe&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Grundrisse: manuscritos econômicos de 1857-1858",
@@ -1446,7 +1514,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/82qsshg2ov8iccbe35okj/Karl_Marx_-_Grundrisse_-boitempo-_completo.pdf?rlkey=43os7j1rt06zyvtwzth6ublmt&st=lrxuu1d1&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O triunfo da religião, precedido de Discurso aos católicos",
@@ -1467,7 +1536,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/0b8fhgkfhlsj3npac0w8o/O-triunfo-da-religi-o-Jacques-Lacan-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=59v6r2dcljo5indy8gt3qkbiy&st=0nsdf0b5&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Teses de Feuerbach",
@@ -1488,7 +1558,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/kis37063o2p7sy2y9o2gk/feuerbach.pdf?rlkey=vsirxz5m14dwbp1wjyhuxfuc8&st=bb9ho73d&dl=0",
     "review": "",
     "quote": "Os filósofos não fizeram mais que interpretar o mundo de forma diferente; trata-se porém de modificá-lo.",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O Capital: Crítica da economia política — Livro I",
@@ -1509,7 +1580,8 @@ const books = [
     "pdf": "https://www.marxists.org/archive/marx/works/download/pdf/Capital-Volume-I.pdf",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Manifesto comunista",
@@ -1532,7 +1604,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/hb6k0kefjku8ph74278jk/Manifesto-comunista-Cole-o-Marx-e-Engels-Karl-Marx-Friedrich-Engels-2015-Boitempo-Editorial-562d1a9835609655732805f7e2f1dbfa-Anna-s-Archive.pdf?rlkey=j6hscvpp1r104nidg89cj7tty&st=u6lw8bjt&dl=0",
     "review": "",
     "quote": "Nada é mais fácil que recobrir o ascetismo cristão com um verniz socialista. O cristianismo também não se ergueu contra a propriedade privada, o matrimônio, o Estado? E em seu lugar não pregou a caridade e a pobreza, o celibato e a mortificação da carne, a vida monástica e a Igreja? O socialismo cristão não passa da água-benta com que o padre abençoa o despeito da aristocracia",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "A Revolução Venezuelana",
@@ -1553,7 +1626,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/3qp6h7vuv4ehw86p0r56c/A-revolu-o-venezuelana.pdf?rlkey=5lh5p4xu5hgldpg6bo658ithj&st=vyy19uyg&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "A Revolução Coreana",
@@ -1574,7 +1648,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/z2o3v302v797mqlbba3e7/A-revolu-o-coreana.pdf?rlkey=2pbqbvyoiirnhq1uw65urkhql&st=tzpn8tnh&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "A Revolução Boliviana",
@@ -1595,7 +1670,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/qygn8p15uumzehpnfc7k1/A-revolu-o-boliviana.pdf?rlkey=yd5hb3boap0ao545qr2ti8758&st=zxh4anfq&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Revolução Africana: uma antologia do pensamento marxista",
@@ -1616,7 +1692,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/vp8dezp622kn2b24imwc4/Revolu-o-Africana-Uma-Antologia-do-Pensamento-Marxista.pdf?rlkey=q6bedz2njvjs4ndztfuanvnyw&st=iebiea4n&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Realismo Capitalista: é mais fácil imaginar o fim do mundo do que o fim do capitalismo?",
@@ -1637,7 +1714,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/hqglcuhd7a6j8jvr6d7cj/Realismo_Capitalista_Portuguese_Edition_-_Mark_Fisher.pdf?rlkey=0o7ecmolbdzgh86bh19kohvd3&st=fkpfz9n3&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Manual do guerrilheiro urbano",
@@ -1658,7 +1736,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/b3letr0bb5s8flmjawcia/Manual-do-guerrilheiro-urbano-Marighella-Carlos-2011-83467227f6c7237683b8f8b7a1a55d4e-Anna-s-Archive-3.pdf?rlkey=tar74y5bmtjzcrhg5q0g7inbe&st=suje3f6c&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "Colonialismo e luta anticolonial: desafios da revolução no século XXI",
@@ -1679,7 +1758,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/04fk4pt66vravsqdybo1z/Colonialismo-e-luta-anticolonial-Desafios-da-revolu-o-no-s-culo-XXI-Domenico-Losurdo-Z-Library.pdf?rlkey=jnxm4yfpdcgzlgak514ha54qb&st=aew1sxn4&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "A Revolução Peruana",
@@ -1702,7 +1782,8 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/ae2ekfny290snsg7qy113/A-revolu-o-peruana.pdf?rlkey=s0jx53zhrq8mabpi9h1khkju2&st=80pbqghk&dl=0",
     "review": "",
     "quote": "",
-    "fullReview": ""
+    "fullReview": "",
+    "universe": "politica"
   },
   {
     "title": "O seminário, livro 2: o eu na teoria de Freud e na técnica da psicanálise",
@@ -1725,6 +1806,31 @@ const books = [
     "pdf": "https://www.dropbox.com/scl/fi/nvsvky4pcdeow6xq01qb5/2.-O-semin-rio-Livro-2-O-eu-na-teoria-de-Freud-e-na-t-cnica-da-psican-lise-Jacques-Lacan-Jacques-Lacan-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=1rk51pim2jtwkj9to6e1ednrq&st=ioj9xcem&dl=0",
     "review": "",
     "quote": "",
+    "fullReview": "",
+    "universe": "politica"
+  },
+  {
+    "universe": "diversos",
+    "title": "O ladrão de raios",
+    "originalTitle": "",
+    "author": "Rick Riordan",
+    "category": "Fantasia",
+    "year": 2008,
+    "series": "",
+    "volume": "",
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "Lido",
+    "cover": "https://m.media-amazon.com/images/I/61JenSx3wKL._AC_UF1000,1000_QL80_.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/dj1vv9b9hg2enuhc0c9wm/O-Ladr-o-de-Raios-1.pdf?rlkey=r0dwffcba08m3w3xt66qwf2l2&st=aufazt5d&dl=0",
+    "review": "",
+    "quote": "— Percy — disse Annabeth.",
     "fullReview": ""
   }
 ];
