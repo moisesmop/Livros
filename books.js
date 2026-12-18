@@ -2000,5 +2000,29 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "universe": "diversos",
+    "title": "A música do silêncio",
+    "originalTitle": "",
+    "author": "Patrick Rothfuss",
+    "category": "Fantasia",
+    "year": 2015,
+    "series": "",
+    "volume": "",
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "A ler",
+    "cover": "https://m.media-amazon.com/images/I/812b+Dv8pvL.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/kdwtlih5wufo3s63qejj6/A-m-sica-do-sil-ncio-Patrick-Rothfuss-Rothfuss-Patrick-z-library.sk-1lib.sk-z-lib.sk.pdf?rlkey=0seqtvcowalmnf6lfjhgblvbf&st=424kj2ak&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
