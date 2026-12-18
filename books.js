@@ -1856,5 +1856,29 @@ const books = [
     "review": "",
     "quote": "",
     "fullReview": ""
+  },
+  {
+    "universe": "diversos",
+    "title": "O mar de monstros",
+    "originalTitle": "",
+    "author": "Rick Riordan",
+    "category": "Fantasia",
+    "year": 2009,
+    "series": "",
+    "volume": "",
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "Lido",
+    "cover": "https://m.media-amazon.com/images/I/61bmaEI9amL.jpg",
+    "pdf": "https://www.dropbox.com/scl/fi/jyssh8yq9ptvgxoj64ulw/O-Mar-De-Monstros-2.pdf?rlkey=arjgtxozhoqeuxl2195hyzb5y&st=4omo0u6m&dl=0",
+    "review": "",
+    "quote": "Aquela tarde foi uma das mais felizes que eu já passara no acampamento, o que talvez sirva para demonstrar que a gente nunca sabe quando nosso mundo está prestes a ser despedaçado.",
+    "fullReview": ""
   }
 ];
