@@ -1928,5 +1928,29 @@ const books = [
     "review": "",
     "quote": "Annabeth me olhou, furiosa, como se fosse me dar um soco. E então fez algo que me surpreendeu ainda mais. Ela me beijou.",
     "fullReview": ""
+  },
+  {
+    "universe": "diversos",
+    "title": "O último olimpiano",
+    "originalTitle": "",
+    "author": "Rick Riordan",
+    "category": "Fantasia",
+    "year": 2010,
+    "series": "",
+    "volume": "",
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "Lendo",
+    "cover": "https://static.wikia.nocookie.net/acampamentomeiosangue/images/b/be/PJO5_-_O_%C3%9Altimo_Olimpiano_-_Capa_3.png/revision/latest?cb=20251023194129&path-prefix=pt",
+    "pdf": "https://www.dropbox.com/scl/fi/j8f13jp6c0dt60of4tgyt/O-Ultimo-Olimpiano-5.pdf?rlkey=4vtfp4rhstoetbnptdtwg34j7&st=r4u4ibfg&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
