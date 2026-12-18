@@ -1832,5 +1832,29 @@ const books = [
     "review": "",
     "quote": "— Percy — disse Annabeth.",
     "fullReview": ""
+  },
+  {
+    "universe": "diversos",
+    "title": "Guerreiros secretos (2009) #01",
+    "originalTitle": "",
+    "author": "Jonathan Hickman",
+    "category": "Herói",
+    "year": 2009,
+    "series": "",
+    "volume": "",
+    "edition": "",
+    "editionYear": "",
+    "publisher": "",
+    "city": "",
+    "translator": "",
+    "isbn": "",
+    "pages": "",
+    "readDate": "",
+    "status": "Lido",
+    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwZoJkY_tlyhHwGXlSRKFYOIAz8dYajXTSScHDp9RNUXxCNaiTJMNHkYk&s=10",
+    "pdf": "https://www.dropbox.com/scl/fi/v86b2ik8bhgixln17nwu1/Guerreiros-Secretos-01-2009-MK-SQ.cbr?rlkey=p62evxohm8kwquip3veefs64v&st=dk4c8qod&dl=0",
+    "review": "",
+    "quote": "",
+    "fullReview": ""
   }
 ];
