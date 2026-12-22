@@ -2026,7 +2026,7 @@ const books = [
     "fullReview": ""
   },
   {
-    "universe": "hqs",
+    "universe": "diversos",
     "title": "Guerreiros secretos (2009) #01",
     "originalTitle": "",
     "author": "Jonathan Hickman",
