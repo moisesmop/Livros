@@ -92,16 +92,7 @@
   --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 }
 
-/* Identidade visual por acervo (3 em 1) */
-body[data-universe="hqs"] {
-  --universe-accent: #b45309;
-  --universe-accent-strong: #92400e;
-  --universe-accent-2: #d97706;
-  --universe-accent-soft: rgba(180, 83, 9, 0.10);
-  --universe-wash: rgba(217, 119, 6, 0.09);
-  --universe-accent-contrast: #fffbeb;
-}
-
+/* Identidade visual por acervo (2 em 1) */
 body[data-universe="diversos"] {
   --universe-accent: #0f766e;
   --universe-accent-strong: #115e59;
@@ -140,15 +131,6 @@ body.night {
   --glass-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
-body.night[data-universe="hqs"] {
-  --universe-accent: #f59e0b;
-  --universe-accent-strong: #fbbf24;
-  --universe-accent-2: #d6b478;
-  --universe-accent-soft: rgba(245, 158, 11, 0.16);
-  --universe-wash: rgba(245, 158, 11, 0.08);
-  --universe-accent-contrast: #1f1608;
-}
-
 body.night[data-universe="diversos"] {
   --universe-accent: #2dd4bf;
   --universe-accent-strong: #5eead4;
@@ -174,7 +156,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ---- Transição entre os 3 acervos ---- */
+/* ---- Transição entre os acervos ---- */
 main.is-switching {
   opacity: 0;
   transform: translateY(10px);
@@ -972,7 +954,6 @@ select.input { min-width: 150px; flex: 0 1 auto; cursor: pointer; }
   box-shadow: var(--shadow-card);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-body[data-universe="hqs"] .cover { border-radius: 6px; border-width: 1.5px; }
 @media (hover: hover) {
   .book-card:hover .cover {
     transform: translateY(-4px);
@@ -2178,7 +2159,7 @@ body.palette-open { overflow: hidden; }
   var theme = null;
   try {
     var savedUniverse = localStorage.getItem("biblioteca-universe");
-    if (savedUniverse === "politica" || savedUniverse === "hqs" || savedUniverse === "diversos") {
+    if (savedUniverse === "politica" || savedUniverse === "diversos") {
       document.body.setAttribute("data-universe", savedUniverse);
     }
     var raw = localStorage.getItem("biblioteca-appearance");
@@ -2222,7 +2203,6 @@ body.palette-open { overflow: hidden; }
     </nav>
     <div class="universe-switcher universe-switcher--sticky" role="group" aria-label="Escolher acervo">
       <button type="button" class="universe-btn" data-universe="politica" aria-pressed="true">Política</button>
-      <button type="button" class="universe-btn" data-universe="hqs" aria-pressed="false">HQs</button>
       <button type="button" class="universe-btn" data-universe="diversos" aria-pressed="false">Diversos</button>
     </div>
     <button type="button" class="palette-trigger palette-trigger--sticky" aria-label="Busca rápida (Ctrl+K)" title="Busca rápida (Ctrl+K)">
@@ -2254,9 +2234,8 @@ body.palette-open { overflow: hidden; }
         <p class="kicker" id="hero-kicker">Estante e caderno de notas · Acervo Político</p>
         <h1 class="hero-title" id="hero-title">Biblioteca</h1>
         <p class="hero-tagline" id="hero-tagline">Acervo pessoal de leituras em política, economia e história, com anotações, trechos destacados e reviews de cada volume.</p>
-        <div class="universe-switcher universe-switcher--bar" role="group" aria-label="Alternar entre os três acervos">
+        <div class="universe-switcher universe-switcher--bar" role="group" aria-label="Alternar entre os acervos">
           <button type="button" class="universe-btn" data-universe="politica" aria-pressed="true">Livros Políticos</button>
-          <button type="button" class="universe-btn" data-universe="hqs" aria-pressed="false">HQs</button>
           <button type="button" class="universe-btn" data-universe="diversos" aria-pressed="false">Livros Diversos</button>
         </div>
         <div class="hero-meta">
@@ -2489,7 +2468,7 @@ body.palette-open { overflow: hidden; }
           </select>
         </div>
         <p class="admin-hint">
-          Selecione um livro ou HQ para carregar os campos e atualizar ou remover do repositório.
+          Selecione um livro para carregar os campos e atualizar ou remover do repositório.
         </p>
       </div>
 
@@ -2500,15 +2479,14 @@ body.palette-open { overflow: hidden; }
       </div>
 
       <form id="admin-form">
-        <input class="input" id="f-title" placeholder="Título do livro / HQ *" required>
-        <input class="input" id="f-author" placeholder="Autor / Roteirista">
+        <input class="input" id="f-title" placeholder="Título do livro *" required>
+        <input class="input" id="f-author" placeholder="Autor">
         <div class="admin-row">
           <select class="input" id="f-universe" aria-label="Acervo">
             <option value="politica">Acervo: Política</option>
-            <option value="hqs">Acervo: HQs</option>
             <option value="diversos">Acervo: Diversos</option>
           </select>
-          <input class="input" id="f-category" placeholder="Área (Política, Mangá, Ficção…)">
+          <input class="input" id="f-category" placeholder="Área (Política, Ficção…)">
           <input class="input" id="f-year" type="number" placeholder="Ano" min="0">
           <select class="input" id="f-status" aria-label="Situação">
             <option>Lido</option>
@@ -2517,7 +2495,7 @@ body.palette-open { overflow: hidden; }
             <option>Em pausa</option>
           </select>
         </div>
-        <input class="input" id="f-tags" placeholder="Tags separadas por vírgula (ex.: marxismo, graphic novel, ficção)">
+        <input class="input" id="f-tags" placeholder="Tags separadas por vírgula (ex.: marxismo, ficção)">
         <div class="admin-row">
           <input class="input" id="f-series" placeholder="Série (ex.: O Capital)">
           <input class="input" id="f-volume" placeholder="Volume na série (ex.: 2)">
@@ -2696,25 +2674,6 @@ const UNIVERSES = {
       placeholder: "Retrato"
     }
   },
-  hqs: {
-    id: "hqs",
-    label: "Acervo de HQs",
-    kicker: "Estante e caderno de notas · Acervo de HQs",
-    tagline: "Quadrinhos, graphic novels, mangás e edições especiais com notas de roteiro, arte e arcos.",
-    areas: "Graphic Novels · Quadrinhos · Mangás · Séries",
-    defaultColor: "#b45309",
-    heroImage: {
-      src: "https://i.imgur.com/2c9qmpD.jpeg",
-      alt: "Spider-Punk — Acervo de HQs",
-      placeholder: "Spider-Punk",
-      eager: true
-    },
-    aboutPhoto: {
-      src: "https://i0.wp.com/segredosdomundo.r7.com/wp-content/uploads/2020/06/tocha-humana-origem-traje-poderes-e-curiosidades-3.jpg",
-      alt: "Tocha Humana — Sobre",
-      placeholder: "Tocha Humana"
-    }
-  },
   diversos: {
     id: "diversos",
     label: "Livros Diversos",
@@ -2738,9 +2697,8 @@ const UNIVERSES = {
 
 function inferUniverse(book) {
   const explicit = (book && book.universe ? String(book.universe) : "").trim().toLowerCase();
-  if (explicit === "politica" || explicit === "hqs" || explicit === "diversos") return explicit;
+  if (explicit === "politica" || explicit === "diversos") return explicit;
   const cat = (book && book.category ? String(book.category) : "").toLowerCase();
-  if (/\b(hq|hqs|quadrinho|quadrinhos|mangá|manga|graphic|comic|comics)\b/.test(cat)) return "hqs";
   if (/\b(pol[ií]tica|hist[oó]ria|economia|filosofia|psican[aá]lise|marx|revolu[cç][aã]o)\b/.test(cat)) return "politica";
   return "diversos";
 }
@@ -3081,7 +3039,7 @@ navLinks.forEach(link => {
   });
 });
 
-/* ---- Troca entre os 3 acervos com transição ---- */
+/* ---- Troca entre os acervos com transição ---- */
 const universeBtns = [...document.querySelectorAll(".universe-btn")];
 
 function syncUniverseChrome() {
@@ -3826,7 +3784,7 @@ function renderPalette() {
   Object.keys(UNIVERSES).forEach(uKey => {
     const u = UNIVERSES[uKey];
     if (!q || u.label.toLowerCase().includes(q) || uKey.includes(q)) {
-      paletteItems.push({ group: "Acervos (3 em 1)", label: "Ir para " + u.label, hint: uKey === currentUniverse ? "ativo" : "", run: () => { closePalette(); switchUniverse(uKey); } });
+      paletteItems.push({ group: "Acervos (2 em 1)", label: "Ir para " + u.label, hint: uKey === currentUniverse ? "ativo" : "", run: () => { closePalette(); switchUniverse(uKey); } });
     }
   });
   Object.keys(SECTION_LABELS).forEach(id => {
